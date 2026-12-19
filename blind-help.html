@@ -480,6 +480,17 @@
   <button type="button" class="btn small" id="btnEdEcho" data-k="ed.echo" data-ka="ed.echo" aria-pressed="false"></button>
   <button type="button" class="btn small" id="btnEdVerb" data-k="ed.reverb" data-ka="ed.reverb" aria-pressed="false"></button>
   <button type="button" class="btn small" id="btnEdFade" data-k="ed.fade" data-ka="ed.fade" aria-pressed="false"></button>
+  <p class="note-text" id="edEqLow"></p>
+  <button type="button" class="btn small" id="btnEqLowDown" data-k="sb.less" data-ka="sb.lessAria"></button>
+  <button type="button" class="btn small" id="btnEqLowUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+  <p class="note-text" id="edEqMid"></p>
+  <button type="button" class="btn small" id="btnEqMidDown" data-k="sb.less" data-ka="sb.lessAria"></button>
+  <button type="button" class="btn small" id="btnEqMidUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+  <p class="note-text" id="edEqHigh"></p>
+  <button type="button" class="btn small" id="btnEqHighDown" data-k="sb.less" data-ka="sb.lessAria"></button>
+  <button type="button" class="btn small" id="btnEqHighUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+  <p class="hint" data-k="ed.eqNote"></p>
+  <button type="button" class="btn small" id="btnEdClip" data-k="ed.clip" data-ka="sb.exportAria"></button>
   <p class="note-text" id="edSpeed"></p>
   <button type="button" class="btn small" id="btnEdSpeedDown" data-k="sb.less" data-ka="sb.lessAria"></button>
   <button type="button" class="btn small" id="btnEdSpeedUp" data-k="sb.more" data-ka="sb.moreAria"></button>
@@ -1458,6 +1469,12 @@
   S("ed.fade", "शुरू और अंत में धीमा करो", "Fade in and out");
   S("ed.preview", "सुनकर देखो", "Listen first");
   S("ed.ready", "काटने, आवाज़ और असर बदलिए, फिर सुनकर देखिए या फ़ाइल बनाइए।", "Change the cuts, the voice and the effects, then listen first or make the file.");
+  S("ed.eqLow", "बास (कम आवाज़): {0} डेसिबल", "Bass (low): {0} decibels");
+  S("ed.eqMid", "बीच की आवाज़: {0} डेसिबल", "Middle: {0} decibels");
+  S("ed.eqHigh", "ट्रेबल (ऊँची आवाज़): {0} डेसिबल", "Treble (high): {0} decibels");
+  S("ed.eqNote", "0 डेसिबल यानी जैसा है वैसा। घटाने पर वह आवाज़ दबती है, बढ़ाने पर उभरती है।", "0 decibels means unchanged. Less pushes that part of the sound down, more brings it up.");
+  S("ed.clip", "30 सेकंड का क्लिप बनाओ (रिंगटोन)", "Make a 30 second clip (ringtone)");
+  S("ed.clipDone", "क्लिप तैयार है, डाउनलोड शुरू हो गया है।", "The clip is ready and the download has started.");
   S("ed.speed", "रफ़्तार: {0} गुना", "Speed: {0} times");
   S("ed.speedNote", "रफ़्तार बदलने से सुर भी बदलता है, जैसे पुरानी टेप तेज़ चलाने पर होता है।", "Changing the speed also moves the pitch, the way an old tape sounds played faster.");
   S("ed.join", "दूसरी फ़ाइल जोड़ो (जोड़ें)", "Add another file (join)");
@@ -4383,7 +4400,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      studio — music, audio, voice, video and documents
      ===================================================================== */
   var ST = {
-    ac: null, buf: null, vol: 1, key: 0, speed: 1, echo: false, verb: false, fade: false,
+    ac: null, buf: null, vol: 1, key: 0, speed: 1, eqL: 0, eqM: 0, eqH: 0, echo: false, verb: false, fade: false,
     bpm: 100, pat: { kick: [1,0,0,0,1,0,0,0], snare: [0,0,1,0,0,0,1,0], hat: [1,1,1,1,1,1,1,1], tone: [1,0,0,1,0,0,1,0] },
     seqTimer: null, playing: null, rec: null, recTimer: null,
     podVoice: null, podIntro: null, podOutro: null, podVL: 1, podML: 0.35,
@@ -4497,6 +4514,12 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       var rw = oc.createGain(); rw.gain.value = 0.38;
       var mix2 = oc.createGain();
       node.connect(mix2); node.connect(cv); cv.connect(rw); rw.connect(mix2); node = mix2;
+    }
+    if (o.eqL || o.eqM || o.eqH) {
+      var lf = oc.createBiquadFilter(); lf.type = "lowshelf"; lf.frequency.value = 200; lf.gain.value = o.eqL || 0;
+      var mf = oc.createBiquadFilter(); mf.type = "peaking"; mf.frequency.value = 1000; mf.Q.value = 1; mf.gain.value = o.eqM || 0;
+      var hf = oc.createBiquadFilter(); hf.type = "highshelf"; hf.frequency.value = 4000; hf.gain.value = o.eqH || 0;
+      node.connect(lf); lf.connect(mf); mf.connect(hf); node = hf;
     }
     node.connect(oc.destination);
     var sp = o.speed || 1;
@@ -4683,7 +4706,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return {
       from: parseFloat($("edFrom").value) || 0,
       to: parseFloat($("edTo").value) || 0,
-      vol: ST.vol, pitch: ST.key, echo: ST.echo, verb: ST.verb, fade: ST.fade, speed: ST.speed
+      vol: ST.vol, pitch: ST.key, echo: ST.echo, verb: ST.verb, fade: ST.fade, speed: ST.speed,
+      eqL: ST.eqL, eqM: ST.eqM, eqH: ST.eqH
     };
   }
   function edRender() {
@@ -4691,6 +4715,39 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     say("ed.rendering");
     return renderEdited(ST.buf, edOpts());
   }
+  function edEqLine() {
+    var a = $("edEqLow"), b = $("edEqMid"), c = $("edEqHigh");
+    if (a) a.textContent = t("ed.eqLow", [String(ST.eqL)]);
+    if (b) b.textContent = t("ed.eqMid", [String(ST.eqM)]);
+    if (c) c.textContent = t("ed.eqHigh", [String(ST.eqH)]);
+  }
+  function edEqSet(which, delta) {
+    if (which === "L") ST.eqL = Math.max(-12, Math.min(12, ST.eqL + delta));
+    if (which === "M") ST.eqM = Math.max(-12, Math.min(12, ST.eqM + delta));
+    if (which === "H") ST.eqH = Math.max(-12, Math.min(12, ST.eqH + delta));
+    edEqLine();
+    var key = which === "L" ? "ed.eqLow" : which === "M" ? "ed.eqMid" : "ed.eqHigh";
+    var val = which === "L" ? ST.eqL : which === "M" ? ST.eqM : ST.eqH;
+    say(key, [String(val)]);
+  }
+  $("btnEqLowDown").addEventListener("click", function () { edEqSet("L", -3); });
+  $("btnEqLowUp").addEventListener("click", function () { edEqSet("L", 3); });
+  $("btnEqMidDown").addEventListener("click", function () { edEqSet("M", -3); });
+  $("btnEqMidUp").addEventListener("click", function () { edEqSet("M", 3); });
+  $("btnEqHighDown").addEventListener("click", function () { edEqSet("H", -3); });
+  $("btnEqHighUp").addEventListener("click", function () { edEqSet("H", 3); });
+  $("btnEdClip").addEventListener("click", function () {
+    if (!ST.buf) { say("ed.need"); return; }
+    var o = edOpts();
+    o.from = 0;
+    o.to = Math.min(30, ST.buf.duration);
+    o.speed = 1;
+    say("ed.rendering");
+    renderEdited(ST.buf, o).then(function (out) {
+      download(wavBlob(out), "blind-help-clip.wav");
+      say("ed.clipDone");
+    }).catch(function () { say("sb.fail"); });
+  });
   function edSpeedLine() { var p = $("edSpeed"); if (p) p.textContent = t("ed.speed", [ST.speed.toFixed(2)]); }
   $("btnEdSpeedDown").addEventListener("click", function () { ST.speed = Math.max(0.5, Math.round((ST.speed - 0.25) * 100) / 100); edSpeedLine(); say("ed.speed", [ST.speed.toFixed(2)]); });
   $("btnEdSpeedUp").addEventListener("click", function () { ST.speed = Math.min(2, Math.round((ST.speed + 0.25) * 100) / 100); edSpeedLine(); say("ed.speed", [ST.speed.toFixed(2)]); });
@@ -4745,7 +4802,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { key: "ed.volume", args: [ST.vol.toFixed(2)] }, { key: "ed.key", args: [String(ST.key)] }]));
   });
   enterHooks.edit = function () {
-    edVolLine(); edKeyLine(); edSpeedLine(); edSetPressed();
+    edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); edSetPressed();
     if (ST.buf) edInfoLine(t("ed.loaded", [ST.edName || "", Math.round(ST.buf.duration)])); else edInfoLine("");
     return { key: "ed.ready" };
   };
@@ -5219,7 +5276,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.calc = function () { return { key: "cl.hint" }; };
 
   function refreshStudio() {
-    muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); pdLines(); vdSecs();
+    muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
     if (currentScreen === "music") renderGrid();
     if (currentScreen === "tts") tsFill();
   }
