@@ -124,6 +124,7 @@
   <div id="missedBox" hidden>
     <button type="button" class="btn danger" id="btnMissed"></button>
   </div>
+  <button type="button" class="btn small" id="btnReload" data-k="home.reload" data-ka="home.reloadAria"></button>
   <h3 id="h-menu-list" data-k="home.menuHeading"></h3>
   <ul class="menu" id="homeMenu" aria-labelledby="h-menu-list"></ul>
 </section>
@@ -1388,6 +1389,9 @@
   S("st.docAria", "टेक्स्ट या मार्कडाउन दस्तावेज़ बनाकर डाउनलोड करने की स्क्रीन खोलिए", "Open the screen for writing a text or markdown document and downloading it");
   S("st.tts", "टेक्स्ट से आवाज़", "Text to speech");
   S("st.ttsAria", "फ़ोन की आवाज़ें चुनकर लिखा हुआ सुनाने की स्क्रीन खोलिए", "Open the screen for choosing a phone voice and speaking written text");
+  S("home.reload", "नया संस्करण देखें", "Get the latest version");
+  S("home.reloadAria", "ऐप का नया संस्करण देखिए, पेज फिर से खुलेगा", "Check for the newest version of the app; the page will reload");
+  S("home.reloadSay", "नया संस्करण देख रहे हैं। पेज फिर से खुलेगा।", "Checking for the newest version. The page will reload.");
   S("st.calc", "गणना मशीन", "Calculator");
   S("st.calcAria", "जोड़, घटाव, गुणा, भाग और जड़ निकालने की स्क्रीन खोलिए, जवाब बोलकर सुनाई देगा", "Open the screen for adding, subtracting, multiplying, dividing and roots, with the answer spoken");
   S("cl.hint", "गणित लिखिए और बराबर दबाइए। नंबर, + - * / ( ) और ^ चलते हैं। जवाब बोलकर सुनाया जाएगा।", "Write the sum and press Equals. Numbers, + - * / ( ) and ^ work. The answer is spoken.");
@@ -5422,6 +5426,13 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { key: "nw.bed" }, { key: "nw.readNote" }]));
   });
   enterHooks.news = function () { nwRender(); nwLines(); return { key: "nw.hint" }; };
+
+
+  /* check for a newer version: say it, then reload the page */
+  $("btnReload").addEventListener("click", function () {
+    say("home.reloadSay");
+    setTimeout(function () { try { location.reload(); } catch (e) {} }, 1700);
+  });
 
   /* =====================================================================
      boot
