@@ -438,6 +438,7 @@
   <button type="button" class="btn" data-go="vid" data-k="st.vid" data-ka="st.vidAria"></button>
   <button type="button" class="btn" data-go="doc" data-k="st.doc" data-ka="st.docAria"></button>
   <button type="button" class="btn" data-go="tts" data-k="st.tts" data-ka="st.ttsAria"></button>
+  <button type="button" class="btn" data-go="calc" data-k="st.calc" data-ka="st.calcAria"></button>
   <a class="btn" id="stAsst" href="https://app.instinct.com" target="_blank" rel="noopener" data-k="st.asst" data-ka="st.asstAria"></a>
   <button type="button" class="btn small" id="btnStAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
@@ -634,6 +635,25 @@
   <p class="hint" data-k="dc.note"></p>
   <button type="button" class="btn small" id="btnDcAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
+  <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-calc" aria-labelledby="h-calc" hidden>
+  <h2 id="h-calc" tabindex="-1" data-k="st.calc"></h2>
+  <p class="hint" data-k="cl.hint"></p>
+  <label for="clExpr" data-k="cl.expr"></label>
+  <input type="text" id="clExpr" inputmode="text" autocomplete="off" data-ka="cl.expr" data-kp="cl.examples">
+  <button type="button" class="btn small" id="btnClPlus" aria-label="+">+</button>
+  <button type="button" class="btn small" id="btnClMinus" aria-label="-">-</button>
+  <button type="button" class="btn small" id="btnClTimes" aria-label="*">*</button>
+  <button type="button" class="btn small" id="btnClDiv" aria-label="/">/</button>
+  <button type="button" class="btn small" id="btnClOpen" aria-label="(">(</button>
+  <button type="button" class="btn small" id="btnClClose" aria-label=")">)</button>
+  <button type="button" class="btn" id="btnClEqual" data-k="cl.equal" data-ka="cl.equal"></button>
+  <button type="button" class="btn small" id="btnClClear" data-k="cl.clear" data-ka="cl.clear"></button>
+  <p class="note-text" id="clOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnClAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -1368,6 +1388,15 @@
   S("st.docAria", "टेक्स्ट या मार्कडाउन दस्तावेज़ बनाकर डाउनलोड करने की स्क्रीन खोलिए", "Open the screen for writing a text or markdown document and downloading it");
   S("st.tts", "टेक्स्ट से आवाज़", "Text to speech");
   S("st.ttsAria", "फ़ोन की आवाज़ें चुनकर लिखा हुआ सुनाने की स्क्रीन खोलिए", "Open the screen for choosing a phone voice and speaking written text");
+  S("st.calc", "गणना मशीन", "Calculator");
+  S("st.calcAria", "जोड़, घटाव, गुणा, भाग और जड़ निकालने की स्क्रीन खोलिए, जवाब बोलकर सुनाई देगा", "Open the screen for adding, subtracting, multiplying, dividing and roots, with the answer spoken");
+  S("cl.hint", "गणित लिखिए और बराबर दबाइए। नंबर, + - * / ( ) और ^ चलते हैं। जवाब बोलकर सुनाया जाएगा।", "Write the sum and press Equals. Numbers, + - * / ( ) and ^ work. The answer is spoken.");
+  S("cl.expr", "गणित लिखिए", "Write the sum");
+  S("cl.equal", "बराबर", "Equals");
+  S("cl.clear", "मिटाओ", "Clear");
+  S("cl.answer", "जवाब: {0}", "Answer: {0}");
+  S("cl.bad", "यह गणित समझ नहीं आया। सिर्फ़ नंबर, + - * / ( ) और ^ लगाइए।", "That sum could not be read. Use numbers, + - * / ( ) and ^.");
+  S("cl.examples", "जैसे: 2+3*4, sqrt(81), sin(30), 15%4", "For example: 2+3*4, sqrt(81), sin(30), 15%4");
   S("st.asst", "सहायक ऐप खोलिए (Instinct)", "Open the assistant app (Instinct)");
   S("st.asstAria", "Instinct सहायक ऐप खोलिए। यह अलग ऐप है, यह पेज खुद सहायक नहीं है।", "Open the Instinct assistant app. It is a separate app; this page is not the assistant itself.");
   S("backto.studio", "वापस: स्टूडियो", "Back to the studio");
@@ -2881,6 +2910,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["video", "वीडियो"], say: function () { show("vid"); } },
       { k: ["document", "दस्तावेज़"], say: function () { show("doc"); } },
       { k: ["text to speech", "आवाज़ में बदलो"], say: function () { show("tts"); } },
+      { k: ["calculator", "कैलकुलेटर", "गणना", "हिसाब"], say: function () { show("calc"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4110,7 +4140,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     pp: ["pp.title", "pp.hint"], cd: ["cd.title", "cd.hint"], run: ["run.title", "run.hint"],
     studio: ["st.title"], music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
-    doc: ["st.doc"], tts: ["st.tts"]
+    doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"]
   };
 
 
@@ -5089,6 +5119,100 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { key: "ts.rate", args: [ST.tsRate.toFixed(2)] }, { key: "ts.pitch", args: [ST.tsPitch.toFixed(2)] }, { key: "ts.note" }]));
   });
   enterHooks.tts = function () { tsFill(); return { key: "ts.hint" }; };
+
+
+  /* ---------- calculator ---------- */
+  function calcEval(src) {
+    var s = String(src || "").toLowerCase().replace(/\s+/g, "")
+      .replace(/\u00d7/g, "*").replace(/\u00f7/g, "/").replace(/\u2212/g, "-")
+      .replace(/\u03c0/g, "pi").replace(/,/g, ".");
+    if (!s) throw new Error("empty");
+    var i = 0;
+    function peek() { return s.charAt(i); }
+    function expr() {
+      var v = term();
+      while (peek() === "+" || peek() === "-") { var op = s.charAt(i++); var r = term(); v = op === "+" ? v + r : v - r; }
+      return v;
+    }
+    function term() {
+      var v = unary();
+      while (peek() === "*" || peek() === "/" || peek() === "%") {
+        var op = s.charAt(i++), r = unary();
+        v = op === "*" ? v * r : (op === "/" ? v / r : v % r);
+      }
+      return v;
+    }
+    function unary() {
+      if (peek() === "-") { i++; return -unary(); }
+      if (peek() === "+") { i++; return unary(); }
+      return power();
+    }
+    function power() {
+      var v = atom();
+      if (peek() === "^") { i++; return Math.pow(v, unary()); }
+      return v;
+    }
+    function atom() {
+      if (peek() === "(") { i++; var v = expr(); if (peek() === ")") i++; return v; }
+      var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i));
+      if (m) { i += m[0].length; return parseFloat(m[0]); }
+      var f = /^[a-z]+/.exec(s.slice(i));
+      if (f) {
+        var nm = f[0];
+        i += nm.length;
+        if (nm === "pi") return Math.PI;
+        if (nm === "e") return Math.E;
+        var arg = unary();
+        if (nm === "sqrt") return Math.sqrt(arg);
+        if (nm === "sin") return Math.sin(arg * Math.PI / 180);
+        if (nm === "cos") return Math.cos(arg * Math.PI / 180);
+        if (nm === "tan") return Math.tan(arg * Math.PI / 180);
+        if (nm === "log") return Math.log(arg) / Math.LN10;
+        if (nm === "ln") return Math.log(arg);
+        if (nm === "abs") return Math.abs(arg);
+        throw new Error("fn");
+      }
+      throw new Error("bad");
+    }
+    var out = expr();
+    if (i < s.length) throw new Error("tail");
+    if (!isFinite(out)) throw new Error("inf");
+    return out;
+  }
+  function clShow(txt) { var p = $("clOut"); if (p) p.textContent = txt; }
+  function clRun() {
+    var src = String($("clExpr").value || "");
+    var out;
+    try { out = calcEval(src); }
+    catch (e) { clShow(t("cl.bad")); say("cl.bad"); return; }
+    var num = Math.round(out * 1e6) / 1e6;
+    var txt = t("cl.answer", [String(num)]);
+    clShow(txt);
+    sayMsg(msg([{ text: src + " = " + String(num) }]));
+  }
+  function clAdd(ch) {
+    var el = $("clExpr");
+    if (!el) return;
+    el.value = String(el.value || "") + ch;
+    try { el.focus(); } catch (e) {}
+    speakUserText(ch);
+  }
+  $("btnClPlus").addEventListener("click", function () { clAdd("+"); });
+  $("btnClMinus").addEventListener("click", function () { clAdd("-"); });
+  $("btnClTimes").addEventListener("click", function () { clAdd("*"); });
+  $("btnClDiv").addEventListener("click", function () { clAdd("/"); });
+  $("btnClOpen").addEventListener("click", function () { clAdd("("); });
+  $("btnClClose").addEventListener("click", function () { clAdd(")"); });
+  $("btnClEqual").addEventListener("click", clRun);
+  $("btnClClear").addEventListener("click", function () {
+    $("clExpr").value = "";
+    clShow("");
+    say("cl.clear");
+  });
+  $("btnClAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.calc" }, { key: "cl.hint" }, { key: "cl.examples" }]));
+  });
+  enterHooks.calc = function () { return { key: "cl.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); pdLines(); vdSecs();
