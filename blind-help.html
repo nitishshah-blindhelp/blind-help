@@ -433,6 +433,7 @@
   <button type="button" class="btn" data-go="edit" data-k="st.edit" data-ka="st.editAria"></button>
   <button type="button" class="btn" data-go="rec" data-k="st.rec" data-ka="st.recAria"></button>
   <button type="button" class="btn" data-go="pod" data-k="st.pod" data-ka="st.podAria"></button>
+  <button type="button" class="btn" data-go="news" data-k="st.news" data-ka="st.newsAria"></button>
   <button type="button" class="btn" data-go="ad" data-k="st.ad" data-ka="st.adAria"></button>
   <button type="button" class="btn" data-go="vid" data-k="st.vid" data-ka="st.vidAria"></button>
   <button type="button" class="btn" data-go="doc" data-k="st.doc" data-ka="st.docAria"></button>
@@ -545,6 +546,40 @@
   <p class="note-text" id="adOut"></p>
   <p class="hint" data-k="ad.note"></p>
   <button type="button" class="btn small" id="btnAdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-news" aria-labelledby="h-news" hidden>
+  <h2 id="h-news" tabindex="-1" data-k="st.news"></h2>
+  <p class="hint" data-k="nw.hint"></p>
+  <label for="nwScript" data-k="nw.script"></label>
+  <textarea id="nwScript" data-ka="nw.script"></textarea>
+  <button type="button" class="btn" id="btnNwParse" data-k="nw.parse" data-ka="nw.parse"></button>
+  <p class="note-text" id="nwItems"></p>
+  <div id="nwList"></div>
+  <h3 data-k="nw.voice"></h3>
+  <button type="button" class="btn" id="btnNwRec" data-k="sb.rec" data-ka="sb.recAria"></button>
+  <button type="button" class="btn danger" id="btnNwRecStop" data-k="sb.recStop" data-ka="sb.recStopAria"></button>
+  <label for="nwVoice" data-k="sb.choose"></label>
+  <input type="file" id="nwVoice" accept="audio/*" data-ka="sb.chooseAria">
+  <label for="nwIntro" data-k="pd.intro"></label>
+  <input type="file" id="nwIntro" accept="audio/*" data-ka="sb.chooseAria">
+  <label for="nwOutro" data-k="pd.outro"></label>
+  <input type="file" id="nwOutro" accept="audio/*" data-ka="sb.chooseAria">
+  <p class="note-text" id="nwVoiceLvl"></p>
+  <button type="button" class="btn small" id="btnNwVoiceDown" data-k="sb.less" data-ka="sb.lessAria"></button>
+  <button type="button" class="btn small" id="btnNwVoiceUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+  <p class="note-text" id="nwMusicLvl"></p>
+  <button type="button" class="btn small" id="btnNwMusicDown" data-k="sb.less" data-ka="sb.lessAria"></button>
+  <button type="button" class="btn small" id="btnNwMusicUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+  <button type="button" class="btn" id="btnNwRead" data-k="nw.read" data-ka="sb.playAria"></button>
+  <button type="button" class="btn danger" id="btnNwStop" data-k="sb.stop" data-ka="sb.stopAria"></button>
+  <p class="hint" data-k="nw.bed"></p>
+  <button type="button" class="btn" id="btnNwBuild" data-k="nw.build" data-ka="sb.exportAria"></button>
+  <button type="button" class="btn" id="btnNwVideo" data-k="nw.video" data-ka="sb.exportAria"></button>
+  <p class="hint" data-k="nw.readNote"></p>
+  <button type="button" class="btn small" id="btnNwAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -1415,6 +1450,24 @@
   S("dc.md", "मार्कडाउन (.md) में सहेजिए", "Save as markdown (.md)");
   S("dc.note", "सिर्फ़ टेक्स्ट और मार्कडाउन फ़ाइल बनती है। लिखा हुआ सुनने के लिए ऐप में \"लिखा हुआ सुनें\" और \"टेक्स्ट फ़ाइल सुनें\" पहले से हैं।", "Only text and markdown files are made here. To hear written text, the app already has \"Listen to written text\" and \"Listen to a text file\".");
   S("ts.hint", "लिखिए और फ़ोन की कोई भी आवाज़ चुनकर सुनिए। रफ़्तार और सुर बदल सकते हैं।", "Write something and choose any voice on the phone to read it. You can change the speed and the pitch.");
+  S("st.news", "समाचार बुलेटिन", "News bulletin");
+  S("st.newsAria", "समाचार लिखकर आवाज़ और संगीत के साथ बुलेटिन बनाने की स्क्रीन खोलिए", "Open the screen for writing the news and making a bulletin with voice and music");
+  S("nw.hint", "हर ख़बर एक लाइन में लिखिए: पहले हेडलाइन, फिर | लगाकर पूरी ख़बर। नीचे बुलेटिन बनाइए।", "Write each item on one line: the headline first, then a | and the full story. Make the bulletin below.");
+  S("nw.script", "ख़बरें लिखिए", "Write the news");
+  S("nw.parse", "ख़बरों की सूची बनाओ", "Make the list of items");
+  S("nw.items", "सूची में {0} ख़बरें हैं। ऊपर नीचे करने के बटन हर ख़बर के साथ हैं।", "The list has {0} items. Each item has move up and move down buttons.");
+  S("nw.up", "ऊपर करो", "Move up");
+  S("nw.down", "नीचे करो", "Move down");
+  S("nw.itemSay", "ख़बर {0}: {1}", "Item {0}: {1}");
+  S("nw.voice", "आवाज़: रिकॉर्ड कीजिए या फ़ाइल चुनिए", "Voice: record it or choose a file");
+  S("nw.build", "पूरा बुलेटिन बनाओ (आवाज़ फ़ाइल)", "Make the whole bulletin (audio file)");
+  S("nw.video", "बुलेटिन का वीडियो बनाओ", "Make a video of the bulletin");
+  S("nw.built", "बुलेटिन तैयार है। डाउनलोड शुरू हो गया है।", "The bulletin is ready and the download has started.");
+  S("nw.need", "पहले ख़बरें लिखिए और अपनी आवाज़ रिकॉर्ड कीजिए या चुनिए।", "Write the news first, and record or choose your voice.");
+  S("nw.bed", "संगीत आवाज़ के नीचे धीमा रहेगा, टीवी समाचार जैसा।", "The music sits quietly under the voice, like TV news.");
+  S("nw.read", "ख़बरें सुनाओ (फ़ोन की आवाज़)", "Read the news aloud (phone voice)");
+  S("nw.readNote", "फ़ोन की आवाज़ सीधे फ़ाइल में नहीं सहेजी जा सकती। फ़ाइल बनाने के लिए अपनी आवाज़ रिकॉर्ड कीजिए।", "The phone voice cannot be saved straight into a file. To get a file, record your own voice.");
+  S("ts.voice", "आवाज़ चुनिए", "Choose a voice");
   S("ts.voices", "इस फ़ोन में {0} आवाज़ें हैं। आवाज़ बदलने के लिए बटन दबाइए।", "This phone has {0} voices. Press a button to change the voice.");
   S("ts.voiceOn", "आवाज़: {0}, भाषा {1}", "Voice: {0}, language {1}");
   S("ts.next", "अगली आवाज़", "Next voice");
@@ -2794,6 +2847,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["studio", "स्टूडियो"], say: function () { show("studio"); } },
       { k: ["music", "संगीत", "गाना"], say: function () { show("music"); } },
       { k: ["podcast", "पॉडकास्ट"], say: function () { show("pod"); } },
+      { k: ["news", "समाचार", "ख़बर", "खबर"], say: function () { show("news"); } },
+      { k: ["news", "समाचार", "ख़बर", "खबर"], say: function () { show("news"); } },
       { k: ["record", "रिकॉर्ड"], say: function () { show("rec"); } },
       { k: ["video", "वीडियो"], say: function () { show("vid"); } },
       { k: ["document", "दस्तावेज़"], say: function () { show("doc"); } },
@@ -4025,9 +4080,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   var SUB_SCREEN_PARTS = {
     explore: ["exp.title"], np: ["np.title", "np.hint"], xl: ["xl.title", "xl.hint"],
     pp: ["pp.title", "pp.hint"], cd: ["cd.title", "cd.hint"], run: ["run.title", "run.hint"],
-    studio: ["st.title", "st.hint"], music: ["st.music"], edit: ["st.edit"], rec: ["st.rec", "rc.hint"],
-    pod: ["st.pod", "pd.hint"], ad: ["st.ad", "ad.hint"], vid: ["st.vid", "vd.hint"],
-    doc: ["st.doc", "dc.hint"], tts: ["st.tts", "ts.hint"]
+    studio: ["st.title"], music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
+    pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
+    doc: ["st.doc"], tts: ["st.tts"]
   };
 
 
@@ -4953,6 +5008,210 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (currentScreen === "music") renderGrid();
     if (currentScreen === "tts") tsFill();
   }
+
+
+  /* ---------- news bulletin ---------- */
+  ST.nw = []; ST.nwVoice = null; ST.nwIntro = null; ST.nwOutro = null; ST.nwVL = 1; ST.nwML = 0.35;
+
+  function nwLines() {
+    var a = $("nwVoiceLvl"), b = $("nwMusicLvl");
+    if (a) a.textContent = t("pd.voiceLevel", [ST.nwVL.toFixed(2)]);
+    if (b) b.textContent = t("pd.musicLevel", [ST.nwML.toFixed(2)]);
+  }
+  function nwSayItem(it, i) {
+    var p = { hi: it.h + (it.b ? ". " + it.b : ""), en: it.h + (it.b ? ". " + it.b : "") };
+    sayMsg(msg([{ key: "nw.itemSay", args: [i + 1] }, { p: p }]));
+  }
+  function nwRender() {
+    var box = $("nwList");
+    if (!box) return;
+    box.innerHTML = "";
+    ST.nw.forEach(function (it, i) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var head = document.createElement("button");
+      head.type = "button";
+      head.className = "btn";
+      head.textContent = (i + 1) + ". " + it.h;
+      head.setAttribute("aria-label", t("nw.itemSay", [i + 1]) + " " + it.h + (it.b ? ". " + it.b : ""));
+      head.addEventListener("click", function () { nwSayItem(it, i); });
+      card.appendChild(head);
+      if (it.b) {
+        var p = document.createElement("p");
+        p.className = "note-text";
+        p.textContent = it.b;
+        card.appendChild(p);
+      }
+      var up = document.createElement("button");
+      up.type = "button"; up.className = "btn small";
+      up.textContent = t("nw.up");
+      up.setAttribute("aria-label", t("nw.up") + " " + (i + 1));
+      up.disabled = i === 0;
+      up.addEventListener("click", function () {
+        var tmp = ST.nw[i - 1]; ST.nw[i - 1] = ST.nw[i]; ST.nw[i] = tmp;
+        nwRender(); say("nw.items", [ST.nw.length]);
+      });
+      var down = document.createElement("button");
+      down.type = "button"; down.className = "btn small";
+      down.textContent = t("nw.down");
+      down.setAttribute("aria-label", t("nw.down") + " " + (i + 1));
+      down.disabled = i === ST.nw.length - 1;
+      down.addEventListener("click", function () {
+        var tmp = ST.nw[i + 1]; ST.nw[i + 1] = ST.nw[i]; ST.nw[i] = tmp;
+        nwRender(); say("nw.items", [ST.nw.length]);
+      });
+      card.appendChild(up); card.appendChild(down);
+      box.appendChild(card);
+    });
+    var info = $("nwItems");
+    if (info) info.textContent = t("nw.items", [ST.nw.length]);
+  }
+  $("btnNwParse").addEventListener("click", function () {
+    var txt = String($("nwScript").value || "");
+    var items = txt.split(/\n+/).map(function (line) {
+      line = String(line).trim();
+      if (!line) return null;
+      var i = line.indexOf("|");
+      if (i < 0) return { h: line, b: "" };
+      return { h: line.slice(0, i).trim(), b: line.slice(i + 1).trim() };
+    }).filter(function (x) { return x && x.h; });
+    ST.nw = items;
+    nwRender();
+    if (!items.length) { say("run.empty"); return; }
+    say("nw.items", [items.length]);
+  });
+  $("nwVoice").addEventListener("change", function () { ST.nwVoice = (this.files && this.files[0]) || null; });
+  $("nwIntro").addEventListener("change", function () { ST.nwIntro = (this.files && this.files[0]) || null; });
+  $("nwOutro").addEventListener("change", function () { ST.nwOutro = (this.files && this.files[0]) || null; });
+  $("btnNwRec").addEventListener("click", function () { micStart(function (blob) { ST.nwVoice = blob; say("rc.done", [0]); }); });
+  $("btnNwRecStop").addEventListener("click", function () { if (!micStop()) say("sb.none"); });
+  $("btnNwVoiceDown").addEventListener("click", function () { ST.nwVL = Math.max(0.1, Math.round((ST.nwVL - 0.2) * 100) / 100); nwLines(); say("pd.voiceLevel", [ST.nwVL.toFixed(2)]); });
+  $("btnNwVoiceUp").addEventListener("click", function () { ST.nwVL = Math.min(2, Math.round((ST.nwVL + 0.2) * 100) / 100); nwLines(); say("pd.voiceLevel", [ST.nwVL.toFixed(2)]); });
+  $("btnNwMusicDown").addEventListener("click", function () { ST.nwML = Math.max(0.05, Math.round((ST.nwML - 0.1) * 100) / 100); nwLines(); say("pd.musicLevel", [ST.nwML.toFixed(2)]); });
+  $("btnNwMusicUp").addEventListener("click", function () { ST.nwML = Math.min(1.5, Math.round((ST.nwML + 0.1) * 100) / 100); nwLines(); say("pd.musicLevel", [ST.nwML.toFixed(2)]); });
+  $("btnNwRead").addEventListener("click", function () {
+    if (!ST.nw.length) { say("nw.need"); return; }
+    var text = ST.nw.map(function (it, i) { return (i + 1) + ". " + it.h + ". " + it.b; }).join(" ");
+    speakWithBed(text, ST.nwIntro);
+    setTimeout(function () { say("nw.readNote"); }, 1200);
+  });
+  $("btnNwStop").addEventListener("click", function () { stopPlaying(); stopSpeaking(); });
+  function mixBed(vb, ib, ob, vl, ml) {
+    var sr = vb.sampleRate;
+    var lead = ib ? Math.min(2.5, ib.duration) : 0;
+    var tail = ob ? Math.min(8, ob.duration) : 0;
+    var voiceEnd = lead + vb.duration;
+    var total = Math.max(0.5, voiceEnd + tail);
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var oc = new OC(2, Math.ceil(total * sr), sr);
+    function place(b, at, gain) {
+      var s = oc.createBufferSource(); s.buffer = b;
+      var g = oc.createGain(); g.gain.value = gain;
+      s.connect(g); g.connect(oc.destination); s.start(at);
+    }
+    if (ib) {
+      var step = Math.max(0.5, ib.duration - 0.02);
+      for (var at = 0; at < voiceEnd; at += step) {
+        place(ib, at, at < lead ? ml : ml * 0.45);
+      }
+    }
+    place(vb, lead, vl);
+    if (ob) place(ob, voiceEnd, ml);
+    return oc.startRendering();
+  }
+  function nwBuild() {
+    if (!ST.nwVoice || !ST.nw.length) { say("nw.need"); return; }
+    say("sb.working");
+    var vb = null, ib = null, ob = null;
+    decodeBlob(ST.nwVoice)
+      .then(function (b) { vb = b; return ST.nwIntro ? decodeBlob(ST.nwIntro) : null; })
+      .then(function (b) { ib = b; return ST.nwOutro ? decodeBlob(ST.nwOutro) : null; })
+      .then(function (b) { ob = b; return mixBed(vb, ib, ob, ST.nwVL, ST.nwML); })
+      .then(function (out) { download(wavBlob(out), "blind-help-news.wav"); say("nw.built"); })
+      .catch(function () { say("sb.fail"); });
+  }
+  $("btnNwBuild").addEventListener("click", nwBuild);
+  function drawNews(ctx2, cv, it, idx) {
+    ctx2.fillStyle = "#000";
+    ctx2.fillRect(0, 0, cv.width, cv.height);
+    ctx2.fillStyle = "#ffd400";
+    ctx2.font = "bold 30px system-ui, Arial";
+    ctx2.fillText("Blind Help News", 40, 70);
+    ctx2.fillStyle = "#fff";
+    ctx2.font = "bold 52px system-ui, Arial";
+    var words = String(it.h).split(" "), line = "", y = 190;
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx2.measureText(test).width > cv.width - 80) {
+        ctx2.fillText(line, 40, y); y += 66; line = words[i];
+      } else { line = test; }
+    }
+    if (line) ctx2.fillText(line, 40, y);
+    ctx2.fillStyle = "#bbb";
+    ctx2.font = "32px system-ui, Arial";
+    var bw = String(it.b || "").split(" "), bl = "", by = y + 90;
+    for (var j = 0; j < bw.length && by < cv.height - 40; j++) {
+      var t2 = bl ? bl + " " + bw[j] : bw[j];
+      if (ctx2.measureText(t2).width > cv.width - 80) { ctx2.fillText(bl, 40, by); by += 42; bl = bw[j]; }
+      else { bl = t2; }
+    }
+    if (bl) ctx2.fillText(bl, 40, by);
+    ctx2.fillStyle = "#ffd400";
+    ctx2.font = "bold 28px system-ui, Arial";
+    ctx2.fillText((idx + 1) + " / " + ST.nw.length, cv.width - 140, cv.height - 40);
+  }
+  $("btnNwVideo").addEventListener("click", function () {
+    if (!ST.nwVoice || !ST.nw.length) { say("nw.need"); return; }
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { say("sb.unsupported"); return; }
+    say("sb.working");
+    var vb = null, ib = null, ob = null;
+    decodeBlob(ST.nwVoice)
+      .then(function (b) { vb = b; return ST.nwIntro ? decodeBlob(ST.nwIntro) : null; })
+      .then(function (b) { ib = b; return ST.nwOutro ? decodeBlob(ST.nwOutro) : null; })
+      .then(function (b) { ob = b; return mixBed(vb, ib, ob, ST.nwVL, ST.nwML); })
+      .then(function (buf) {
+        var c = audioCtx();
+        var cv = document.createElement("canvas");
+        cv.width = 1280; cv.height = 720;
+        var ctx2 = cv.getContext("2d");
+        drawNews(ctx2, cv, ST.nw[0], 0);
+        var vstream = cv.captureStream(20);
+        var dest = c.createMediaStreamDestination();
+        var src = c.createBufferSource(); src.buffer = buf;
+        src.connect(dest);
+        var stream = new MediaStream(vstream.getVideoTracks().concat(dest.stream.getAudioTracks()));
+        var mime = pickMime();
+        var mr;
+        try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+        catch (e) { say("sb.unsupported"); return; }
+        var chunks = [];
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = function () {
+          download(new Blob(chunks, { type: mime || "video/webm" }), "blind-help-news.webm");
+          say("nw.built");
+        };
+        mr.start();
+        src.start();
+        var per = buf.duration / Math.max(1, ST.nw.length);
+        var t0 = Date.now();
+        var iv = setInterval(function () {
+          var el = (Date.now() - t0) / 1000;
+          var idx = Math.min(ST.nw.length - 1, Math.floor(el / per));
+          drawNews(ctx2, cv, ST.nw[idx], idx);
+          if (el >= buf.duration + 0.3) {
+            clearInterval(iv);
+            try { mr.stop(); } catch (e) {}
+          }
+        }, 150);
+      })
+      .catch(function () { say("sb.fail"); });
+  });
+  $("btnNwAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.news" }, { key: "nw.hint" }, { key: "nw.items", args: [ST.nw.length] },
+      { key: "pd.voiceLevel", args: [ST.nwVL.toFixed(2)] }, { key: "pd.musicLevel", args: [ST.nwML.toFixed(2)] },
+      { key: "nw.bed" }, { key: "nw.readNote" }]));
+  });
+  enterHooks.news = function () { nwRender(); nwLines(); return { key: "nw.hint" }; };
 
   /* =====================================================================
      boot
