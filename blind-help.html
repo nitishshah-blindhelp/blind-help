@@ -481,6 +481,7 @@
   <button type="button" class="btn" id="btnEdPreview" data-k="ed.preview" data-ka="sb.playAria"></button>
   <button type="button" class="btn" id="btnEdExport" data-k="sb.export" data-ka="sb.exportAria"></button>
   <button type="button" class="btn small" id="btnEdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -495,6 +496,7 @@
   <button type="button" class="btn" id="btnRecSave" data-k="sb.export" data-ka="sb.exportAria"></button>
   <button type="button" class="btn small" id="btnRecEdit" data-k="st.edit" data-ka="st.editAria"></button>
   <button type="button" class="btn small" id="btnRecAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -526,6 +528,7 @@
   <textarea id="pdScript" data-ka="pd.script"></textarea>
   <button type="button" class="btn small" id="btnPdSpeak" data-k="pd.scriptSpeak" data-ka="sb.playAria"></button>
   <button type="button" class="btn small" id="btnPodAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -546,6 +549,7 @@
   <p class="note-text" id="adOut"></p>
   <p class="hint" data-k="ad.note"></p>
   <button type="button" class="btn small" id="btnAdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -580,6 +584,7 @@
   <button type="button" class="btn" id="btnNwVideo" data-k="nw.video" data-ka="sb.exportAria"></button>
   <p class="hint" data-k="nw.readNote"></p>
   <button type="button" class="btn small" id="btnNwAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -602,6 +607,7 @@
   <p class="note-text" id="vdState"></p>
   <p class="hint" data-k="vd.note"></p>
   <button type="button" class="btn small" id="btnVdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -617,6 +623,7 @@
   <button type="button" class="btn" id="btnDcMake" data-k="dc.make" data-ka="sb.exportAria"></button>
   <p class="hint" data-k="dc.note"></p>
   <button type="button" class="btn small" id="btnDcAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -1376,6 +1383,10 @@
   S("sb.none", "अभी कुछ नहीं चुना", "Nothing chosen yet");
   S("sb.working", "काम चल रहा है, ज़रा रुकिए।", "Working, please wait.");
   S("sb.fail", "यह काम नहीं हो सका। फ़ाइल दोबारा चुनकर देखिए।", "That did not work. Choose the file again and try once more.");
+  S("sb.share", "WhatsApp पर भेजो", "Share on WhatsApp");
+  S("sb.shareAria", "बनी हुई आवाज़ या वीडियो फ़ाइल WhatsApp पर भेजिए", "Send the finished audio or video file on WhatsApp");
+  S("sb.noShare", "यह ब्राउज़र सीधे भेजना नहीं देता। फ़ाइल डाउनलोड हो गई है।", "This browser cannot share directly. The file has been downloaded.");
+  S("sb.shared", "भेजने का बक्सा खुल गया।", "The share box is open.");
   S("sb.saved", "फ़ाइल तैयार है, डाउनलोड शुरू हो गया है।", "The file is ready and the download has started.");
   S("sb.unsupported", "यह फ़ोन या ब्राउज़र यह सुविधा नहीं देता।", "This phone or browser does not offer that feature.");
   S("mu.tempo", "रफ़्तार: {0} बीपीएम", "Tempo: {0} beats per minute");
@@ -4356,6 +4367,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return new Blob([ab], { type: "audio/wav" });
   }
   function download(blob, name) {
+    ST.lastBlob = blob; ST.lastName = name;
     try {
       var u = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -4462,6 +4474,25 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     s.start(0);
     ST.playing = s;
   }
+
+  /* ---------- share the last finished file on WhatsApp ---------- */
+  function shareLast() {
+    if (!ST.lastBlob) { say("sb.none"); return; }
+    var file = null;
+    try { file = new File([ST.lastBlob], ST.lastName || "blind-help.wav", { type: ST.lastBlob.type || "application/octet-stream" }); }
+    catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: ST.lastName }).then(function () { say("sb.shared"); })
+        .catch(function () {});
+      return;
+    }
+    say("sb.noShare");
+    download(ST.lastBlob, ST.lastName || "blind-help.wav");
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (el && el.closest && el.closest(".shareBtn")) shareLast();
+  });
 
   /* ---------- studio menu ---------- */
   enterHooks.studio = function () { return { key: "st.hook" }; };
