@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Blind Help - blind users ke liye bolne wala accessible web app">
+<meta name="description" content="Blind Help - a talking, accessible web app for blind users">
 <link rel="icon" href="data:,">
 <title>Blind Help</title>
 <style>
@@ -89,220 +89,233 @@
   .screen h2:focus { outline: 4px solid #ffd400; outline-offset: 4px; }
   ul { padding-left: 1.2em; }
   li { margin: 10px 0; }
+
+  /* ---------- v4: language chooser ---------- */
+  .langrow { display: block; margin: 4px 0 12px; }
+  .langrow .btn { min-height: 76px; }
 </style>
 </head>
 <body>
 
 <header class="appbar">
   <h1>Blind Help</h1>
-  <span class="appbar-dev" aria-label="डेवलपर: नीतीश शाह">N. Shah</span>
+  <span class="appbar-dev" data-ka="app.devAria">N. Shah</span>
 </header>
 
-<p class="live" id="live" role="status" aria-live="polite" aria-atomic="true"><span class="live-label">ऐप का संदेश:</span><span id="liveText">Blind Help तैयार है। कोई भी बड़ा बटन दबाइए।</span></p>
-
+<p class="live" id="live" role="status" aria-live="polite" aria-atomic="true"><span class="live-label" data-k="app.liveLabel"></span><span id="liveText"></span></p>
 
 <main id="main">
 
 <section class="screen" id="screen-home" aria-labelledby="h-home">
-  <h2 id="h-home" tabindex="-1">मुख्य मेन्यू</h2>
-  <p class="hint" id="menuCount">15 सुविधाएँ, हर सुविधा एक पंक्ति में।</p>
-  <button type="button" class="btn" id="btnWelcome" aria-label="स्वागत संदेश और सभी सुविधाओं की सूची सुनें">सुनकर शुरू करें</button>
-  <button type="button" class="btn danger" id="btnStopTop" aria-label="बोलना रोकें, आवाज़ बंद करें">बोलना रोकें</button>
+  <h2 id="h-home" tabindex="-1" data-k="home.title"></h2>
+  <p class="hint" id="menuCount"></p>
+  <button type="button" class="btn" id="btnWelcome" data-k="home.welcome" data-ka="home.welcomeAria"></button>
+  <button type="button" class="btn danger" id="btnStopTop" data-k="common.stopSpeak" data-ka="common.stopSpeakAria"></button>
   <div id="missedBox" hidden>
-    <button type="button" class="btn danger" id="btnMissed" aria-label="छूटे हुए रिमाइंडर सुनें">छूटे रिमाइंडर सुनें</button>
+    <button type="button" class="btn danger" id="btnMissed"></button>
   </div>
-  <h3 id="h-menu-list">सभी सुविधाएँ, एक के बाद एक</h3>
+  <h3 id="h-menu-list" data-k="home.menuHeading"></h3>
   <ul class="menu" id="homeMenu" aria-labelledby="h-menu-list"></ul>
 </section>
 
 <section class="screen" id="screen-time" aria-labelledby="h-time" hidden>
-  <h2 id="h-time" tabindex="-1">समय और तारीख</h2>
-  <button type="button" class="btn" id="btnTime" aria-label="अभी का समय सुनें">अभी समय सुनाओ</button>
-  <button type="button" class="btn" id="btnDate" aria-label="आज की तारीख और दिन सुनें">आज की तारीख सुनाओ</button>
-  <button type="button" class="btn" id="btnBoth" aria-label="समय और तारीख दोनों सुनें">दोनों सुनाओ</button>
+  <h2 id="h-time" tabindex="-1" data-k="time.title"></h2>
+  <button type="button" class="btn" id="btnTime" data-k="time.btnTime" data-ka="time.btnTimeAria"></button>
+  <button type="button" class="btn" id="btnDate" data-k="time.btnDate" data-ka="time.btnDateAria"></button>
+  <button type="button" class="btn" id="btnBoth" data-k="time.btnBoth" data-ka="time.btnBothAria"></button>
   <div class="card" id="timeCard" hidden><p class="note-text" id="timeText"></p></div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-battery" aria-labelledby="h-battery" hidden>
-  <h2 id="h-battery" tabindex="-1">बैटरी</h2>
-  <button type="button" class="btn" id="btnBattery" aria-label="बैटरी का स्तर और चार्जिंग की स्थिति सुनें">बैटरी बताओ</button>
+  <h2 id="h-battery" tabindex="-1" data-k="battery.title"></h2>
+  <button type="button" class="btn" id="btnBattery" data-k="battery.btn" data-ka="battery.btnAria"></button>
   <div class="card" id="batteryCard" hidden><p class="note-text" id="batteryText"></p></div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-notes" aria-labelledby="h-notes" hidden>
-  <h2 id="h-notes" tabindex="-1">नोट्स</h2>
-  <p class="hint">नोट इसी फ़ोन में सुरक्षित रहता है। इंटरनेट की ज़रूरत नहीं।</p>
-  <button type="button" class="btn" id="btnNoteNew" aria-label="नया नोट लिखें या बोलकर लिखें">नया नोट</button>
-  <button type="button" class="btn" id="btnNoteList" aria-label="सहेजे गए सभी नोट्स की सूची सुनें">सहेजे गए नोट्स</button>
+  <h2 id="h-notes" tabindex="-1" data-k="notes.title"></h2>
+  <p class="hint" data-k="notes.hint"></p>
+  <button type="button" class="btn" id="btnNoteNew" data-k="notes.newBtn" data-ka="notes.newAria"></button>
+  <button type="button" class="btn" id="btnNoteList" data-k="notes.listBtn" data-ka="notes.listAria"></button>
 
   <div id="noteEditor" hidden>
-    <h3>नया नोट</h3>
-    <label for="noteInput">नोट का टेक्स्ट</label>
-    <textarea id="noteInput" aria-label="नोट का टेक्स्ट, यहाँ लिखें या बोलकर भरें" placeholder="यहाँ लिखें..."></textarea>
-    <button type="button" class="btn" id="btnNoteDictate" aria-label="बोलकर नोट भरें">बोलकर लिखें</button>
-    <button type="button" class="btn" id="btnNoteSave" aria-label="नोट सहेजें">नोट सहेजें</button>
-    <button type="button" class="btn small" id="btnNoteCancel" aria-label="नोट लिखना रद्द करें">रद्द करें</button>
+    <h3 id="noteEditorH" data-k="notes.editorH"></h3>
+    <label for="noteInput" data-k="notes.label"></label>
+    <textarea id="noteInput" data-ka="notes.inputAria" data-kp="notes.placeholder"></textarea>
+    <button type="button" class="btn" id="btnNoteDictate" data-k="notes.dictate" data-ka="notes.dictateAria"></button>
+    <button type="button" class="btn" id="btnNoteSave" data-k="notes.save" data-ka="notes.saveAria"></button>
+    <button type="button" class="btn small" id="btnNoteCancel" data-k="notes.cancel" data-ka="notes.cancelAria"></button>
   </div>
 
   <div id="noteListView" hidden>
-    <h3>सहेजे गए नोट्स</h3>
+    <h3 id="noteListH" data-k="notes.listH"></h3>
     <div id="noteList"></div>
   </div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-reminders" aria-labelledby="h-rem" hidden>
-  <h2 id="h-rem" tabindex="-1">याद दिलाना (रिमाइंडर)</h2>
-  <p class="hint">रिमाइंडर ऐप खुला रहने पर बोलकर याद दिलाएगा। ऐप बंद हो तो याद नहीं आएगा।</p>
-  <label for="remMin">कितने मिनट बाद याद दिलाएँ</label>
-  <input type="number" id="remMin" min="1" max="1440" value="10" inputmode="numeric" aria-label="कितने मिनट बाद याद दिलाएँ, जैसे 10">
-  <label for="remText">क्या याद दिलाएँ</label>
-  <input type="text" id="remText" aria-label="रिमाइंडर का संदेश" placeholder="जैसे: दवा लेना है">
-  <button type="button" class="btn" id="btnRemAdd" aria-label="रिमाइंडर लगाएँ">रिमाइंडर लगाएँ</button>
-  <h3>चालू रिमाइंडर</h3>
+  <h2 id="h-rem" tabindex="-1" data-k="rem.title"></h2>
+  <p class="hint" data-k="rem.hint"></p>
+  <label for="remMin" data-k="rem.minLabel"></label>
+  <input type="number" id="remMin" min="1" max="1440" value="10" inputmode="numeric" data-ka="rem.minAria">
+  <label for="remText" data-k="rem.textLabel"></label>
+  <input type="text" id="remText" data-ka="rem.textAria" data-kp="rem.textPlaceholder">
+  <button type="button" class="btn" id="btnRemAdd" data-k="rem.add" data-ka="rem.addAria"></button>
+  <h3 data-k="rem.listH"></h3>
   <div id="remList" aria-live="polite"></div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-emergency" aria-labelledby="h-em" hidden>
-  <h2 id="h-em" tabindex="-1">आपातकालीन कॉल</h2>
-  <p class="hint">नंबर सेटिंग्स में बदल सकते हैं। कॉल से पहले फ़ोन का डायलर खुलेगा, आपको हरी बटन दबानी होगी।</p>
+  <h2 id="h-em" tabindex="-1" data-k="em.title"></h2>
+  <p class="hint" data-k="em.hint"></p>
   <div id="emButtons"></div>
-  <button type="button" class="btn" id="btnEmIndia" aria-label="भारत में आपातकालीन नंबर 112 पर कॉल करें">112 पर कॉल करें</button>
-  <button type="button" class="btn small" data-go="settings" aria-label="सेटिंग्स में नंबर बदलें">नंबर बदलें</button>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn" id="btnEmIndia" data-k="em.call112" data-ka="em.call112Aria"></button>
+  <button type="button" class="btn small" data-go="settings" data-k="em.change" data-ka="em.changeAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-location" aria-labelledby="h-loc" hidden>
-  <h2 id="h-loc" tabindex="-1">मैं कहाँ हूँ</h2>
-  <p class="hint">पहली बार चलाने पर ब्राउज़र जगह की अनुमति माँगेगा। "Allow" दबाइए।</p>
-  <button type="button" class="btn" id="btnLoc" aria-label="मेरी जगह के अक्षांश, देशांतर और सटीकता सुनें">मेरी जगह बताओ</button>
+  <h2 id="h-loc" tabindex="-1" data-k="loc.title"></h2>
+  <p class="hint" data-k="loc.hint"></p>
+  <button type="button" class="btn" id="btnLoc" data-k="loc.btn" data-ka="loc.btnAria"></button>
   <div class="card" id="locCard" hidden><p class="note-text" id="locText"></p></div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-read" aria-labelledby="h-read" hidden>
-  <h2 id="h-read" tabindex="-1">लिखा हुआ सुनें</h2>
-  <label for="readInput">जो पढ़वाना है वह लिखें या चिपकाएँ</label>
-  <textarea id="readInput" aria-label="पढ़ने के लिए टेक्स्ट" placeholder="यहाँ टेक्स्ट चिपकाइए..."></textarea>
-  <button type="button" class="btn" id="btnReadGo" aria-label="लिखा हुआ टेक्स्ट पढ़कर सुनाओ">पढ़कर सुनाओ</button>
-  <button type="button" class="btn danger" id="btnReadStop" aria-label="पढ़ना रोकें">रोकें</button>
-  <button type="button" class="btn small" id="btnReadClear" aria-label="टेक्स्ट साफ़ करें">साफ़ करें</button>
-  <p class="hint">गति बदलने के लिए "आवाज़ की सेटिंग" खोलिए।</p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <h2 id="h-read" tabindex="-1" data-k="read.title"></h2>
+  <label for="readInput" data-k="read.label"></label>
+  <textarea id="readInput" data-ka="read.inputAria" data-kp="read.placeholder"></textarea>
+  <button type="button" class="btn" id="btnReadGo" data-k="read.go" data-ka="read.goAria"></button>
+  <button type="button" class="btn danger" id="btnReadStop" data-k="read.stop" data-ka="read.stopAria"></button>
+  <button type="button" class="btn small" id="btnReadClear" data-k="read.clear" data-ka="read.clearAria"></button>
+  <p class="hint" data-k="read.hint"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-file" aria-labelledby="h-file" hidden>
-  <h2 id="h-file" tabindex="-1">टेक्स्ट फ़ाइल सुनें</h2>
-  <p class="hint">फ़ोन में रखी .txt फ़ाइल चुनिए। ऐप उसे पढ़कर सुनाएगा।</p>
-  <label for="fileInput">फ़ाइल चुनें</label>
-  <input type="file" id="fileInput" accept=".txt,text/plain,text/*" aria-label="टेक्स्ट फ़ाइल चुनें">
-  <button type="button" class="btn" id="btnFileRead" aria-label="चुनी हुई फ़ाइल पढ़कर सुनाओ">फ़ाइल पढ़कर सुनाओ</button>
-  <button type="button" class="btn danger" id="btnFileStop" aria-label="फ़ाइल पढ़ना रोकें">रोकें</button>
+  <h2 id="h-file" tabindex="-1" data-k="file.title"></h2>
+  <p class="hint" data-k="file.hint"></p>
+  <label for="fileInput" data-k="file.label"></label>
+  <input type="file" id="fileInput" accept=".txt,text/plain,text/*" data-ka="file.inputAria">
+  <button type="button" class="btn" id="btnFileRead" data-k="file.readBtn" data-ka="file.readAria"></button>
+  <button type="button" class="btn danger" id="btnFileStop" data-k="file.stopBtn" data-ka="file.stopAria"></button>
   <div class="card" id="fileCard" hidden><p class="note-text" id="fileText"></p></div>
-  <p class="hint">PDF फ़ाइल इस वर्ज़न में नहीं पढ़ी जाती। PDF के लिए फ़ोन का स्क्रीन रीडर या कोई PDF ऐप इस्तेमाल करें।</p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <p class="hint" data-k="file.pdfHint"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-speech" aria-labelledby="h-sp" hidden>
-  <h2 id="h-sp" tabindex="-1">आवाज़ की सेटिंग</h2>
-  <p class="hint" id="rateLabel">अभी की गति: 1</p>
-  <button type="button" class="btn" id="btnRateSlow" aria-label="आवाज़ धीमी करें">धीमा</button>
-  <button type="button" class="btn" id="btnRateFast" aria-label="आवाज़ तेज़ करें">तेज़</button>
-  <button type="button" class="btn" id="btnRateNormal" aria-label="आवाज़ की गति सामान्य करें">सामान्य गति</button>
-  <button type="button" class="btn" id="btnVoiceToggle" aria-pressed="true" aria-label="ऐप की अपनी आवाज़ चालू या बंद करें">ऐप की आवाज़: चालू</button>
-  <button type="button" class="btn danger" id="btnStopHere" aria-label="बोलना रोकें">बोलना रोकें</button>
-  <p class="hint">अगर TalkBack और ऐप दोनों बोलते हैं और दोहरा लगे, तो यहाँ से ऐप की आवाज़ बंद कर सकते हैं। फिर सिर्फ़ TalkBack बोलेगा।</p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <h2 id="h-sp" tabindex="-1" data-k="sp.title"></h2>
+  <p class="hint" id="rateLabel"></p>
+  <button type="button" class="btn" id="btnRateSlow" data-k="sp.slow" data-ka="sp.slowAria"></button>
+  <button type="button" class="btn" id="btnRateFast" data-k="sp.fast" data-ka="sp.fastAria"></button>
+  <button type="button" class="btn" id="btnRateNormal" data-k="sp.normal" data-ka="sp.normalAria"></button>
+  <button type="button" class="btn" id="btnVoiceToggle" aria-pressed="true" data-ka="sp.voiceAria"></button>
+  <button type="button" class="btn danger" id="btnStopHere" data-k="common.stopSpeak" data-ka="common.stopSpeakAria"></button>
+  <p class="hint" data-k="sp.hint"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-voice" aria-labelledby="h-voice" hidden>
-  <h2 id="h-voice" tabindex="-1">बोलकर आदेश</h2>
-  <p class="hint">माइक दबाकर बोलिए: "समय", "तारीख", "बैटरी", "नोट", "रिमाइंडर", "जगह", "करेंसी", "दुकान", "डेवलपर", "सहायता", "सेटिंग", "रोको"।</p>
-  <button type="button" class="btn" id="btnVoiceStart" aria-label="माइक चालू करें और आदेश सुनें">सुनना शुरू करें</button>
-  <button type="button" class="btn danger" id="btnVoiceStop" aria-label="माइक बंद करें">माइक बंद करें</button>
+  <h2 id="h-voice" tabindex="-1" data-k="vc.title"></h2>
+  <p class="hint" data-k="vc.hint"></p>
+  <button type="button" class="btn" id="btnVoiceStart" data-k="vc.start" data-ka="vc.startAria"></button>
+  <button type="button" class="btn danger" id="btnVoiceStop" data-k="vc.stop" data-ka="vc.stopAria"></button>
   <div class="card" id="voiceCard" hidden><p class="note-text" id="voiceText"></p></div>
   <p class="hint" id="voiceSupport"></p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-profile" aria-labelledby="h-profile" hidden>
-  <h2 id="h-profile" tabindex="-1">साइन इन</h2>
-  <p>Blind Help खोलने के लिए पहले नाम और ईमेल भरिए।</p>
-  <p class="hint">यह सिर्फ़ इसी फ़ोन में सहेजा जाता है। यह सर्वर खाता नहीं है, कोई पासवर्ड नहीं और कोई ईमेल पुष्टि (verification) नहीं होती।</p>
-  <label for="signName">आपका नाम</label>
-  <input type="text" id="signName" autocomplete="name" aria-label="आपका नाम" placeholder="जैसे: नितीश">
-  <label for="signEmail">ईमेल पता</label>
-  <input type="email" id="signEmail" autocomplete="email" inputmode="email" aria-label="ईमेल पता" placeholder="naam@example.com">
-  <button type="button" class="btn" id="btnSignIn" aria-label="नाम और ईमेल सहेजकर ऐप खोलें">साइन इन करें</button>
-  <p class="hint">साइन इन के बाद ही बाकी सभी सुविधाएँ खुलेंगी। प्रोफ़ाइल कभी भी सेटिंग्स से बदल सकते हैं।</p>
+  <h2 id="h-profile" tabindex="-1" data-k="sign.title"></h2>
+  <p data-k="sign.intro"></p>
+  <p class="hint" data-k="sign.hint"></p>
+  <label for="signName" data-k="sign.nameLabel"></label>
+  <input type="text" id="signName" autocomplete="name" data-ka="sign.nameAria" data-kp="sign.namePlaceholder">
+  <label for="signEmail" data-k="sign.emailLabel"></label>
+  <input type="email" id="signEmail" autocomplete="email" inputmode="email" data-ka="sign.emailAria" data-kp="sign.emailPlaceholder">
+  <button type="button" class="btn" id="btnSignIn" data-k="sign.btn" data-ka="sign.btnAria"></button>
+  <p class="hint" data-k="sign.hint2"></p>
 </section>
 
 <section class="screen" id="screen-currency" aria-labelledby="h-cur" hidden>
-  <h2 id="h-cur" tabindex="-1">नोट पहचान गाइड</h2>
+  <h2 id="h-cur" tabindex="-1" data-k="cur.title"></h2>
   <div class="card">
-    <p><strong>ज़रूरी बात:</strong> यह सिर्फ़ जानकारी और सीखने की सुविधा है। इस वर्ज़न में कैमरा से असली नोट पहचानने का कोई फ़ीचर नहीं है। ऐप कैमरे से नोट नहीं पहचानता।</p>
-    <p class="hint">रंग और नाप मोटे तौर पर बताए हैं। नए सीरीज़ में डिज़ाइन बदल सकता है। भारतीय नोटों के लिए RBI की वेबसाइट या नोट पर उभरे हुए अक्षरों से पुष्टि कीजिए।</p>
+    <p><strong data-k="cur.strong"></strong> <span data-k="cur.cardText"></span></p>
+    <p class="hint" data-k="cur.cardHint"></p>
   </div>
-  <button type="button" class="btn" id="btnCurCountries" aria-label="देश के हिसाब से नोटों की सूची खोलें">देश के हिसाब से देखें</button>
-  <button type="button" class="btn" id="btnCurAll" aria-label="सभी नोट एक सूची में, कीमत के क्रम में देखें">सब एक साथ देखें</button>
-  <button type="button" class="btn small" id="btnCurSpeakIntro" aria-label="इस सुविधा की जानकारी सुनें">यह सुविधा कैसे काम करती है</button>
+  <button type="button" class="btn" id="btnCurCountries" data-k="cur.byCountry" data-ka="cur.byCountryAria"></button>
+  <button type="button" class="btn" id="btnCurAll" data-k="cur.all" data-ka="cur.allAria"></button>
+  <button type="button" class="btn small" id="btnCurSpeakIntro" data-k="cur.introBtn" data-ka="cur.introAria"></button>
   <div id="curCountries" hidden></div>
   <div id="curEntries" hidden></div>
   <div id="curDetail" hidden></div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-help" aria-labelledby="h-help" hidden>
-  <h2 id="h-help" tabindex="-1">सहायता</h2>
-  <button type="button" class="btn" id="btnHelpSpeak" aria-label="सभी सुविधाओं की जानकारी बोलकर सुनाओ">सब कुछ बोलकर सुनाओ</button>
+  <h2 id="h-help" tabindex="-1" data-k="help.title"></h2>
+  <button type="button" class="btn" id="btnHelpSpeak" data-k="help.speakBtn" data-ka="help.speakAria"></button>
   <div id="helpBody"></div>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-settings" aria-labelledby="h-set" hidden>
-  <h2 id="h-set" tabindex="-1">सेटिंग्स</h2>
-  <label for="setName">आपका नाम</label>
-  <input type="text" id="setName" aria-label="आपका नाम" placeholder="जैसे: नितीश">
-  <label for="setEmail">ईमेल पता</label>
-  <input type="email" id="setEmail" inputmode="email" autocomplete="email" aria-label="ईमेल पता" placeholder="naam@example.com">
-  <label for="setNum1">पहला आपातकालीन नंबर</label>
-  <input type="tel" id="setNum1" inputmode="tel" aria-label="पहला आपातकालीन नंबर" placeholder="जैसे: 9876543210">
-  <label for="setNum2">दूसरा आपातकालीन नंबर</label>
-  <input type="tel" id="setNum2" inputmode="tel" aria-label="दूसरा आपातकालीन नंबर" placeholder="जैसे: 112">
-  <button type="button" class="btn" id="btnSetSave" aria-label="सेटिंग्स सहेजें">सहेजें</button>
-  <p class="hint">नाम, ईमेल और नंबर इसी फ़ोन में सुरक्षित रहते हैं। यह सर्वर खाता नहीं है, कोई पासवर्ड नहीं, कोई ईमेल पुष्टि नहीं।</p>
-  <button type="button" class="btn danger" id="btnSignOut" aria-label="प्रोफ़ाइल हटाएँ और फिर से साइन इन करें">प्रोफ़ाइल हटाएँ (साइन आउट)</button>
-  <p class="status-line">ऐप: Blind Help | Developer: Nitish Shah</p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <h2 id="h-set" tabindex="-1" data-k="set.title"></h2>
+
+  <h3 id="h-lang" data-k="lang.title"></h3>
+  <p class="hint" data-k="lang.hint"></p>
+  <div class="langrow" role="group" aria-labelledby="h-lang">
+    <button type="button" class="btn small" data-lang="hi" aria-pressed="true" data-k="lang.hi" data-ka="lang.hiAria"></button>
+    <button type="button" class="btn small" data-lang="en" aria-pressed="false" data-k="lang.en" data-ka="lang.enAria"></button>
+    <button type="button" class="btn small" data-lang="both" aria-pressed="false" data-k="lang.both" data-ka="lang.bothAria"></button>
+  </div>
+  <hr>
+
+  <label for="setName" data-k="set.nameLabel"></label>
+  <input type="text" id="setName" data-ka="set.nameAria" data-kp="set.namePlaceholder">
+  <label for="setEmail" data-k="set.emailLabel"></label>
+  <input type="email" id="setEmail" inputmode="email" autocomplete="email" data-ka="set.emailAria" data-kp="set.emailPlaceholder">
+  <label for="setNum1" data-k="set.num1Label"></label>
+  <input type="tel" id="setNum1" inputmode="tel" data-ka="set.num1Aria" data-kp="set.num1Placeholder">
+  <label for="setNum2" data-k="set.num2Label"></label>
+  <input type="tel" id="setNum2" inputmode="tel" data-ka="set.num2Aria" data-kp="set.num2Placeholder">
+  <button type="button" class="btn" id="btnSetSave" data-k="set.save" data-ka="set.saveAria"></button>
+  <p class="hint" data-k="set.hint"></p>
+  <button type="button" class="btn danger" id="btnSignOut" data-k="set.signOut" data-ka="set.signOutAria"></button>
+  <p class="status-line" data-k="set.status"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-shop" aria-labelledby="h-shop" hidden>
-  <h2 id="h-shop" tabindex="-1">दुकान (Shop)</h2>
-  <p class="hint">दुकान का सामान नीचे है। हर सामान का बटन दबाइए, ऐप नाम, कीमत और जानकारी बोलकर सुनाएगा।</p>
+  <h2 id="h-shop" tabindex="-1" data-k="shop.title"></h2>
+  <p class="hint" data-k="shop.hint"></p>
   <div id="shopList"></div>
-  <p class="hint" id="shopMore">और सामान जल्द आ रहा है।</p>
-  <button type="button" class="btn" id="btnShopContact" aria-label="ऑर्डर के लिए संपर्क करें, ऐप फ़ोन नंबर और ईमेल बोलकर बताएगा">ऑर्डर के लिए संपर्क करें</button>
-  <a class="btn" id="shopCall" href="tel:7260077732" aria-label="फ़ोन करें, नंबर 7260077732, फ़ोन का डायलर खुलेगा">फ़ोन करें: 7260077732</a>
-  <a class="btn mail" id="shopMail" href="mailto:NK6424772@GMAIL.COM" aria-label="ईमेल लिखें, पता NK6424772 एट GMAIL डॉट COM, ईमेल ऐप खुलेगा">ईमेल लिखें:<br>NK6424772@GMAIL.COM</a>
-  <p class="hint">ऐप खुद ऑर्डर नहीं लेता और कोई पैसा नहीं लेता। फ़ोन बटन डायलर खोलता है, ईमेल बटन ईमेल ऐप।</p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <p class="hint" id="shopMore" data-k="shop.more"></p>
+  <button type="button" class="btn" id="btnShopContact" data-k="shop.contact" data-ka="shop.contactAria"></button>
+  <a class="btn" id="shopCall" href="tel:7260077732" data-ka="shop.callAria"><span data-k="shop.callLabel"></span></a>
+  <a class="btn mail" id="shopMail" href="mailto:NK6424772@GMAIL.COM" data-ka="shop.mailAria"><span data-k="shop.mailLabel"></span><br>NK6424772@GMAIL.COM</a>
+  <p class="hint" data-k="shop.note"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-about" aria-labelledby="h-about" hidden>
-  <h2 id="h-about" tabindex="-1">ऐप और डेवलपर</h2>
+  <h2 id="h-about" tabindex="-1" data-k="about.title"></h2>
   <div class="card">
     <p><strong>Developer: Nitish Shah</strong></p>
-    <p class="note-text">डेवलपर: नीतीश शाह</p>
+    <p class="note-text" data-k="about.devNote"></p>
   </div>
-  <p class="hint">यह ऐप एक ही फ़ाइल में है और इंटरनेट के बिना चलता है।</p>
-  <a class="btn" id="aboutCall" href="tel:7260077732" aria-label="डेवलपर को फ़ोन करें, नंबर 7260077732, फ़ोन का डायलर खुलेगा">फ़ोन करें: 7260077732</a>
-  <a class="btn mail" id="aboutMail" href="mailto:NK6424772@GMAIL.COM" aria-label="डेवलपर को ईमेल लिखें, पता NK6424772 एट GMAIL डॉट COM, ईमेल ऐप खुलेगा">ईमेल लिखें:<br>NK6424772@GMAIL.COM</a>
-  <button type="button" class="btn" id="btnAboutAgain" aria-label="डेवलपर की जानकारी फिर से सुनाओ">फिर सुनाओ</button>
-  <p class="hint">फ़ोन बटन दबाने पर फ़ोन का डायलर खुलेगा, और ईमेल बटन दबाने पर ईमेल ऐप खुलेगा।</p>
-  <button type="button" class="btn small" data-back aria-label="मुख्य मेन्यू पर वापस जाएँ">वापस</button>
+  <p class="hint" data-k="about.hint"></p>
+  <a class="btn" id="aboutCall" href="tel:7260077732" data-ka="about.callAria"><span data-k="about.callLabel"></span></a>
+  <a class="btn mail" id="aboutMail" href="mailto:NK6424772@GMAIL.COM" data-ka="about.mailAria"><span data-k="about.mailLabel"></span><br>NK6424772@GMAIL.COM</a>
+  <button type="button" class="btn" id="btnAboutAgain" data-k="about.again" data-ka="about.againAria"></button>
+  <p class="hint" data-k="about.hint2"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 </main>
@@ -313,13 +326,959 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
-  var voices = [], hiVoice = null, gen = 0, rate = 1, voiceOn = true;
+  var voices = [], gen = 0, rate = 1, voiceOn = true;
 
   var K = {
     name: "bh_name", num1: "bh_num1", num2: "bh_num2",
-    notes: "bh_notes", rem: "bh_rem", rate: "bh_rate", voice: "bh_voice"
+    notes: "bh_notes", rem: "bh_rem", rate: "bh_rate", voice: "bh_voice",
+    lang: "bh_lang", profile: "bh_profile"
   };
 
+  /* =====================================================================
+     STR — the one strings table
+     ---------------------------------------------------------------------
+     Every word the app shows or speaks lives here, Hindi and English side
+     by side, so the two languages cannot drift apart. A plain string is
+     written S(key, hindi, english). A message with changing values is
+     written F(key, hindiFn, englishFn); the functions get the same
+     arguments, and each one reads .hi or .en from any argument that is
+     itself a pair (such as a menu label).
+     ===================================================================== */
+  var STR = {};
+  function S(k, hi, en) { STR[k] = { hi: hi, en: en }; }
+  function F(k, hi, en) { STR[k] = { hi: hi, en: en }; }
+
+  /* ---------- app frame ---------- */
+  S("app.liveLabel", "ऐप का संदेश:", "App message:");
+  S("app.devAria", "डेवलपर: नीतीश शाह", "Developer: Nitish Shah");
+
+  /* ---------- shared ---------- */
+  S("common.back", "वापस", "Back");
+  S("common.backAria", "मुख्य मेन्यू पर वापस जाएँ", "Go back to the main menu");
+  S("common.stopSpeak", "बोलना रोकें", "Stop speaking");
+  S("common.stopSpeakAria", "बोलना रोकें, आवाज़ बंद करें", "Stop speaking, turn the voice off");
+  S("common.stopped", "आवाज़ रुक गई।", "Speaking stopped.");
+
+  /* ---------- home ---------- */
+  S("home.title", "मुख्य मेन्यू", "Main menu");
+  S("home.menuHeading", "सभी सुविधाएँ, एक के बाद एक", "All features, one by one");
+  S("home.welcome", "सुनकर शुरू करें", "Start with a welcome");
+  S("home.welcomeAria", "स्वागत संदेश और सभी सुविधाओं की सूची सुनें", "Hear the welcome message and the list of all features");
+  F("home.menuCount", function (n) {
+    return "मुख्य मेन्यू में " + n + " सुविधाएँ हैं। हर सुविधा एक पंक्ति में है। नीचे की ओर स्वाइप करते जाइए, फिर डबल टैप कीजिए।";
+  }, function (n) {
+    return "The main menu has " + n + " features. Each feature is one row. Keep swiping down, then double tap.";
+  });
+  F("home.screenHint", function (n) {
+    return "कुल " + n + " सुविधाएँ। नीचे स्वाइप करके हर सुविधा पर जाइए, फिर डबल टैप कीजिए।";
+  }, function (n) {
+    return n + " features in total. Swipe down to each one, then double tap.";
+  });
+  F("home.missedN", function (n) {
+    return "छूटे हुए रिमाइंडर सुनें (" + n + ")";
+  }, function (n) {
+    return "Hear missed reminders (" + n + ")";
+  });
+  F("home.missedAria", function (n) {
+    return n + " छूटे हुए रिमाइंडर सुनें";
+  }, function (n) {
+    return "Hear " + n + " missed reminders";
+  });
+  F("home.itemAria", function (i, total, label, hint) {
+    return "सुविधा " + i + " / " + total + ", " + label.hi + "। " + hint.hi;
+  }, function (i, total, label, hint) {
+    return "Feature " + i + " of " + total + ", " + label.en + ". " + hint.en;
+  });
+  F("home.welcomeSay", function (name, count, names) {
+    return "नमस्ते " + name + "। यह है Blind Help। मुख्य मेन्यू में " + count + " सुविधाएँ हैं: " + names.hi + "। कोई भी बटन दबाइए।";
+  }, function (name, count, names) {
+    return "Hello " + name + ". This is Blind Help. The main menu has " + count + " features: " + names.en + ". Press any button.";
+  });
+  S("home.friend", "दोस्त", "friend");
+
+  /* ---------- navigation ---------- */
+  S("nav.noScreen", "यह स्क्रीन नहीं मिली। मुख्य मेन्यू खोल रहा हूँ।", "That screen was not found. Opening the main menu.");
+  S("nav.hookFail", "इस स्क्रीन को खोलने में गड़बड़ी हुई। वापस दबाकर मुख्य मेन्यू जाइए।", "Something went wrong opening this screen. Press Back to go to the main menu.");
+  S("nav.noHome", "मुख्य मेन्यू नहीं मिला।", "The main menu was not found.");
+  F("nav.homeFocus", function (pos, total, label) {
+    return "मुख्य मेन्यू। फ़ोकस " + pos + " नंबर पर, " + label.hi + "। " + total + " में से " + pos + "।";
+  }, function (pos, total, label) {
+    return "Main menu. Focus is on number " + pos + ", " + label.en + ". " + pos + " of " + total + ".";
+  });
+  F("nav.homeCount", function (total) {
+    return "मुख्य मेन्यू। कुल " + total + " सुविधाएँ।";
+  }, function (total) {
+    return "Main menu. " + total + " features in total.";
+  });
+
+  /* ---------- time and date ---------- */
+  S("time.title", "समय और तारीख", "Time and date");
+  S("time.btnTime", "अभी समय सुनाओ", "Tell me the time");
+  S("time.btnTimeAria", "अभी का समय सुनें", "Hear the current time");
+  S("time.btnDate", "आज की तारीख सुनाओ", "Tell me today's date");
+  S("time.btnDateAria", "आज की तारीख और दिन सुनें", "Hear today's date and day");
+  S("time.btnBoth", "दोनों सुनाओ", "Tell me both");
+  S("time.btnBothAria", "समय और तारीख दोनों सुनें", "Hear both the time and the date");
+  F("time.said", function (h12, mm, part) {
+    return "अभी समय है " + h12 + " बजकर " + (mm === "00" ? "पूरे" : parseInt(mm, 10) + " मिनट") + ", " + part.hi + "।";
+  }, function (h12, mm, part) {
+    return "The time is " + h12 + ":" + mm + ", " + part.en + ".";
+  });
+  F("time.dateSaid", function (day, d, month, y) {
+    return "आज " + day.hi + ", " + d + " " + month.hi + " " + y + " है।";
+  }, function (day, d, month, y) {
+    return "Today is " + day.en + ", " + d + " " + month.en + " " + y + ".";
+  });
+
+  /* ---------- battery ---------- */
+  S("battery.title", "बैटरी", "Battery");
+  S("battery.btn", "बैटरी बताओ", "Tell me the battery");
+  S("battery.btnAria", "बैटरी का स्तर और चार्जिंग की स्थिति सुनें", "Hear the battery level and charging state");
+  S("battery.wait", "बैटरी की जानकारी ला रहा हूँ, एक पल रुकिए।", "Getting the battery information, one moment.");
+  S("battery.noApi", "इस ब्राउज़र में बैटरी की जानकारी उपलब्ध नहीं है। फ़ोन की सेटिंग में बैटरी देख सकते हैं।", "This browser cannot show the battery. You can check the battery in the phone settings.");
+  F("battery.said", function (pct, charging) {
+    return "बैटरी " + pct + " प्रतिशत है। " + (charging ? "फ़ोन चार्ज हो रहा है।" : "फ़ोन चार्ज नहीं हो रहा है।");
+  }, function (pct, charging) {
+    return "The battery is " + pct + " percent. " + (charging ? "The phone is charging." : "The phone is not charging.");
+  });
+  S("battery.low", " बैटरी कम है, चार्जर लगाइए।", " The battery is low, plug in the charger.");
+  S("battery.fail", "बैटरी की जानकारी नहीं मिल सकी। फ़ोन की सेटिंग में बैटरी देखिए।", "The battery information could not be read. Check the battery in the phone settings.");
+
+  /* ---------- notes ---------- */
+  S("notes.title", "नोट्स", "Notes");
+  S("notes.hint", "नोट इसी फ़ोन में सुरक्षित रहता है। इंटरनेट की ज़रूरत नहीं।", "A note stays safe on this phone. No internet needed.");
+  S("notes.newBtn", "नया नोट", "New note");
+  S("notes.newAria", "नया नोट लिखें या बोलकर लिखें", "Write a new note, or write it by voice");
+  S("notes.listBtn", "सहेजे गए नोट्स", "Saved notes");
+  S("notes.listAria", "सहेजे गए सभी नोट्स की सूची सुनें", "Hear the list of all saved notes");
+  S("notes.editorH", "नया नोट", "New note");
+  S("notes.label", "नोट का टेक्स्ट", "Note text");
+  S("notes.inputAria", "नोट का टेक्स्ट, यहाँ लिखें या बोलकर भरें", "Note text, type here or fill it by voice");
+  S("notes.placeholder", "यहाँ लिखें...", "Type here...");
+  S("notes.dictate", "बोलकर लिखें", "Write by voice");
+  S("notes.dictateAria", "बोलकर नोट भरें", "Fill the note by voice");
+  S("notes.save", "नोट सहेजें", "Save note");
+  S("notes.saveAria", "नोट सहेजें", "Save the note");
+  S("notes.cancel", "रद्द करें", "Cancel");
+  S("notes.cancelAria", "नोट लिखना रद्द करें", "Cancel writing the note");
+  S("notes.listH", "सहेजे गए नोट्स", "Saved notes");
+  S("notes.empty", "अभी कोई नोट सहेजा नहीं है।", "No notes are saved yet.");
+  F("notes.cardTitle", function (i, date) {
+    return "नोट " + i + " — " + date;
+  }, function (i, date) {
+    return "Note " + i + " — " + date;
+  });
+  S("notes.readBtn", "यह नोट सुनाओ", "Hear this note");
+  S("notes.delBtn", "यह नोट मिटाओ", "Delete this note");
+  F("notes.readAria", function (i, preview) {
+    return "नोट " + i + " सुनाओ: " + preview;
+  }, function (i, preview) {
+    return "Hear note " + i + ": " + preview;
+  });
+  F("notes.delAria", function (i, preview) {
+    return "नोट " + i + " मिटाओ: " + preview;
+  }, function (i, preview) {
+    return "Delete note " + i + ": " + preview;
+  });
+  F("notes.say", function (i, text) {
+    return "नोट " + i + ": " + text;
+  }, function (i, text) {
+    return "Note " + i + ": " + text;
+  });
+  F("notes.delSaid", function (n) {
+    return "नोट मिटा दिया गया। अब " + n + " नोट बचे हैं।";
+  }, function (n) {
+    return "Note deleted. " + n + " notes are left.";
+  });
+  S("notes.saveFail", "नोट सहेजा नहीं जा सका। फ़ोन की स्टोरेज भरी हो सकती है।", "The note could not be saved. The phone storage may be full.");
+  S("notes.newSaid", "नया नोट। टाइप कीजिए, या बोलकर लिखें दबाइए।", "New note. Type it, or press Write by voice.");
+  F("notes.listSaid", function (n) {
+    return "सहेजे गए नोट " + n + " हैं। हर नोट के नीचे सुनाओ और मिटाओ बटन है।";
+  }, function (n) {
+    return n + " notes are saved. Under each note there is a Hear button and a Delete button.";
+  });
+  S("notes.emptyErr", "नोट खाली है। पहले कुछ लिखिए या बोलकर भरिए।", "The note is empty. Write something first, or fill it by voice.");
+  F("notes.saved", function (n) {
+    return "नोट सहेज लिया गया। अब कुल " + n + " नोट हैं।";
+  }, function (n) {
+    return "Note saved. There are now " + n + " notes.";
+  });
+  S("notes.cancelled", "नोट लिखना रद्द किया गया।", "Writing the note was cancelled.");
+
+  /* ---------- reminders ---------- */
+  S("rem.title", "याद दिलाना (रिमाइंडर)", "Reminders");
+  S("rem.hint", "रिमाइंडर ऐप खुला रहने पर बोलकर याद दिलाएगा। ऐप बंद हो तो याद नहीं आएगा।", "A reminder speaks only while the app is open. If the app is closed it will not come.");
+  S("rem.minLabel", "कितने मिनट बाद याद दिलाएँ", "Remind me after how many minutes");
+  S("rem.minAria", "कितने मिनट बाद याद दिलाएँ, जैसे 10", "After how many minutes to remind, for example 10");
+  S("rem.textLabel", "क्या याद दिलाएँ", "What to remind me about");
+  S("rem.textAria", "रिमाइंडर का संदेश", "Reminder message");
+  S("rem.textPlaceholder", "जैसे: दवा लेना है", "For example: take medicine");
+  S("rem.add", "रिमाइंडर लगाएँ", "Set reminder");
+  S("rem.addAria", "रिमाइंडर लगाएँ", "Set the reminder");
+  S("rem.listH", "चालू रिमाइंडर", "Active reminders");
+  S("rem.empty", "कोई रिमाइंडर चालू नहीं है।", "No reminders are active.");
+  F("rem.row", function (i, text, when) {
+    return i + ". " + text + " — " + when.hi;
+  }, function (i, text, when) {
+    return i + ". " + text + " — " + when.en;
+  });
+  F("rem.timeLabel", function (h, mm, part) {
+    return h + " बजकर " + mm + " मिनट, " + part.hi;
+  }, function (h, mm, part) {
+    return h + ":" + mm + ", " + part.en;
+  });
+  S("rem.delBtn", "यह रिमाइंडर हटाओ", "Remove this reminder");
+  F("rem.delAria", function (preview) {
+    return "रिमाइंडर हटाओ: " + preview;
+  }, function (preview) {
+    return "Remove the reminder: " + preview;
+  });
+  S("rem.delSaid", "रिमाइंडर हटा दिया गया।", "Reminder removed.");
+  S("rem.noText", "पहले लिखिए क्या याद दिलाना है।", "First write what to remind you about.");
+  S("rem.badMin", "मिनट की संख्या डालिए, कम से कम एक।", "Enter the number of minutes, at least one.");
+  S("rem.tooLong", "एक दिन से ज़्यादा का रिमाइंडर नहीं लग सकता। 1440 मिनट या कम डालिए।", "A reminder cannot be more than one day away. Enter 1440 minutes or less.");
+  S("rem.saveFail", "रिमाइंडर सहेजा नहीं जा सका।", "The reminder could not be saved.");
+  F("rem.added", function (mins, when, text) {
+    return "रिमाइंडर लग गया। " + mins + " मिनट बाद, यानी " + when.hi + ", ऐप बोलेगा: " + text + "। ध्यान रखें, ऐप खुला रहना चाहिए।";
+  }, function (mins, when, text) {
+    return "Reminder set. In " + mins + " minutes, at " + when.en + ", the app will say: " + text + ". Keep in mind the app must stay open.";
+  });
+  F("rem.due", function (text) {
+    return "रिमाइंडर: " + text;
+  }, function (text) {
+    return "Reminder: " + text;
+  });
+  S("rem.dueEnd", "यह रिमाइंडर अब हटा दिया गया है।", "This reminder has now been removed.");
+  F("rem.hook", function (n) {
+    return n ? (n + " रिमाइंडर चालू हैं।") : "अभी कोई रिमाइंडर चालू नहीं है।";
+  }, function (n) {
+    return n ? (n + " reminders are active.") : "No reminders are active right now.";
+  });
+  S("rem.missedNone", "कोई छूटा हुआ रिमाइंडर नहीं है।", "No reminders were missed.");
+  F("rem.missedLine", function (text, when) {
+    return "छूटा रिमाइंडर: " + text + ", " + when.hi + " का।";
+  }, function (text, when) {
+    return "Missed reminder: " + text + ", due at " + when.en + ".";
+  });
+
+  /* ---------- emergency ---------- */
+  S("em.title", "आपातकालीन कॉल", "Emergency call");
+  S("em.hint", "नंबर सेटिंग्स में बदल सकते हैं। कॉल से पहले फ़ोन का डायलर खुलेगा, आपको हरी बटन दबानी होगी।", "You can change the numbers in Settings. Before the call the phone dialler opens, and you press the green button.");
+  S("em.call112", "112 पर कॉल करें", "Call 112");
+  S("em.call112Aria", "भारत में आपातकालीन नंबर 112 पर कॉल करें", "Call the emergency number 112 in India");
+  S("em.change", "नंबर बदलें", "Change numbers");
+  S("em.changeAria", "सेटिंग्स में नंबर बदलें", "Change the numbers in Settings");
+  S("em.first", "पहला नंबर", "First number");
+  S("em.second", "दूसरा नंबर", "Second number");
+  F("em.setBtn", function (label) {
+    return label.hi + " सेट करें";
+  }, function (label) {
+    return "Set " + label.en;
+  });
+  F("em.callBtn", function (label, num) {
+    return label.hi + " पर कॉल करें: " + num;
+  }, function (label, num) {
+    return "Call " + label.en + ": " + num;
+  });
+  F("em.callAria", function (label, num) {
+    return label.hi + " " + num + " पर कॉल करें";
+  }, function (label, num) {
+    return "Call " + label.en + " " + num;
+  });
+  F("em.setAria", function (label) {
+    return label.hi + " सेट करने के लिए सेटिंग्स खोलें";
+  }, function (label) {
+    return "Open Settings to set the " + label.en;
+  });
+  S("em.notSet", "यह नंबर सेट नहीं है। सेटिंग्स में नंबर डालिए।", "This number is not set. Add a number in Settings.");
+  F("em.dialing", function (spaced) {
+    return "डायल कर रहा हूँ: " + spaced + "। डायलर खुलेगा, हरी बटन दबाइए।";
+  }, function (spaced) {
+    return "Dialling: " + spaced + ". The dialler will open, press the green button.";
+  });
+  F("em.dialFail", function (num) {
+    return "कॉल नहीं खुल सका। फ़ोन का डायलर खोलकर नंबर मिलाइए: " + num;
+  }, function (num) {
+    return "The call could not open. Open the phone dialler and dial: " + num;
+  });
+  S("em.settingsExtra", "सेटिंग्स में नंबर डालिए, फिर सहेजें दबाइए।", "Add the number in Settings, then press Save.");
+
+  /* ---------- location ---------- */
+  S("loc.title", "मैं कहाँ हूँ", "Where I am");
+  S("loc.hint", "पहली बार चलाने पर ब्राउज़र जगह की अनुमति माँगेगा। \"Allow\" दबाइए।", "The first time, the browser asks for location permission. Press \"Allow\".");
+  S("loc.btn", "मेरी जगह बताओ", "Tell me my location");
+  S("loc.btnAria", "मेरी जगह के अक्षांश, देशांतर और सटीकता सुनें", "Hear the latitude, longitude and accuracy of my location");
+  S("loc.wait", "जगह खोज रहा हूँ, थोड़ा इंतज़ार कीजिए।", "Finding your location, please wait.");
+  S("loc.noApi", "इस ब्राउज़र में जगह की सुविधा नहीं है।", "This browser cannot find your location.");
+  F("loc.said", function (la, lo, acc) {
+    return "आपकी जगह: अक्षांश " + la + ", देशांतर " + lo + "। सटीकता लगभग " + acc + " मीटर।";
+  }, function (la, lo, acc) {
+    return "Your location: latitude " + la + ", longitude " + lo + ". Accuracy about " + acc + " metres.";
+  });
+  S("loc.lowAcc", " सटीकता कम है, खुली जगह पर दोबारा देखिए।", " Accuracy is low, try again in an open place.");
+  S("loc.errBase", "जगह नहीं मिल सकी। ", "Location could not be found. ");
+  S("loc.err1", "आपने जगह की अनुमति नहीं दी है। ब्राउज़र की सेटिंग में इस साइट को location की अनुमति दीजिए।", "You did not allow location. Allow location for this site in the browser settings.");
+  S("loc.err2", "फ़ोन की लोकेशन सेवा बंद लगती है। GPS चालू कीजिए।", "The phone location service seems off. Turn on GPS.");
+  S("loc.err3", "समय समाप्त हो गया। खुली जगह पर फिर कोशिश कीजिए।", "It timed out. Try again in an open place.");
+  S("loc.errOther", "अनजान कारण से नहीं मिली।", "It could not be found for an unknown reason.");
+  S("loc.errRetry", "फिर कोशिश कीजिए।", "Try again.");
+
+  /* ---------- read aloud ---------- */
+  S("read.title", "लिखा हुआ सुनें", "Listen to written text");
+  S("read.label", "जो पढ़वाना है वह लिखें या चिपकाएँ", "Type or paste what you want read");
+  S("read.inputAria", "पढ़ने के लिए टेक्स्ट", "Text to read");
+  S("read.placeholder", "यहाँ टेक्स्ट चिपकाइए...", "Paste the text here...");
+  S("read.go", "पढ़कर सुनाओ", "Read it aloud");
+  S("read.goAria", "लिखा हुआ टेक्स्ट पढ़कर सुनाओ", "Read the written text aloud");
+  S("read.stop", "रोकें", "Stop");
+  S("read.stopAria", "पढ़ना रोकें", "Stop reading");
+  S("read.clear", "साफ़ करें", "Clear");
+  S("read.clearAria", "टेक्स्ट साफ़ करें", "Clear the text");
+  S("read.hint", "गति बदलने के लिए \"आवाज़ की सेटिंग\" खोलिए।", "To change the speed, open \"Voice settings\".");
+  S("read.empty", "पहले टेक्स्ट लिखिए या चिपकाइए।", "First type or paste some text.");
+  F("read.start", function (words) {
+    return "पढ़ना शुरू कर रहा हूँ। कुल " + words + " शब्द। ";
+  }, function (words) {
+    return "Starting to read. " + words + " words in total. ";
+  });
+  S("read.cleared", "टेक्स्ट साफ़ कर दिया।", "The text was cleared.");
+
+  /* ---------- text file ---------- */
+  S("file.title", "टेक्स्ट फ़ाइल सुनें", "Listen to a text file");
+  S("file.hint", "फ़ोन में रखी .txt फ़ाइल चुनिए। ऐप उसे पढ़कर सुनाएगा।", "Choose a .txt file kept on the phone. The app reads it out.");
+  S("file.label", "फ़ाइल चुनें", "Choose a file");
+  S("file.inputAria", "टेक्स्ट फ़ाइल चुनें", "Choose a text file");
+  S("file.readBtn", "फ़ाइल पढ़कर सुनाओ", "Read the file aloud");
+  S("file.readAria", "चुनी हुई फ़ाइल पढ़कर सुनाओ", "Read the chosen file aloud");
+  S("file.stopBtn", "रोकें", "Stop");
+  S("file.stopAria", "फ़ाइल पढ़ना रोकें", "Stop reading the file");
+  S("file.pdfHint", "PDF फ़ाइल इस वर्ज़न में नहीं पढ़ी जाती। PDF के लिए फ़ोन का स्क्रीन रीडर या कोई PDF ऐप इस्तेमाल करें।", "A PDF file is not read in this version. For a PDF use the phone screen reader or a PDF app.");
+  S("file.defaultName", "फ़ाइल", "file");
+  F("file.notText", function (name) {
+    return "यह टेक्स्ट फ़ाइल नहीं लगती: " + name + "। सिर्फ़ txt फ़ाइल चुनिए।";
+  }, function (name) {
+    return "This does not look like a text file: " + name + ". Choose a txt file only.";
+  });
+  F("file.tooBig", function (kb) {
+    return "फ़ाइल बहुत बड़ी है, " + kb + " किलोबाइट। दो मेगाबाइट से छोटी फ़ाइल चुनिए।";
+  }, function (kb) {
+    return "The file is too big, " + kb + " kilobytes. Choose a file under two megabytes.";
+  });
+  F("file.preview", function (name, preview, more) {
+    return "फ़ाइल: " + name + "\n\n" + preview + (more ? "..." : "");
+  }, function (name, preview, more) {
+    return "File: " + name + "\n\n" + preview + (more ? "..." : "");
+  });
+  F("file.loaded", function (name, chars) {
+    return "फ़ाइल खुल गई: " + name + "। इसमें " + chars + " अक्षर हैं। सुनने के लिए फ़ाइल पढ़कर सुनाओ दबाइए।";
+  }, function (name, chars) {
+    return "File opened: " + name + ". It has " + chars + " characters. Press Read the file aloud to hear it.";
+  });
+  S("file.readErr", "फ़ाइल पढ़ी नहीं जा सकी। दोबारा कोशिश कीजिए।", "The file could not be read. Try again.");
+  S("file.openErr", "फ़ाइल खोलने में गड़बड़ी हुई।", "Something went wrong opening the file.");
+  S("file.needFirst", "पहले फ़ाइल चुनिए। फ़ाइल चुनें बटन दबाइए।", "Choose a file first. Press the Choose a file button.");
+  F("file.reading", function (body) {
+    return "फ़ाइल पढ़ रहा हूँ। " + body;
+  }, function (body) {
+    return "Reading the file. " + body;
+  });
+
+  /* ---------- voice settings ---------- */
+  S("sp.title", "आवाज़ की सेटिंग", "Voice settings");
+  S("sp.slow", "धीमा", "Slower");
+  S("sp.slowAria", "आवाज़ धीमी करें", "Make the voice slower");
+  S("sp.fast", "तेज़", "Faster");
+  S("sp.fastAria", "आवाज़ तेज़ करें", "Make the voice faster");
+  S("sp.normal", "सामान्य गति", "Normal speed");
+  S("sp.normalAria", "आवाज़ की गति सामान्य करें", "Set the voice speed back to normal");
+  S("sp.voiceAria", "ऐप की अपनी आवाज़ चालू या बंद करें", "Turn the app's own voice on or off");
+  S("sp.hint", "अगर TalkBack और ऐप दोनों बोलते हैं और दोहरा लगे, तो यहाँ से ऐप की आवाज़ बंद कर सकते हैं। फिर सिर्फ़ TalkBack बोलेगा।", "If TalkBack and the app both speak and it sounds doubled, you can turn the app voice off here. Then only TalkBack speaks.");
+  F("sp.rateLabel", function (r) {
+    return "अभी की गति: " + r;
+  }, function (r) {
+    return "Current speed: " + r;
+  });
+  F("sp.rateSaid", function (r) {
+    return "आवाज़ की गति अब " + r + " है।";
+  }, function (r) {
+    return "The voice speed is now " + r + ".";
+  });
+  F("sp.voiceBtn", function (on) {
+    return "ऐप की आवाज़: " + (on ? "चालू" : "बंद");
+  }, function (on) {
+    return "App voice: " + (on ? "on" : "off");
+  });
+  S("sp.voiceOnSaid", "ऐप की आवाज़ चालू। अब ऐप खुद बोलेगा।", "App voice on. The app will speak now.");
+  S("sp.voiceOffLive", "ऐप की आवाज़ बंद। अब सिर्फ़ TalkBack बोलेगा।", "App voice off. Only TalkBack will speak now.");
+
+  /* ---------- voice commands ---------- */
+  S("vc.title", "बोलकर आदेश", "Voice commands");
+  S("vc.hint", "माइक दबाकर बोलिए: \"समय\", \"तारीख\", \"बैटरी\", \"नोट\", \"रिमाइंडर\", \"जगह\", \"करेंसी\", \"दुकान\", \"डेवलपर\", \"सहायता\", \"सेटिंग\", \"रोको\"।", "Press the mic and say: \"time\", \"date\", \"battery\", \"note\", \"reminder\", \"location\", \"currency\", \"shop\", \"developer\", \"help\", \"settings\", \"stop\".");
+  S("vc.start", "सुनना शुरू करें", "Start listening");
+  S("vc.startAria", "माइक चालू करें और आदेश सुनें", "Turn on the mic and listen for a command");
+  S("vc.stop", "माइक बंद करें", "Turn off the mic");
+  S("vc.stopAria", "माइक बंद करें", "Turn the mic off");
+  S("vc.supportNo", "इस ब्राउज़र में बोलकर आदेश की सुविधा नहीं है। Chrome में भी यह हर फ़ोन पर उपलब्ध नहीं होती।", "This browser has no voice command feature. Even in Chrome it is not available on every phone.");
+  S("vc.supportYes", "सुविधा उपलब्ध है। माइक दबाने पर बोलिए। ध्यान: पहचान के लिए Chrome इंटरनेट इस्तेमाल कर सकता है।", "The feature is available. Press the mic and speak. Note: Chrome may use the internet to recognise speech.");
+  S("vc.noSupport", "इस ब्राउज़र में बोलकर आदेश उपलब्ध नहीं है। बटन दबाकर काम कीजिए।", "Voice commands are not available in this browser. Use the buttons.");
+  S("vc.already", "माइक पहले से चालू है, बोलिए।", "The mic is already on, speak.");
+  S("vc.listening", "सुन रहा हूँ... बोलिए।", "Listening... speak.");
+  S("vc.nothing", "कुछ सुनाई नहीं दिया। फिर कोशिश कीजिए।", "Nothing was heard. Try again.");
+  F("vc.heard", function (text) {
+    return "सुना: " + text;
+  }, function (text) {
+    return "Heard: " + text;
+  });
+  F("vc.notUnderstood", function (text) {
+    return "समझ नहीं आया। आपने कहा: " + text + "। फिर से बोलिए, जैसे: समय, बैटरी, नोट।";
+  }, function (text) {
+    return "I did not understand. You said: " + text + ". Say it again, for example: time, battery, note.";
+  });
+  S("vc.errBase", "आवाज़ नहीं पकड़ी गई। ", "The voice was not caught. ");
+  S("vc.errNotAllowed", "माइक की अनुमति नहीं मिली। ब्राउज़र में माइक की अनुमति दीजिए।", "Mic permission was not given. Allow the mic in the browser.");
+  S("vc.errNoSpeech", "कुछ सुनाई नहीं दिया।", "Nothing was heard.");
+  S("vc.errNetwork", "इंटरनेट या माइक में दिक्कत है।", "There is a problem with the internet or the mic.");
+  S("vc.errRetry", "फिर कोशिश कीजिए।", "Try again.");
+  S("vc.startFail", "माइक शुरू नहीं हो सका। फ़ोन के ब्राउज़र में माइक की अनुमति जाँचिए।", "The mic could not start. Check the mic permission in the phone browser.");
+  S("vc.stopped", "माइक बंद कर दिया।", "The mic is off.");
+  S("dict.noSupport", "इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है। कीबोर्ड से लिखिए।", "Writing by voice is not available in this browser. Use the keyboard.");
+  S("dict.listening", "सुन रहा हूँ... नोट बोलिए।", "Listening... speak the note.");
+  F("dict.wrote", function (txt) {
+    return "लिख दिया: " + txt + "। ठीक लगे तो नोट सहेजें दबाइए।";
+  }, function (txt) {
+    return "Written: " + txt + ". If it looks right, press Save note.";
+  });
+  S("dict.startFail", "माइक शुरू नहीं हो सका। कीबोर्ड से लिखिए।", "The mic could not start. Use the keyboard.");
+  S("dict.errTail", "कीबोर्ड से लिखिए।", "Use the keyboard.");
+
+  /* ---------- sign in ---------- */
+  S("sign.title", "साइन इन", "Sign in");
+  S("sign.intro", "Blind Help खोलने के लिए पहले नाम और ईमेल भरिए।", "To open Blind Help, first fill in your name and email.");
+  S("sign.hint", "यह सिर्फ़ इसी फ़ोन में सहेजा जाता है। यह सर्वर खाता नहीं है, कोई पासवर्ड नहीं और कोई ईमेल पुष्टि (verification) नहीं होती।", "This is saved only on this phone. It is not a server account: no password and no email verification.");
+  S("sign.nameLabel", "आपका नाम", "Your name");
+  S("sign.nameAria", "आपका नाम", "Your name");
+  S("sign.namePlaceholder", "जैसे: नितीश", "For example: Nitish");
+  S("sign.emailLabel", "ईमेल पता", "Email address");
+  S("sign.emailAria", "ईमेल पता", "Email address");
+  S("sign.emailPlaceholder", "naam@example.com", "name@example.com");
+  S("sign.btn", "साइन इन करें", "Sign in");
+  S("sign.btnAria", "नाम और ईमेल सहेजकर ऐप खोलें", "Save the name and email and open the app");
+  S("sign.hint2", "साइन इन के बाद ही बाकी सभी सुविधाएँ खुलेंगी। प्रोफ़ाइल कभी भी सेटिंग्स से बदल सकते हैं।", "The other features open only after signing in. You can change the profile any time in Settings.");
+  S("sign.screenHint", "नाम और ईमेल भरकर साइन इन कीजिए। यह सिर्फ़ इसी फ़ोन में सहेजा जाता है।", "Fill in your name and email and sign in. This is saved only on this phone.");
+  S("sign.nameShort", "अपना नाम लिखिए, कम से कम दो अक्षर।", "Write your name, at least two letters.");
+  S("sign.emailBad", "ईमेल ठीक नहीं लगा। ऐसा ईमेल लिखिए जैसे: naam@example.com", "That email does not look right. Write an email like: name@example.com");
+  S("sign.saveFail", "प्रोफ़ाइल सहेजी नहीं जा सकी। ब्राउज़र की स्टोरेज जाँचिए।", "The profile could not be saved. Check the browser storage.");
+  F("sign.welcome", function (name) {
+    return "स्वागत " + name + "। अब आप ऐप इस्तेमाल कर सकते हैं।";
+  }, function (name) {
+    return "Welcome " + name + ". You can use the app now.";
+  });
+  S("sign.gateLive", "Blind Help इस्तेमाल करने के लिए पहले नाम और ईमेल भरिए। नाम भरकर साइन इन करें बटन दबाइए।", "To use Blind Help, first fill in your name and email. Fill the name and press the Sign in button.");
+
+  /* ---------- settings ---------- */
+  S("set.title", "सेटिंग्स", "Settings");
+  S("set.nameLabel", "आपका नाम", "Your name");
+  S("set.nameAria", "आपका नाम", "Your name");
+  S("set.namePlaceholder", "जैसे: नीतीश", "For example: Nitish");
+  S("set.emailLabel", "ईमेल पता", "Email address");
+  S("set.emailAria", "ईमेल पता", "Email address");
+  S("set.emailPlaceholder", "naam@example.com", "name@example.com");
+  S("set.num1Label", "पहला आपातकालीन नंबर", "First emergency number");
+  S("set.num1Aria", "पहला आपातकालीन नंबर", "First emergency number");
+  S("set.num1Placeholder", "जैसे: 9876543210", "For example: 9876543210");
+  S("set.num2Label", "दूसरा आपातकालीन नंबर", "Second emergency number");
+  S("set.num2Aria", "दूसरा आपातकालीन नंबर", "Second emergency number");
+  S("set.num2Placeholder", "जैसे: 112", "For example: 112");
+  S("set.save", "सहेजें", "Save");
+  S("set.saveAria", "सेटिंग्स सहेजें", "Save the settings");
+  S("set.hint", "नाम, ईमेल और नंबर इसी फ़ोन में सुरक्षित रहते हैं। यह सर्वर खाता नहीं है, कोई पासवर्ड नहीं, कोई ईमेल पुष्टि नहीं।", "Name, email and numbers stay safe on this phone. It is not a server account: no password and no email verification.");
+  S("set.signOut", "प्रोफ़ाइल हटाएँ (साइन आउट)", "Delete profile (sign out)");
+  S("set.signOutAria", "प्रोफ़ाइल हटाएँ और फिर से साइन इन करें", "Delete the profile and sign in again");
+  S("set.status", "ऐप: Blind Help | Developer: Nitish Shah", "App: Blind Help | Developer: Nitish Shah");
+  S("set.badName", "नाम ठीक नहीं है। कम से कम दो अक्षर लिखिए।", "That name is not right. Write at least two letters.");
+  S("set.badEmail", "ईमेल ठीक नहीं लगा। जैसे: naam@example.com", "That email does not look right. For example: name@example.com");
+  S("set.badNum1", "पहला नंबर ठीक नहीं लगा। कम से कम तीन अंक डालिए।", "The first number does not look right. Enter at least three digits.");
+  S("set.badNum2", "दूसरा नंबर ठीक नहीं लगा।", "The second number does not look right.");
+  S("set.empty", "खाली", "empty");
+  F("set.saved", function (name, email, n1, n2) {
+    return "सहेज लिया। नाम: " + name + "। ईमेल: " + email + "। पहला नंबर: " + n1 + "। दूसरा नंबर: " + n2 + "।";
+  }, function (name, email, n1, n2) {
+    return "Saved. Name: " + name + ". Email: " + email + ". First number: " + n1 + ". Second number: " + n2 + ".";
+  });
+  S("set.saveFail", "कुछ जानकारी सहेजी नहीं जा सकी। फ़ोन की स्टोरेज जाँचिए।", "Some of the information could not be saved. Check the phone storage.");
+  S("set.hook", "यहाँ नाम, ईमेल और दोनों आपातकालीन नंबर बदल सकते हैं।", "Here you can change your name, email and both emergency numbers.");
+  S("set.confirmOut", "प्रोफ़ाइल हटाने पर ऐप फिर से साइन इन माँगेगा। नोट और रिमाइंडर बने रहेंगे। हटाएँ?", "Deleting the profile means the app asks you to sign in again. Notes and reminders stay. Delete?");
+  S("set.outNo", "प्रोफ़ाइल नहीं हटाई।", "The profile was not deleted.");
+  S("set.outYes", "प्रोफ़ाइल हटा दी गई। फिर से नाम और ईमेल भरिए।", "Profile deleted. Fill in your name and email again.");
+
+  /* ---------- help ---------- */
+  S("help.title", "सहायता", "Help");
+  S("help.speakBtn", "सब कुछ बोलकर सुनाओ", "Speak everything");
+  S("help.speakAria", "सभी सुविधाओं की जानकारी बोलकर सुनाओ", "Hear the description of every feature");
+  F("help.intro", function (n) {
+    return "Blind Help में " + n + " सुविधाएँ हैं। मुख्य मेन्यू में हर सुविधा का बड़ा बटन है। नीचे हर सुविधा की जानकारी है।";
+  }, function (n) {
+    return "Blind Help has " + n + " features. The main menu has a big button for each one. Below is what each feature does.";
+  });
+  S("help.note", "ज़रूरी बात: ऐप में जो नाम और ईमेल माँगा जाता है, वह सिर्फ़ इसी फ़ोन में सहेजा जाता है। यह सर्वर पर बना खाता नहीं है। कोई पासवर्ड नहीं है और ईमेल की पुष्टि (verification) नहीं होती। प्रोफ़ाइल हटाने पर ऐप फिर से साइन इन माँगेगा।", "Important: the name and email the app asks for are saved only on this phone. It is not an account on a server. There is no password and no email verification. If you delete the profile, the app asks you to sign in again.");
+  F("help.speakText", function (count, hiBody, enBody) {
+    return "Blind Help की सभी " + count + " सुविधाएँ। " + hiBody + " ज़रूरी बात: नाम और ईमेल सिर्फ़ इसी फ़ोन में सहेजे जाते हैं। यह सर्वर खाता नहीं है, कोई पासवर्ड नहीं, कोई ईमेल पुष्टि नहीं। और कैमरा से नोट पहचानना इस वर्ज़न में नहीं है।";
+  }, function (count, hiBody, enBody) {
+    return "All " + count + " Blind Help features. " + enBody + " Important: the name and email are saved only on this phone. It is not a server account, there is no password and no email verification. And this version cannot recognise notes with the camera.";
+  });
+  S("help.hook", "नीचे हर सुविधा की जानकारी लिखी है।", "Below is the description of each feature.");
+
+  /* ---------- language ---------- */
+  S("lang.title", "भाषा", "Language");
+  S("lang.hint", "भाषा चुनिए। चुनते ही ऐप उसी भाषा में बोलने लगेगा।", "Choose a language. The app starts speaking in it at once.");
+  S("lang.hi", "हिंदी", "Hindi");
+  S("lang.en", "अंग्रेज़ी", "English");
+  S("lang.both", "दोनों", "Both");
+  S("lang.hiAria", "भाषा हिंदी करें", "Set the language to Hindi");
+  S("lang.enAria", "भाषा अंग्रेज़ी करें", "Set the language to English");
+  S("lang.bothAria", "भाषा दोनों करें, हिंदी और अंग्रेज़ी", "Set the language to both, Hindi and English");
+  S("lang.setHi", "भाषा अब हिंदी है।", "The language is now Hindi.");
+  S("lang.setEn", "भाषा अब अंग्रेज़ी है।", "The language is now English.");
+  S("lang.setBoth", "भाषा अब दोनों है। हर संदेश पहले हिंदी में, फिर अंग्रेज़ी में सुनाया जाएगा।", "The language is now both. Every message is spoken first in Hindi, then in English.");
+
+  /* ---------- currency guide ---------- */
+  S("cur.title", "नोट पहचान गाइड", "Note identification guide");
+  S("cur.strong", "ज़रूरी बात:", "Important:");
+  S("cur.cardText", "यह सिर्फ़ जानकारी और सीखने की सुविधा है। इस वर्ज़न में कैमरा से असली नोट पहचानने का कोई फ़ीचर नहीं है। ऐप कैमरे से नोट नहीं पहचानता।", "This is only for information and learning. This version has no feature to recognise a real note with the camera. The app does not recognise notes with the camera.");
+  S("cur.cardHint", "रंग और नाप मोटे तौर पर बताए हैं। नए सीरीज़ में डिज़ाइन बदल सकता है। भारतीय नोटों के लिए RBI की वेबसाइट या नोट पर उभरे हुए अक्षरों से पुष्टि कीजिए।", "Colours and sizes are approximate. A new series can change the design. For Indian notes, check the RBI website or the raised letters on the note.");
+  S("cur.byCountry", "देश के हिसाब से देखें", "Browse by country");
+  S("cur.byCountryAria", "देश के हिसाब से नोटों की सूची खोलें", "Open the list of notes by country");
+  S("cur.all", "सब एक साथ देखें", "See all together");
+  S("cur.allAria", "सभी नोट एक सूची में, कीमत के क्रम में देखें", "See every note in one list, in order of value");
+  S("cur.introBtn", "यह सुविधा कैसे काम करती है", "How this feature works");
+  S("cur.introAria", "इस सुविधा की जानकारी सुनें", "Hear how this feature works");
+  F("cur.item", function (label, country, col, size, feat) {
+    return label.hi + ", " + country.hi + "। रंग: " + col.hi + "। नाप: " + size.hi + "। पहचान: " + feat.hi + "।";
+  }, function (label, country, col, size, feat) {
+    return label.en + ", " + country.en + ". Colour: " + col.en + ". Size: " + size.en + ". Mark: " + feat.en + ".";
+  });
+  F("cur.detailTitle", function (label, country) {
+    return label.hi + " — " + country.hi;
+  }, function (label, country) {
+    return label.en + " — " + country.en;
+  });
+  F("cur.detailBody", function (col, size, feat) {
+    return "रंग: " + col.hi + "\nनाप: " + size.hi + "\nपहचान: " + feat.hi;
+  }, function (col, size, feat) {
+    return "Colour: " + col.en + "\nSize: " + size.en + "\nMark: " + feat.en;
+  });
+  S("cur.again", "फिर सुनाओ", "Say it again");
+  F("cur.againAria", function (label, country) {
+    return label.hi + " " + country.hi + " का ब्यौरा फिर सुनाओ";
+  }, function (label, country) {
+    return "Hear the details of the " + label.en + " note from " + country.en + " again";
+  });
+  F("cur.entryAria", function (label, country) {
+    return label.hi + ", " + country.hi + ", ब्यौरा सुनें";
+  }, function (label, country) {
+    return label.en + ", " + country.en + ", hear the details";
+  });
+  F("cur.countryBtn", function (country, n) {
+    return country.hi + " — " + n + " नोट";
+  }, function (country, n) {
+    return country.en + " — " + n + " notes";
+  });
+  F("cur.countryAria", function (country, n, cur) {
+    return country.hi + ", " + n + " नोट, " + cur.hi + ", सूची खोलें";
+  }, function (country, n, cur) {
+    return country.en + ", " + n + " notes, " + cur.en + ", open the list";
+  });
+  F("cur.countrySaid", function (country, n, note) {
+    return country.hi + " के " + n + " नोट। " + note.hi + " नीचे हर नोट का बटन है।";
+  }, function (country, n, note) {
+    return n + " notes from " + country.en + ". " + note.en + " There is a button for each note below.";
+  });
+  F("cur.pick", function (countries, notes) {
+    return "देश चुनिए। " + countries + " देशों के कुल " + notes + " नोट हैं।";
+  }, function (countries, notes) {
+    return "Choose a country. " + countries + " countries with " + notes + " notes in total.";
+  });
+  S("cur.allHeading", "सबसे छोटे नोट पहले", "Smallest note first");
+  F("cur.allSaid", function (n) {
+    return "सभी " + n + " नोट, कीमत के क्रम में। ध्यान रखें, अलग-अलग देशों की कीमत आपस में तुलना करने लायक नहीं है।";
+  }, function (n) {
+    return "All " + n + " notes, in order of value. Note that values in different countries cannot be compared with each other.";
+  });
+  S("cur.introSaid", "यह गाइड सिर्फ़ जानकारी के लिए है। कैमरा से नोट पहचानने की सुविधा इस वर्ज़न में नहीं है। देश के हिसाब से या सब एक साथ देख सकते हैं। हर नोट का रंग, नाप और पहचान का निशान बोलकर सुनाया जाएगा।", "This guide is only for information. This version has no camera note recognition. You can browse by country or see all together. For each note the app speaks the colour, size and identifying mark.");
+  F("cur.hook", function (countries, notes) {
+    return countries + " देशों के कुल " + notes + " नोट की जानकारी है। यह जानकारी है, कैमरा से पहचान नहीं।";
+  }, function (countries, notes) {
+    return "There is information on " + notes + " notes from " + countries + " countries. This is information, not camera recognition.";
+  });
+
+  /* ---------- shop ---------- */
+  S("shop.title", "दुकान (Shop)", "Shop");
+  S("shop.hint", "दुकान का सामान नीचे है। हर सामान का बटन दबाइए, ऐप नाम, कीमत और जानकारी बोलकर सुनाएगा।", "The shop items are below. Press an item's button and the app speaks its name, price and details.");
+  S("shop.more", "और सामान जल्द आ रहा है।", "More items are coming soon.");
+  S("shop.contact", "ऑर्डर के लिए संपर्क करें", "Contact to order");
+  S("shop.contactAria", "ऑर्डर के लिए संपर्क करें, ऐप फ़ोन नंबर और ईमेल बोलकर बताएगा", "Contact to order, the app speaks the phone number and email");
+  S("shop.callLabel", "फ़ोन करें: 7260077732", "Call: 7260077732");
+  S("shop.callAria", "फ़ोन करें, नंबर 7260077732, फ़ोन का डायलर खुलेगा", "Call the number 7260077732, the phone dialler opens");
+  S("shop.mailLabel", "ईमेल लिखें:", "Write an email:");
+  S("shop.mailAria", "ईमेल लिखें, पता NK6424772 एट GMAIL डॉट COM, ईमेल ऐप खुलेगा", "Write an email to NK6424772 at GMAIL dot COM, the email app opens");
+  S("shop.note", "ऐप खुद ऑर्डर नहीं लेता और कोई पैसा नहीं लेता। फ़ोन बटन डायलर खोलता है, ईमेल बटन ईमेल ऐप।", "The app does not take orders or money itself. The phone button opens the dialler, the email button opens the email app.");
+  S("shop.empty", "अभी दुकान में कोई सामान नहीं है।", "There are no items in the shop yet.");
+  S("shop.listFail", "दुकान की सूची नहीं मिली। मुख्य मेन्यू पर वापस जाइए।", "The shop list was not found. Go back to the main menu.");
+  S("shop.badge", "उदाहरण", "Example");
+  F("shop.price", function (p) {
+    return "कीमत: " + p;
+  }, function (p) {
+    return "Price: " + p;
+  });
+  S("shop.noName", "बिना नाम", "No name");
+  S("shop.noPrice", "नहीं लिखी", "not given");
+  S("shop.itemBtn", "यह सामान सुनाओ", "Hear this item");
+  F("shop.itemAria", function (example, name, price) {
+    return (example ? "उदाहरण सामान: " : "सामान: ") + name.hi + ", कीमत " + price + ", जानकारी सुनाओ";
+  }, function (example, name, price) {
+    return (example ? "Example item: " : "Item: ") + name.en + ", price " + price + ", hear the details";
+  });
+  F("shop.itemSay", function (i, example, name, price, desc) {
+    return "सामान " + i + "। " + (example ? "यह उदाहरण है, असली सामान नहीं। " : "") + name.hi + "। कीमत " + price + "। " + desc.hi + " ऑर्डर के लिए नीचे फ़ोन और ईमेल है।";
+  }, function (i, example, name, price, desc) {
+    return "Item " + i + ". " + (example ? "This is an example, not a real item. " : "") + name.en + ". Price " + price + ". " + desc.en + " Phone and email for orders are below.";
+  });
+  F("shop.listSaid", function (n) {
+    return "सूची में " + n + " सामान है।";
+  }, function (n) {
+    return "There are " + n + " items in the list.";
+  });
+  F("shop.contactSay", function (phone, email) {
+    return "ऑर्डर के लिए संपर्क कीजिए। फ़ोन: " + phone + "। ईमेल: " + email.hi + "।";
+  }, function (phone, email) {
+    return "Contact to order. Phone: " + phone + ". Email: " + email.en + ".";
+  });
+  S("shop.emailAt", "एट", "at");
+  S("shop.emailDot", "डॉट", "dot");
+
+  /* ---------- app and developer ---------- */
+  S("about.title", "ऐप और डेवलपर", "App and developer");
+  S("about.devNote", "डेवलपर: नीतीश शाह", "Developer: Nitish Shah");
+  S("about.hint", "यह ऐप एक ही फ़ाइल में है और इंटरनेट के बिना चलता है।", "This app is one single file and works without the internet.");
+  S("about.callLabel", "फ़ोन करें: 7260077732", "Call: 7260077732");
+  S("about.callAria", "डेवलपर को फ़ोन करें, नंबर 7260077732, फ़ोन का डायलर खुलेगा", "Call the developer on 7260077732, the phone dialler opens");
+  S("about.mailLabel", "ईमेल लिखें:", "Write an email:");
+  S("about.mailAria", "डेवलपर को ईमेल लिखें, पता NK6424772 एट GMAIL डॉट COM, ईमेल ऐप खुलेगा", "Write an email to the developer at NK6424772 at GMAIL dot COM, the email app opens");
+  S("about.again", "फिर सुनाओ", "Say it again");
+  S("about.againAria", "डेवलपर की जानकारी फिर से सुनाओ", "Hear the developer information again");
+  S("about.hint2", "फ़ोन बटन दबाने पर फ़ोन का डायलर खुलेगा, और ईमेल बटन दबाने पर ईमेल ऐप खुलेगा।", "Pressing the phone button opens the phone dialler, and pressing the email button opens the email app.");
+  F("about.say", function (phone, email) {
+    return "यह ऐप Blind Help है। डेवलपर: नीतीश शाह। सुझाव, शिकायत या मदद के लिए संपर्क कीजिए। फ़ोन: " + phone + "। ईमेल: " + email.hi + "। फ़ोन बटन दबाने पर डायलर खुलेगा, ईमेल बटन दबाने पर ईमेल ऐप खुलेगा।";
+  }, function (phone, email) {
+    return "This app is Blind Help. Developer: Nitish Shah. For a suggestion, a complaint or help, get in touch. Phone: " + phone + ". Email: " + email.en + ". The phone button opens the dialler, the email button opens the email app.";
+  });
+  S("about.hook", "फ़ोन या ईमेल बटन दबाइए, या फिर सुनाओ दबाइए।", "Press the phone or email button, or press Say it again.");
+
+  /* =====================================================================
+     MENU — the fifteen features, in order.
+     Each label, hint and help carries Hindi and English together.
+     Adding a screen means adding one row here and its <section> above;
+     the count on the home screen changes by itself.
+     ===================================================================== */
+  var MENU = [
+    {
+      id: "time",
+      label: { hi: "समय और तारीख", en: "Time and date" },
+      hint: { hi: "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", en: "Press Tell me the time, Tell me today's date, or Tell me both." },
+      help: { hi: "बटन दबाइए, ऐप बोलकर बताएगा कि अभी कितने बजे हैं और आज कौन सी तारीख और दिन है।", en: "Press a button and the app says the time now, and today's date and day." }
+    },
+    {
+      id: "battery",
+      label: { hi: "बैटरी", en: "Battery" },
+      hint: { hi: "बैटरी बताओ बटन दबाइए।", en: "Press the Tell me the battery button." },
+      help: { hi: "बैटरी कितने प्रतिशत है और फ़ोन चार्ज हो रहा है या नहीं, बोलकर बताता है। बहुत कम बैटरी पर चेतावनी भी देता है।", en: "It says what percent the battery is at and whether the phone is charging. It also warns you when the battery is very low." }
+    },
+    {
+      id: "notes",
+      label: { hi: "नोट्स", en: "Notes" },
+      hint: { hi: "नया नोट लिखिए, या सहेजे गए नोट्स सुनिए।", en: "Write a new note, or hear your saved notes." },
+      help: { hi: "नया नोट लिखिए या बोलकर भरिए, सहेजिए। सहेजे गए नोट्स में हर नोट के नीचे सुनाओ और मिटाओ बटन है। नोट इसी फ़ोन में रहते हैं।", en: "Write a new note or fill it by voice, then save it. In saved notes each note has a Hear button and a Delete button. Notes stay on this phone." }
+    },
+    {
+      id: "reminders",
+      label: { hi: "याद दिलाना (रिमाइंडर)", en: "Reminders" },
+      hint: { hi: "मिनट और संदेश भरकर रिमाइंडर लगाइए।", en: "Enter minutes and a message, then set the reminder." },
+      help: { hi: "कितने मिनट बाद याद दिलाना है और क्या बोलना है, भरिए। समय आने पर ऐप बोल उठेगा। ऐप खुला रहना चाहिए, बंद होने पर याद नहीं आएगा।", en: "Enter after how many minutes to remind you and what to say. When the time comes the app speaks up. The app must stay open; if it is closed the reminder will not come." }
+    },
+    {
+      id: "emergency",
+      label: { hi: "आपातकालीन कॉल", en: "Emergency call" },
+      hint: { hi: "अपने सहेजे नंबर या 112 पर कॉल कीजिए।", en: "Call one of your saved numbers, or 112." },
+      help: { hi: "दो नंबर सहेज सकते हैं। बटन दबाने पर फ़ोन का डायलर खुलेगा, फिर हरी बटन दबाकर कॉल कीजिए। 112 का बटन अलग से है।", en: "You can save two numbers. Pressing a button opens the phone dialler, then press the green button to call. The 112 button is separate." }
+    },
+    {
+      id: "location",
+      label: { hi: "मैं कहाँ हूँ", en: "Where I am" },
+      hint: { hi: "मेरी जगह बताओ बटन दबाइए।", en: "Press the Tell me my location button." },
+      help: { hi: "अक्षांश, देशांतर और सटीकता मीटर में बोलकर बताता है। पहली बार अनुमति माँगेगा।", en: "It says your latitude, longitude and accuracy in metres. The first time it asks for permission." }
+    },
+    {
+      id: "read",
+      label: { hi: "लिखा हुआ सुनें", en: "Listen to written text" },
+      hint: { hi: "टेक्स्ट लिखकर या चिपकाकर पढ़कर सुनाओ दबाइए।", en: "Type or paste text, then press Read it aloud." },
+      help: { hi: "कोई भी टेक्स्ट लिखकर या चिपकाकर पढ़वा सकते हैं। गति आवाज़ की सेटिंग में बदलती है।", en: "You can type or paste any text and have it read out. The speed changes in Voice settings." }
+    },
+    {
+      id: "file",
+      label: { hi: "टेक्स्ट फ़ाइल सुनें", en: "Listen to a text file" },
+      hint: { hi: "फ़ाइल चुनें बटन से txt फ़ाइल चुनिए।", en: "Press Choose a file and pick a txt file." },
+      help: { hi: "फ़ोन की txt फ़ाइल चुनिए, ऐप पढ़कर सुनाएगा। PDF इस वर्ज़न में नहीं पढ़ी जाती।", en: "Choose a txt file from the phone and the app reads it out. A PDF is not read in this version." }
+    },
+    {
+      id: "currency",
+      label: { hi: "नोट पहचान गाइड", en: "Note identification guide" },
+      hint: { hi: "देश के हिसाब से देखें, या सब एक साथ देखें।", en: "Browse by country, or see all together." },
+      help: { hi: "भारत समेत नौ देशों के कुल 47 नोटों की जानकारी: रंग, नाप और पहचान का निशान। ध्यान दें, यह सिर्फ़ जानकारी है। कैमरा से असली नोट पहचानने की सुविधा इस वर्ज़न में नहीं है।", en: "Information on 47 notes from nine countries, including India: colour, size and identifying mark. Note that this is only information. This version has no feature to recognise a real note with the camera." }
+    },
+    {
+      id: "shop",
+      label: { hi: "दुकान (Shop)", en: "Shop" },
+      hint: { hi: "सामान के बटन दबाकर सुनिए। ऑर्डर के लिए नीचे फ़ोन और ईमेल है।", en: "Press the item buttons to hear them. Phone and email for orders are below." },
+      help: { hi: "दुकान में अभी दो उदाहरण सामान रखे हैं। हर सामान का नाम, कीमत और जानकारी बोलकर सुनाई जाती है। ऑर्डर के लिए फ़ोन और ईमेल दिए हैं। ऐप खुद ऑर्डर नहीं लेता और पैसा नहीं लेता।", en: "The shop has two example items for now. Each item's name, price and details are spoken. Phone and email are given for orders. The app does not take orders or money itself." }
+    },
+    {
+      id: "speech",
+      label: { hi: "आवाज़ की सेटिंग", en: "Voice settings" },
+      hint: { hi: "धीमा, तेज़, सामान्य, और ऐप की आवाज़ चालू या बंद।", en: "Slower, faster, normal, and app voice on or off." },
+      help: { hi: "धीमा, तेज़, सामान्य गति। ऐप की आवाज़ चालू या बंद। बोलना रोकें बटन मुख्य मेन्यू पर भी है।", en: "Slower, faster, normal speed. App voice on or off. There is a Stop speaking button on the main menu too." }
+    },
+    {
+      id: "voice",
+      label: { hi: "बोलकर आदेश", en: "Voice commands" },
+      hint: { hi: "माइक चालू करके आदेश बोलिए।", en: "Turn on the mic and speak a command." },
+      help: { hi: "माइक चालू करके बोलिए: समय, तारीख, बैटरी, नोट, रिमाइंडर, जगह, करेंसी, दुकान, सहायता, सेटिंग, रोको। जहाँ ब्राउज़र में यह सुविधा न हो, ऐप साफ़ बोलकर बता देगा।", en: "Turn on the mic and say: time, date, battery, note, reminder, location, currency, shop, help, settings, stop. Where the browser does not have this feature, the app says so clearly." }
+    },
+    {
+      id: "help",
+      label: { hi: "सहायता", en: "Help" },
+      hint: { hi: "सब कुछ बोलकर सुनाओ बटन दबाइए।", en: "Press Speak everything." },
+      help: { hi: "यही सूची, बोलकर। सब कुछ बोलकर सुनाओ बटन दबाइए।", en: "This same list, spoken. Press Speak everything." }
+    },
+    {
+      id: "settings",
+      label: { hi: "सेटिंग्स", en: "Settings" },
+      hint: { hi: "भाषा, नाम, ईमेल और दोनों आपातकालीन नंबर बदलिए।", en: "Change the language, your name, email and both emergency numbers." },
+      help: { hi: "भाषा चुनिए। नाम, ईमेल और दोनों आपातकालीन नंबर बदलिए और सहेजिए।", en: "Choose the language. Change and save your name, email and both emergency numbers." }
+    },
+    {
+      id: "about",
+      label: { hi: "ऐप और डेवलपर", en: "App and developer" },
+      hint: { hi: "डेवलपर से फ़ोन या ईमेल से संपर्क कीजिए।", en: "Contact the developer by phone or email." },
+      help: { hi: "डेवलपर का नाम, फ़ोन नंबर और ईमेल। फ़ोन बटन डायलर खोलता है, ईमेल बटन ईमेल ऐप खोलता है।", en: "The developer's name, phone number and email. The phone button opens the dialler, the email button opens the email app." }
+    }
+  ];
+
+  var MENU_BY_ID = {};
+  MENU.forEach(function (m) { MENU_BY_ID[m.id] = m; });
+
+  /* ---------- day and month names ---------- */
+  var DAYS = [
+    { hi: "रविवार", en: "Sunday" }, { hi: "सोमवार", en: "Monday" },
+    { hi: "मंगलवार", en: "Tuesday" }, { hi: "बुधवार", en: "Wednesday" },
+    { hi: "गुरुवार", en: "Thursday" }, { hi: "शुक्रवार", en: "Friday" },
+    { hi: "शनिवार", en: "Saturday" }
+  ];
+  var MONTHS = [
+    { hi: "जनवरी", en: "January" }, { hi: "फ़रवरी", en: "February" },
+    { hi: "मार्च", en: "March" }, { hi: "अप्रैल", en: "April" },
+    { hi: "मई", en: "May" }, { hi: "जून", en: "June" },
+    { hi: "जुलाई", en: "July" }, { hi: "अगस्त", en: "August" },
+    { hi: "सितंबर", en: "September" }, { hi: "अक्टूबर", en: "October" },
+    { hi: "नवंबर", en: "November" }, { hi: "दिसंबर", en: "December" }
+  ];
+  function dayPart(h) {
+    if (h < 5) return { hi: "रात", en: "in the early morning" };
+    if (h < 12) return { hi: "सुबह", en: "in the morning" };
+    if (h < 16) return { hi: "दोपहर", en: "in the afternoon" };
+    if (h < 19) return { hi: "शाम", en: "in the evening" };
+    return { hi: "रात", en: "at night" };
+  }
+
+  /* =====================================================================
+     MONEY — the currency guide data. Every field carries Hindi and English.
+     ===================================================================== */
+  function P(hi, en) { return { hi: hi, en: en }; }
+
+  var MONEY = [
+    {
+      country: P("भारत", "India"),
+      cur: P("भारतीय रुपया", "Indian rupee"),
+      sym: "₹",
+      note: P("नई सीरीज़ के सभी नोटों पर सामने महात्मा गांधी का चित्र है। नोट का नाप बड़ा होने से कीमत बड़ी होती है।",
+              "Every note in the new series has a portrait of Mahatma Gandhi on the front. The bigger the note, the higher the value."),
+      items: [
+        { v: 10, label: P("10 रुपये", "10 rupees"), col: P("चॉकलेट ब्राउन", "chocolate brown"), dim: "123 × 63", feat: P("पीछे कोणार्क का सूर्य मंदिर का पहिया; सामने गांधी जी", "Sun temple wheel from Konark on the back; Gandhi on the front") },
+        { v: 20, label: P("20 रुपये", "20 rupees"), col: P("लाल-नारंगी", "red-orange"), dim: "129 × 63", feat: P("पीछे एलोरा की गुफा का स्तंभ; सामने गांधी जी", "Ellora cave pillar on the back; Gandhi on the front") },
+        { v: 50, label: P("50 रुपये", "50 rupees"), col: P("चमकीला नीला", "bright blue"), dim: "135 × 66", feat: P("पीछे हम्पी का रथ; सामने गांधी जी", "Hampi chariot on the back; Gandhi on the front") },
+        { v: 100, label: P("100 रुपये", "100 rupees"), col: P("हल्का बैंगनी (लैवेंडर)", "light lavender"), dim: "142 × 66", feat: P("पीछे रानी की वाव की सीढ़ियाँ; सामने गांधी जी", "Rani ki Vav steps on the back; Gandhi on the front") },
+        { v: 200, label: P("200 रुपये", "200 rupees"), col: P("चमकीला पीला", "bright yellow"), dim: "146 × 66", feat: P("पीछे साँची का स्तूप; सामने गांधी जी", "Sanchi stupa on the back; Gandhi on the front") },
+        { v: 500, label: P("500 रुपये", "500 rupees"), col: P("स्लेटी (स्टोन ग्रे)", "stone grey"), dim: "150 × 66", feat: P("पीछे लाल किला और तिरंगा; सामने गांधी जी", "Red Fort and the flag on the back; Gandhi on the front") },
+        { v: 2000, label: P("2000 रुपये", "2000 rupees"), col: P("चमकीला गुलाबी (मैजेंटा)", "bright magenta"), dim: "166 × 66", feat: P("पीछे मंगलयान; सामने गांधी जी। RBI ने 2023 में इसकी नई छपाई रोकी, नोट अब भी वैध हैं", "Mangalyaan on the back; Gandhi on the front. The RBI stopped printing it in 2023, but the notes are still valid") }
+      ]
+    },
+    {
+      country: P("अमेरिका", "United States"),
+      cur: P("अमेरिकी डॉलर", "US dollar"),
+      sym: "$",
+      note: P("सभी अमेरिकी नोट एक ही नाप के हैं, इसलिए नाप से पहचान नहीं होती। कोने पर बड़ा नंबर और उभरी छपाई देखिए।",
+              "All US notes are the same size, so size does not help. Look for the big number in the corner and the raised printing."),
+      items: [
+        { v: 1, label: P("1 डॉलर", "1 dollar"), col: P("हरा-स्लेटी", "green-grey"), dim: "156 × 66", feat: P("जॉर्ज वॉशिंगटन का चित्र", "Portrait of George Washington") },
+        { v: 5, label: P("5 डॉलर", "5 dollars"), col: P("बैंगनी-धूसर", "purple-grey"), dim: "156 × 66", feat: P("अब्राहम लिंकन का चित्र; पीछे लिंकन मेमोरियल", "Portrait of Abraham Lincoln; Lincoln Memorial on the back") },
+        { v: 10, label: P("10 डॉलर", "10 dollars"), col: P("नारंगी-पीला", "orange-yellow"), dim: "156 × 66", feat: P("अलेक्ज़ेंडर हैमिल्टन का चित्र; पीछे ट्रेज़री भवन", "Portrait of Alexander Hamilton; Treasury building on the back") },
+        { v: 20, label: P("20 डॉलर", "20 dollars"), col: P("हरा", "green"), dim: "156 × 66", feat: P("एंड्रयू जैक्सन का चित्र; पीछे व्हाइट हाउस", "Portrait of Andrew Jackson; White House on the back") },
+        { v: 50, label: P("50 डॉलर", "50 dollars"), col: P("लाल-गुलाबी", "red-pink"), dim: "156 × 66", feat: P("यूलिसिस एस. ग्रांट का चित्र; पीछे कैपिटल भवन", "Portrait of Ulysses S. Grant; Capitol building on the back") },
+        { v: 100, label: P("100 डॉलर", "100 dollars"), col: P("नीला", "blue"), dim: "156 × 66", feat: P("बेंजामिन फ्रैंकलिन का चित्र; पीछे इंडिपेंडेंस हॉल", "Portrait of Benjamin Franklin; Independence Hall on the back") }
+      ]
+    },
+    {
+      country: P("ब्रिटेन", "United Kingdom"),
+      cur: P("पाउंड स्टर्लिंग", "Pound sterling"),
+      sym: "£",
+      note: P("सभी नोट प्लास्टिक के हैं। कीमत बढ़ने के साथ नोट का नाप भी बढ़ता है।",
+              "All notes are plastic. The higher the value, the bigger the note."),
+      items: [
+        { v: 5, label: P("5 पाउंड", "5 pounds"), col: P("फ़िरोज़ी-हरा", "turquoise-green"), dim: "125 × 65", feat: P("विंस्टन चर्चिल का चित्र; पीछे वेस्टमिंस्टर", "Portrait of Winston Churchill; Westminster on the back") },
+        { v: 10, label: P("10 पाउंड", "10 pounds"), col: P("नारंगी-भूरा", "orange-brown"), dim: "132 × 69", feat: P("लेखिका जेन ऑस्टेन का चित्र", "Portrait of the writer Jane Austen") },
+        { v: 20, label: P("20 पाउंड", "20 pounds"), col: P("बैंगनी", "purple"), dim: "139 × 73", feat: P("चित्रकार जे.एम.डब्ल्यू. टर्नर का चित्र", "Portrait of the painter J. M. W. Turner") },
+        { v: 50, label: P("50 पाउंड", "50 pounds"), col: P("लाल-नारंगी", "red-orange"), dim: "146 × 77", feat: P("गणितज्ञ एलन ट्यूरिंग का चित्र", "Portrait of the mathematician Alan Turing") }
+      ]
+    },
+    {
+      country: P("यूरो क्षेत्र", "Euro area"),
+      cur: P("यूरो (20 देशों में चलता है)", "Euro (used in 20 countries)"),
+      sym: "€",
+      note: P("हर नोट पर एक ही यूरोपीय डिज़ाइन है, देश का नाम नहीं। बड़ा नोट मोटा और बड़ा होता है।",
+              "Every note has the same European design, with no country name. A bigger value means a bigger and thicker note."),
+      items: [
+        { v: 5, label: P("5 यूरो", "5 euro"), col: P("स्लेटी", "grey"), dim: "120 × 62", feat: P("क्लासिकल शैली का मेहराब; पीछे पुल", "Classical style arch; bridge on the back") },
+        { v: 10, label: P("10 यूरो", "10 euro"), col: P("लाल", "red"), dim: "127 × 67", feat: P("रोमनेस्क शैली का मेहराब; पीछे पुल", "Romanesque style arch; bridge on the back") },
+        { v: 20, label: P("20 यूरो", "20 euro"), col: P("नीला", "blue"), dim: "133 × 72", feat: P("गॉथिक शैली की खिड़की; पीछे पुल", "Gothic style window; bridge on the back") },
+        { v: 50, label: P("50 यूरो", "50 euro"), col: P("नारंगी", "orange"), dim: "140 × 77", feat: P("पुनर्जागरण शैली का दरवाज़ा; पीछे पुल", "Renaissance style doorway; bridge on the back") },
+        { v: 100, label: P("100 यूरो", "100 euro"), col: P("हरा", "green"), dim: "147 × 82", feat: P("बरोक शैली का द्वार; पीछे पुल", "Baroque style gateway; bridge on the back") },
+        { v: 200, label: P("200 यूरो", "200 euro"), col: P("पीला-भूरा", "yellow-brown"), dim: "153 × 82", feat: P("लोहे और काँच की शैली; पीछे पुल", "Iron and glass style; bridge on the back") },
+        { v: 500, label: P("500 यूरो", "500 euro"), col: P("बैंगनी", "purple"), dim: "160 × 82", feat: P("आधुनिक 20वीं सदी की शैली; कई देश अब इसे नहीं छापते", "Modern 20th century style; many countries no longer print it") }
+      ]
+    }
+    ,
+    {
+      country: P("जापान", "Japan"),
+      cur: P("जापानी येन", "Japanese yen"),
+      sym: "¥",
+      note: P("2024 से नई सीरीज़ आ गई है, जिसमें चित्र बदल गए हैं। पुराने नोट भी चलते रहते हैं।",
+              "A new series came out in 2024 with new portraits. Old notes still work."),
+      items: [
+        { v: 1000, label: P("1000 येन", "1000 yen"), col: P("नीला", "blue"), dim: "150 × 76", feat: P("पुराने नोट पर हिडेयो नोगुची; नई सीरीज़ में शिबासाबुरो कितासातो", "Hideo Noguchi on the old note; Shibasaburo Kitasato on the new one") },
+        { v: 5000, label: P("5000 येन", "5000 yen"), col: P("बैंगनी", "purple"), dim: "156 × 76", feat: P("पुराने नोट पर इचियो हिगुची; नई सीरीज़ में उमेको सुदा", "Ichiyo Higuchi on the old note; Umeko Tsuda on the new one") },
+        { v: 10000, label: P("10000 येन", "10000 yen"), col: P("भूरा", "brown"), dim: "160 × 76", feat: P("पुराने नोट पर फुकुज़ावा युकिची; नई सीरीज़ में ऐइची शिबुसावा", "Yukichi Fukuzawa on the old note; Eiichi Shibusawa on the new one") }
+      ]
+    },
+    {
+      country: P("ऑस्ट्रेलिया", "Australia"),
+      cur: P("ऑस्ट्रेलियाई डॉलर", "Australian dollar"),
+      sym: "A$",
+      note: P("सभी नोट प्लास्टिक के हैं और हर नोट 7 मिमी चौड़ा बढ़ता जाता है।",
+              "All notes are plastic and each one is 7 mm wider than the one below it."),
+      items: [
+        { v: 5, label: P("5 डॉलर", "5 dollars"), col: P("गुलाबी-बैंगनी", "pink-purple"), dim: "130 × 65", feat: P("पुराने नोट पर महारानी एलिज़ाबेथ द्वितीय; नया डिज़ाइन बदल रहा है", "Queen Elizabeth II on the old note; the design is changing") },
+        { v: 10, label: P("10 डॉलर", "10 dollars"), col: P("नीला", "blue"), dim: "137 × 65", feat: P("कवि बंजो पैटरसन का चित्र", "Portrait of the poet Banjo Paterson") },
+        { v: 20, label: P("20 डॉलर", "20 dollars"), col: P("लाल-नारंगी", "red-orange"), dim: "144 × 65", feat: P("मैरी गिलमोर का चित्र", "Portrait of Mary Gilmore") },
+        { v: 50, label: P("50 डॉलर", "50 dollars"), col: P("पीला-हरा", "yellow-green"), dim: "151 × 65", feat: P("डेविड उनैपोन का चित्र", "Portrait of David Unaipon") },
+        { v: 100, label: P("100 डॉलर", "100 dollars"), col: P("हरा", "green"), dim: "158 × 65", feat: P("नेलिया मेल्बा और जॉन मोनाश के चित्र", "Portraits of Nellie Melba and John Monash") }
+      ]
+    },
+    {
+      country: P("कनाडा", "Canada"),
+      cur: P("कनाडाई डॉलर", "Canadian dollar"),
+      sym: "C$",
+      note: P("सभी नोट एक ही नाप के हैं और खड़े (vertical) हैं। रंग और बड़ा नंबर देखिए।",
+              "All notes are the same size and stand upright. Look at the colour and the big number."),
+      items: [
+        { v: 5, label: P("5 डॉलर", "5 dollars"), col: P("नीला", "blue"), dim: "152 × 70", feat: P("विल्फ़्रेड लॉरियर का चित्र", "Portrait of Wilfrid Laurier") },
+        { v: 10, label: P("10 डॉलर", "10 dollars"), col: P("बैंगनी", "purple"), dim: "152 × 70", feat: P("वायोला डेसमंड का चित्र", "Portrait of Viola Desmond") },
+        { v: 20, label: P("20 डॉलर", "20 dollars"), col: P("हरा", "green"), dim: "152 × 70", feat: P("महारानी एलिज़ाबेथ द्वितीय; नई छपाई में किंग चार्ल्स", "Queen Elizabeth II; King Charles on the new print") },
+        { v: 50, label: P("50 डॉलर", "50 dollars"), col: P("लाल", "red"), dim: "152 × 70", feat: P("विलियम ल्यों मैकेंज़ी किंग का चित्र", "Portrait of William Lyon Mackenzie King") },
+        { v: 100, label: P("100 डॉलर", "100 dollars"), col: P("भूरा", "brown"), dim: "152 × 70", feat: P("रॉबर्ट बोर्डेन का चित्र", "Portrait of Robert Borden") }
+      ]
+    },
+    {
+      country: P("चीन", "China"),
+      cur: P("चीनी युआन (रेण्मिन्बी)", "Chinese yuan (renminbi)"),
+      sym: "¥",
+      note: P("सभी नोटों पर सामने माओ ज़ेडोंग का चित्र है; पीछे अलग-अलग जगहें छपी हैं।",
+              "Every note has Mao Zedong on the front; a different place is printed on the back."),
+      items: [
+        { v: 1, label: P("1 युआन", "1 yuan"), col: P("ज़ैतूनी हरा", "olive green"), dim: "130 × 63", feat: P("पीछे पश्चिम झील, हांगझोऊ", "West Lake, Hangzhou on the back") },
+        { v: 5, label: P("5 युआन", "5 yuan"), col: P("बैंगनी-भूरा", "purple-brown"), dim: "135 × 63", feat: P("पीछे ताई पर्वत (माउंट ताई)", "Mount Tai on the back") },
+        { v: 10, label: P("10 युआन", "10 yuan"), col: P("नीला", "blue"), dim: "140 × 70", feat: P("पीछे तीन घाटियाँ (थ्री गॉर्जेस)", "The Three Gorges on the back") },
+        { v: 20, label: P("20 युआन", "20 yuan"), col: P("भूरा-नारंगी", "brown-orange"), dim: "145 × 70", feat: P("पीछे गुइलिन का नज़ारा", "Guilin scenery on the back") },
+        { v: 50, label: P("50 युआन", "50 yuan"), col: P("हरा", "green"), dim: "150 × 70", feat: P("पीछे पोटाला पैलेस, ल्हासा", "Potala Palace, Lhasa on the back") },
+        { v: 100, label: P("100 युआन", "100 yuan"), col: P("गुलाबी-लाल", "pink-red"), dim: "155 × 77", feat: P("पीछे ग्रेट हॉल ऑफ़ द पीपल, बीजिंग", "Great Hall of the People, Beijing on the back") }
+      ]
+    },
+    {
+      country: P("स्विट्ज़रलैंड", "Switzerland"),
+      cur: P("स्विस फ़्रैंक", "Swiss franc"),
+      sym: "CHF",
+      note: P("सभी नोटों की ऊँचाई 70 मिमी है, सिर्फ़ चौड़ाई बढ़ती है। हर नोट पर हाथ का चित्र है।",
+              "Every note is 70 mm tall; only the width grows. Each note shows a hand."),
+      items: [
+        { v: 10, label: P("10 फ़्रैंक", "10 francs"), col: P("पीला", "yellow"), dim: "123 × 70", feat: P("हाथ में संगीत की छड़ी (समय)", "A hand holding a conductor's baton (time)") },
+        { v: 20, label: P("20 फ़्रैंक", "20 francs"), col: P("लाल", "red"), dim: "130 × 70", feat: P("हाथ में प्रिज़्म (प्रकाश)", "A hand holding a prism (light)") },
+        { v: 50, label: P("50 फ़्रैंक", "50 francs"), col: P("हरा", "green"), dim: "137 × 70", feat: P("हाथ में सिंहपर्णी का बीज (हवा)", "A hand holding a dandelion seed (wind)") },
+        { v: 100, label: P("100 फ़्रैंक", "100 francs"), col: P("नीला", "blue"), dim: "144 × 70", feat: P("हाथ में पानी की बूँद (पानी)", "A hand holding a water drop (water)") }
+      ]
+    }
+  ];
+
+  function sizePair(it) {
+    return { hi: it.dim + " मिमी", en: it.dim + " mm" };
+  }
+
+  var MONEY_FLAT = [];
+  MONEY.forEach(function (m) {
+    m.items.forEach(function (it) { MONEY_FLAT.push({ m: m, it: it }); });
+  });
+
+  /* =====================================================================
+     SHOP_ITEMS — the shop's goods.
+     ---------------------------------------------------------------------
+     To add an item, add one { ... } row below with:
+       name  = the item's name (Hindi and English)
+       price = the price, for example "120 रुपये"
+       desc  = one line of details
+     Put example: true on anything that is not a real item; the app says
+     "example" and shows a yellow badge. Remove that line for real goods.
+     Keep the comma after every item except the last, or the app will not
+     open. The app does not take orders itself; orders go by phone or email.
+     ===================================================================== */
+  var SHOP_ITEMS = [
+    {
+      name: P("सफ़ेद छड़ी (व्हाइट केन), मोड़ने वाली", "White cane, folding"),
+      price: "₹450",
+      desc: P("चार हिस्सों में मुड़ती है, टिप रबर की, लंबाई 120 सेंटीमीटर।",
+              "Folds into four parts, rubber tip, 120 centimetres long."),
+      example: true
+    },
+    {
+      name: P("बोलने वाली घड़ी", "Talking watch"),
+      price: "₹799",
+      desc: P("बटन दबाने पर समय हिंदी में बोलती है, बड़े बटन, रोशनी भी।",
+              "Speaks the time when you press a button, big buttons, and a light too."),
+      example: true
+    }
+  ];
+
+  var CONTACT = { phone: "7260077732", email: "NK6424772@GMAIL.COM" };
+
+  /* =====================================================================
+     storage
+     ===================================================================== */
   function lsGet(k, def) {
     try { var v = localStorage.getItem(k); return v === null ? def : v; }
     catch (e) { return def; }
@@ -329,84 +1288,82 @@
     catch (e) { return false; }
   }
 
-  /* ---------- screens, menu and their spoken hints ---------- */
-  /* मेन्यू की सूची यहीं से बनती है। नया स्क्रीन जोड़ना हो तो इसी सूची में
-     एक पंक्ति जोड़िए और ऊपर उसका <section> बनाइए। गिनती अपने आप बदल जाएगी। */
-  var MENU = [
-    {"id": "time", "label": "समय और तारीख", "hint": "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", "help": "बटन दबाइए, ऐप बोलकर बताएगा कि अभी कितने बजे हैं और आज कौन सी तारीख और दिन है।"},
-    {"id": "battery", "label": "बैटरी", "hint": "बैटरी बताओ बटन दबाइए।", "help": "बैटरी कितने प्रतिशत है और फ़ोन चार्ज हो रहा है या नहीं, बोलकर बताता है। बहुत कम बैटरी पर चेतावनी भी देता है।"},
-    {"id": "notes", "label": "नोट्स", "hint": "नया नोट लिखिए, या सहेजे गए नोट्स सुनिए।", "help": "नया नोट लिखिए या बोलकर भरिए, सहेजिए। सहेजे गए नोट्स में हर नोट के नीचे सुनाओ और मिटाओ बटन है। नोट इसी फ़ोन में रहते हैं।"},
-    {"id": "reminders", "label": "याद दिलाना (रिमाइंडर)", "hint": "मिनट और संदेश भरकर रिमाइंडर लगाइए।", "help": "कितने मिनट बाद याद दिलाना है और क्या बोलना है, भरिए। समय आने पर ऐप बोल उठेगा। ऐप खुला रहना चाहिए, बंद होने पर याद नहीं आएगा।"},
-    {"id": "emergency", "label": "आपातकालीन कॉल", "hint": "अपने सहेजे नंबर या 112 पर कॉल कीजिए।", "help": "दो नंबर सहेज सकते हैं। बटन दबाने पर फ़ोन का डायलर खुलेगा, फिर हरी बटन दबाकर कॉल कीजिए। 112 का बटन अलग से है।"},
-    {"id": "location", "label": "मैं कहाँ हूँ", "hint": "मेरी जगह बताओ बटन दबाइए।", "help": "अक्षांश, देशांतर और सटीकता मीटर में बोलकर बताता है। पहली बार अनुमति माँगेगा।"},
-    {"id": "read", "label": "लिखा हुआ सुनें", "hint": "टेक्स्ट लिखकर या चिपकाकर पढ़कर सुनाओ दबाइए।", "help": "कोई भी टेक्स्ट लिखकर या चिपकाकर पढ़वा सकते हैं। गति आवाज़ की सेटिंग में बदलती है।"},
-    {"id": "file", "label": "टेक्स्ट फ़ाइल सुनें", "hint": "फ़ाइल चुनें बटन से txt फ़ाइल चुनिए।", "help": "फ़ोन की txt फ़ाइल चुनिए, ऐप पढ़कर सुनाएगा। PDF इस वर्ज़न में नहीं पढ़ी जाती।"},
-    {"id": "currency", "label": "नोट पहचान गाइड", "hint": "देश के हिसाब से देखें, या सब एक साथ देखें।", "help": "भारत समेत नौ देशों के कुल 47 नोटों की जानकारी: रंग, नाप और पहचान का निशान। ध्यान दें, यह सिर्फ़ जानकारी है। कैमरा से असली नोट पहचानने की सुविधा इस वर्ज़न में नहीं है।"},
-    {"id": "shop", "label": "दुकान (Shop)", "hint": "सामान के बटन दबाकर सुनिए। ऑर्डर के लिए नीचे फ़ोन और ईमेल है।", "help": "दुकान में अभी दो उदाहरण सामान रखे हैं। हर सामान का नाम, कीमत और जानकारी बोलकर सुनाई जाती है। ऑर्डर के लिए फ़ोन और ईमेल दिए हैं। ऐप खुद ऑर्डर नहीं लेता और पैसा नहीं लेता।"},
-    {"id": "speech", "label": "आवाज़ की सेटिंग", "hint": "धीमा, तेज़, सामान्य, और ऐप की आवाज़ चालू या बंद।", "help": "धीमा, तेज़, सामान्य गति। ऐप की आवाज़ चालू या बंद। बोलना रोकें बटन मुख्य मेन्यू पर भी है।"},
-    {"id": "voice", "label": "बोलकर आदेश", "hint": "माइक चालू करके आदेश बोलिए।", "help": "माइक चालू करके बोलिए: समय, तारीख, बैटरी, नोट, रिमाइंडर, जगह, करेंसी, दुकान, सहायता, सेटिंग, रोको। जहाँ ब्राउज़र में यह सुविधा न हो, ऐप साफ़ बोलकर बता देगा।"},
-    {"id": "help", "label": "सहायता", "hint": "सब कुछ बोलकर सुनाओ बटन दबाइए।", "help": "यही सूची, बोलकर। सब कुछ बोलकर सुनाओ बटन दबाइए।"},
-    {"id": "settings", "label": "सेटिंग्स", "hint": "नाम, ईमेल और दोनों आपातकालीन नंबर बदलिए।", "help": "नाम, ईमेल और दोनों आपातकालीन नंबर बदलिए और सहेजिए।"},
-    {"id": "about", "label": "ऐप और डेवलपर", "hint": "डेवलपर से फ़ोन या ईमेल से संपर्क कीजिए।", "help": "डेवलपर का नाम, फ़ोन नंबर और ईमेल। फ़ोन बटन डायलर खोलता है, ईमेल बटन ईमेल ऐप खोलता है।"}
-  ];
+  /* =====================================================================
+     language engine
+     ===================================================================== */
+  var LANG = "hi";                       /* "hi" | "en" | "both" */
+  var LANGS = ["hi", "en", "both"];
 
-  var SCREENS = {
-    home: { t: "मुख्य मेन्यू", h: "" },
-    profile: { t: "साइन इन", h: "नाम और ईमेल भरकर साइन इन कीजिए। यह सिर्फ़ इसी फ़ोन में सहेजा जाता है।" }
-  };
-  MENU.forEach(function (m) { SCREENS[m.id] = { t: m.label, h: m.hint }; });
-  SCREENS.home.h = "कुल " + MENU.length + " सुविधाएँ। नीचे स्वाइप करके हर सुविधा पर जाइए, फिर डबल टैप कीजिए।";
-
-  function renderHomeMenu() {
-    var ul = $("homeMenu");
-    if (!ul) return;
-    ul.innerHTML = "";
-    MENU.forEach(function (m, i) {
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn";
-      b.setAttribute("data-go", m.id);
-      b.textContent = m.label;
-      b.setAttribute("aria-label", "सुविधा " + (i + 1) + " / " + MENU.length + ", " + m.label + "। " + m.hint);
-      li.appendChild(b);
-      ul.appendChild(li);
-    });
-    var c = $("menuCount");
-    if (c) c.textContent = "मुख्य मेन्यू में " + MENU.length + " सुविधाएँ हैं। हर सुविधा एक पंक्ति में है। नीचे की ओर स्वाइप करते जाइए, फिर डबल टैप कीजिए।";
+  function entry(key) {
+    var e = STR[key];
+    return e || { hi: String(key), en: String(key) };
   }
-
-  /* ---------- speech ---------- */
-  function setLive(t) {
-    var el = $("liveText");
-    if (el) el.textContent = t;
-  }
-  function speak(text) {
-    text = String(text === null || text === undefined ? "" : text).trim();
-    if (!text) return;
-    setLive(text);
-    if (!voiceOn || !synth) return;
-    var my = ++gen;
-    try { synth.cancel(); } catch (e) {}
-    var list = chunkText(text, 160);
-    nextChunk(list, my);
-  }
-  function nextChunk(list, g) {
-    if (g !== gen || !list.length) return;
-    var part = list.shift();
-    var u = new SpeechSynthesisUtterance(part);
-    u.lang = hiVoice ? hiVoice.lang : "hi-IN";
-    if (hiVoice) u.voice = hiVoice;
-    u.rate = rate;
-    u.pitch = 1;
-    u.volume = 1;
-    var after = function () {
-      if (g === gen) setTimeout(function () { nextChunk(list, g); }, 80);
+  function fill(e, args) {
+    args = args || [];
+    var hi = (typeof e.hi === "function") ? e.hi.apply(null, args) : e.hi;
+    var en = (typeof e.en === "function") ? e.en.apply(null, args) : e.en;
+    return {
+      hi: (hi === undefined || hi === null) ? "" : String(hi),
+      en: (en === undefined || en === null) ? "" : String(en)
     };
-    u.onend = after;
-    u.onerror = after;
-    try { synth.speak(u); } catch (e) {}
   }
+  function pair(key, args) { return fill(entry(key), args); }
+
+  function disp(p) {
+    if (!p) return "";
+    if (LANG === "en") return p.en;
+    if (LANG === "both") return (p.hi && p.en) ? (p.hi + " / " + p.en) : (p.hi || p.en);
+    return p.hi;
+  }
+  function t(key, args) { return disp(pair(key, args)); }
+
+  function segsOf(p) {
+    if (LANG === "en") return p.en ? [{ text: p.en, lang: "en-IN" }] : [];
+    if (LANG === "both") {
+      var out = [];
+      if (p.hi) out.push({ text: p.hi, lang: "hi-IN" });
+      if (p.en) out.push({ text: p.en, lang: "en-IN" });
+      return out;
+    }
+    return p.hi ? [{ text: p.hi, lang: "hi-IN" }] : [];
+  }
+
+  /* a message is { hi, en }; build one from keys, raw pairs or plain text */
+  function msg(parts) {
+    var hi = [], en = [];
+    (parts || []).forEach(function (p) {
+      if (!p) return;
+      var q;
+      if (p.key) q = pair(p.key, p.args);
+      else if (p.p) q = fill(p.p, p.args);
+      else q = { hi: p.text || "", en: p.text || "" };
+      if (q.hi) hi.push(q.hi);
+      if (q.en) en.push(q.en);
+    });
+    return { hi: hi.join(" "), en: en.join(" ") };
+  }
+
+  /* =====================================================================
+     speech
+     ===================================================================== */
+  function setLive(text) {
+    var el = $("liveText");
+    if (el) el.textContent = text;
+  }
+
+  function pickVoice(re) {
+    for (var i = 0; i < voices.length; i++) {
+      if (re.test(voices[i].lang || "")) return voices[i];
+    }
+    return null;
+  }
+  function voiceFor(lang) {
+    var isEn = /^en/i.test(lang);
+    var v = isEn ? pickVoice(/^en-IN/i) : pickVoice(/^hi/i);
+    if (!v) v = isEn ? pickVoice(/^en/i) : pickVoice(/^en-IN/i);
+    return v || null;
+  }
+
   function chunkText(text, max) {
     var words = String(text).replace(/\s+/g, " ").trim().split(" ");
     var out = [], cur = "";
@@ -419,18 +1376,66 @@
     if (cur) out.push(cur);
     return out.length ? out : [String(text)];
   }
+
+  function speakSegs(segs) {
+    if (!segs || !segs.length) return;
+    if (!voiceOn || !synth) return;
+    var g = ++gen;
+    try { synth.cancel(); } catch (e) {}
+    var items = [];
+    segs.forEach(function (s) {
+      var tx = String(s.text || "").replace(/\s+/g, " ").trim();
+      if (!tx) return;
+      var lg = s.lang || "hi-IN";
+      chunkText(tx, 160).forEach(function (c) { items.push({ t: c, lang: lg }); });
+    });
+    runChunks(items, g);
+  }
+  function runChunks(items, g) {
+    if (g !== gen || !items.length) return;
+    var it = items.shift();
+    var u = new SpeechSynthesisUtterance(it.t);
+    var v = voiceFor(it.lang);
+    u.lang = it.lang;
+    if (v) u.voice = v;
+    u.rate = rate;
+    u.pitch = 1;
+    u.volume = 1;
+    var after = function () {
+      if (g === gen) setTimeout(function () { runChunks(items, g); }, 80);
+    };
+    u.onend = after;
+    u.onerror = after;
+    try { synth.speak(u); } catch (e) { after(); }
+  }
+
+  /* a full message: shown on screen in the chosen mode, spoken in it too */
+  function sayMsg(m, quiet) {
+    if (!m) return;
+    var show = disp(m);
+    if (show) setLive(show);
+    if (quiet) return;
+    speakSegs(segsOf(m));
+  }
+  function say(key, args) { sayMsg(pair(key, args)); }
+
+  /* text the user brought with them (a note, a file, a command): one pass,
+     in the language the app is speaking */
+  function speakUserText(text, liveToo) {
+    var body = String(text === null || text === undefined ? "" : text);
+    if (liveToo !== false) setLive(body);
+    speakSegs([{ text: body, lang: (LANG === "en") ? "en-IN" : "hi-IN" }]);
+  }
+
   function stopSpeaking() {
     gen++;
     try { if (synth) synth.cancel(); } catch (e) {}
-    setLive("आवाज़ रुक गई।");
-    if (voiceOn && synth) speak("आवाज़ रुक गई।");
+    say("common.stopped");
   }
+
   function loadVoices() {
     if (!synth) return;
     try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
-    hiVoice = null;
-    for (var i = 0; i < voices.length; i++) { if (/^hi/i.test(voices[i].lang)) { hiVoice = voices[i]; break; } }
-    if (!hiVoice) { for (var j = 0; j < voices.length; j++) { if (/^en-IN/i.test(voices[j].lang)) { hiVoice = voices[j]; break; } } }
   }
   if (synth) {
     loadVoices();
@@ -443,13 +1448,85 @@
     if (card) card.hidden = false;
   }
 
-  /* ---------- navigation ---------- */
+  /* =====================================================================
+     home menu
+     ===================================================================== */
+  function renderHomeMenu() {
+    var ul = $("homeMenu");
+    if (!ul) return;
+    ul.innerHTML = "";
+    MENU.forEach(function (m, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-go", m.id);
+      b.textContent = disp(m.label);
+      b.setAttribute("aria-label", t("home.itemAria", [i + 1, MENU.length, m.label, m.hint]));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    var c = $("menuCount");
+    if (c) c.textContent = t("home.menuCount", [MENU.length]);
+  }
+
+  function updateMissedBox() {
+    var box = $("missedBox");
+    if (!box) return;
+    var n = missedRems().length;
+    var b = $("btnMissed");
+    if (b) {
+      b.textContent = t("home.missedN", [n]);
+      b.setAttribute("aria-label", t("home.missedAria", [n]));
+    }
+    box.hidden = n === 0;
+  }
+
+  /* =====================================================================
+     applying the language to the page
+     ===================================================================== */
+  function applyLang() {
+    document.documentElement.lang = (LANG === "en") ? "en" : "hi";
+    var i, els;
+    els = document.querySelectorAll("[data-k]");
+    for (i = 0; i < els.length; i++) els[i].textContent = t(els[i].getAttribute("data-k"));
+    els = document.querySelectorAll("[data-ka]");
+    for (i = 0; i < els.length; i++) els[i].setAttribute("aria-label", t(els[i].getAttribute("data-ka")));
+    els = document.querySelectorAll("[data-kp]");
+    for (i = 0; i < els.length; i++) els[i].setAttribute("placeholder", t(els[i].getAttribute("data-kp")));
+    els = document.querySelectorAll("[data-lang]");
+    for (i = 0; i < els.length; i++) {
+      els[i].setAttribute("aria-pressed", els[i].getAttribute("data-lang") === LANG ? "true" : "false");
+    }
+    renderHomeMenu();
+    updateMissedBox();
+    renderEm();
+    updateRateLabel();
+    setVoiceButton();
+    if (currentScreen === "notes") renderNotes();
+    if (currentScreen === "reminders") renderRems();
+    if (currentScreen === "shop") renderShop();
+    if (currentScreen === "help") renderHelp();
+    if (currentScreen === "currency") {
+      clearBox("curCountries"); clearBox("curEntries"); clearBox("curDetail");
+    }
+  }
+
+  function setLang(next) {
+    if (LANGS.indexOf(next) === -1) next = "hi";
+    LANG = next;
+    lsSet(K.lang, LANG);
+    applyLang();
+    say(LANG === "hi" ? "lang.setHi" : (LANG === "en" ? "lang.setEn" : "lang.setBoth"));
+  }
+
+  /* =====================================================================
+     navigation
+     ===================================================================== */
   var currentScreen = "home";
   var openerByScreen = {};
+  var enterHooks = {};
 
-  function screenMeta(id) {
-    return SCREENS[id] || { t: "स्क्रीन", h: "वापस बटन दबाकर मुख्य मेन्यू जाइए।" };
-  }
   function hideAllBut(target) {
     var all = document.querySelectorAll("main > section.screen");
     for (var i = 0; i < all.length; i++) all[i].hidden = (all[i] !== target);
@@ -467,11 +1544,18 @@
     for (var i = 0; i < MENU.length; i++) { if (MENU[i].id === id) return i + 1; }
     return 0;
   }
+  function screenParts(id) {
+    var m = MENU_BY_ID[id];
+    if (m) return [{ p: m.label }, { p: m.hint }];
+    if (id === "home") return [{ key: "home.title" }, { key: "home.screenHint", args: [MENU.length] }];
+    if (id === "profile") return [{ key: "sign.title" }, { key: "sign.screenHint" }];
+    return [{ key: "nav.noScreen" }];
+  }
 
-  function show(id, extra, quiet) {
+  function show(id, extraParts, quiet) {
     var target = $("screen-" + id);
     if (!target) {
-      speak("यह स्क्रीन नहीं मिली। मुख्य मेन्यू खोल रहा हूँ।");
+      say("nav.noScreen");
       id = "home";
       target = $("screen-home");
       if (!target) return;
@@ -479,24 +1563,22 @@
     hideAllBut(target);
     currentScreen = id;
     try { window.scrollTo(0, 0); } catch (e) {}
-    var hookNote = "";
+    var parts = screenParts(id).slice();
     var hook = enterHooks[id];
     if (typeof hook === "function") {
-      try { hookNote = hook() || ""; }
-      catch (e) { hookNote = "इस स्क्रीन को खोलने में गड़बड़ी हुई। वापस दबाकर मुख्य मेन्यू जाइए।"; }
+      var hookPart = null;
+      try { hookPart = hook() || null; }
+      catch (e) { hookPart = { key: "nav.hookFail" }; }
+      if (hookPart) parts.push(hookPart);
     }
+    if (extraParts) parts = parts.concat(extraParts);
     focusHeading(target);
-    var meta = screenMeta(id);
-    var msg = meta.t + "। ";
-    if (meta.h) msg += meta.h + " ";
-    if (hookNote) msg += hookNote + " ";
-    if (extra) msg += extra;
-    if (quiet) setLive(msg); else speak(msg);
+    sayMsg(msg(parts), quiet);
   }
 
   function goHome(fromId) {
     var target = $("screen-home");
-    if (!target) { speak("मुख्य मेन्यू नहीं मिला।"); return; }
+    if (!target) { say("nav.noHome"); return; }
     hideAllBut(target);
     currentScreen = "home";
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -507,129 +1589,137 @@
       try { row.scrollIntoView({ block: "center" }); } catch (e) {}
     }
     var pos = menuPosition(fromId);
-    var msg = "मुख्य मेन्यू। ";
     if (row && pos) {
-      msg += "फ़ोकस " + pos + " नंबर पर, " + MENU[pos - 1].label + "। " + MENU.length + " में से " + pos + "।";
+      sayMsg(msg([{ key: "nav.homeFocus", args: [pos, MENU.length, MENU[pos - 1].label] }]));
     } else {
-      msg += "कुल " + MENU.length + " सुविधाएँ।";
+      sayMsg(msg([{ key: "nav.homeCount", args: [MENU.length] }]));
     }
-    speak(msg);
   }
 
-  var enterHooks = {};
-
   document.addEventListener("click", function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var go = t.closest("[data-go]");
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var lang = el.closest("[data-lang]");
+    if (lang) { setLang(lang.getAttribute("data-lang")); return; }
+    var go = el.closest("[data-go]");
     if (go) {
       var dest = go.getAttribute("data-go");
       if (dest) openerByScreen[dest] = go;
       show(dest);
       return;
     }
-    var back = t.closest("[data-back]");
+    var back = el.closest("[data-back]");
     if (back) { goHome(currentScreen); return; }
   });
 
-  /* ---------- time & date ---------- */
-  var DAYS = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
-  var MONTHS = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
-
-  function dayPart(h) {
-    if (h < 5) return "रात";
-    if (h < 12) return "सुबह";
-    if (h < 16) return "दोपहर";
-    if (h < 19) return "शाम";
-    return "रात";
-  }
+  /* =====================================================================
+     time and date
+     ===================================================================== */
   function timeSentence() {
     var d = new Date(), h = d.getHours(), m = d.getMinutes();
     var h12 = h % 12; if (h12 === 0) h12 = 12;
-    var mins = (m === 0) ? "पूरे" : (m + " मिनट");
-    return "अभी समय है " + h12 + " बजकर " + mins + ", " + dayPart(h) + "।";
+    var mm = (m < 10 ? "0" : "") + m;
+    return fill(entry("time.said"), [h12, mm, dayPart(h)]);
   }
   function dateSentence() {
     var d = new Date();
-    return "आज " + DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear() + " है।";
+    return fill(entry("time.dateSaid"), [DAYS[d.getDay()], d.getDate(), MONTHS[d.getMonth()], d.getFullYear()]);
   }
-  function sayTime() { var t = timeSentence(); showText("timeText", "timeCard", t); speak(t); }
-  function sayDate() { var t = dateSentence(); showText("timeText", "timeCard", t); speak(t); }
-  function sayBoth() { var t = timeSentence() + " " + dateSentence(); showText("timeText", "timeCard", t); speak(t); }
-
+  function sayTime() { var p = timeSentence(); showText("timeText", "timeCard", disp(p)); sayMsg(p); }
+  function sayDate() { var p = dateSentence(); showText("timeText", "timeCard", disp(p)); sayMsg(p); }
+  function sayBoth() {
+    var a = timeSentence(), b = dateSentence();
+    var p = { hi: a.hi + " " + b.hi, en: a.en + " " + b.en };
+    showText("timeText", "timeCard", disp(p));
+    sayMsg(p);
+  }
   $("btnTime").addEventListener("click", sayTime);
   $("btnDate").addEventListener("click", sayDate);
   $("btnBoth").addEventListener("click", sayBoth);
 
-  /* ---------- battery ---------- */
+  /* =====================================================================
+     battery
+     ===================================================================== */
   function batteryNow() {
-    if (!navigator.getBattery) {
-      speak("इस ब्राउज़र में बैटरी की जानकारी उपलब्ध नहीं है। फ़ोन की सेटिंग में बैटरी देख सकते हैं।");
-      return;
-    }
-    setLive("बैटरी की जानकारी ला रहा हूँ, एक पल रुकिए।");
+    if (!navigator.getBattery) { say("battery.noApi"); return; }
+    setLive(t("battery.wait"));
     navigator.getBattery().then(function (b) {
       var pct = Math.round(b.level * 100);
-      var msg = "बैटरी " + pct + " प्रतिशत है। " + (b.charging ? "फ़ोन चार्ज हो रहा है।" : "फ़ोन चार्ज नहीं हो रहा है।");
-      if (pct <= 15 && !b.charging) msg += " बैटरी कम है, चार्जर लगाइए।";
-      showText("batteryText", "batteryCard", msg);
-      speak(msg);
-    }).catch(function () {
-      speak("बैटरी की जानकारी नहीं मिल सकी। फ़ोन की सेटिंग में बैटरी देखिए।");
-    });
+      var p = fill(entry("battery.said"), [pct, b.charging]);
+      if (pct <= 15 && !b.charging) {
+        p.hi += entry("battery.low").hi;
+        p.en += entry("battery.low").en;
+      }
+      showText("batteryText", "batteryCard", disp(p));
+      sayMsg(p);
+    }).catch(function () { say("battery.fail"); });
   }
   $("btnBattery").addEventListener("click", batteryNow);
 
-  /* ---------- notes ---------- */
+  /* =====================================================================
+     notes
+     ===================================================================== */
   function getNotes() {
     try { var a = JSON.parse(lsGet(K.notes, "[]")); return Array.isArray(a) ? a : []; }
     catch (e) { return []; }
   }
   function saveNotes(arr) {
-    if (!lsSet(K.notes, JSON.stringify(arr))) {
-      speak("नोट सहेजा नहीं जा सका। फ़ोन की स्टोरेज भरी हो सकती है।");
-      return false;
-    }
+    if (!lsSet(K.notes, JSON.stringify(arr))) { say("notes.saveFail"); return false; }
     return true;
   }
   function shortText(s, n) {
     s = String(s || "").replace(/\s+/g, " ").trim();
     return s.length > n ? s.slice(0, n) + "..." : s;
   }
+  function stampPair(ts) {
+    var d = new Date(ts);
+    var hh = (d.getHours() < 10 ? "0" : "") + d.getHours();
+    var mm = (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+    return {
+      hi: d.getDate() + " " + MONTHS[d.getMonth()].hi + " " + d.getFullYear() + ", " + hh + ":" + mm,
+      en: d.getDate() + " " + MONTHS[d.getMonth()].en + " " + d.getFullYear() + ", " + hh + ":" + mm
+    };
+  }
   function renderNotes() {
     var box = $("noteList");
+    if (!box) return;
     box.innerHTML = "";
     var arr = getNotes();
     if (!arr.length) {
-      var p = document.createElement("p");
-      p.className = "note-text";
-      p.textContent = "अभी कोई नोट सहेजा नहीं है।";
-      box.appendChild(p);
+      var p0 = document.createElement("p");
+      p0.className = "note-text";
+      p0.textContent = t("notes.empty");
+      box.appendChild(p0);
       return;
     }
     arr.forEach(function (n, i) {
       var card = document.createElement("div");
       card.className = "card";
       var h = document.createElement("h3");
-      h.textContent = "नोट " + (i + 1) + " — " + n.date;
+      h.textContent = t("notes.cardTitle", [i + 1, disp(stampPair(n.ts))]);
       var p = document.createElement("p");
       p.className = "note-text";
       p.textContent = n.text;
       var read = document.createElement("button");
       read.type = "button";
       read.className = "btn small";
-      read.textContent = "यह नोट सुनाओ";
-      read.setAttribute("aria-label", "नोट " + (i + 1) + " सुनाओ: " + shortText(n.text, 40));
-      read.addEventListener("click", function () { speak("नोट " + (i + 1) + ": " + n.text); });
+      read.textContent = t("notes.readBtn");
+      read.setAttribute("aria-label", t("notes.readAria", [i + 1, shortText(n.text, 40)]));
+      read.addEventListener("click", function () {
+        sayMsg(fill(entry("notes.say"), [i + 1, n.text]));
+      });
       var del = document.createElement("button");
       del.type = "button";
       del.className = "btn small danger";
-      del.textContent = "यह नोट मिटाओ";
-      del.setAttribute("aria-label", "नोट " + (i + 1) + " मिटाओ: " + shortText(n.text, 40));
+      del.textContent = t("notes.delBtn");
+      del.setAttribute("aria-label", t("notes.delAria", [i + 1, shortText(n.text, 40)]));
       del.addEventListener("click", function () {
         var cur = getNotes();
         cur.splice(i, 1);
-        if (saveNotes(cur)) { renderNotes(); speak("नोट मिटा दिया गया। अब " + cur.length + " नोट बचे हैं।"); }
+        if (saveNotes(cur)) {
+          renderNotes();
+          say("notes.delSaid", [cur.length]);
+        }
       });
       card.appendChild(h); card.appendChild(p); card.appendChild(read); card.appendChild(del);
       box.appendChild(card);
@@ -640,7 +1730,7 @@
     $("noteListView").hidden = true;
     $("noteInput").value = "";
     try { $("noteInput").focus(); } catch (e) {}
-    speak("नया नोट। टाइप कीजिए, या बोलकर लिखें दबाइए।");
+    say("notes.newSaid");
   }
   $("btnNoteNew").addEventListener("click", openNoteEditor);
   $("btnNoteList").addEventListener("click", function () {
@@ -648,32 +1738,29 @@
     $("noteListView").hidden = false;
     renderNotes();
     var n = getNotes().length;
-    speak(n ? ("सहेजे गए नोट " + n + " हैं। हर नोट के नीचे सुनाओ और मिटाओ बटन है।") : "अभी कोई नोट सहेजा नहीं है।");
+    if (n) say("notes.listSaid", [n]); else say("notes.empty");
   });
   $("btnNoteSave").addEventListener("click", function () {
     var txt = ($("noteInput").value || "").trim();
-    if (!txt) { speak("नोट खाली है। पहले कुछ लिखिए या बोलकर भरिए।"); return; }
+    if (!txt) { say("notes.emptyErr"); return; }
     var arr = getNotes();
-    var d = new Date();
-    arr.unshift({
-      text: txt,
-      date: d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear() + ", " + (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes(),
-      ts: d.getTime()
-    });
+    arr.unshift({ text: txt, ts: Date.now() });
     if (saveNotes(arr)) {
       $("noteInput").value = "";
       $("noteEditor").hidden = true;
       $("noteListView").hidden = false;
       renderNotes();
-      speak("नोट सहेज लिया गया। अब कुल " + arr.length + " नोट हैं।");
+      say("notes.saved", [arr.length]);
     }
   });
   $("btnNoteCancel").addEventListener("click", function () {
     $("noteEditor").hidden = true;
-    speak("नोट लिखना रद्द किया गया।");
+    say("notes.cancelled");
   });
 
-  /* ---------- reminders ---------- */
+  /* =====================================================================
+     reminders
+     ===================================================================== */
   function getRems() {
     try { var a = JSON.parse(lsGet(K.rem, "[]")); return Array.isArray(a) ? a : []; }
     catch (e) { return []; }
@@ -683,17 +1770,18 @@
     var d = new Date(ts);
     var h = d.getHours() % 12; if (h === 0) h = 12;
     var m = d.getMinutes();
-    return h + " बजकर " + (m < 10 ? "0" + m : m) + " मिनट, " + dayPart(d.getHours());
+    return fill(entry("rem.timeLabel"), [h, (m < 10 ? "0" : "") + m, dayPart(d.getHours())]);
   }
   function renderRems() {
     var box = $("remList");
+    if (!box) return;
     box.innerHTML = "";
     var arr = getRems();
     if (!arr.length) {
-      var p = document.createElement("p");
-      p.className = "note-text";
-      p.textContent = "कोई रिमाइंडर चालू नहीं है।";
-      box.appendChild(p);
+      var p0 = document.createElement("p");
+      p0.className = "note-text";
+      p0.textContent = t("rem.empty");
+      box.appendChild(p0);
       return;
     }
     arr.forEach(function (r, i) {
@@ -701,15 +1789,15 @@
       card.className = "card";
       var p = document.createElement("p");
       p.className = "note-text";
-      p.textContent = (i + 1) + ". " + r.text + " — " + remTimeLabel(r.at);
+      p.textContent = t("rem.row", [i + 1, r.text, remTimeLabel(r.at)]);
       var del = document.createElement("button");
       del.type = "button";
       del.className = "btn small danger";
-      del.textContent = "यह रिमाइंडर हटाओ";
-      del.setAttribute("aria-label", "रिमाइंडर हटाओ: " + shortText(r.text, 40));
+      del.textContent = t("rem.delBtn");
+      del.setAttribute("aria-label", t("rem.delAria", [shortText(r.text, 40)]));
       del.addEventListener("click", function () {
         var cur = getRems(); cur.splice(i, 1);
-        saveRems(cur); renderRems(); speak("रिमाइंडर हटा दिया गया।");
+        saveRems(cur); renderRems(); say("rem.delSaid");
       });
       card.appendChild(p); card.appendChild(del);
       box.appendChild(card);
@@ -718,16 +1806,16 @@
   $("btnRemAdd").addEventListener("click", function () {
     var mins = parseInt(($("remMin").value || "").trim(), 10);
     var txt = ($("remText").value || "").trim();
-    if (!txt) { speak("पहले लिखिए क्या याद दिलाना है।"); return; }
-    if (!mins || mins < 1) { speak("मिनट की संख्या डालिए, कम से कम एक।"); return; }
-    if (mins > 1440) { speak("एक दिन से ज़्यादा का रिमाइंडर नहीं लग सकता। 1440 मिनट या कम डालिए।"); return; }
+    if (!txt) { say("rem.noText"); return; }
+    if (!mins || mins < 1) { say("rem.badMin"); return; }
+    if (mins > 1440) { say("rem.tooLong"); return; }
     var arr = getRems();
     var at = Date.now() + mins * 60000;
     arr.push({ id: "r" + Date.now(), at: at, text: txt });
-    if (!saveRems(arr)) { speak("रिमाइंडर सहेजा नहीं जा सका।"); return; }
+    if (!saveRems(arr)) { say("rem.saveFail"); return; }
     $("remText").value = "";
     renderRems();
-    speak("रिमाइंडर लग गया। " + mins + " मिनट बाद, यानी " + remTimeLabel(at) + ", ऐप बोलेगा: " + txt + "। ध्यान रखें, ऐप खुला रहना चाहिए।");
+    say("rem.added", [mins, remTimeLabel(at), txt]);
   });
   var announced = {};
   function checkRems() {
@@ -739,8 +1827,10 @@
     });
     if (due.length) {
       saveRems(keep);
-      var msg = due.map(function (r) { return "रिमाइंडर: " + r.text; }).join("। ");
-      speak(msg + "। यह रिमाइंडर अब हटा दिया गया है।");
+      var parts = [];
+      due.forEach(function (r) { parts.push({ key: "rem.due", args: [r.text] }); });
+      parts.push({ key: "rem.dueEnd" });
+      sayMsg(msg(parts));
       renderRems();
     }
     return due;
@@ -753,136 +1843,150 @@
   enterHooks.reminders = function () {
     renderRems();
     var arr = getRems();
-    return arr.length ? (arr.length + " रिमाइंडर चालू हैं।") : "अभी कोई रिमाइंडर चालू नहीं है।";
+    return { key: "rem.hook", args: [arr.length] };
   };
 
-  /* ---------- emergency ---------- */
+  /* =====================================================================
+     emergency
+     ===================================================================== */
   function emNumbers() {
     return [
-      { key: K.num1, label: "पहला नंबर", num: (lsGet(K.num1, "") || "").trim() },
-      { key: K.num2, label: "दूसरा नंबर", num: (lsGet(K.num2, "") || "").trim() }
+      { key: K.num1, label: pair("em.first"), num: (lsGet(K.num1, "") || "").trim() },
+      { key: K.num2, label: pair("em.second"), num: (lsGet(K.num2, "") || "").trim() }
     ];
   }
   function callNumber(num) {
     var clean = String(num).replace(/[^0-9+]/g, "");
-    if (!clean) { speak("यह नंबर सेट नहीं है। सेटिंग्स में नंबर डालिए।"); return; }
-    speak("डायल कर रहा हूँ: " + clean.split("").join(" ") + "। डायलर खुलेगा, हरी बटन दबाइए।");
+    if (!clean) { say("em.notSet"); return; }
+    say("em.dialing", [clean.split("").join(" ")]);
     try { window.location.href = "tel:" + clean; }
-    catch (e) { speak("कॉल नहीं खुल सका। फ़ोन का डायलर खोलकर नंबर मिलाइए: " + clean); }
+    catch (e) { say("em.dialFail", [clean]); }
   }
   function renderEm() {
     var box = $("emButtons");
+    if (!box) return;
     box.innerHTML = "";
     emNumbers().forEach(function (n) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn";
       var has = !!n.num;
-      b.textContent = has ? (n.label + " पर कॉल करें: " + n.num) : (n.label + " सेट करें");
-      b.setAttribute("aria-label", has ? (n.label + " " + n.num + " पर कॉल करें") : (n.label + " सेट करने के लिए सेटिंग्स खोलें"));
+      b.textContent = has ? t("em.callBtn", [n.label, n.num]) : t("em.setBtn", [n.label]);
+      b.setAttribute("aria-label", has ? t("em.callAria", [n.label, n.num]) : t("em.setAria", [n.label]));
       b.addEventListener("click", function () {
-        if (!has) { show("settings", "सेटिंग्स में नंबर डालिए, फिर सहेजें दबाइए।"); return; }
+        if (!has) { show("settings", [{ key: "em.settingsExtra" }]); return; }
         callNumber(n.num);
       });
       box.appendChild(b);
     });
   }
   $("btnEmIndia").addEventListener("click", function () { callNumber("112"); });
-  enterHooks.emergency = function () { renderEm(); };
+  enterHooks.emergency = function () { renderEm(); return null; };
 
-  /* ---------- location ---------- */
+  /* =====================================================================
+     location
+     ===================================================================== */
   function locError(err) {
-    var msg = "जगह नहीं मिल सकी। ";
-    if (!err) msg += "फिर कोशिश कीजिए।";
-    else if (err.code === 1) msg += "आपने जगह की अनुमति नहीं दी है। ब्राउज़र की सेटिंग में इस साइट को location की अनुमति दीजिए।";
-    else if (err.code === 2) msg += "फ़ोन की लोकेशन सेवा बंद लगती है। GPS चालू कीजिए।";
-    else if (err.code === 3) msg += "समय समाप्त हो गया। खुली जगह पर फिर कोशिश कीजिए।";
-    else msg += "अनजान कारण से नहीं मिली।";
-    showText("locText", "locCard", msg);
-    speak(msg);
+    var reason;
+    if (!err) reason = pair("loc.errRetry");
+    else if (err.code === 1) reason = pair("loc.err1");
+    else if (err.code === 2) reason = pair("loc.err2");
+    else if (err.code === 3) reason = pair("loc.err3");
+    else reason = pair("loc.errOther");
+    var base = pair("loc.errBase");
+    var p = { hi: base.hi + reason.hi, en: base.en + reason.en };
+    showText("locText", "locCard", disp(p));
+    sayMsg(p);
   }
   $("btnLoc").addEventListener("click", function () {
-    if (!navigator.geolocation) { speak("इस ब्राउज़र में जगह की सुविधा नहीं है।"); return; }
-    setLive("जगह खोज रहा हूँ, थोड़ा इंतज़ार कीजिए।");
+    if (!navigator.geolocation) { say("loc.noApi"); return; }
+    setLive(t("loc.wait"));
     navigator.geolocation.getCurrentPosition(function (pos) {
       var c = pos.coords;
       var la = c.latitude.toFixed(5), lo = c.longitude.toFixed(5);
       var acc = Math.round(c.accuracy);
-      var msg = "आपकी जगह: अक्षांश " + la + ", देशांतर " + lo + "। सटीकता लगभग " + acc + " मीटर।";
-      if (acc > 100) msg += " सटीकता कम है, खुली जगह पर दोबारा देखिए।";
-      showText("locText", "locCard", msg);
-      speak(msg);
+      var p = fill(entry("loc.said"), [la, lo, acc]);
+      if (acc > 100) {
+        p.hi += entry("loc.lowAcc").hi;
+        p.en += entry("loc.lowAcc").en;
+      }
+      showText("locText", "locCard", disp(p));
+      sayMsg(p);
     }, locError, { enableHighAccuracy: true, timeout: 20000, maximumAge: 30000 });
   });
 
-  /* ---------- read aloud ---------- */
+  /* =====================================================================
+     read aloud
+     ===================================================================== */
   $("btnReadGo").addEventListener("click", function () {
-    var t = ($("readInput").value || "").trim();
-    if (!t) { speak("पहले टेक्स्ट लिखिए या चिपकाइए।"); return; }
-    var words = t.split(/\s+/).length;
-    speak("पढ़ना शुरू कर रहा हूँ। कुल " + words + " शब्द। " + t);
+    var txt = ($("readInput").value || "").trim();
+    if (!txt) { say("read.empty"); return; }
+    var words = txt.split(/\s+/).length;
+    var lead = fill(entry("read.start"), [words]);
+    sayMsg({ hi: lead.hi + txt, en: lead.en + txt });
   });
   $("btnReadStop").addEventListener("click", stopSpeaking);
   $("btnReadClear").addEventListener("click", function () {
     $("readInput").value = "";
     try { $("readInput").focus(); } catch (e) {}
-    speak("टेक्स्ट साफ़ कर दिया।");
+    say("read.cleared");
   });
 
-  /* ---------- text file ---------- */
+  /* =====================================================================
+     text file
+     ===================================================================== */
   var fileLoaded = null;
   $("fileInput").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) { fileLoaded = null; return; }
-    var name = f.name || "फ़ाइल";
+    var name = f.name || t("file.defaultName");
     var isText = /\.(txt|text|md|csv|log)$/i.test(name) || /^text\//i.test(f.type || "");
-    if (!isText) {
-      fileLoaded = null;
-      speak("यह टेक्स्ट फ़ाइल नहीं लगती: " + name + "। सिर्फ़ txt फ़ाइल चुनिए।");
-      return;
-    }
-    if (f.size > 2 * 1024 * 1024) {
-      fileLoaded = null;
-      speak("फ़ाइल बहुत बड़ी है, " + Math.round(f.size / 1024) + " किलोबाइट। दो मेगाबाइट से छोटी फ़ाइल चुनिए।");
-      return;
-    }
+    if (!isText) { fileLoaded = null; say("file.notText", [name]); return; }
+    if (f.size > 2 * 1024 * 1024) { fileLoaded = null; say("file.tooBig", [Math.round(f.size / 1024)]); return; }
     var reader = new FileReader();
     reader.onload = function () {
       fileLoaded = String(reader.result || "");
       var preview = fileLoaded.slice(0, 300);
-      showText("fileText", "fileCard", "फ़ाइल: " + name + "\n\n" + preview + (fileLoaded.length > 300 ? "..." : ""));
-      speak("फ़ाइल खुल गई: " + name + "। इसमें " + fileLoaded.length + " अक्षर हैं। सुनने के लिए फ़ाइल पढ़कर सुनाओ दबाइए।");
+      showText("fileText", "fileCard", t("file.preview", [name, preview, fileLoaded.length > 300]));
+      say("file.loaded", [name, fileLoaded.length]);
     };
-    reader.onerror = function () { speak("फ़ाइल पढ़ी नहीं जा सकी। दोबारा कोशिश कीजिए।"); };
+    reader.onerror = function () { say("file.readErr"); };
     try { reader.readAsText(f, "UTF-8"); }
-    catch (e) { speak("फ़ाइल खोलने में गड़बड़ी हुई।"); }
+    catch (e) { say("file.openErr"); }
   });
   $("btnFileRead").addEventListener("click", function () {
-    if (!fileLoaded) { speak("पहले फ़ाइल चुनिए। फ़ाइल चुनें बटन दबाइए।"); return; }
-    speak("फ़ाइल पढ़ रहा हूँ। " + fileLoaded);
+    if (!fileLoaded) { say("file.needFirst"); return; }
+    var lead = fill(entry("file.reading"), [fileLoaded]);
+    sayMsg(lead);
   });
   $("btnFileStop").addEventListener("click", stopSpeaking);
 
-  /* ---------- speech settings ---------- */
+  /* =====================================================================
+     voice settings
+     ===================================================================== */
   function updateRateLabel() {
     var el = $("rateLabel");
-    if (el) el.textContent = "अभी की गति: " + rate.toFixed(1);
+    if (el) el.textContent = t("sp.rateLabel", [rate.toFixed(1)]);
   }
   function setRate(v, announce) {
     rate = Math.min(2, Math.max(0.5, Math.round(v * 10) / 10));
     lsSet(K.rate, String(rate));
     updateRateLabel();
-    if (announce !== false) speak("आवाज़ की गति अब " + rate.toFixed(1) + " है।");
+    if (announce !== false) say("sp.rateSaid", [rate.toFixed(1)]);
+  }
+  function setVoiceButton() {
+    var b = $("btnVoiceToggle");
+    if (!b) return;
+    b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+    b.textContent = t("sp.voiceBtn", [voiceOn]);
   }
   function setVoiceOn(on, announce) {
     voiceOn = !!on;
     lsSet(K.voice, voiceOn ? "1" : "0");
-    var b = $("btnVoiceToggle");
-    b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
-    b.textContent = "ऐप की आवाज़: " + (voiceOn ? "चालू" : "बंद");
+    setVoiceButton();
     if (announce !== false) {
-      if (voiceOn) speak("ऐप की आवाज़ चालू। अब ऐप खुद बोलेगा।");
-      else { setLive("ऐप की आवाज़ बंद। अब सिर्फ़ TalkBack बोलेगा।"); }
+      if (voiceOn) say("sp.voiceOnSaid");
+      else setLive(t("sp.voiceOffLive"));
     }
   }
   $("btnRateSlow").addEventListener("click", function () { setRate(rate - 0.1); });
@@ -892,253 +1996,155 @@
   $("btnStopHere").addEventListener("click", stopSpeaking);
   $("btnStopTop").addEventListener("click", stopSpeaking);
 
-  /* ---------- voice command ---------- */
+  /* =====================================================================
+     voice commands
+     ===================================================================== */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   var recog = null, listening = false;
+
   function voiceSupportedText() {
     var el = $("voiceSupport");
-    if (!SR) el.textContent = "इस ब्राउज़र में बोलकर आदेश की सुविधा नहीं है। Chrome में भी यह हर फ़ोन पर उपलब्ध नहीं होती।";
-    else el.textContent = "सुविधा उपलब्ध है। माइक दबाने पर बोलिए। ध्यान: पहचान के लिए Chrome इंटरनेट इस्तेमाल कर सकता है।";
+    if (!el) return;
+    el.textContent = SR ? t("vc.supportYes") : t("vc.supportNo");
   }
+  function recogLang() { return (LANG === "en") ? "en-IN" : "hi-IN"; }
+
   function handleCommand(text) {
-    var t = (text || "").toLowerCase();
+    var low = (text || "").toLowerCase();
     var map = [
-      { k: ["समय", "टाइम", "time", "बजे"], go: "time", say: function () { sayTime(); } },
-      { k: ["तारीख", "date", "दिन"], go: "time", say: function () { sayDate(); } },
-      { k: ["बैटरी", "battery", "चार्ज"], go: "battery", say: function () { batteryNow(); } },
-      { k: ["नोट", "note"], go: "notes", say: function () { show("notes", "नोट्स।"); } },
-      { k: ["रिमाइंडर", "reminder", "याद"], go: "reminders", say: function () { show("reminders", "रिमाइंडर।"); } },
-      { k: ["जगह", "लोकेशन", "location", "कहाँ"], go: "location", say: function () { show("location", "मैं कहाँ हूँ। मेरी जगह बताओ दबाइए।"); } },
-      { k: ["करेंसी", "currency", "पहचान", "नोट पहचान"], go: "currency", say: function () { show("currency", "नोट पहचान गाइड।"); } },
-      { k: ["सहायता", "मदद", "help"], go: "help", say: function () { show("help", "सहायता।"); } },
-      { k: ["सेटिंग", "settings"], go: "settings", say: function () { show("settings", "सेटिंग्स।"); } },
-      { k: ["कॉल", "आपात", "emergency"], go: "emergency", say: function () { show("emergency", "आपातकालीन कॉल।"); } },
-      { k: ["दुकान", "सामान", "shop"], go: "shop", say: function () {} },
-      { k: ["डेवलपर", "developer", "संपर्क", "बनाने वाला"], go: "about", say: function () {} },
-      { k: ["रोको", "बंद", "stop", "चुप"], go: null, say: function () { stopSpeaking(); } }
+      { k: ["समय", "टाइम", "time", "बजे"], say: function () { sayTime(); } },
+      { k: ["तारीख", "date", "दिन"], say: function () { sayDate(); } },
+      { k: ["बैटरी", "battery", "चार्ज"], say: function () { show("battery"); batteryNow(); } },
+      { k: ["नोट", "note"], say: function () { show("notes"); } },
+      { k: ["रिमाइंडर", "reminder", "याद"], say: function () { show("reminders"); } },
+      { k: ["जगह", "लोकेशन", "location", "कहाँ", "where"], say: function () { show("location"); } },
+      { k: ["करेंसी", "currency", "पहचान", "नोट पहचान"], say: function () { show("currency"); } },
+      { k: ["सहायता", "मदद", "help"], say: function () { show("help"); } },
+      { k: ["सेटिंग", "settings", "भाषा", "language"], say: function () { show("settings"); } },
+      { k: ["कॉल", "आपात", "emergency"], say: function () { show("emergency"); } },
+      { k: ["दुकान", "सामान", "shop"], say: function () { show("shop"); } },
+      { k: ["डेवलपर", "developer", "संपर्क", "बनाने वाला"], say: function () { show("about"); } },
+      { k: ["रोको", "बंद", "stop", "चुप"], say: function () { stopSpeaking(); } }
     ];
     for (var i = 0; i < map.length; i++) {
       for (var j = 0; j < map[i].k.length; j++) {
-        if (t.indexOf(map[i].k[j]) !== -1) {
-          showText("voiceText", "voiceCard", "सुना: " + text);
+        if (low.indexOf(map[i].k[j]) !== -1) {
+          showText("voiceText", "voiceCard", t("vc.heard", [text]));
           map[i].say();
           return;
         }
       }
     }
-    showText("voiceText", "voiceCard", "सुना: " + text);
-    speak("समझ नहीं आया। आपने कहा: " + text + "। फिर से बोलिए, जैसे: समय, बैटरी, नोट।");
+    showText("voiceText", "voiceCard", t("vc.heard", [text]));
+    say("vc.notUnderstood", [text]);
+  }
+  function recogError(ev, tail) {
+    listening = false;
+    var reason;
+    if (ev && ev.error === "not-allowed") reason = pair("vc.errNotAllowed");
+    else if (ev && ev.error === "no-speech") reason = pair("vc.errNoSpeech");
+    else if (ev && ev.error === "network") reason = pair("vc.errNetwork");
+    else reason = pair(tail || "vc.errRetry");
+    var base = pair("vc.errBase");
+    sayMsg({ hi: base.hi + reason.hi, en: base.en + reason.en });
   }
   function startVoice() {
-    if (!SR) { speak("इस ब्राउज़र में बोलकर आदेश उपलब्ध नहीं है। बटन दबाकर काम कीजिए।"); return; }
-    if (listening) { speak("माइक पहले से चालू है, बोलिए।"); return; }
+    if (!SR) { say("vc.noSupport"); return; }
+    if (listening) { say("vc.already"); return; }
     try {
       recog = new SR();
-      recog.lang = "hi-IN";
+      recog.lang = recogLang();
       recog.interimResults = false;
       recog.maxAlternatives = 1;
       recog.continuous = false;
-      recog.onstart = function () { listening = true; setLive("सुन रहा हूँ... बोलिए।"); };
+      recog.onstart = function () { listening = true; setLive(t("vc.listening")); };
       recog.onresult = function (ev) {
         var txt = "";
         try { txt = ev.results[0][0].transcript; } catch (e) { txt = ""; }
         listening = false;
-        if (!txt) { speak("कुछ सुनाई नहीं दिया। फिर कोशिश कीजिए।"); return; }
+        if (!txt) { say("vc.nothing"); return; }
         handleCommand(txt);
       };
-      recog.onerror = function (ev) {
-        listening = false;
-        var m = "आवाज़ नहीं पकड़ी गई। ";
-        if (ev && ev.error === "not-allowed") m += "माइक की अनुमति नहीं मिली। ब्राउज़र में माइक की अनुमति दीजिए।";
-        else if (ev && ev.error === "no-speech") m += "कुछ सुनाई नहीं दिया।";
-        else if (ev && ev.error === "network") m += "इंटरनेट या माइक में दिक्कत है।";
-        else m += "फिर कोशिश कीजिए।";
-        speak(m);
-      };
+      recog.onerror = function (ev) { recogError(ev, "vc.errRetry"); };
       recog.onend = function () { listening = false; };
       recog.start();
     } catch (e) {
       listening = false;
-      speak("माइक शुरू नहीं हो सका। फ़ोन के ब्राउज़र में माइक की अनुमति जाँचिए।");
+      say("vc.startFail");
     }
   }
   $("btnVoiceStart").addEventListener("click", startVoice);
   $("btnVoiceStop").addEventListener("click", function () {
     if (recog) { try { recog.stop(); } catch (e) {} }
     listening = false;
-    speak("माइक बंद कर दिया।");
+    say("vc.stopped");
   });
   $("btnNoteDictate").addEventListener("click", function () {
-    if (!SR) { speak("इस ब्राउज़र में बोलकर लिखने की सुविधा नहीं है। कीबोर्ड से लिखिए।"); return; }
-    if (listening) { speak("माइक पहले से चालू है, बोलिए।"); return; }
+    if (!SR) { say("dict.noSupport"); return; }
+    if (listening) { say("vc.already"); return; }
     var box = $("noteInput");
     try {
       recog = new SR();
-      recog.lang = "hi-IN";
+      recog.lang = recogLang();
       recog.interimResults = false;
       recog.continuous = false;
       recog.maxAlternatives = 1;
-      recog.onstart = function () { listening = true; setLive("सुन रहा हूँ... नोट बोलिए।"); };
+      recog.onstart = function () { listening = true; setLive(t("dict.listening")); };
       recog.onresult = function (ev) {
         listening = false;
         var txt = "";
         try { txt = ev.results[0][0].transcript; } catch (e) { txt = ""; }
-        if (!txt) { speak("कुछ सुनाई नहीं दिया। फिर कोशिश कीजिए या कीबोर्ड से लिखिए।"); return; }
+        if (!txt) { say("vc.nothing"); return; }
         box.value = (box.value ? box.value + " " : "") + txt;
         try { box.focus(); } catch (e) {}
-        speak("लिख दिया: " + txt + "। ठीक लगे तो नोट सहेजें दबाइए।");
+        say("dict.wrote", [txt]);
       };
-      recog.onerror = function (ev) {
-        listening = false;
-        var m = "आवाज़ नहीं पकड़ी गई। ";
-        if (ev && ev.error === "not-allowed") m += "माइक की अनुमति नहीं मिली। ब्राउज़र में माइक की अनुमति दीजिए।";
-        else if (ev && ev.error === "no-speech") m += "कुछ सुनाई नहीं दिया।";
-        else m += "कीबोर्ड से लिखिए।";
-        speak(m);
-      };
+      recog.onerror = function (ev) { recogError(ev, "dict.errTail"); };
       recog.onend = function () { listening = false; };
       recog.start();
-    } catch (e) { listening = false; speak("माइक शुरू नहीं हो सका। कीबोर्ड से लिखिए।"); }
-  });
-  enterHooks.voice = voiceSupportedText;
-
-  /* ---------- currency reference ---------- */
-  var MONEY = [
-    {
-      country: "भारत", cur: "भारतीय रुपया", sym: "₹",
-      note: "नई सीरीज़ के सभी नोटों पर सामने महात्मा गांधी का चित्र है। नोट का नाप बड़ा होने से कीमत बड़ी होती है।",
-      items: [
-        { v: 10, label: "10 रुपये", col: "चॉकलेट ब्राउन", size: "123 × 63 मिमी", feat: "पीछे कोणार्क का सूर्य मंदिर का पहिया; सामने गांधी जी" },
-        { v: 20, label: "20 रुपये", col: "लाल-नारंगी", size: "129 × 63 मिमी", feat: "पीछे एलोरा की गुफा का स्तंभ; सामने गांधी जी" },
-        { v: 50, label: "50 रुपये", col: "चमकीला नीला", size: "135 × 66 मिमी", feat: "पीछे हम्पी का रथ; सामने गांधी जी" },
-        { v: 100, label: "100 रुपये", col: "हल्का बैंगनी (लैवेंडर)", size: "142 × 66 मिमी", feat: "पीछे रानी की वाव की सीढ़ियाँ; सामने गांधी जी" },
-        { v: 200, label: "200 रुपये", col: "चमकीला पीला", size: "146 × 66 मिमी", feat: "पीछे साँची का स्तूप; सामने गांधी जी" },
-        { v: 500, label: "500 रुपये", col: "स्लेटी (स्टोन ग्रे)", size: "150 × 66 मिमी", feat: "पीछे लाल किला और तिरंगा; सामने गांधी जी" },
-        { v: 2000, label: "2000 रुपये", col: "चमकीला गुलाबी (मैजेंटा)", size: "166 × 66 मिमी", feat: "पीछे मंगलयान; सामने गांधी जी। RBI ने 2023 में इसकी नई छपाई रोकी, नोट अब भी वैध हैं" }
-      ]
-    },
-    {
-      country: "अमेरिका", cur: "अमेरिकी डॉलर", sym: "$",
-      note: "सभी अमेरिकी नोट एक ही नाप के हैं, इसलिए नाप से पहचान नहीं होती। कोने पर बड़ा नंबर और उभरी छपाई देखिए।",
-      items: [
-        { v: 1, label: "1 डॉलर", col: "हरा-स्लेटी", size: "156 × 66 मिमी", feat: "जॉर्ज वॉशिंगटन का चित्र" },
-        { v: 5, label: "5 डॉलर", col: "बैंगनी-धूसर", size: "156 × 66 मिमी", feat: "अब्राहम लिंकन का चित्र; पीछे लिंकन मेमोरियल" },
-        { v: 10, label: "10 डॉलर", col: "नारंगी-पीला", size: "156 × 66 मिमी", feat: "अलेक्ज़ेंडर हैमिल्टन का चित्र; पीछे ट्रेज़री भवन" },
-        { v: 20, label: "20 डॉलर", col: "हरा", size: "156 × 66 मिमी", feat: "एंड्रयू जैक्सन का चित्र; पीछे व्हाइट हाउस" },
-        { v: 50, label: "50 डॉलर", col: "लाल-गुलाबी", size: "156 × 66 मिमी", feat: "यूलिसिस एस. ग्रांट का चित्र; पीछे कैपिटल भवन" },
-        { v: 100, label: "100 डॉलर", col: "नीला", size: "156 × 66 मिमी", feat: "बेंजामिन फ्रैंकलिन का चित्र; पीछे इंडिपेंडेंस हॉल" }
-      ]
-    },
-    {
-      country: "ब्रिटेन", cur: "पाउंड स्टर्लिंग", sym: "£",
-      note: "सभी नोट प्लास्टिक के हैं। कीमत बढ़ने के साथ नोट का नाप भी बढ़ता है।",
-      items: [
-        { v: 5, label: "5 पाउंड", col: "फ़िरोज़ी-हरा", size: "125 × 65 मिमी", feat: "विंस्टन चर्चिल का चित्र; पीछे वेस्टमिंस्टर" },
-        { v: 10, label: "10 पाउंड", col: "नारंगी-भूरा", size: "132 × 69 मिमी", feat: "लेखिका जेन ऑस्टेन का चित्र" },
-        { v: 20, label: "20 पाउंड", col: "बैंगनी", size: "139 × 73 मिमी", feat: "चित्रकार जे.एम.डब्ल्यू. टर्नर का चित्र" },
-        { v: 50, label: "50 पाउंड", col: "लाल-नारंगी", size: "146 × 77 मिमी", feat: "गणितज्ञ एलन ट्यूरिंग का चित्र" }
-      ]
-    },
-    {
-      country: "यूरो क्षेत्र", cur: "यूरो (20 देशों में चलता है)", sym: "€",
-      note: "हर नोट पर एक ही यूरोपीय डिज़ाइन है, देश का नाम नहीं। बड़ा नोट मोटा और बड़ा होता है।",
-      items: [
-        { v: 5, label: "5 यूरो", col: "स्लेटी", size: "120 × 62 मिमी", feat: "क्लासिकल शैली का मेहराब; पीछे पुल" },
-        { v: 10, label: "10 यूरो", col: "लाल", size: "127 × 67 मिमी", feat: "रोमनेस्क शैली का मेहराब; पीछे पुल" },
-        { v: 20, label: "20 यूरो", col: "नीला", size: "133 × 72 मिमी", feat: "गॉथिक शैली की खिड़की; पीछे पुल" },
-        { v: 50, label: "50 यूरो", col: "नारंगी", size: "140 × 77 मिमी", feat: "पुनर्जागरण शैली का दरवाज़ा; पीछे पुल" },
-        { v: 100, label: "100 यूरो", col: "हरा", size: "147 × 82 मिमी", feat: "बरोक शैली का द्वार; पीछे पुल" },
-        { v: 200, label: "200 यूरो", col: "पीला-भूरा", size: "153 × 82 मिमी", feat: "लोहे और काँच की शैली; पीछे पुल" },
-        { v: 500, label: "500 यूरो", col: "बैंगनी", size: "160 × 82 मिमी", feat: "आधुनिक 20वीं सदी की शैली; कई देश अब इसे नहीं छापते" }
-      ]
-    },
-    {
-      country: "जापान", cur: "जापानी येन", sym: "¥",
-      note: "2024 से नई सीरीज़ आ गई है, जिसमें चित्र बदल गए हैं। पुराने नोट भी चलते रहते हैं।",
-      items: [
-        { v: 1000, label: "1000 येन", col: "नीला", size: "150 × 76 मिमी", feat: "पुराने नोट पर हिडेयो नोगुची; नई सीरीज़ में शिबासाबुरो कितासातो" },
-        { v: 5000, label: "5000 येन", col: "बैंगनी", size: "156 × 76 मिमी", feat: "पुराने नोट पर इचियो हिगुची; नई सीरीज़ में उमेको सुदा" },
-        { v: 10000, label: "10000 येन", col: "भूरा", size: "160 × 76 मिमी", feat: "पुराने नोट पर फुकुज़ावा युकिची; नई सीरीज़ में ऐइची शिबुसावा" }
-      ]
-    },
-    {
-      country: "ऑस्ट्रेलिया", cur: "ऑस्ट्रेलियाई डॉलर", sym: "A$",
-      note: "सभी नोट प्लास्टिक के हैं और हर नोट 7 मिमी चौड़ा बढ़ता जाता है।",
-      items: [
-        { v: 5, label: "5 डॉलर", col: "गुलाबी-बैंगनी", size: "130 × 65 मिमी", feat: "पुराने नोट पर महारानी एलिज़ाबेथ द्वितीय; नया डिज़ाइन बदल रहा है" },
-        { v: 10, label: "10 डॉलर", col: "नीला", size: "137 × 65 मिमी", feat: "कवि बंजो पैटरसन का चित्र" },
-        { v: 20, label: "20 डॉलर", col: "लाल-नारंगी", size: "144 × 65 मिमी", feat: "मैरी गिलमोर का चित्र" },
-        { v: 50, label: "50 डॉलर", col: "पीला-हरा", size: "151 × 65 मिमी", feat: "डेविड उनैपोन का चित्र" },
-        { v: 100, label: "100 डॉलर", col: "हरा", size: "158 × 65 मिमी", feat: "नेलिया मेल्बा और जॉन मोनाश के चित्र" }
-      ]
-    },
-    {
-      country: "कनाडा", cur: "कनाडाई डॉलर", sym: "C$",
-      note: "सभी नोट एक ही नाप के हैं और खड़े (vertical) हैं। रंग और बड़ा नंबर देखिए।",
-      items: [
-        { v: 5, label: "5 डॉलर", col: "नीला", size: "152 × 70 मिमी", feat: "विल्फ़्रेड लॉरियर का चित्र" },
-        { v: 10, label: "10 डॉलर", col: "बैंगनी", size: "152 × 70 मिमी", feat: "वायोला डेसमंड का चित्र" },
-        { v: 20, label: "20 डॉलर", col: "हरा", size: "152 × 70 मिमी", feat: "महारानी एलिज़ाबेथ द्वितीय; नई छपाई में किंग चार्ल्स" },
-        { v: 50, label: "50 डॉलर", col: "लाल", size: "152 × 70 मिमी", feat: "विलियम ल्यों मैकेंज़ी किंग का चित्र" },
-        { v: 100, label: "100 डॉलर", col: "भूरा", size: "152 × 70 मिमी", feat: "रॉबर्ट बोर्डेन का चित्र" }
-      ]
-    },
-    {
-      country: "चीन", cur: "चीनी युआन (रेण्मिन्बी)", sym: "¥",
-      note: "सभी नोटों पर सामने माओ ज़ेडोंग का चित्र है; पीछे अलग-अलग जगहें छपी हैं।",
-      items: [
-        { v: 1, label: "1 युआन", col: "ज़ैतूनी हरा", size: "130 × 63 मिमी", feat: "पीछे पश्चिम झील, हांगझोऊ" },
-        { v: 5, label: "5 युआन", col: "बैंगनी-भूरा", size: "135 × 63 मिमी", feat: "पीछे ताई पर्वत (माउंट ताई)" },
-        { v: 10, label: "10 युआन", col: "नीला", size: "140 × 70 मिमी", feat: "पीछे तीन घाटियाँ (थ्री गॉर्जेस)" },
-        { v: 20, label: "20 युआन", col: "भूरा-नारंगी", size: "145 × 70 मिमी", feat: "पीछे गुइलिन का नज़ारा" },
-        { v: 50, label: "50 युआन", col: "हरा", size: "150 × 70 मिमी", feat: "पीछे पोटाला पैलेस, ल्हासा" },
-        { v: 100, label: "100 युआन", col: "गुलाबी-लाल", size: "155 × 77 मिमी", feat: "पीछे ग्रेट हॉल ऑफ़ द पीपल, बीजिंग" }
-      ]
-    },
-    {
-      country: "स्विट्ज़रलैंड", cur: "स्विस फ़्रैंक", sym: "CHF",
-      note: "सभी नोटों की ऊँचाई 70 मिमी है, सिर्फ़ चौड़ाई बढ़ती है। हर नोट पर हाथ का चित्र है।",
-      items: [
-        { v: 10, label: "10 फ़्रैंक", col: "पीला", size: "123 × 70 मिमी", feat: "हाथ में संगीत की छड़ी (समय)" },
-        { v: 20, label: "20 फ़्रैंक", col: "लाल", size: "130 × 70 मिमी", feat: "हाथ में प्रिज़्म (प्रकाश)" },
-        { v: 50, label: "50 फ़्रैंक", col: "हरा", size: "137 × 70 मिमी", feat: "हाथ में सिंहपर्णी का बीज (हवा)" },
-        { v: 100, label: "100 फ़्रैंक", col: "नीला", size: "144 × 70 मिमी", feat: "हाथ में पानी की बूँद (पानी)" }
-      ]
+    } catch (e) {
+      listening = false;
+      say("dict.startFail");
     }
-  ];
-
-  var MONEY_FLAT = [];
-  MONEY.forEach(function (m) {
-    m.items.forEach(function (it) { MONEY_FLAT.push({ m: m, it: it }); });
   });
+  enterHooks.voice = function () { voiceSupportedText(); return null; };
 
+  /* =====================================================================
+     currency guide
+     ===================================================================== */
   function curSay(m, it) {
-    return it.label + ", " + m.country + "। रंग: " + it.col + "। नाप: " + it.size + "। पहचान: " + it.feat + "।";
+    return fill(entry("cur.item"), [it.label, m.country, it.col, sizePair(it), it.feat]);
   }
-  function clearBox(id) { var b = $(id); b.innerHTML = ""; b.hidden = true; return b; }
-  function curDetail(m, it, btn) {
+  function clearBox(id) {
+    var b = $(id);
+    if (!b) return b;
+    b.innerHTML = "";
+    b.hidden = true;
+    return b;
+  }
+  function curDetail(m, it) {
     var box = $("curDetail");
     box.innerHTML = "";
     box.hidden = false;
     var card = document.createElement("div");
     card.className = "card";
     var h = document.createElement("h3");
-    h.textContent = it.label + " — " + m.country;
+    h.textContent = t("cur.detailTitle", [it.label, m.country]);
     var p1 = document.createElement("p");
     p1.className = "note-text";
-    p1.textContent = "रंग: " + it.col + "\nनाप: " + it.size + "\nपहचान: " + it.feat;
+    p1.textContent = t("cur.detailBody", [it.col, sizePair(it), it.feat]);
     var again = document.createElement("button");
     again.type = "button";
     again.className = "btn small";
-    again.textContent = "फिर सुनाओ";
-    again.setAttribute("aria-label", it.label + " " + m.country + " का ब्यौरा फिर सुनाओ");
-    again.addEventListener("click", function () { speak(curSay(m, it)); });
+    again.textContent = t("cur.again");
+    again.setAttribute("aria-label", t("cur.againAria", [it.label, m.country]));
+    again.addEventListener("click", function () { sayMsg(curSay(m, it)); });
     card.appendChild(h); card.appendChild(p1); card.appendChild(again);
     box.appendChild(card);
     h.tabIndex = -1;
     try { h.focus(); } catch (e) {}
     try { card.scrollIntoView({ block: "start" }); } catch (e) {}
-    speak(curSay(m, it));
+    sayMsg(curSay(m, it));
   }
   function curEntriesFor(m, container) {
     var box = clearBox(container);
@@ -1147,9 +2153,9 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn";
-      b.textContent = it.label;
-      b.setAttribute("aria-label", it.label + ", " + m.country + ", ब्यौरा सुनें");
-      b.addEventListener("click", function () { curDetail(m, it, b); });
+      b.textContent = disp(it.label);
+      b.setAttribute("aria-label", t("cur.entryAria", [it.label, m.country]));
+      b.addEventListener("click", function () { curDetail(m, it); });
       box.appendChild(b);
     });
   }
@@ -1162,160 +2168,125 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn";
-      b.textContent = m.country + " — " + m.items.length + " नोट";
-      b.setAttribute("aria-label", m.country + ", " + m.items.length + " नोट, " + m.cur + ", सूची खोलें");
+      b.textContent = t("cur.countryBtn", [m.country, m.items.length]);
+      b.setAttribute("aria-label", t("cur.countryAria", [m.country, m.items.length, m.cur]));
       b.addEventListener("click", function () {
         clearBox("curCountries");
         curEntriesFor(m, "curEntries");
-        speak(m.country + " के " + m.items.length + " नोट। " + m.note + " नीचे हर नोट का बटन है।");
+        say("cur.countrySaid", [m.country, m.items.length, m.note]);
       });
       host.appendChild(b);
     });
-    speak("देश चुनिए। " + MONEY.length + " देशों के कुल " + MONEY_FLAT.length + " नोट हैं।");
+    say("cur.pick", [MONEY.length, MONEY_FLAT.length]);
   }
   function curAll() {
     clearBox("curCountries");
     var host = clearBox("curEntries");
     host.hidden = false;
     var h = document.createElement("h3");
-    h.textContent = "सबसे छोटे नोट पहले";
+    h.textContent = t("cur.allHeading");
     host.appendChild(h);
     var sorted = MONEY_FLAT.slice().sort(function (a, b) { return a.it.v - b.it.v; });
     sorted.forEach(function (row) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn small";
-      b.textContent = row.it.label + " — " + row.m.country;
-      b.setAttribute("aria-label", row.it.label + ", " + row.m.country + ", ब्यौरा सुनें");
-      b.addEventListener("click", function () { curDetail(row.m, row.it, b); });
+      b.textContent = disp(row.it.label) + " — " + disp(row.m.country);
+      b.setAttribute("aria-label", t("cur.entryAria", [row.it.label, row.m.country]));
+      b.addEventListener("click", function () { curDetail(row.m, row.it); });
       host.appendChild(b);
     });
-    speak("सभी " + sorted.length + " नोट, कीमत के क्रम में। ध्यान रखें, अलग-अलग देशों की कीमत आपस में तुलना करने लायक नहीं है।");
+    say("cur.allSaid", [sorted.length]);
   }
   $("btnCurCountries").addEventListener("click", curCountryList);
   $("btnCurAll").addEventListener("click", curAll);
-  $("btnCurSpeakIntro").addEventListener("click", function () {
-    speak("यह गाइड सिर्फ़ जानकारी के लिए है। कैमरा से नोट पहचानने की सुविधा इस वर्ज़न में नहीं है। देश के हिसाब से या सब एक साथ देख सकते हैं। हर नोट का रंग, नाप और पहचान का निशान बोलकर सुनाया जाएगा।");
-  });
+  $("btnCurSpeakIntro").addEventListener("click", function () { say("cur.introSaid"); });
   enterHooks.currency = function () {
     clearBox("curCountries"); clearBox("curEntries"); clearBox("curDetail");
-    return MONEY.length + " देशों के कुल " + MONEY_FLAT.length + " नोट की जानकारी है। यह जानकारी है, कैमरा से पहचान नहीं।";
+    return { key: "cur.hook", args: [MONEY.length, MONEY_FLAT.length] };
   };
 
-  /* ---------- दुकान (shop) ---------- */
   /* =====================================================================
-     SHOP_ITEMS — दुकान का सामान
-     ---------------------------------------------------------------------
-     डेवलपर के लिए: नया सामान जोड़ने के लिए नीचे सूची में एक और { ... } जोड़ दीजिए।
-     हर सामान में तीन बातें भरनी हैं:
-       name  = सामान का नाम, हिंदी में
-       price = कीमत, जैसे "120 रुपये"
-       desc  = एक पंक्ति में जानकारी
-     जो सामान असली नहीं है, उसमें example: true रखिए। ऐप उसे "उदाहरण" बोलकर
-     बताता है और स्क्रीन पर पीला बैज दिखाता है। असली सामान जोड़ते समय example
-     वाली पंक्ति हटा दीजिए।
-     हर सामान के बाद कॉमा (,) रखिए और आखिरी सामान के बाद कॉमा मत रखिए,
-     वरना ऐप नहीं खुलेगा।
-     ध्यान: यह ऐप खुद ऑर्डर नहीं लेता। ऑर्डर फ़ोन या ईमेल से लिया जाता है।
+     shop
      ===================================================================== */
-  var SHOP_ITEMS = [
-    {
-      name: "सफ़ेद छड़ी (व्हाइट केन), मोड़ने वाली",
-      price: "₹450",
-      desc: "चार हिस्सों में मुड़ती है, टिप रबर की, लंबाई 120 सेंटीमीटर।",
-      example: true
-    },
-    {
-      name: "बोलने वाली घड़ी",
-      price: "₹799",
-      desc: "बटन दबाने पर समय हिंदी में बोलती है, बड़े बटन, रोशनी भी।",
-      example: true
-    }
-  ];
-
-  var CONTACT = { phone: "7260077732", email: "NK6424772@GMAIL.COM" };
-
-  function phoneSay(p) {
-    return String(p).replace(/[^0-9+]/g, "").split("").join(" ");
-  }
+  function phoneSay(p) { return String(p).replace(/[^0-9+]/g, "").split("").join(" "); }
   function emailSay(e) {
     var v = String(e);
     var at = v.indexOf("@");
-    if (at < 1) return v;
-    var user = v.slice(0, at);
-    var dom = v.slice(at + 1).toLowerCase().replace(/\./g, " डॉट ");
-    return user.split("").join(" ") + ", एट, " + dom;
+    if (at < 1) return { hi: v, en: v };
+    var user = v.slice(0, at).split("").join(" ");
+    var dom = v.slice(at + 1).toLowerCase();
+    var hiDot = " " + entry("shop.emailDot").hi + " ";
+    var enDot = " " + entry("shop.emailDot").en + " ";
+    return {
+      hi: user + ", " + entry("shop.emailAt").hi + ", " + dom.replace(/\./g, hiDot),
+      en: user + ", " + entry("shop.emailAt").en + ", " + dom.replace(/\./g, enDot)
+    };
   }
   function contactSay() {
-    return "ऑर्डर के लिए संपर्क कीजिए। फ़ोन: " + phoneSay(CONTACT.phone) + "। ईमेल: " + emailSay(CONTACT.email) + "।";
+    return fill(entry("shop.contactSay"), [phoneSay(CONTACT.phone), emailSay(CONTACT.email)]);
   }
-
   function shopItemSay(it, i) {
-    var t = "सामान " + (i + 1) + "। ";
-    if (it.example) t += "यह उदाहरण है, असली सामान नहीं। ";
-    t += (it.name || "बिना नाम") + "। कीमत " + (it.price || "नहीं लिखी") + "। ";
-    if (it.desc) t += it.desc + " ";
-    t += "ऑर्डर के लिए नीचे फ़ोन और ईमेल है।";
-    return t;
+    return fill(entry("shop.itemSay"), [i + 1, !!it.example, it.name, it.price || t("shop.noPrice"), it.desc]);
   }
-
   function renderShop() {
     var box = $("shopList");
-    if (!box) return "दुकान की सूची नहीं मिली। मुख्य मेन्यू पर वापस जाइए।";
+    if (!box) return { key: "shop.listFail" };
     box.innerHTML = "";
     var items = (typeof SHOP_ITEMS !== "undefined" && Array.isArray(SHOP_ITEMS)) ? SHOP_ITEMS : [];
     if (!items.length) {
       var empty = document.createElement("p");
       empty.className = "note-text";
-      empty.textContent = "अभी दुकान में कोई सामान नहीं है।";
+      empty.textContent = t("shop.empty");
       box.appendChild(empty);
-      return "अभी दुकान में कोई सामान नहीं है।";
+      return { key: "shop.empty" };
     }
     items.forEach(function (it, i) {
       var card = document.createElement("div");
       card.className = "card";
       var h = document.createElement("h3");
-      h.textContent = (i + 1) + ". " + (it.name || "बिना नाम");
+      h.textContent = (i + 1) + ". " + disp(it.name || pair("shop.noName"));
       if (it.example) {
         var badge = document.createElement("span");
         badge.className = "badge";
-        badge.textContent = "उदाहरण";
+        badge.textContent = t("shop.badge");
         h.appendChild(badge);
       }
       var price = document.createElement("p");
       price.className = "note-text";
-      price.textContent = "कीमत: " + (it.price || "नहीं लिखी");
+      price.textContent = t("shop.price", [it.price || t("shop.noPrice")]);
       var desc = document.createElement("p");
       desc.className = "note-text";
-      desc.textContent = it.desc || "";
+      desc.textContent = disp(it.desc);
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn";
-      btn.textContent = "यह सामान सुनाओ";
-      btn.setAttribute("aria-label", (it.example ? "उदाहरण सामान: " : "सामान: ") + (it.name || "") + ", कीमत " + (it.price || "") + ", जानकारी सुनाओ");
-      btn.addEventListener("click", function () { speak(shopItemSay(it, i)); });
+      btn.textContent = t("shop.itemBtn");
+      btn.setAttribute("aria-label", t("shop.itemAria", [!!it.example, it.name, it.price || t("shop.noPrice")]));
+      btn.addEventListener("click", function () { sayMsg(shopItemSay(it, i)); });
       card.appendChild(h); card.appendChild(price); card.appendChild(desc); card.appendChild(btn);
       box.appendChild(card);
     });
-    return "सूची में " + items.length + " सामान है।";
+    return { key: "shop.listSaid", args: [items.length] };
   }
-
-  $("btnShopContact").addEventListener("click", function () { speak(contactSay()); });
+  $("btnShopContact").addEventListener("click", function () { sayMsg(contactSay()); });
   enterHooks.shop = function () { return renderShop(); };
 
-  /* ---------- ऐप और डेवलपर ---------- */
+  /* =====================================================================
+     app and developer
+     ===================================================================== */
   function aboutSay() {
-    return "यह ऐप Blind Help है। डेवलपर: नीतीश शाह। सुझाव, शिकायत या मदद के लिए संपर्क कीजिए। " +
-      "फ़ोन: " + phoneSay(CONTACT.phone) + "। ईमेल: " + emailSay(CONTACT.email) + "। " +
-      "फ़ोन बटन दबाने पर डायलर खुलेगा, ईमेल बटन दबाने पर ईमेल ऐप खुलेगा।";
+    return fill(entry("about.say"), [phoneSay(CONTACT.phone), emailSay(CONTACT.email)]);
   }
-  $("btnAboutAgain").addEventListener("click", function () { speak(aboutSay()); });
-  enterHooks.about = function () { return "फ़ोन या ईमेल बटन दबाइए, या फिर सुनाओ दबाइए।"; };
+  $("btnAboutAgain").addEventListener("click", function () { sayMsg(aboutSay()); });
+  enterHooks.about = function () { return { key: "about.hook" }; };
 
-  /* ---------- local profile / sign in ---------- */
+  /* =====================================================================
+     local profile and sign in
+     ===================================================================== */
   function getProfile() {
     try {
-      var p = JSON.parse(lsGet("bh_profile", "null"));
+      var p = JSON.parse(lsGet(K.profile, "null"));
       if (p && typeof p === "object" && p.name && p.email) return p;
     } catch (e) {}
     return null;
@@ -1328,31 +2299,30 @@
   function signIn() {
     var name = ($("signName").value || "").trim();
     var email = ($("signEmail").value || "").trim();
-    if (name.length < 2) { speak("अपना नाम लिखिए, कम से कम दो अक्षर।"); try { $("signName").focus(); } catch (e) {} return; }
-    if (!validEmail(email)) { speak("ईमेल ठीक नहीं लगा। ऐसा ईमेल लिखिए जैसे: naam@example.com"); try { $("signEmail").focus(); } catch (e) {} return; }
-    var ok = lsSet("bh_profile", JSON.stringify({ name: name, email: email, ts: Date.now() }));
-    if (!ok) { speak("प्रोफ़ाइल सहेजी नहीं जा सकी। ब्राउज़र की स्टोरेज जाँचिए।"); return; }
+    if (name.length < 2) {
+      say("sign.nameShort");
+      try { $("signName").focus(); } catch (e) {}
+      return;
+    }
+    if (!validEmail(email)) {
+      say("sign.emailBad");
+      try { $("signEmail").focus(); } catch (e) {}
+      return;
+    }
+    var ok = lsSet(K.profile, JSON.stringify({ name: name, email: email, ts: Date.now() }));
+    if (!ok) { say("sign.saveFail"); return; }
     setGate(false);
     $("setName").value = name;
     $("setEmail").value = email;
-    show("home", "स्वागत " + name + "। अब आप ऐप इस्तेमाल कर सकते हैं।");
+    show("home", [{ key: "sign.welcome", args: [name] }]);
     updateMissedBox();
-  }
-  function updateMissedBox() {
-    var box = $("missedBox");
-    if (!box) return;
-    var n = missedRems().length;
-    box.hidden = n === 0;
-    if (n) {
-      var b = $("btnMissed");
-      b.textContent = "छूटे हुए रिमाइंडर सुनें (" + n + ")";
-      b.setAttribute("aria-label", n + " छूटे हुए रिमाइंडर सुनें");
-    }
   }
   $("btnSignIn").addEventListener("click", signIn);
   $("signEmail").addEventListener("keydown", function (e) { if (e.key === "Enter") signIn(); });
 
-  /* ---------- settings ---------- */
+  /* =====================================================================
+     settings
+     ===================================================================== */
   function fillSettings() {
     var p = getProfile();
     $("setName").value = p ? p.name : "";
@@ -1365,88 +2335,103 @@
     var email = ($("setEmail").value || "").trim();
     var n1 = ($("setNum1").value || "").trim();
     var n2 = ($("setNum2").value || "").trim();
-    if (name.length < 2) { speak("नाम ठीक नहीं है। कम से कम दो अक्षर लिखिए।"); return; }
-    if (!validEmail(email)) { speak("ईमेल ठीक नहीं लगा। जैसे: naam@example.com"); return; }
-    if (n1 && n1.replace(/[^0-9]/g, "").length < 3) { speak("पहला नंबर ठीक नहीं लगा। कम से कम तीन अंक डालिए।"); return; }
-    if (n2 && n2.replace(/[^0-9]/g, "").length < 3) { speak("दूसरा नंबर ठीक नहीं लगा।"); return; }
-    var okP = lsSet("bh_profile", JSON.stringify({ name: name, email: email, ts: Date.now() }));
+    if (name.length < 2) { say("set.badName"); return; }
+    if (!validEmail(email)) { say("set.badEmail"); return; }
+    if (n1 && n1.replace(/[^0-9]/g, "").length < 3) { say("set.badNum1"); return; }
+    if (n2 && n2.replace(/[^0-9]/g, "").length < 3) { say("set.badNum2"); return; }
+    var okP = lsSet(K.profile, JSON.stringify({ name: name, email: email, ts: Date.now() }));
     var ok1 = lsSet(K.num1, n1);
     var ok2 = lsSet(K.num2, n2);
     renderEm();
     if (okP && ok1 && ok2) {
-      speak("सहेज लिया। नाम: " + name + "। ईमेल: " + email + "। पहला नंबर: " + (n1 || "खाली") + "। दूसरा नंबर: " + (n2 || "खाली") + "।");
+      say("set.saved", [name, email, n1 || t("set.empty"), n2 || t("set.empty")]);
     } else {
-      speak("कुछ जानकारी सहेजी नहीं जा सकी। फ़ोन की स्टोरेज जाँचिए।");
+      say("set.saveFail");
     }
   });
   $("btnSignOut").addEventListener("click", function () {
-    if (!window.confirm("प्रोफ़ाइल हटाने पर ऐप फिर से साइन इन माँगेगा। नोट और रिमाइंडर बने रहेंगे। हटाएँ?")) {
-      speak("प्रोफ़ाइल नहीं हटाई।");
-      return;
-    }
-    try { localStorage.removeItem("bh_profile"); } catch (e) {}
+    if (!window.confirm(t("set.confirmOut"))) { say("set.outNo"); return; }
+    try { localStorage.removeItem(K.profile); } catch (e) {}
     setGate(true);
-    show("profile", "प्रोफ़ाइल हटा दी गई। फिर से नाम और ईमेल भरिए।");
+    show("profile", [{ key: "set.outYes" }]);
   });
   enterHooks.settings = function () {
     fillSettings();
-    return "यहाँ नाम, ईमेल और दोनों आपातकालीन नंबर बदल सकते हैं।";
+    return { key: "set.hook" };
   };
   enterHooks.notes = function () {
     $("noteEditor").hidden = true;
     $("noteListView").hidden = false;
     renderNotes();
+    return null;
   };
 
-  /* ---------- help ---------- */
+  /* =====================================================================
+     help
+     ===================================================================== */
   function renderHelp() {
     var box = $("helpBody");
+    if (!box) return;
     box.innerHTML = "";
     var intro = document.createElement("p");
-    intro.textContent = "Blind Help में " + MENU.length + " सुविधाएँ हैं। मुख्य मेन्यू में हर सुविधा का बड़ा बटन है। नीचे हर सुविधा की जानकारी है।";
+    intro.textContent = t("help.intro", [MENU.length]);
     box.appendChild(intro);
     MENU.forEach(function (f, i) {
       var h = document.createElement("h3");
-      h.textContent = (i + 1) + ". " + f.label;
+      h.textContent = (i + 1) + ". " + disp(f.label);
       var p = document.createElement("p");
-      p.textContent = f.help;
+      p.textContent = disp(f.help);
       box.appendChild(h); box.appendChild(p);
     });
     var note = document.createElement("div");
     note.className = "card";
     var p2 = document.createElement("p");
-    p2.textContent = "ज़रूरी बात: ऐप में जो नाम और ईमेल माँगा जाता है, वह सिर्फ़ इसी फ़ोन में सहेजा जाता है। यह सर्वर पर बना खाता नहीं है। कोई पासवर्ड नहीं है और ईमेल की पुष्टि (verification) नहीं होती। प्रोफ़ाइल हटाने पर ऐप फिर से साइन इन माँगेगा।";
+    p2.textContent = t("help.note");
     note.appendChild(p2);
     box.appendChild(note);
   }
   function helpSpeakText() {
-    var s2 = "Blind Help की सभी " + MENU.length + " सुविधाएँ। ";
-    MENU.forEach(function (f, i) { s2 += (i + 1) + ". " + f.label + "। " + f.help + " "; });
-    s2 += "ज़रूरी बात: नाम और ईमेल सिर्फ़ इसी फ़ोन में सहेजे जाते हैं। यह सर्वर खाता नहीं है, कोई पासवर्ड नहीं, कोई ईमेल पुष्टि नहीं। और कैमरा से नोट पहचानना इस वर्ज़न में नहीं है।";
-    return s2;
+    var hi = [], en = [];
+    MENU.forEach(function (f, i) {
+      hi.push((i + 1) + ". " + f.label.hi + "। " + f.help.hi);
+      en.push((i + 1) + ". " + f.label.en + ". " + f.help.en);
+    });
+    return fill(entry("help.speakText"), [MENU.length, hi.join(" "), en.join(" ")]);
   }
-  $("btnHelpSpeak").addEventListener("click", function () { speak(helpSpeakText()); });
-  enterHooks.help = function () { renderHelp(); return "नीचे हर सुविधा की जानकारी लिखी है।"; };
+  $("btnHelpSpeak").addEventListener("click", function () { sayMsg(helpSpeakText()); });
+  enterHooks.help = function () { renderHelp(); return { key: "help.hook" }; };
 
-  /* ---------- welcome ---------- */
+  /* =====================================================================
+     welcome and missed reminders
+     ===================================================================== */
   $("btnWelcome").addEventListener("click", function () {
     var p = getProfile();
-    var nm = p ? p.name : "दोस्त";
-    var names = MENU.map(function (m) { return m.label; }).join(", ");
-    speak("नमस्ते " + nm + "। यह है Blind Help। मुख्य मेन्यू में " + MENU.length + " सुविधाएँ हैं: " + names + "। कोई भी बटन दबाइए।");
+    var nm = p ? p.name : disp(pair("home.friend"));
+    var names = {
+      hi: MENU.map(function (m) { return m.label.hi; }).join(", "),
+      en: MENU.map(function (m) { return m.label.en; }).join(", ")
+    };
+    sayMsg(fill(entry("home.welcomeSay"), [nm, MENU.length, names]));
   });
   $("btnMissed").addEventListener("click", function () {
     var arr = missedRems();
-    if (!arr.length) { speak("कोई छूटा हुआ रिमाइंडर नहीं है।"); updateMissedBox(); return; }
-    speak(arr.map(function (r) { return "छूटा रिमाइंडर: " + r.text + ", " + remTimeLabel(r.at) + " का।"; }).join(" "));
+    if (!arr.length) { say("rem.missedNone"); updateMissedBox(); return; }
+    var parts = arr.map(function (r) {
+      return { key: "rem.missedLine", args: [r.text, remTimeLabel(r.at)] };
+    });
+    sayMsg(msg(parts));
   });
 
-  /* ---------- boot ---------- */
+  /* =====================================================================
+     boot
+     ===================================================================== */
   function boot() {
     rate = parseFloat(lsGet(K.rate, "1"));
     if (!(rate >= 0.5 && rate <= 2)) rate = 1;
     voiceOn = lsGet(K.voice, "1") !== "0";
-    updateRateLabel();
+    var saved = lsGet(K.lang, "hi");
+    LANG = (LANGS.indexOf(saved) === -1) ? "hi" : saved;
+    applyLang();
     setVoiceOn(voiceOn, false);
     fillSettings();
     renderNotes();
@@ -1454,17 +2439,16 @@
     renderEm();
     voiceSupportedText();
     renderHelp();
-    renderHomeMenu();
     renderShop();
     var p = getProfile();
     if (p) {
       setGate(false);
-      show("home", "", true);
+      show("home", null, true);
       updateMissedBox();
     } else {
       setGate(true);
-      show("profile", "", true);
-      setLive("Blind Help इस्तेमाल करने के लिए पहले नाम और ईमेल भरिए। नाम भरकर साइन इन करें बटन दबाइए।");
+      show("profile", null, true);
+      setLive(t("sign.gateLive"));
     }
     setInterval(function () { checkRems(); updateMissedBox(); }, 5000);
   }
