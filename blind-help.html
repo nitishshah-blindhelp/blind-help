@@ -478,6 +478,16 @@
   <button type="button" class="btn small" id="btnEdEcho" data-k="ed.echo" data-ka="ed.echo" aria-pressed="false"></button>
   <button type="button" class="btn small" id="btnEdVerb" data-k="ed.reverb" data-ka="ed.reverb" aria-pressed="false"></button>
   <button type="button" class="btn small" id="btnEdFade" data-k="ed.fade" data-ka="ed.fade" aria-pressed="false"></button>
+  <p class="note-text" id="edSpeed"></p>
+  <button type="button" class="btn small" id="btnEdSpeedDown" data-k="sb.less" data-ka="sb.lessAria"></button>
+  <button type="button" class="btn small" id="btnEdSpeedUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+  <p class="hint" data-k="ed.speedNote"></p>
+  <label for="edJoin" data-k="ed.join"></label>
+  <input type="file" id="edJoin" accept="audio/*" data-ka="ed.join">
+  <label for="edSplit" data-k="ed.splitAt"></label>
+  <input type="number" id="edSplit" min="0" step="1" value="0" inputmode="numeric" data-ka="ed.splitAt">
+  <button type="button" class="btn small" id="btnEdPart1" data-k="ed.part1" data-ka="sb.exportAria"></button>
+  <button type="button" class="btn small" id="btnEdPart2" data-k="ed.part2" data-ka="sb.exportAria"></button>
   <button type="button" class="btn" id="btnEdPreview" data-k="ed.preview" data-ka="sb.playAria"></button>
   <button type="button" class="btn" id="btnEdExport" data-k="sb.export" data-ka="sb.exportAria"></button>
   <button type="button" class="btn small" id="btnEdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
@@ -1415,6 +1425,13 @@
   S("ed.fade", "शुरू और अंत में धीमा करो", "Fade in and out");
   S("ed.preview", "सुनकर देखो", "Listen first");
   S("ed.ready", "काटने, आवाज़ और असर बदलिए, फिर सुनकर देखिए या फ़ाइल बनाइए।", "Change the cuts, the voice and the effects, then listen first or make the file.");
+  S("ed.speed", "रफ़्तार: {0} गुना", "Speed: {0} times");
+  S("ed.speedNote", "रफ़्तार बदलने से सुर भी बदलता है, जैसे पुरानी टेप तेज़ चलाने पर होता है।", "Changing the speed also moves the pitch, the way an old tape sounds played faster.");
+  S("ed.join", "दूसरी फ़ाइल जोड़ो (जोड़ें)", "Add another file (join)");
+  S("ed.joined", "{0} जुड़ गई। अब कुल {1} सेकंड।", "{0} was added. The file is now {1} seconds.");
+  S("ed.splitAt", "इस सेकंड से दो हिस्से", "Split at this second");
+  S("ed.part1", "पहला हिस्सा बनाओ", "Make the first part");
+  S("ed.part2", "दूसरा हिस्सा बनाओ", "Make the second part");
   S("ed.need", "पहले कोई ऑडियो फ़ाइल चुनिए।", "Choose an audio file first.");
   S("ed.rendering", "आवाज़ तैयार हो रही है।", "Preparing the audio.");
   S("rc.hint", "रिकॉर्ड शुरू करो दबाइए, बोलिए, फिर रिकॉर्ड बंद करो दबाइए। रिकॉर्डिंग सिर्फ़ इस फ़ोन में रहती है।", "Press Start recording, speak, then press Stop recording. The recording stays on this phone.");
@@ -4332,7 +4349,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      studio — music, audio, voice, video and documents
      ===================================================================== */
   var ST = {
-    ac: null, buf: null, vol: 1, key: 0, echo: false, verb: false, fade: false,
+    ac: null, buf: null, vol: 1, key: 0, speed: 1, echo: false, verb: false, fade: false,
     bpm: 100, pat: { kick: [1,0,0,0,1,0,0,0], snare: [0,0,1,0,0,0,1,0], hat: [1,1,1,1,1,1,1,1], tone: [1,0,0,1,0,0,1,0] },
     seqTimer: null, playing: null, rec: null, recTimer: null,
     podVoice: null, podIntro: null, podOutro: null, podVL: 1, podML: 0.35,
@@ -4424,7 +4441,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var sr = src.sampleRate, dur = src.duration;
     var from = Math.max(0, Math.min(o.from || 0, Math.max(0, dur - 0.05)));
     var to = (o.to && o.to > from) ? Math.min(o.to, dur) : dur;
-    var len = Math.max(1, Math.ceil((to - from) * sr));
+    var len = Math.max(1, Math.ceil((to - from) / (o.speed || 1) * sr));
     var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if (!OC) return Promise.reject(new Error("no offline"));
     var oc = new OC(2, len, sr);
@@ -4448,7 +4465,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       node.connect(mix2); node.connect(cv); cv.connect(rw); rw.connect(mix2); node = mix2;
     }
     node.connect(oc.destination);
-    var seg = to - from;
+    var sp = o.speed || 1;
+    if (sp !== 1) { try { s.playbackRate.value = sp; } catch (e) {} }
+    var seg = (to - from) / sp;
     if (o.fade) {
       var f = Math.min(0.7, seg / 4);
       g.gain.setValueAtTime(0.0001, 0);
@@ -4630,7 +4649,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return {
       from: parseFloat($("edFrom").value) || 0,
       to: parseFloat($("edTo").value) || 0,
-      vol: ST.vol, pitch: ST.key, echo: ST.echo, verb: ST.verb, fade: ST.fade
+      vol: ST.vol, pitch: ST.key, echo: ST.echo, verb: ST.verb, fade: ST.fade, speed: ST.speed
     };
   }
   function edRender() {
@@ -4638,6 +4657,45 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     say("ed.rendering");
     return renderEdited(ST.buf, edOpts());
   }
+  function edSpeedLine() { var p = $("edSpeed"); if (p) p.textContent = t("ed.speed", [ST.speed.toFixed(2)]); }
+  $("btnEdSpeedDown").addEventListener("click", function () { ST.speed = Math.max(0.5, Math.round((ST.speed - 0.25) * 100) / 100); edSpeedLine(); say("ed.speed", [ST.speed.toFixed(2)]); });
+  $("btnEdSpeedUp").addEventListener("click", function () { ST.speed = Math.min(2, Math.round((ST.speed + 0.25) * 100) / 100); edSpeedLine(); say("ed.speed", [ST.speed.toFixed(2)]); });
+  $("edJoin").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!ST.buf) { say("ed.need"); return; }
+    say("sb.working");
+    var base = ST.buf;
+    decodeBlob(f).then(function (b) {
+      var c = audioCtx(), ch = Math.max(base.numberOfChannels, b.numberOfChannels);
+      var out = c.createBuffer(ch, base.length + b.length, base.sampleRate);
+      for (var i = 0; i < ch; i++) {
+        var d = out.getChannelData(i);
+        var a1 = base.getChannelData(Math.min(i, base.numberOfChannels - 1));
+        var a2 = b.getChannelData(Math.min(i, b.numberOfChannels - 1));
+        d.set(a1, 0); d.set(a2, base.length);
+      }
+      ST.buf = out;
+      $("edTo").value = Math.round(out.duration);
+      edInfoLine(t("ed.joined", [f.name, Math.round(out.duration)]));
+      say("ed.joined", [f.name, Math.round(out.duration)]);
+    }).catch(function () { say("sb.fail"); });
+  });
+  function edPart(which) {
+    if (!ST.buf) { say("ed.need"); return; }
+    var at = parseFloat($("edSplit").value) || 0;
+    var o = edOpts();
+    o.speed = 1;
+    if (which === 1) { o.from = 0; o.to = at || ST.buf.duration; }
+    else { o.from = at; o.to = 0; }
+    if (o.from >= ST.buf.duration) { say("sb.fail"); return; }
+    say("ed.rendering");
+    renderEdited(ST.buf, o).then(function (out) {
+      download(wavBlob(out), which === 1 ? "blind-help-part-1.wav" : "blind-help-part-2.wav");
+    }).catch(function () { say("sb.fail"); });
+  }
+  $("btnEdPart1").addEventListener("click", function () { edPart(1); });
+  $("btnEdPart2").addEventListener("click", function () { edPart(2); });
   $("btnEdPreview").addEventListener("click", function () {
     var p = edRender();
     if (!p) return;
@@ -4653,7 +4711,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { key: "ed.volume", args: [ST.vol.toFixed(2)] }, { key: "ed.key", args: [String(ST.key)] }]));
   });
   enterHooks.edit = function () {
-    edVolLine(); edKeyLine(); edSetPressed();
+    edVolLine(); edKeyLine(); edSpeedLine(); edSetPressed();
     if (ST.buf) edInfoLine(t("ed.loaded", [ST.edName || "", Math.round(ST.buf.duration)])); else edInfoLine("");
     return { key: "ed.ready" };
   };
@@ -5033,7 +5091,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.tts = function () { tsFill(); return { key: "ts.hint" }; };
 
   function refreshStudio() {
-    muTempoLine(); edVolLine(); edKeyLine(); pdLines(); vdSecs();
+    muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); pdLines(); vdSecs();
     if (currentScreen === "music") renderGrid();
     if (currentScreen === "tts") tsFill();
   }
