@@ -4747,7 +4747,6 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var txt = String($("pdScript").value || "").trim();
     if (!txt) { say("run.empty"); return; }
     speakWithBed(txt, ST.podIntro);
-    setTimeout(function () { say("pd.scriptNote"); }, 1200);
   });
   $("btnPodAgain").addEventListener("click", function () {
     sayMsg(msg([{ key: "st.pod" }, { key: "pd.hint" }, { key: "pd.voiceLevel", args: [ST.podVL.toFixed(2)] }, { key: "pd.musicLevel", args: [ST.podML.toFixed(2)] }]));
@@ -4795,7 +4794,6 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var out = $("adOut");
     if (out) out.textContent = t("ad.text", [txt]);
     speakWithBed(txt, ST.adMusic);
-    setTimeout(function () { say("ad.note"); }, 1200);
   });
   $("btnAdStop").addEventListener("click", function () { stopPlaying(); stopSpeaking(); });
   $("btnAdAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.ad" }, { key: "ad.hint" }, { key: "ad.note" }])); });
@@ -5093,7 +5091,6 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (!ST.nw.length) { say("nw.need"); return; }
     var text = ST.nw.map(function (it, i) { return (i + 1) + ". " + it.h + ". " + it.b; }).join(" ");
     speakWithBed(text, ST.nwIntro);
-    setTimeout(function () { say("nw.readNote"); }, 1200);
   });
   $("btnNwStop").addEventListener("click", function () { stopPlaying(); stopSpeaking(); });
   function mixBed(vb, ib, ob, vl, ml) {
