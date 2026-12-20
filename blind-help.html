@@ -347,24 +347,40 @@
   <a class="btn mail" id="shopMail" href="mailto:NK6424772@GMAIL.COM" data-ka="shop.mailAria"><span data-k="shop.mailLabel"></span><br>NK6424772@GMAIL.COM</a>
   <p class="hint" data-k="shop.note"></p>
   <hr>
-  <button type="button" class="btn" id="btnShopExplore" data-go="explore" data-k="shop.explore" data-ka="shop.exploreAria"></button>
+  <button type="button" class="btn" id="btnShopExplore" data-go="about" data-k="shop.explore" data-ka="shop.exploreAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-about" aria-labelledby="h-about" hidden>
-  <h2 id="h-about" tabindex="-1" data-k="about.title"></h2>
-  <div class="card">
-    <p><strong>Developer: Nitish Shah</strong></p>
-    <p class="note-text" data-k="about.devNote"></p>
-  </div>
-  <p class="hint" data-k="about.hint"></p>
-  <a class="btn" id="aboutCall" href="tel:7260077732" data-ka="about.callAria"><span data-k="about.callLabel"></span></a>
-  <a class="btn mail" id="aboutMail" href="mailto:NK6424772@GMAIL.COM" data-ka="about.mailAria"><span data-k="about.mailLabel"></span><br>NK6424772@GMAIL.COM</a>
+  <h2 id="h-about" tabindex="-1" data-k="ab.title"></h2>
+  <p class="hint" data-k="ab.intro"></p>
+  <h3 data-k="ab.devH"></h3>
+  <p data-k="ab.devName"></p>
+  <h3 data-k="ab.reachH"></h3>
+  <a class="btn" id="abCall" href="tel:7260077732" data-k="ab.call" data-ka="ab.callAria"></a>
+  <a class="btn mail" id="abMail" href="mailto:NK6424772@GMAIL.COM" data-k="ab.mail" data-ka="ab.mailAria"></a>
+  <a class="btn" id="abWa" href="https://wa.me/917260077732" target="_blank" rel="noopener" data-k="ab.wa" data-ka="ab.waAria"></a>
+  <h3 data-k="ab.careH"></h3>
+  <p data-k="ab.care"></p>
+  <h3 data-k="ab.whatH"></h3>
+  <p data-k="ab.what"></p>
+  <h3 data-k="ab.whyH"></h3>
+  <p data-k="ab.why"></p>
+  <h3 data-k="ab.doesH"></h3>
+  <p data-k="ab.does"></p>
+  <h3 data-k="ab.notH"></h3>
+  <p data-k="ab.not"></p>
+  <h3 data-k="ab.pubH"></h3>
+  <p data-k="ab.pub"></p>
+  <h3 data-k="ab.verH"></h3>
+  <p id="abVer"></p>
+  <button type="button" class="btn" id="btnAbShare" data-k="ab.share" data-ka="ab.shareAria"></button>
+  <p class="note-text" id="abOut" role="status" aria-live="polite"></p>
   <a class="btn" id="aboutAsst" href="https://app.instinct.com" target="_blank" rel="noopener" data-k="st.asst" data-ka="st.asstAria"></a>
-  <button type="button" class="btn" id="btnAboutAgain" data-k="about.again" data-ka="about.againAria"></button>
-  <p class="hint" data-k="about.hint2"></p>
+  <button type="button" class="btn small" id="btnAboutAgain" data-k="ab.again" data-ka="ab.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
+
 
 <section class="screen" id="screen-care" aria-labelledby="h-care" hidden>
   <h2 id="h-care" tabindex="-1" data-k="care.title"></h2>
@@ -2549,6 +2565,35 @@
   S("pr.missed", "{0} फ़ोटो में लक्ष्य आकार नहीं आ सका, जितना छोटा हो सका वह रखा गया है।", "For {0} photos the target size could not be reached; the smallest that was possible is kept.");
   S("pr.results", "बनी हुई फ़ोटो", "The finished photos");
   S("pr.total", "सब मिलाकर पहले {0}, अब {1}.", "All together was {0}, now {1}.");
+  S("ab.title", "एक्सप्लोर, ऐप की पूरी जानकारी", "Explore, all about the app");
+  S("ab.intro", "इस ऐप के बारे में सब कुछ यहाँ है। हर हिस्से का अपना शीर्षक है, आप एक हिस्से से दूसरे पर कूद सकते हैं।", "Everything about this app is here. Each part has its own heading, so you can jump from one part to another.");
+  S("ab.devH", "बनाने वाला", "Developer");
+  S("ab.devName", "नीतीश शाह, दिल्ली के एक युवा। वे देख नहीं सकते — और यही उनकी सबसे बड़ी ताक़त बनी। उन्होंने खुद तय किया कि ऐप में क्या-क्या होना चाहिए, क्योंकि जो दिक्कत वे रोज़ झेलते हैं, वही उन्होंने ऐप में हल की। हर सुविधा उन्होंने अपने फ़ोन पर खुद जाँची। यह ऐप किसी कंपनी का नहीं — एक ऐसे इंसान का है जो खुद उन्हीं लोगों में से है जिनके लिए यह बना है।", "Nitish Shah, a young man from Delhi. He cannot see, and that became his greatest strength. He decided himself what the app should contain, because every problem he faces daily is a problem he solved inside it. He tested each tool on his own phone. This app is not a company's product. It belongs to someone who is one of the people it was built for.");
+  S("ab.reachH", "उनसे बात कीजिए", "Reach him");
+  S("ab.call", "फ़ोन पर बात कीजिए: 7260077732", "Call him: 7260077732");
+  S("ab.callAria", "फ़ोन का डायलर खोलकर नीतीश शाह को कॉल कीजिए, नंबर 7260077732", "Open the phone dialler to call Nitish Shah on 7260077732");
+  S("ab.mail", "ईमेल भेजिए: NK6424772@GMAIL.COM", "Send an email: NK6424772@GMAIL.COM");
+  S("ab.mailAria", "ईमेल ऐप खोलकर नीतीश शाह को ईमेल भेजिए", "Open the email app to write to Nitish Shah");
+  S("ab.wa", "व्हाट्सऐप पर संदेश भेजिए", "Send a WhatsApp message");
+  S("ab.waAria", "व्हाट्सऐप खोलकर नीतीश शाह को संदेश भेजिए, नंबर 7260077732", "Open WhatsApp to message Nitish Shah on 7260077732");
+  S("ab.careH", "कस्टमर केयर", "Customer care");
+  S("ab.care", "ऐप चलाने में कोई दिक्कत हो, कुछ समझ न आए, या कुछ नया चाहिए, तो ऊपर वाले फ़ोन नंबर और ईमेल पर बताइए। यह ऐप का अपना नंबर और ईमेल है, और यही इसके बनाने वाले का भी।", "If something in the app troubles you, is unclear, or you want something new, tell us on the phone number and email above. It is the app's own number and email, and the developer's too.");
+  S("ab.whatH", "यह ऐप क्या है", "What this app is");
+  S("ab.what", "यह एक बोलने वाला ऐप है, जो देख नहीं सकते उनके लिए बनाया गया है। इसमें पचास से ज़्यादा औज़ार एक ही जगह हैं। यह मुफ़्त है और इसमें लॉगिन करने की ज़रूरत नहीं है।", "This is a talking app made for people who cannot see. It holds more than fifty tools in one place. It is free, and it needs no login.");
+  S("ab.whyH", "यह क्यों बना", "Why it was made");
+  S("ab.why", "रोज़ की जो दिक्कतें वे खुद झेलते हैं, उनका एक भी हल हिंदी में एक जगह नहीं था। इसलिए उन्होंने यह ऐप बनाया, अपने लिए और अपने जैसे सबके लिए।", "The problems he faces every day had no single solution in Hindi. So he built one, for himself and for everyone like him.");
+  S("ab.doesH", "इससे क्या-क्या कर सकते हैं", "What you can do with it");
+  S("ab.does", "रोज़ का काम: समय, बैटरी, अलार्म, रिमाइंडर, नोट्स और जन्मदिन। सुरक्षा: प्राथमिक मदद, आपातकालीन संपर्क, जगह और SOS, रोशनी की जाँच। पढ़ाई: मुफ़्त किताबें, क्विज़, अंग्रेज़ी और स्पेलिंग। पैसा: हिसाब, कैलकुलेटर और करंसी। सेहत: दवा की याद और प्राथमिक मदद। संगीत और वीडियो: गाना बजाना, रिकॉर्डिंग, म्यूज़िक मेकर, डीजे और मास्टरिंग। दस्तावेज़: फ़ोटो से पीडीएफ, स्कैनर, पीडीएफ के पेज और फ़ोटो छोटी करना। ख़बर और किताबें: आज की ख़बरें, मुफ़्त किताबें और रेडियो।", "Daily life: time, battery, alarms, reminders, notes and birthdays. Safety: first aid, emergency contacts, location and SOS, a light check. Learning: free books, quizzes, English and spelling. Money: accounts, calculator and currency. Health: medicine reminders and first aid. Music and video: playing songs, recording, the music maker, the DJ mixer and mastering. Documents: photos to PDF, the scanner, PDF pages and photo resize. News and books: today's news, free books and radio.");
+  S("ab.notH", "यह क्या नहीं है", "What it is not");
+  S("ab.not", "यह स्क्रीन रीडर नहीं है, TalkBack की जगह नहीं लेता। यह कैमरा रीडर नहीं है। यह कोई ए आई सहायक नहीं है। यह प्ले स्टोर का ऐप नहीं है।", "It is not a screen reader and does not replace TalkBack. It is not a camera reader. It is not an AI assistant. It is not a Play Store app.");
+  S("ab.pubH", "यह सबके लिए है", "This is for everyone");
+  S("ab.pub", "यह ऐप किसी एक के लिए नहीं — सबके लिए है। कोई भी देख न पाने वाला इसे मुफ़्त इस्तेमाल कर सकता है और आगे बाँट सकता है।", "This app is not for one person. It is for everyone. Any blind person can use it free and pass it on.");
+  S("ab.verH", "वर्ज़न और बनने की तारीख", "Version and build date");
+  S("ab.ver", "वर्ज़न {0}, बना {1}.", "Version {0}, built {1}.");
+  S("ab.share", "यह ऐप शेयर करो", "Share this app");
+  S("ab.shareAria", "यह ऐप किसी और को भेजने की स्क्रीन खोलिए", "Open the screen for sending this app to someone else");
+  S("ab.again", "सब कुछ फिर से सुनो", "Hear it all again");
+  S("ab.againAria", "एक्सप्लोर की सारी बात फिर से सुनिए", "Hear everything about the app again");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2731,6 +2776,8 @@
     },
     {
       id: "about",
+      label: { hi: "\u090f\u0915\u094d\u0938\u092a\u094d\u0932\u094b\u0930, \u0910\u092a \u0915\u0940 \u092a\u0942\u0930\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940", en: "Explore, all about the app" },
+      hint: { hi: "\u092c\u0928\u093e\u0928\u0947 \u0935\u093e\u0932\u093e, \u0938\u0902\u092a\u0930\u094d\u0915, \u0910\u092a \u0915\u094d\u092f\u093e \u0939\u0948, \u0915\u094d\u092f\u094b\u0902 \u092c\u0928\u093e, \u0914\u0930 \u0935\u0930\u094d\u091c\u093c\u0928\u0964", en: "The developer, the contact, what the app is, why it was made, and the version." },
       label: { hi: "ऐप और डेवलपर", en: "App and developer" },
       hint: { hi: "डेवलपर से फ़ोन या ईमेल से संपर्क कीजिए।", en: "Contact the developer by phone or email." },
       help: { hi: "डेवलपर का नाम, फ़ोन नंबर और ईमेल। फ़ोन बटन डायलर खोलता है, ईमेल बटन ईमेल ऐप खोलता है।", en: "The developer's name, phone number and email. The phone button opens the dialler, the email button opens the email app." }
@@ -5528,6 +5575,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshRadio();
     refreshPhotosize();
     refreshSpeakTop();
+    refreshAbout();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -9671,6 +9719,46 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     spkTopRefresh();
   })();
   function refreshSpeakTop() { spkTopRefresh(); }
+
+  /* ---------- Explore: the version line and the share button ---------- */
+  var AB_VER = "v47", AB_DATE = "20 December 2026";
+  function abFill() {
+    var v = $("abVer");
+    if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
+  }
+  if ($("btnAbShare")) {
+    $("btnAbShare").addEventListener("click", function () {
+      show("share");
+      try { if (typeof shFill === "function") shFill(); } catch (e) {}
+    });
+  }
+  enterHooks.about = function () {
+    abFill();
+    return { key: "ab.intro" };
+  };
+  function refreshAbout() { abFill(); abRenameRow(); }
+  function abRenameRow() {
+    try {
+      var row = document.querySelector('#homeMenu [data-go="about"]');
+      if (!row) return;
+      var lab = "\u090f\u0915\u094d\u0938\u092a\u094d\u0932\u094b\u0930, \u0910\u092a \u0915\u0940 \u092a\u0942\u0930\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 / Explore, all about the app";
+      row.textContent = lab;
+      row.setAttribute("aria-label", lab);
+    } catch (e) {}
+  }
+  setTimeout(abRenameRow, 0);
+  (function () {
+    try {
+      if (typeof MENU !== "undefined" && MENU && MENU.forEach) {
+        MENU.forEach(function (m) {
+          if (m.id === "about") {
+            m.label = { hi: "\u090f\u0915\u094d\u0938\u092a\u094d\u0932\u094b\u0930, \u0910\u092a \u0915\u0940 \u092a\u0942\u0930\u0940 \u091c\u093e\u0928\u0915\u093e\u0930\u0940", en: "Explore, all about the app" };
+            m.hint = { hi: "\u092c\u0928\u093e\u0928\u0947 \u0935\u093e\u0932\u093e, \u0938\u0902\u092a\u0930\u094d\u0915, \u0910\u092a \u0915\u094d\u092f\u093e \u0939\u0948, \u0915\u094d\u092f\u094b\u0902 \u092c\u0928\u093e, \u0914\u0930 \u0935\u0930\u094d\u091c\u093c\u0928\u0964", en: "The developer, the contact, what the app is, why it was made, and the version." };
+          }
+        });
+      }
+    } catch (e) {}
+  })();
 
 
   /* the saved announcement settings */
