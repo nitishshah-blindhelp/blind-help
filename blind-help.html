@@ -1311,6 +1311,24 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-conv" aria-labelledby="h-conv" hidden>
+  <h2 id="h-conv" tabindex="-1" data-k="st.conv"></h2>
+  <p class="note-text" data-k="cv.note"></p>
+  <p class="hint" data-k="cv.hint"></p>
+  <h3 data-k="cv.kind"></h3>
+  <div id="cvKinds"></div>
+  <h3 data-k="cv.from"></h3>
+  <div id="cvFrom"></div>
+  <h3 data-k="cv.to"></h3>
+  <div id="cvTo"></div>
+  <label for="cvVal" data-k="cv.value"></label>
+  <input type="text" id="cvVal" inputmode="decimal" autocomplete="off" data-ka="cv.value">
+  <button type="button" class="btn" id="btnCvGo" data-k="cv.go" data-ka="cv.go"></button>
+  <p class="note-text" id="cvOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnCvAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -3003,6 +3021,42 @@
   S("dt.again", "फिर से सुनाओ", "Say that again");
   S("dt.say", "विचार {0}, कुल {1}। {2}", "Thought {0} of {1}. {2}");
   S("dt.todaySay", "आज का विचार। {0}", "Today's thought. {0}");
+  S("st.conv", "इकाई बदलो", "Unit converter");
+  S("st.convAria", "नाप, वज़न, मात्रा और तापमान बदलने की स्क्रीन खोलिए", "Open the screen that changes length, weight, volume and temperature from one unit to another");
+  S("cv.note", "यह सिर्फ़ नाप, वज़न, मात्रा और तापमान बदलता है। रुपये-डॉलर जैसी करेंसी इसमें नहीं है, क्योंकि उसके लिए रोज़ का भाव चाहिए और ऐप इंटरनेट से भाव नहीं लाता। यहाँ कोई भाव या अनुमान नहीं दिखाया जाता।", "This changes only length, weight, volume and temperature. Currency like rupees and dollars is not here, because it needs a daily rate and this app does not fetch rates from the internet. No rate and no guess is shown here.");
+  S("cv.hint", "पहले नाप का प्रकार चुनिए, फिर किस इकाई से और किस इकाई में बदलना है, वह चुनिए। रकम लिखकर बदलो दबाइए, ऐप जवाब बोलकर सुनाएगा।", "Choose the kind of measure first, then which unit you are changing from and which unit to. Type the number, press change, and the app speaks the answer.");
+  S("cv.kind", "क्या बदलना है", "What to change");
+  S("cv.length", "लंबाई", "Length");
+  S("cv.weight", "वज़न", "Weight");
+  S("cv.volume", "मात्रा", "Volume");
+  S("cv.temp", "तापमान", "Temperature");
+  S("cv.from", "किस इकाई से", "From which unit");
+  S("cv.to", "किस इकाई में", "To which unit");
+  S("cv.value", "कितना, संख्या में", "How much, as a number");
+  S("cv.go", "बदलो", "Change it");
+  S("cv.pick", "पहले नाप का प्रकार चुनिए।", "Choose the kind of measure first.");
+  S("cv.needUnits", "किस इकाई से और किस इकाई में, दोनों चुनिए।", "Choose both the unit you are changing from and the unit to.");
+  S("cv.needValue", "पहले संख्या लिखिए, जैसे 5 या 2.5।", "First type a number, like 5 or 2.5.");
+  S("cv.result", "{0} {1} बराबर {2} {3}।", "{0} {1} equals {2} {3}.");
+  S("cv.same", "दोनों इकाइयाँ एक ही हैं। संख्या वही रहेगी।", "Both units are the same. The number stays the same.");
+  S("cv.mm", "मिलीमीटर", "millimetre");
+  S("cv.cm", "सेंटीमीटर", "centimetre");
+  S("cv.m", "मीटर", "metre");
+  S("cv.km", "किलोमीटर", "kilometre");
+  S("cv.inch", "इंच", "inch");
+  S("cv.foot", "फुट", "foot");
+  S("cv.mile", "मील", "mile");
+  S("cv.g", "ग्राम", "gram");
+  S("cv.kg", "किलोग्राम", "kilogram");
+  S("cv.quintal", "क्विंटल", "quintal");
+  S("cv.ton", "टन", "tonne");
+  S("cv.pound", "पाउंड", "pound");
+  S("cv.ml", "मिलीलीटर", "millilitre");
+  S("cv.litre", "लीटर", "litre");
+  S("cv.gallon", "गैलन", "gallon");
+  S("cv.c", "सेल्सियस", "Celsius");
+  S("cv.f", "फ़ारेनहाइट", "Fahrenheit");
+  S("cv.k", "केल्विन", "Kelvin");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3202,7 +3256,7 @@
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
-      ["calc", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
+      ["calc", "grp.tools"], ["conv", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
@@ -5748,7 +5802,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"]
   };
 
 
@@ -10540,6 +10594,141 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v59: change one unit into another, spoken ---------- */
+  var CV = { kind: "", from: "", to: "", last: "" };
+  var CV_KINDS = [
+    { id: "length", key: "cv.length", units: [
+      { id: "mm", key: "cv.mm", f: 0.001 }, { id: "cm", key: "cv.cm", f: 0.01 }, { id: "m", key: "cv.m", f: 1 },
+      { id: "km", key: "cv.km", f: 1000 }, { id: "inch", key: "cv.inch", f: 0.0254 }, { id: "foot", key: "cv.foot", f: 0.3048 },
+      { id: "mile", key: "cv.mile", f: 1609.344 } ] },
+    { id: "weight", key: "cv.weight", units: [
+      { id: "g", key: "cv.g", f: 0.001 }, { id: "kg", key: "cv.kg", f: 1 }, { id: "quintal", key: "cv.quintal", f: 100 },
+      { id: "ton", key: "cv.ton", f: 1000 }, { id: "pound", key: "cv.pound", f: 0.45359237 } ] },
+    { id: "volume", key: "cv.volume", units: [
+      { id: "ml", key: "cv.ml", f: 0.001 }, { id: "litre", key: "cv.litre", f: 1 }, { id: "gallon", key: "cv.gallon", f: 3.785411784 } ] },
+    { id: "temp", key: "cv.temp", units: [
+      { id: "c", key: "cv.c" }, { id: "f", key: "cv.f" }, { id: "k", key: "cv.k" } ] }
+  ];
+  function cvOut(txt) { var p = $("cvOut"); if (p) p.textContent = txt || ""; }
+  function cvSay(txt) { CV.last = txt || ""; cvOut(txt); sayMsg(msg([{ text: txt }])); }
+  function cvKind() {
+    var k = null;
+    CV_KINDS.forEach(function (x) { if (x.id === CV.kind) k = x; });
+    return k;
+  }
+  function cvUnit(id) {
+    var k = cvKind(), u = null;
+    if (!k) return null;
+    k.units.forEach(function (x) { if (x.id === id) u = x; });
+    return u;
+  }
+  function cvNum(n) {
+    var r = Math.abs(n) >= 100 ? Math.round(n * 100) / 100 : Math.round(n * 10000) / 10000;
+    return String(r);
+  }
+  function cvRender() {
+    var host = $("cvKinds");
+    if (host) {
+      host.innerHTML = "";
+      var ul = document.createElement("ul");
+      ul.className = "menu";
+      CV_KINDS.forEach(function (k) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn";
+        b.setAttribute("data-cvkind", k.id);
+        b.textContent = t(k.key);
+        b.setAttribute("aria-label", t(k.key) + (CV.kind === k.id ? ". " + t("cv.kind") : ""));
+        if (CV.kind === k.id) b.setAttribute("aria-pressed", "true");
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    }
+    var k = cvKind();
+    ["from", "to"].forEach(function (side) {
+      var box = $(side === "from" ? "cvFrom" : "cvTo");
+      if (!box) return;
+      box.innerHTML = "";
+      if (!k) return;
+      var ul2 = document.createElement("ul");
+      ul2.className = "menu";
+      k.units.forEach(function (u) {
+        var li2 = document.createElement("li");
+        var b2 = document.createElement("button");
+        b2.type = "button";
+        b2.className = "btn small";
+        b2.setAttribute("data-cvunit", u.id);
+        b2.setAttribute("data-cvside", side);
+        b2.textContent = t(u.key);
+        var on = (side === "from" ? CV.from : CV.to) === u.id;
+        b2.setAttribute("aria-label", t(u.key) + (on ? ". " + t(side === "from" ? "cv.from" : "cv.to") : ""));
+        if (on) b2.setAttribute("aria-pressed", "true");
+        li2.appendChild(b2);
+        ul2.appendChild(li2);
+      });
+      box.appendChild(ul2);
+    });
+  }
+  function cvGo() {
+    var k = cvKind();
+    if (!k) { cvSay(t("cv.pick")); return; }
+    var uf = cvUnit(CV.from), ut = cvUnit(CV.to);
+    if (!uf || !ut) { cvSay(t("cv.needUnits")); return; }
+    var raw = ($("cvVal") && $("cvVal").value ? $("cvVal").value : "").trim();
+    var v = parseFloat(raw.replace(/,/g, ""));
+    if (raw === "" || !isFinite(v)) { cvSay(t("cv.needValue")); return; }
+    var res;
+    if (k.id === "temp") {
+      var c;
+      if (CV.from === "c") c = v;
+      else if (CV.from === "f") c = (v - 32) * 5 / 9;
+      else c = v - 273.15;
+      if (CV.to === "c") res = c;
+      else if (CV.to === "f") res = c * 9 / 5 + 32;
+      else res = c + 273.15;
+    } else {
+      if (CV.from === CV.to) { cvSay(t("cv.same")); return; }
+      res = v * uf.f / ut.f;
+    }
+    cvSay(t("cv.result", [cvNum(v), t(uf.key), cvNum(res), t(ut.key)]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var kb = el.closest("[data-cvkind]");
+    if (kb) {
+      CV.kind = kb.getAttribute("data-cvkind");
+      CV.from = "";
+      CV.to = "";
+      cvRender();
+      cvOut("");
+      return;
+    }
+    var ub = el.closest("[data-cvunit]");
+    if (ub) {
+      var side = ub.getAttribute("data-cvside");
+      if (side === "from") CV.from = ub.getAttribute("data-cvunit");
+      else CV.to = ub.getAttribute("data-cvunit");
+      cvRender();
+      cvOut("");
+      return;
+    }
+  });
+  if ($("btnCvGo")) $("btnCvGo").addEventListener("click", cvGo);
+  if ($("btnCvAgain")) $("btnCvAgain").addEventListener("click", function () {
+    if (CV.last) sayMsg(msg([{ text: CV.last }]));
+  });
+  enterHooks.conv = function () {
+    CV.kind = "";
+    CV.from = "";
+    CV.to = "";
+    cvRender();
+    cvOut("");
+    return { key: "cv.hint" };
+  };
+
   /* ---------- v58: a short thought for each day, written into the app ---------- */
   var DT_LINES = [
     { hi: "आज एक काम चुनिए और उसे पूरा कीजिए, बाकी कल के लिए रहने दीजिए।", en: "Pick one thing today and finish it. Let the rest wait for tomorrow." },
@@ -11343,7 +11532,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v58", AB_DATE = "20 December 2026";
+  var AB_VER = "v59", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
