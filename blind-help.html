@@ -2740,6 +2740,13 @@
   S("sc.notReady", "पहले कैमरा चालू कीजिए।", "Start the camera first.");
   S("st.ebooks", "मुफ़्त किताबें", "Free eBooks");
   S("st.ebooksAria", "विकीसोर्स से मुफ़्त किताबें खोजकर सुनने की स्क्रीन खोलिए", "Open the screen for finding free books from Wikisource and hearing them");
+  S("eb.readHere", "यहीं पढ़कर सुनाया जाएगा", "read aloud here");
+  S("eb.opensThere", "वहाँ खुलेगा", "opens there");
+  S("eb.borrowOnly", "सिर्फ़ उधार के लिए, यहाँ नहीं पढ़ा जा सकता", "borrow only, cannot be read here");
+  S("eb.srcArchive", "archive.org", "archive.org");
+  S("eb.srcOpenlib", "Open Library", "Open Library");
+  S("eb.srcNote", "हर नतीजे के आगे लिखा है वह कहाँ से है और वहीं पढ़ा जा सकता है या वहाँ खुलेगा।", "Each result says where it comes from and whether it is read here or opens there.");
+  S("eb.opensSaid", "{0} वहाँ खुल रहा है, ब्राउज़र में।", "{0} is opening there, in the browser.");
   S("eb.hint", "किताब का नाम या लेखक लिखकर खोजिए। नतीजे बटन की तरह आएंगे। किताब खोलने पर ऐप एक-एक हिस्सा पढ़कर सुनाएगा।", "Type a book name or a writer and search. Results come as buttons. When you open a book the app reads it aloud one part at a time.");
   S("eb.note", "किताबें विकीसोर्स से आती हैं, जहाँ वे किताबें रहती हैं जिनका कॉपीराइट खत्म हो चुका है। हिंदी किताबें पहले दिखती हैं। इंटरनेट चाहिए। प्रोजेक्ट गुटेनबर्ग ब्राउज़र से किताब नहीं देता, इसलिए वह यहाँ नहीं है। कुछ पन्ने किताब की सूची भी होते हैं, किताब नहीं।", "The books come from Wikisource, which keeps books whose copyright has ended. Hindi books are shown first. It needs internet. Project Gutenberg does not let a browser fetch its books, so it is not used here. Some pages are a book's index rather than the book itself.");
   S("eb.q", "किताब का नाम या लेखक", "Book name or writer");
@@ -9906,6 +9913,12 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       })
       .catch(function () { return []; });
   }
+  /* one label per result: where it comes from and whether it can be read here */
+  function ebTagOf(it) {
+    if (it.src === "ws") return (it.lang === "hi" ? t("eb.hiTag") : t("eb.enTag")) + ", " + t("eb.readHere");
+    if (it.src === "archive") return t("eb.srcArchive") + ", " + t("eb.opensThere");
+    return t("eb.srcOpenlib") + ", " + (it.access === "borrowable" ? t("eb.borrowOnly") : t("eb.opensThere"));
+  }
   function ebRenderResults() {
     var host = $("ebResults");
     if (!host) return;
@@ -9918,25 +9931,65 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn";
-      var tag = it.lang === "hi" ? t("eb.hiTag") : t("eb.enTag");
-      b.textContent = it.title + " (" + tag + ")";
-      b.setAttribute("aria-label", it.title + ", " + tag);
+      var tag = ebTagOf(it);
+      b.textContent = it.title + (it.author ? ", " + it.author : "") + " (" + tag + ")";
+      b.setAttribute("aria-label", b.textContent);
       b.setAttribute("data-eb", String(i));
       host.appendChild(b);
     });
+  }
+  function ebSearchArchive(q) {
+    var u = "https://archive.org/advancedsearch.php?q=" + encodeURIComponent("title:(" + q + ")") +
+      "&fq=" + encodeURIComponent("mediatype:texts") +
+      "&fl[]=identifier&fl[]=title&fl[]=creator&rows=8&page=1&output=json";
+    return ebGet(u).then(function (j) {
+      var docs = (j && j.response && j.response.docs) || [];
+      return docs.map(function (d) {
+        return { src: "archive", title: d.title || "", author: (d.creator || "").toString(), id: d.identifier };
+      }).filter(function (d) { return d.title && d.id; });
+    }).catch(function () { return []; });
+  }
+  function ebSearchOpenLib(q) {
+    var u = "https://openlibrary.org/search.json?q=" + encodeURIComponent(q) +
+      "&limit=8&fields=title,author_name,key,ia,ebook_access";
+    return ebGet(u).then(function (j) {
+      var docs = (j && j.docs) || [];
+      return docs.map(function (d) {
+        return { src: "openlib", title: d.title || "", author: (d.author_name || []).join(", "),
+                 key: d.key || "", access: d.ebook_access || "" };
+      }).filter(function (d) { return d.title && d.key; });
+    }).catch(function () { return []; });
+  }
+  function ebNorm(x) {
+    return String(x || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097F]+/g, " ").trim();
+  }
+  function ebMerge(lists) {
+    var seen = {}, out = [];
+    lists.forEach(function (arr) {
+      (arr || []).forEach(function (it) {
+        var k = ebNorm(it.title) + "|" + ebNorm(it.author);
+        if (!it.title || seen[k]) return;
+        seen[k] = 1;
+        out.push(it);
+      });
+    });
+    return out.slice(0, 16);
   }
   function ebSearch() {
     var q = ($("ebQ") && $("ebQ").value ? $("ebQ").value : "").trim();
     if (!q) { ebSay(t("eb.none")); return; }
     ebSay(t("eb.searching"));
     $("ebRun").hidden = true;
-    ebSearchIn("hi", q).then(function (hi) {
-      return ebSearchIn("en", q).then(function (en) {
-        EB.items = hi.concat(en).slice(0, 12);
-        if (!EB.items.length) { ebSay(t("eb.noNet")); return; }
-        ebRenderResults();
-        ebSay(t("eb.found", [EB.items.length]));
-      });
+    Promise.all([
+      ebSearchIn("hi", q).then(function (a) { return a.map(function (x) { return { src: "ws", lang: "hi", title: x.title }; }); }),
+      ebSearchIn("en", q).then(function (a) { return a.map(function (x) { return { src: "ws", lang: "en", title: x.title }; }); }),
+      ebSearchArchive(q),
+      ebSearchOpenLib(q)
+    ]).then(function (lists) {
+      EB.items = ebMerge(lists);
+      if (!EB.items.length) { ebSay(t("eb.none")); return; }
+      ebRenderResults();
+      ebSay(t("eb.found", [EB.items.length]) + " " + t("eb.srcNote"));
     }).catch(function () { ebSay(t("eb.noNet")); });
   }
   function ebSplit(text) {
@@ -10019,7 +10072,12 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var i = +b.getAttribute("data-eb");
     var it = EB.items[i];
     if (!it) return;
-    ebOpen(it.lang, it.title);
+    if (it.src === "ws") { ebOpen(it.lang, it.title); return; }
+    var url = it.src === "archive"
+      ? "https://archive.org/details/" + encodeURIComponent(it.id)
+      : "https://openlibrary.org" + it.key;
+    ebSay(t("eb.opensSaid", [it.title]));
+    try { window.open(url, "_blank"); } catch (e) {}
   });
   enterHooks.ebooks = function () {
     ebRenderResults();
@@ -12319,7 +12377,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v70", AB_DATE = "20 December 2026";
+  var AB_VER = "v71", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
