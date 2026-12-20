@@ -2228,6 +2228,12 @@
   S("ct.messaging", "{0}, नंबर {1}. मैसेजिंग ऐप खुल रहा है, वहाँ मैसेज लिखकर भेजिए।", "{0}, number {1}. The messaging app is opening, type the message there and send.");
   S("ct.count", "{0} संपर्क सहेजे हैं।", "{0} contacts saved.");
   S("ct.full", "बहुत संपर्क भर गए। पहले कोई एक हटाइए, फिर नया जोड़िए।", "Too many contacts. Delete one first, then add a new one.");
+  S("ct.sure", "{0} को हटाना है? हाँ, हटाओ दबाइए, या रद्द कीजिए।", "Delete {0}? Tap yes, delete, or cancel.");
+  S("ct.yes", "हाँ, हटाओ", "Yes, delete");
+  S("ct.yesAria", "हाँ, {0} का नंबर हटाओ", "Yes, delete the number of {0}");
+  S("ct.cancel", "रद्द करो", "Cancel");
+  S("ct.cancelAria", "रद्द करो, संपर्क रहने दो", "Cancel, keep the contact");
+  S("ct.kept", "{0} रहने दिया गया।", "Kept {0}.");
   S("ct.needNum", "पहले नंबर लिखिए।", "Type a number first.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
@@ -8235,7 +8241,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.firstaid = function () { faShowList(); return { key: "fa.hint" }; };
 
   /* ---------- emergency contacts: his own people, one tap to call or message ---------- */
-  var CT = { list: [] };
+  var CT = { list: [], pending: -1 };
   var CT_MAX = 20;
   function ctLoad() {
     try {
@@ -8279,6 +8285,28 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       msg.textContent = t("ct.msg");
       msg.setAttribute("aria-label", t("ct.msgAria", [c.name, c.num]));
       msg.setAttribute("data-ctmsg", String(i));
+      if (CT.pending === i) {
+        var q = document.createElement("p");
+        q.className = "note-text";
+        q.textContent = t("ct.sure", [c.name]);
+        row.appendChild(q);
+        var yes = document.createElement("button");
+        yes.type = "button";
+        yes.className = "btn danger";
+        yes.textContent = t("ct.yes");
+        yes.setAttribute("aria-label", t("ct.yesAria", [c.name]));
+        yes.setAttribute("data-ctyes", String(i));
+        var no = document.createElement("button");
+        no.type = "button";
+        no.className = "btn small";
+        no.textContent = t("ct.cancel");
+        no.setAttribute("aria-label", t("ct.cancelAria"));
+        no.setAttribute("data-ctcancel", "1");
+        row.appendChild(yes);
+        row.appendChild(no);
+        host.appendChild(row);
+        return;
+      }
       var del = document.createElement("button");
       del.type = "button";
       del.className = "btn small";
@@ -8311,15 +8339,35 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   document.addEventListener("click", function (e) {
     var el = e.target;
     if (!el || !el.closest) return;
-    var b = el.closest("[data-ctcall],[data-ctmsg],[data-ctdel]");
+    var b = el.closest("[data-ctcall],[data-ctmsg],[data-ctdel],[data-ctyes],[data-ctcancel]");
     if (!b) return;
     var ci = -1, kind = "";
     if (b.hasAttribute("data-ctcall")) { ci = +b.getAttribute("data-ctcall"); kind = "call"; }
     else if (b.hasAttribute("data-ctmsg")) { ci = +b.getAttribute("data-ctmsg"); kind = "msg"; }
+    else if (b.hasAttribute("data-ctyes")) { ci = +b.getAttribute("data-ctyes"); kind = "yes"; }
+    else if (b.hasAttribute("data-ctcancel")) { kind = "cancel"; ci = CT.pending; }
     else { ci = +b.getAttribute("data-ctdel"); kind = "del"; }
     var c = CT.list[ci];
+    if (kind === "cancel") {
+      var kept = c ? c.name : "";
+      CT.pending = -1;
+      ctRender();
+      var km = t("ct.kept", [kept]);
+      ctOut(km);
+      sayMsg(msg([{ text: km }]));
+      return;
+    }
     if (!c) return;
     if (kind === "del") {
+      CT.pending = ci;
+      ctRender();
+      var qm = t("ct.sure", [c.name]);
+      ctOut(qm);
+      sayMsg(msg([{ text: qm }]));
+      return;
+    }
+    if (kind === "yes") {
+      CT.pending = -1;
       CT.list.splice(ci, 1);
       ctSave();
       ctRender();
@@ -8342,6 +8390,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     sayMsg(msg([{ key: "st.contacts" }, { key: "ct.hint" }, { key: "ct.note" }, { text: t("ct.count", [n]) }]));
   });
   enterHooks.contacts = function () {
+    CT.pending = -1;
     ctLoad();
     ctRender();
     return { key: "ct.hint" };
