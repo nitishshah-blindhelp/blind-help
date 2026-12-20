@@ -1097,6 +1097,31 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-photosize" aria-labelledby="h-photosize" hidden>
+  <h2 id="h-photosize" tabindex="-1" data-k="st.photosize"></h2>
+  <p class="hint" data-k="pr.hint"></p>
+  <p class="note-text" data-k="pr.note"></p>
+  <label for="prFiles" data-k="pr.pick"></label>
+  <input type="file" id="prFiles" accept="image/*" multiple data-ka="pr.pick">
+  <p class="note-text" id="prChosen"></p>
+  <h3 data-k="pr.quality"></h3>
+  <div id="prQ"></div>
+  <h3 data-k="pr.byWidth"></h3>
+  <label for="prWidth" data-k="pr.width"></label>
+  <input type="number" id="prWidth" min="50" max="4000" inputmode="numeric" value="1080" data-ka="pr.width">
+  <button type="button" class="btn" id="btnPrWidth" data-k="pr.byWidth" data-ka="pr.byWidth"></button>
+  <h3 data-k="pr.bySize"></h3>
+  <label for="prKb" data-k="pr.kb"></label>
+  <input type="number" id="prKb" min="10" max="5000" inputmode="numeric" value="200" data-ka="pr.kb">
+  <button type="button" class="btn" id="btnPrSize" data-k="pr.bySize" data-ka="pr.bySize"></button>
+  <h3 data-k="pr.results"></h3>
+  <div id="prList"></div>
+  <button type="button" class="btn" id="btnPrShare" data-k="pr.share" data-ka="pr.shareAria" hidden></button>
+  <p class="note-text" id="prOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnPrAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2490,6 +2515,38 @@
   S("rd.now", "अभी कुछ नहीं चल रहा।", "Nothing is playing right now.");
   S("rd.list", "स्टेशन", "Stations");
   S("rd.what", "क्या चल रहा है", "What is playing");
+  S("st.photosize", "फ़ोटो छोटी करो", "Photo resize");
+  S("st.photosizeAria", "फ़ोटो का नाप और फ़ाइल का आकार छोटा करने की स्क्रीन खोलिए", "Open the screen for making photos smaller in size and file size");
+  S("pr.hint", "पहले फ़ोटो चुनिए। फिर चौड़ाई चुनिए, या फ़ाइल का आकार किलोबाइट में लिखिए। बनने पर हर फ़ोटो का पहले और बाद का आकार बोला जाएगा।", "Choose the photos first. Then pick a width, or type the file size in kilobytes. When it is done the app speaks the size before and after for each photo.");
+  S("pr.note", "फ़ोटो इसी फ़ोन में छोटी होती है, कहीं भेजी नहीं जाती। नतीजा जेपीजी बनता है, इसलिए पारदर्शी हिस्सा सफ़ेद हो जाता है। यहाँ काटने या तिरछा करने की सुविधा नहीं है, वह अलग फ़ोटो एडिटर में है।", "The photos are made smaller on this phone and are not sent anywhere. The result is a JPEG, so see-through parts turn white. There is no cropping or straightening here; that is in the separate photo editor.");
+  S("pr.pick", "फ़ोटो चुनो", "Choose photos");
+  S("pr.files", "{0} फ़ोटो चुनी गईं।", "{0} photos chosen.");
+  S("pr.noFiles", "पहले फ़ोटो चुनिए।", "Choose the photos first.");
+  S("pr.byWidth", "चौड़ाई से छोटा करो", "Make it smaller by width");
+  S("pr.width", "चौड़ाई, पिक्सल में", "Width in pixels");
+  S("pr.bySize", "फ़ाइल के आकार से छोटा करो", "Make it smaller by file size");
+  S("pr.kb", "फ़ाइल का आकार, किलोबाइट में", "File size in kilobytes");
+  S("pr.quality", "क्वालिटी", "Quality");
+  S("pr.q1", "सबसे अच्छी क्वालिटी", "Best quality");
+  S("pr.q2", "अच्छी क्वालिटी", "Good quality");
+  S("pr.q3", "छोटी फ़ाइल", "Smaller file");
+  S("pr.q4", "सबसे छोटी फ़ाइल", "Smallest file");
+  S("pr.chosen", "चुना हुआ", "chosen");
+  S("pr.go", "फ़ोटो छोटी करो", "Make the photos smaller");
+  S("pr.working", "फ़ोटो छोटी हो रही हैं, ज़रा रुकिए।", "Making the photos smaller, please wait.");
+  S("pr.one", "{0}: पहले {1}, अब {2}, नाप {3} गुणा {4}.", "{0}: was {1}, now {2}, size {3} by {4}.");
+  S("pr.done", "{0} फ़ोटो तैयार हैं। डाउनलोड शुरू हो गया है।", "{0} photos are ready. The download has started.");
+  S("pr.fail", "यह फ़ोटो नहीं बन सकी। दूसरी फ़ोटो चुनिए।", "This photo could not be made. Choose another photo.");
+  S("pr.none", "कोई फ़ोटो तैयार नहीं हुई।", "No photo was made.");
+  S("pr.share", "फ़ोटो शेयर करो", "Share the photos");
+  S("pr.shareAria", "बनी हुई फ़ोटो दूसरे ऐप से शेयर करो", "Share the finished photos with another app");
+  S("pr.noShare", "इस ब्राउज़र में सीधे शेयर नहीं हो सकता। फ़ोटो डाउनलोड हो चुकी हैं, फ़ाइलों में देखिए।", "This browser cannot share directly. The photos are downloaded already, find them in your files.");
+  S("pr.shared", "शेयर खुल रहा है।", "Opening share.");
+  S("pr.needWidth", "चौड़ाई 50 से 4000 के बीच लिखिए।", "Write a width between 50 and 4000.");
+  S("pr.needKb", "फ़ाइल का आकार 10 से 5000 किलोबाइट के बीच लिखिए।", "Write a file size between 10 and 5000 kilobytes.");
+  S("pr.missed", "{0} फ़ोटो में लक्ष्य आकार नहीं आ सका, जितना छोटा हो सका वह रखा गया है।", "For {0} photos the target size could not be reached; the smallest that was possible is kept.");
+  S("pr.results", "बनी हुई फ़ोटो", "The finished photos");
+  S("pr.total", "सब मिलाकर पहले {0}, अब {1}.", "All together was {0}, now {1}.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2686,7 +2743,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
-      ["vid", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
+      ["vid", "grp.media"], ["photosize", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -3967,6 +4024,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["ebooks", "books", "किताब", "किताबें", "book"], say: function () { show("ebooks"); } },
       { k: ["share", "शेयर", "भेजो"], say: function () { show("share"); } },
       { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
+      { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5229,7 +5287,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"]
   };
 
 
@@ -5466,6 +5524,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshEbooks();
     refreshShare();
     refreshRadio();
+    refreshPhotosize();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -9405,6 +9464,184 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "rd.hint" };
   };
   function refreshRadio() { rdRender(); }
+
+  /* ---------- photo resize: smaller by width or by file size, with plain word quality ---------- */
+  var PR = { files: [], out: [], q: 0.9 };
+  var PR_Q = [
+    { key: "pr.q1", v: 0.92 }, { key: "pr.q2", v: 0.8 }, { key: "pr.q3", v: 0.62 }, { key: "pr.q4", v: 0.45 }
+  ];
+  function prOut(txt) { var p = $("prOut"); if (p) p.textContent = txt || ""; }
+  function prSay(txt) { prOut(txt); sayMsg(msg([{ text: txt }])); }
+  function prSize(bytes) {
+    if (bytes >= 1024 * 1024) return (Math.round(bytes / 1024 / 102.4) / 10) + " MB";
+    return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+  function prRenderQ() {
+    var host = $("prQ");
+    if (!host) return;
+    host.innerHTML = "";
+    PR_Q.forEach(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (o.v === PR.q ? "" : " small");
+      b.textContent = t(o.key);
+      b.setAttribute("aria-label", t(o.key) + (o.v === PR.q ? " " + t("pr.chosen") : ""));
+      b.setAttribute("aria-pressed", o.v === PR.q ? "true" : "false");
+      b.setAttribute("data-prq", String(i));
+      host.appendChild(b);
+    });
+  }
+  function prRenderOut() {
+    var host = $("prList");
+    if (!host) return;
+    host.innerHTML = "";
+    PR.out.forEach(function (r) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("pr.one", [r.name, prSize(r.before), prSize(r.after), r.w, r.h]);
+      host.appendChild(p);
+    });
+  }
+  function prLoad(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error("bad")); };
+      im.src = u;
+    });
+  }
+  function prDraw(im, w, q) {
+    var nw = Math.round(w);
+    var nh = Math.round(im.naturalHeight * (nw / im.naturalWidth));
+    var c = document.createElement("canvas");
+    c.width = nw; c.height = nh;
+    var g = c.getContext("2d");
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, nw, nh);
+    g.drawImage(im, 0, 0, nw, nh);
+    var url = c.toDataURL("image/jpeg", q);
+    var b64 = url.split(",")[1] || "";
+    var bytes = Math.round(b64.length * 3 / 4);
+    return { url: url, w: nw, h: nh, bytes: bytes };
+  }
+  function prBlobOf(url) {
+    var b64 = url.split(",")[1] || "";
+    var bin = atob(b64);
+    var u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], { type: "image/jpeg" });
+  }
+  function prRunOne(file, mode, target, q) {
+    return prLoad(file).then(function (im) {
+      var before = file.size;
+      var best = null;
+      if (mode === "width") {
+        var w = Math.min(target, im.naturalWidth);
+        best = prDraw(im, w, q);
+      } else {
+        var curW = im.naturalWidth, tries = 0;
+        var qq = q;
+        best = prDraw(im, curW, qq);
+        while (best.bytes > target && tries < 8) {
+          tries++;
+          if (qq > 0.35) qq = Math.max(0.32, qq - 0.15);
+          else curW = Math.round(curW * 0.8);
+          if (curW < 120) break;
+          best = prDraw(im, curW, qq);
+        }
+      }
+      return { name: file.name || "photo.jpg", before: before, after: best.bytes, w: best.w, h: best.h, url: best.url };
+    });
+  }
+  function prGo(mode) {
+    if (!PR.files.length) { prSay(t("pr.noFiles")); return; }
+    var target = 0;
+    if (mode === "width") {
+      target = parseInt($("prWidth").value, 10);
+      if (!(target >= 50 && target <= 4000)) { prSay(t("pr.needWidth")); return; }
+    } else {
+      target = parseInt($("prKb").value, 10) * 1024;
+      if (!(target >= 10 * 1024 && target <= 5000 * 1024)) { prSay(t("pr.needKb")); return; }
+    }
+    prSay(t("pr.working"));
+    var done = [], missed = 0, chain = Promise.resolve();
+    PR.files.forEach(function (f) {
+      chain = chain.then(function () {
+        return prRunOne(f, mode, target, PR.q).then(function (r) {
+          done.push(r);
+          if (mode === "size" && r.after > target) missed++;
+        }).catch(function () {});
+      });
+    });
+    chain.then(function () {
+      if (!done.length) { prSay(t("pr.none")); return; }
+      PR.out = done;
+      prRenderOut();
+      var before = 0, after = 0;
+      done.forEach(function (r) { before += r.before; after += r.after; });
+      var lines = done.map(function (r) {
+        return t("pr.one", [r.name, prSize(r.before), prSize(r.after), r.w, r.h]);
+      });
+      var total = t("pr.total", [prSize(before), prSize(after)]);
+      var tail = missed ? " " + t("pr.missed", [missed]) : "";
+      prOut(lines.join(" ") + " " + total + tail);
+      sayMsg(msg([{ text: t("pr.done", [done.length]) }, { text: lines.join(" ") }, { text: total }, missed ? { text: t("pr.missed", [missed]) } : null]));
+      done.forEach(function (r, i) {
+        download(prBlobOf(r.url), "small-" + (i + 1) + "-" + r.name.replace(/\.[a-z0-9]+$/i, "") + ".jpg");
+      });
+      var sh = $("btnPrShare");
+      if (sh) sh.hidden = !(navigator.canShare && window.File);
+    });
+  }
+  $("prFiles").addEventListener("change", function () {
+    PR.files = Array.prototype.slice.call(this.files || []);
+    PR.out = [];
+    prRenderOut();
+    var sh = $("btnPrShare");
+    if (sh) sh.hidden = true;
+    if (!PR.files.length) { prSay(t("pr.noFiles")); return; }
+    var line = t("pr.files", [PR.files.length]);
+    var c = $("prChosen");
+    if (c) c.textContent = line;
+    sayMsg(msg([{ text: line }]));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-prq]");
+    if (!b) return;
+    var i = +b.getAttribute("data-prq");
+    if (!PR_Q[i]) return;
+    PR.q = PR_Q[i].v;
+    prRenderQ();
+    sayMsg(msg([{ text: t(PR_Q[i].key) }]));
+  });
+  $("btnPrWidth").addEventListener("click", function () { prGo("width"); });
+  $("btnPrSize").addEventListener("click", function () { prGo("size"); });
+  $("btnPrShare").addEventListener("click", function () {
+    if (!PR.out.length) { prSay(t("pr.noShare")); return; }
+    try {
+      var files = PR.out.map(function (r, i) {
+        return new File([prBlobOf(r.url)], "small-" + (i + 1) + ".jpg", { type: "image/jpeg" });
+      });
+      if (navigator.canShare && navigator.canShare({ files: files })) {
+        prSay(t("pr.shared"));
+        navigator.share({ files: files, title: "Blind Help photos" }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    prSay(t("pr.noShare"));
+  });
+  $("btnPrAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.photosize" }, { key: "pr.hint" }, { key: "pr.note" }]));
+  });
+  enterHooks.photosize = function () {
+    prRenderQ();
+    prRenderOut();
+    return { key: "pr.hint" };
+  };
+  function refreshPhotosize() { prRenderQ(); prRenderOut(); }
 
 
   /* the saved announcement settings */
