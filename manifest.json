@@ -1,0 +1,20 @@
+{
+  "name": "Blind Help - सुनकर चलने वाला ऐप",
+  "short_name": "Blind Help",
+  "description": "A spoken toolkit for a blind user: time, battery, alarms, first aid, contacts, birthdays, news, music and more.",
+  "lang": "hi",
+  "dir": "ltr",
+  "start_url": "./blind-help.html",
+  "scope": "./",
+  "id": "./blind-help.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["accessibility", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Blind Help - a talking, accessible web app for blind users">
 <link rel="icon" href="data:,">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Blind Help">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Blind Help</title>
 <style>
   html { font-size: 22px; }
@@ -1005,6 +1011,23 @@
   <button type="button" class="btn" id="btnBdNext" data-k="bd.next" data-ka="bd.next"></button>
   <p class="note-text" id="bdOut" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" id="btnBdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-install" aria-labelledby="h-install" hidden>
+  <h2 id="h-install" tabindex="-1" data-k="st.install"></h2>
+  <p class="hint" data-k="in.hint"></p>
+  <p class="note-text" data-k="in.note"></p>
+  <h3 data-k="in.status"></h3>
+  <p class="note-text" id="inStatus" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnInGo" data-k="in.btn" data-ka="in.btnAria" hidden></button>
+  <h3 data-k="in.how"></h3>
+  <p class="note-text" data-k="in.howAndroid"></p>
+  <p class="note-text" data-k="in.howIphone"></p>
+  <p class="note-text" data-k="in.offline"></p>
+  <p class="note-text" data-k="in.cache"></p>
+  <p class="note-text" id="inOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnInAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2291,6 +2314,25 @@
   S("bd.nextIs", "अगला जन्मदिन {0} का है, {1} {2} को, {3}.", "The next birthday is {0}'s, on {1} {2}, {3}.");
   S("bd.count", "{0} जन्मदिन सहेजे हैं।", "{0} birthdays saved.");
   S("bd.full", "बहुत जन्मदिन भर गए। पहले कोई एक हटाइए, फिर नया जोड़िए।", "Too many birthdays saved. Delete one first, then add a new one.");
+  S("st.install", "ऐप इंस्टॉल करो", "Install the app");
+  S("st.installAria", "ऐप को फ़ोन की होम स्क्रीन पर इंस्टॉल करने की स्क्रीन खोलिए", "Open the screen for installing the app on the phone's home screen");
+  S("in.hint", "इंस्टॉल करने पर ऐप होम स्क्रीन पर आइकन बन जाता है और बिना ब्राउज़र की पट्टियों के खुलता है।", "Once installed, the app gets an icon on the home screen and opens without the browser bars.");
+  S("in.note", "यह पेज खुद को होम स्क्रीन पर नहीं रख सकता। सिर्फ़ ब्राउज़र यह कर सकता है, और हर ब्राउज़र यह नहीं देता। नीचे का बटन न दिखे तो ब्राउज़र के मेन्यू से होम स्क्रीन पर जोड़िए।", "This page cannot put itself on the home screen. Only the browser can do that, and not every browser offers it. If the button below is not there, add it from the browser's menu.");
+  S("in.status", "स्थिति", "Status");
+  S("in.installed", "ऐप इंस्टॉल है और होम स्क्रीन से खुलता है।", "The app is installed and opens from the home screen.");
+  S("in.notInstalled", "ऐप अभी इंस्टॉल नहीं है।", "The app is not installed yet.");
+  S("in.ready", "इंस्टॉल का बटन तैयार है। नीचे इंस्टॉल करो दबाइए।", "The install button is ready. Tap Install below.");
+  S("in.noOffer", "यह ब्राउज़र अभी इंस्टॉल का बटन नहीं दे रहा। नीचे दिए तरीके से होम स्क्रीन पर जोड़िए।", "This browser is not offering the install button right now. Add it to the home screen the way described below.");
+  S("in.btn", "इंस्टॉल करो", "Install");
+  S("in.btnAria", "ऐप अभी इंस्टॉल करो", "Install the app now");
+  S("in.accepted", "इंस्टॉल हो गया। अब होम स्क्रीन पर ऐप का आइकन मिलेगा।", "Installed. There is now an app icon on the home screen.");
+  S("in.dismissed", "इंस्टॉल रद्द हो गया। जब चाहें फिर दबा सकते हैं।", "Install was cancelled. You can tap it again whenever you like.");
+  S("in.failed", "इंस्टॉल पूरा नहीं हुआ। ब्राउज़र के मेन्यू से होम स्क्रीन पर जोड़िए।", "Install did not finish. Add it to the home screen from the browser's menu.");
+  S("in.how", "हाथ से जोड़ने का तरीका", "How to add it by hand");
+  S("in.howAndroid", "क्रोम में ऊपर दाईं ओर तीन बिंदु दबाइए, फिर होम स्क्रीन पर जोड़ें या ऐप इंस्टॉल करें चुनिए।", "In Chrome, tap the three dots at the top right, then choose Add to Home screen or Install app.");
+  S("in.howIphone", "आईफ़ोन के सफ़ारी में नीचे शेयर का बटन दबाइए, फिर होम स्क्रीन पर जोड़ें चुनिए।", "In Safari on an iPhone, tap the Share button at the bottom, then choose Add to Home Screen.");
+  S("in.offline", "इंस्टॉल के बाद भी समाचार जैसी चीज़ें इंटरनेट माँगती हैं। बाकी औज़ार बिना इंटरनेट भी चलते हैं।", "Even after installing, things like the news need the internet. The other tools work without it.");
+  S("in.cache", "इंटरनेट मिलने पर ऐप अपनी नई कॉपी खुद ले लेता है।", "When there is internet, the app picks up its new copy by itself.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2492,7 +2534,7 @@
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
-      ["speech", "grp.app"], ["voice", "grp.app"], ["settings", "grp.app"],
+      ["speech", "grp.app"], ["voice", "grp.app"], ["install", "grp.app"], ["settings", "grp.app"],
       ["care", "grp.app"], ["about", "grp.app"]
     ];
     var byId = {};
@@ -3763,6 +3805,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["first aid", "प्राथमिक मदद", "फर्स्ट एड", "चोट"], say: function () { show("firstaid"); } },
       { k: ["emergency contacts", "contacts", "आपातकालीन संपर्क", "संपर्क"], say: function () { show("contacts"); } },
       { k: ["birthday", "birthdays", "जन्मदिन"], say: function () { show("bdays"); } },
+      { k: ["install", "इंस्टॉल", "home screen", "होम स्क्रीन"], say: function () { show("install"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5025,7 +5068,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"]
   };
 
 
@@ -8636,6 +8679,74 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "bd.hint" };
   };
   function refreshBdays() { bdLoad(); bdRender(); }
+
+  /* ---------- install the app on the home screen ---------- */
+  var IN = { ev: null, done: false };
+  function inStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    return navigator.standalone === true || IN.done;
+  }
+  function inStatusText() {
+    if (inStandalone()) return t("in.installed");
+    if (IN.ev) return t("in.ready");
+    return t("in.notInstalled") + " " + t("in.noOffer");
+  }
+  function inRefresh() {
+    var p = $("inStatus");
+    if (p) p.textContent = inStatusText();
+    var b = $("btnInGo");
+    if (b) b.hidden = !IN.ev;
+  }
+  function inOutMsg(txt) {
+    var p = $("inOut");
+    if (p) p.textContent = txt || "";
+    sayMsg(msg([{ text: txt }]));
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    try { e.preventDefault(); } catch (err) {}
+    IN.ev = e;
+    inRefresh();
+  });
+  window.addEventListener("appinstalled", function () {
+    IN.ev = null;
+    IN.done = true;
+    inRefresh();
+    inOutMsg(t("in.accepted"));
+  });
+  $("btnInGo").addEventListener("click", function () {
+    if (!IN.ev) { inOutMsg(t("in.noOffer")); return; }
+    var ev = IN.ev;
+    var pp = null;
+    try { pp = ev.prompt(); } catch (e) { inOutMsg(t("in.failed")); return; }
+    if (pp && pp.catch) pp.catch(function () { inOutMsg(t("in.failed")); });
+    var ch = ev.userChoice;
+    if (ch && ch.then) {
+      ch.then(function (res) {
+        var ok = res && res.outcome === "accepted";
+        if (ok) IN.done = true;
+        IN.ev = null;
+        inRefresh();
+        inOutMsg(t(ok ? "in.accepted" : "in.dismissed"));
+      }).catch(function () { inOutMsg(t("in.failed")); });
+    } else {
+      inOutMsg(t("in.accepted"));
+    }
+  });
+  $("btnInAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.install" }, { key: "in.hint" }, { key: "in.note" }, { text: inStatusText() }]));
+  });
+  enterHooks.install = function () {
+    inRefresh();
+    return { key: "in.hint" };
+  };
+  /* the service worker keeps a copy so the installed app opens without internet */
+  try {
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+  } catch (e) {}
 
 
   /* the saved announcement settings */
