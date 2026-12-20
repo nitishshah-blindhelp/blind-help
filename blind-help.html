@@ -898,6 +898,23 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-alarm" aria-labelledby="h-alarm" hidden>
+  <h2 id="h-alarm" tabindex="-1" data-k="st.alarm"></h2>
+  <p class="hint" data-k="al.hint"></p>
+  <p class="note-text" data-k="al.note"></p>
+  <label for="alHour" data-k="al.hour"></label>
+  <input type="number" id="alHour" min="0" max="23" inputmode="numeric" data-ka="al.hour" value="7">
+  <label for="alMin" data-k="al.min"></label>
+  <input type="number" id="alMin" min="0" max="59" inputmode="numeric" data-ka="al.min" value="0">
+  <button type="button" class="btn" id="btnAlSet" data-k="al.set" data-ka="al.set"></button>
+  <h3 data-k="al.list"></h3>
+  <div id="alList"></div>
+  <p class="note-text" id="alOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn danger" id="btnAlStop" data-k="al.stop" data-ka="al.stop"></button>
+  <button type="button" class="btn small" id="btnAlAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2042,6 +2059,22 @@
   S("ba.low20", "सावधान, बैटरी 20 प्रतिशत से नीचे है। चार्जर लगाइए।", "Careful, the battery is below 20 percent. Please charge the phone.");
   S("ba.low10", "सावधान, बैटरी 10 प्रतिशत से नीचे है। फ़ोन बंद हो सकता है, तुरंत चार्जर लगाइए।", "Careful, the battery is below 10 percent. The phone may switch off, please charge it now.");
   S("ba.unsupported", "यह ब्राउज़र बैटरी की जानकारी नहीं देता।", "This browser does not report the battery.");
+  S("st.alarm", "अलार्म", "Alarm");
+  S("st.alarmAria", "अलार्म लगाने और बजने पर सुनाने की स्क्रीन खोलिए", "Open the screen for setting an alarm that speaks when it is time");
+  S("al.hint", "घंटा और मिनट लिखिए, फिर अलार्म लगाओ दबाइए। समय आने पर ऐप बोलकर बताएगा। लगे हुए अलार्म नीचे दिखेंगे, हर एक के आगे हटाने का बटन है।", "Write the hour and the minute, then press Set the alarm. When the time comes the app speaks. Set alarms are listed below, each with its own Delete button.");
+  S("al.note", "अलार्म सिर्फ़ तब बजता है जब ऐप खुला हो। बंद ऐप से अलार्म नहीं बज सकता, इसलिए ज़रूरी अलार्म फ़ोन के घड़ी ऐप में भी लगाइए।", "The alarm only rings while the app is open. A closed web page cannot ring an alarm, so please also set important alarms in the phone's own clock app.");
+  S("al.hour", "घंटा (0 से 23)", "Hour (0 to 23)");
+  S("al.min", "मिनट (0 से 59)", "Minute (0 to 59)");
+  S("al.set", "अलार्म लगाओ", "Set the alarm");
+  S("al.list", "लगे हुए अलार्म", "Set alarms");
+  S("al.saved", "अलार्म {0} पर लग गया।", "The alarm is set for {0}.");
+  S("al.none", "कोई अलार्म नहीं लगा है।", "No alarm is set.");
+  S("al.del", "हटाओ", "Delete");
+  S("al.deleted", "अलार्म हटा दिया।", "The alarm is deleted.");
+  S("al.bad", "घंटा 0 से 23 और मिनट 0 से 59 के बीच लिखिए।", "Write the hour between 0 and 23 and the minute between 0 and 59.");
+  S("al.ring", "अलार्म! अभी {0} बजे हैं।", "Alarm! It is {0} now.");
+  S("al.stop", "अलार्म बंद करो", "Stop the alarm");
+  S("al.awake", "स्क्रीन जगाए रखने की कोशिश की गई, जहाँ ब्राउज़र देता है।", "Asked the phone to keep the screen awake, where the browser allows it.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2234,7 +2267,7 @@
   (function () {
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -3505,6 +3538,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["news", "खबर", "ख़बर", "headlines", "समाचार पढ़ो"], say: function () { show("newsread"); } },
       { k: ["master", "mastering", "मास्टर", "आवाज़ सुधारो"], say: function () { show("master"); } },
       { k: ["quiz", "क्विज़", "सवाल", "question"], say: function () { show("quiz"); } },
+      { k: ["alarm", "अलार्म", "अलार्म लगाओ"], say: function () { show("alarm"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4735,7 +4769,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"]
   };
 
 
@@ -7570,6 +7604,116 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnBa60").addEventListener("click", function () { baSet(true, 60); });
   enterHooks.battery = function () { baLine(); return { key: "battery.hint" }; };
 
+  /* ---------- alarm: set a time, speak when it comes, only while the app is open ---------- */
+  var AL = { list: [], timer: null, ringing: null, ringCount: 0, fired: {}, wake: null };
+  function alLoad() {
+    try {
+      var raw = localStorage.getItem("bh_alarms");
+      if (raw) AL.list = JSON.parse(raw) || [];
+    } catch (e) { AL.list = []; }
+  }
+  function alSave() {
+    try { localStorage.setItem("bh_alarms", JSON.stringify(AL.list)); } catch (e) {}
+  }
+  function alHHMM(h, m) { return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
+  function alShow(txt) { var p = $("alOut"); if (p) p.textContent = txt; }
+  function alRender() {
+    var host = $("alList");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!AL.list.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("al.none");
+      host.appendChild(p);
+      return;
+    }
+    AL.list.forEach(function (a, i) {
+      var row = document.createElement("div");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = alHHMM(a.h, a.m);
+      b.setAttribute("aria-label", alHHMM(a.h, a.m));
+      b.setAttribute("data-alarm", String(i));
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn small";
+      del.textContent = t("al.del");
+      del.setAttribute("aria-label", t("al.del") + " " + alHHMM(a.h, a.m));
+      del.setAttribute("data-aldel", String(i));
+      row.appendChild(b);
+      row.appendChild(del);
+      host.appendChild(row);
+    });
+  }
+  function alKeepAwake() {
+    try {
+      if (navigator.wakeLock && !AL.wake) {
+        navigator.wakeLock.request("screen").then(function (s) { AL.wake = s; }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function alCheck() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var stamp = d.toDateString() + " " + h + ":" + m;
+    AL.list.forEach(function (a, i) {
+      if (a.h === h && a.m === m && !AL.fired[i + "@" + stamp]) {
+        AL.fired[i + "@" + stamp] = true;
+        alRing(alHHMM(h, m));
+      }
+    });
+  }
+  function alRing(what) {
+    AL.ringCount = 0;
+    var speak = function () {
+      if (AL.ringCount >= 8) { alStopRing(); return; }
+      AL.ringCount++;
+      var m = msg([{ key: "al.ring", args: [what] }]);
+      alShow(disp(m));
+      sayMsg(m);
+      AL.ringing = setTimeout(speak, 6000);
+    };
+    speak();
+  }
+  function alStopRing() {
+    if (AL.ringing) { clearTimeout(AL.ringing); AL.ringing = null; }
+    AL.ringCount = 0;
+  }
+  $("btnAlSet").addEventListener("click", function () {
+    var h = parseInt($("alHour").value, 10), m = parseInt($("alMin").value, 10);
+    if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) { alShow(t("al.bad")); say("al.bad"); return; }
+    AL.list.push({ h: h, m: m });
+    alSave();
+    alRender();
+    alKeepAwake();
+    var mm = msg([{ key: "al.saved", args: [alHHMM(h, m)] }]);
+    alShow(disp(mm));
+    sayMsg(mm);
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var d = el.closest("[data-aldel]");
+    if (d) {
+      var i = parseInt(d.getAttribute("data-aldel"), 10);
+      AL.list.splice(i, 1);
+      alSave();
+      alRender();
+      say("al.deleted");
+      return;
+    }
+    var a = el.closest("[data-alarm]");
+    if (a) {
+      var k = parseInt(a.getAttribute("data-alarm"), 10);
+      var it = AL.list[k];
+      if (it) sayMsg(msg([{ key: "al.saved", args: [alHHMM(it.h, it.m)] }]));
+    }
+  });
+  $("btnAlStop").addEventListener("click", function () { alStopRing(); say("mp.paused"); });
+  $("btnAlAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.alarm" }, { key: "al.hint" }, { key: "al.note" }])); });
+  enterHooks.alarm = function () { alRender(); return { key: "al.hint" }; };
+
 
   /* the saved announcement settings */
   taLoad();
@@ -7577,6 +7721,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   baLoad();
   baSchedule();
   baWatch();
+  alLoad();
+  alRender();
+  setInterval(alCheck, 20000);
 
   /* check for a newer version: say it, then reload the page */
   $("btnReload").addEventListener("click", function () {
