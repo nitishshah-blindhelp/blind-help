@@ -918,6 +918,18 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-direction" aria-labelledby="h-direction" hidden>
+  <h2 id="h-direction" tabindex="-1" data-k="st.direction"></h2>
+  <p class="hint" data-k="dr.hint"></p>
+  <p class="note-text" data-k="dr.note"></p>
+  <button type="button" class="btn" id="btnDrStart" data-k="dr.start" data-ka="dr.start"></button>
+  <button type="button" class="btn small" id="btnDrSay" data-k="dr.say" data-ka="dr.say"></button>
+  <button type="button" class="btn small" id="btnDrStop" data-k="dr.stop" data-ka="dr.stop"></button>
+  <p class="note-text" id="drOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnDrAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2088,6 +2100,25 @@
   S("pf.greet.afternoon", "नमस्कार, {0}।", "Good afternoon, {0}.");
   S("pf.greet.evening", "शुभ संध्या, {0}।", "Good evening, {0}.");
   S("pf.greet.night", "शुभ रात्रि, {0}।", "Good night, {0}.");
+  S("st.direction", "दिशा (कम्पास)", "Direction (compass)");
+  S("st.directionAria", "फ़ोन किस दिशा में है, यह बताने वाली स्क्रीन खोलिए", "Open the screen that says which way the phone is facing");
+  S("dr.hint", "चालू करो दबाइए, फिर फ़ोन को सामने रखिए। ऐप बताएगा कि आपका मुख किस दिशा में है और कितने अंश। दिशा बदलने पर फिर बोलेगा।", "Press Turn it on and hold the phone in front of you. The app says which way you are facing and by how many degrees, and speaks again when the direction changes.");
+  S("dr.note", "यह फ़ोन के कम्पास से चलता है। फ़ोन में कम्पास न हो या ब्राउज़र उसे न दे, तो ऐप साफ़ बता देगा। लोहे के पास, गाड़ी में या चार्जर लगे होने पर दिशा गलत हो सकती है।", "This uses the phone's compass. If the phone has none, or the browser will not share it, the app says so plainly. Near iron, inside a vehicle or while charging, the direction can be wrong.");
+  S("dr.start", "चालू करो", "Turn it on");
+  S("dr.stop", "बंद करो", "Turn it off");
+  S("dr.say", "दिशा बताओ", "Say the direction now");
+  S("dr.needPerm", "ब्राउज़र ने दिशा की अनुमति मांगी है। अनुमति दीजिए, फिर चालू करो दबाइए।", "The browser asked for permission to read the compass. Allow it, then press Turn it on again.");
+  S("dr.noSensor", "इस फ़ोन या ब्राउज़र से दिशा नहीं मिल रही। कम्पास वाले फ़ोन में खोलिए।", "The direction is not coming through on this phone or browser. Try it on a phone that has a compass.");
+  S("dr.facing", "आपका मुख {0} की ओर है, {1} अंश।", "You are facing {0}, {1} degrees.");
+  S("dr.stopped", "दिशा बताना बंद हो गया।", "The direction has stopped.");
+  S("dr.n", "उत्तर", "north");
+  S("dr.ne", "उत्तर-पूर्व", "north-east");
+  S("dr.e", "पूर्व", "east");
+  S("dr.se", "दक्षिण-पूर्व", "south-east");
+  S("dr.s", "दक्षिण", "south");
+  S("dr.sw", "दक्षिण-पश्चिम", "south-west");
+  S("dr.w", "पश्चिम", "west");
+  S("dr.nw", "उत्तर-पश्चिम", "north-west");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2280,7 +2311,7 @@
   (function () {
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -3555,6 +3586,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["master", "mastering", "मास्टर", "आवाज़ सुधारो"], say: function () { show("master"); } },
       { k: ["quiz", "क्विज़", "सवाल", "question"], say: function () { show("quiz"); } },
       { k: ["alarm", "अलार्म", "अलार्म लगाओ"], say: function () { show("alarm"); } },
+      { k: ["direction", "कम्पास", "दिशा", "compass"], say: function () { show("direction"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4817,7 +4849,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"]
   };
 
 
@@ -7761,6 +7793,67 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnAlStop").addEventListener("click", function () { alStopRing(); say("mp.paused"); });
   $("btnAlAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.alarm" }, { key: "al.hint" }, { key: "al.note" }])); });
   enterHooks.alarm = function () { alRender(); return { key: "al.hint" }; };
+
+  /* ---------- direction: which way the phone is facing, from the compass ---------- */
+  var DR = { on: false, heading: null, last: "", lastSay: 0 };
+  function drShow(txt) { var p = $("drOut"); if (p) p.textContent = txt; }
+  function drName(h) {
+    var names = ["dr.n", "dr.ne", "dr.e", "dr.se", "dr.s", "dr.sw", "dr.w", "dr.nw"];
+    var i = Math.round(((h % 360) + 360) % 360 / 45) % 8;
+    return names[i];
+  }
+  function drSay(force) {
+    if (DR.heading === null) { say("dr.noSensor"); return; }
+    var h = Math.round(((DR.heading % 360) + 360) % 360);
+    var key = drName(h);
+    if (!force && key === DR.last && Math.abs(Date.now() - DR.lastSay) < 8000) return;
+    DR.last = key;
+    DR.lastSay = Date.now();
+    var m = msg([{ key: "dr.facing", args: [pair(key), h] }]);
+    drShow(disp(m));
+    sayMsg(m);
+  }
+  function drHandle(e) {
+    if (!DR.on) return;
+    var h = null;
+    if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
+    else if (typeof e.alpha === "number") h = 360 - e.alpha;
+    if (h === null || isNaN(h)) return;
+    DR.heading = h;
+    drSay(false);
+  }
+  $("btnDrStart").addEventListener("click", function () {
+    var D = window.DeviceOrientationEvent;
+    if (!D) { say("dr.noSensor"); return; }
+    var go = function () {
+      if (!DR.on) {
+        window.addEventListener("deviceorientationabsolute", drHandle, true);
+        window.addEventListener("deviceorientation", drHandle, true);
+        DR.on = true;
+      }
+      setTimeout(function () {
+        if (DR.heading === null) say("dr.noSensor"); else drSay(true);
+      }, 1200);
+    };
+    if (typeof D.requestPermission === "function") {
+      D.requestPermission().then(function (r) {
+        if (r === "granted") go(); else say("dr.needPerm");
+      }).catch(function () { say("dr.needPerm"); });
+    } else {
+      go();
+    }
+  });
+  $("btnDrSay").addEventListener("click", function () { drSay(true); });
+  $("btnDrStop").addEventListener("click", function () {
+    DR.on = false;
+    try {
+      window.removeEventListener("deviceorientationabsolute", drHandle, true);
+      window.removeEventListener("deviceorientation", drHandle, true);
+    } catch (e) {}
+    say("dr.stopped");
+  });
+  $("btnDrAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.direction" }, { key: "dr.hint" }, { key: "dr.note" }])); });
+  enterHooks.direction = function () { return { key: "dr.hint" }; };
 
 
   /* the saved announcement settings */
