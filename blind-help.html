@@ -2773,6 +2773,9 @@
   S("md.stopped", "याद बंद हो गई।", "The reminder is stopped.");
   S("md.count", "{0} यादें सहेजी हैं।", "{0} reminders saved.");
   S("md.full", "बहुत यादें भर गईं। कोई एक हटाकर फिर जोड़िए।", "Too many reminders. Delete one and add again.");
+  S("ms.front", "{0} औज़ार, {1} हिस्सों में। पहले हिस्सा चुनिए, फिर उसका औज़ार।", "{0} tools in {1} parts. Choose a part first, then the tool inside it.");
+  S("ms.count", "{0} औज़ार", "{0} tools");
+  S("ms.grpEveryday", "रोज़ का काम", "Everyday");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -10310,8 +10313,103 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v52: a short front page, then one page per group ---------- */
+  var MS_GROUPS = ["grp.everyday", "grp.read", "grp.audio", "grp.media", "grp.tools", "grp.app"];
+  function msId(g) { return "grp-" + g.replace("grp.", ""); }
+  function msEnsure() {
+    var main = document.querySelector("main");
+    if (!main) return;
+    MS_GROUPS.forEach(function (g) {
+      var sid = "screen-" + msId(g);
+      if (document.getElementById(sid)) return;
+      var sec = document.createElement("section");
+      sec.className = "screen";
+      sec.id = sid;
+      sec.hidden = true;
+      sec.setAttribute("aria-labelledby", "h-" + sid);
+      var h = document.createElement("h2");
+      h.id = "h-" + sid;
+      h.tabIndex = -1;
+      sec.appendChild(h);
+      var ul = document.createElement("ul");
+      ul.className = "menu";
+      ul.id = "menu-" + msId(g);
+      sec.appendChild(ul);
+      var back = document.createElement("button");
+      back.type = "button";
+      back.className = "btn small";
+      back.setAttribute("data-back", "");
+      back.textContent = t("common.back");
+      back.setAttribute("aria-label", t("common.backAria"));
+      sec.appendChild(back);
+      main.appendChild(sec);
+      enterHooks[msId(g)] = (function (grp) {
+        return function () { return { text: t(grp) }; };
+      })(g);
+    });
+  }
+  function msRender() {
+    msEnsure();
+    var ul = $("homeMenu");
+    if (!ul) return;
+    ul.innerHTML = "";
+    MS_GROUPS.forEach(function (g) {
+      var rows = MENU.filter(function (m) { return m.group === g; });
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-group", g);
+      b.textContent = t(g);
+      b.setAttribute("aria-label", t(g) + ". " + t("ms.count", [rows.length]));
+      li.appendChild(b);
+      ul.appendChild(li);
+      var list = $("menu-" + msId(g));
+      if (list) {
+        list.innerHTML = "";
+        rows.forEach(function (m, k) {
+          var li2 = document.createElement("li");
+          var b2 = document.createElement("button");
+          b2.type = "button";
+          b2.className = "btn";
+          b2.setAttribute("data-go", m.id);
+          var lbl = m.label || pair(m.labelKey);
+          var hn = m.hint || pair(m.hintKey);
+          b2.textContent = disp(lbl);
+          b2.setAttribute("aria-label", t("home.itemAria", [k + 1, rows.length, lbl, hn]));
+          li2.appendChild(b2);
+          list.appendChild(li2);
+        });
+      }
+      var h = document.getElementById("h-screen-" + msId(g));
+      if (h) h.textContent = t(g);
+    });
+    var c = $("menuCount");
+    if (c) c.textContent = t("ms.front", [MENU.length, MS_GROUPS.length]);
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-group]");
+    if (!b) return;
+    var g = b.getAttribute("data-group");
+    if (!g) return;
+    show(msId(g));
+  });
+  renderHomeMenu = function () { msRender(); };
+  var MS_IDX = -1;
+  grpJump = function (dir) {
+    MS_IDX = (MS_IDX + dir + MS_GROUPS.length) % MS_GROUPS.length;
+    var g = MS_GROUPS[MS_IDX];
+    var n = MENU.filter(function (m) { return m.group === g; }).length;
+    show(msId(g));
+    var label = t(g) + ". " + t("ms.count", [n]);
+    try { setLive(label); } catch (e) {}
+    sayMsg(msg([{ text: label }]));
+  };
+
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v47", AB_DATE = "20 December 2026";
+  var AB_VER = "v52", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
