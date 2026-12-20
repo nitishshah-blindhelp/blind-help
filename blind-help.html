@@ -1236,6 +1236,20 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-english" aria-labelledby="h-english" hidden>
+  <h2 id="h-english" tabindex="-1" data-k="st.english"></h2>
+  <p class="note-text" data-k="en.note"></p>
+  <p class="hint" data-k="en.hint"></p>
+  <p class="note-text" id="enCount"></p>
+  <button type="button" class="btn" id="btnEnPractice" data-k="en.practice" data-ka="en.practice"></button>
+  <div id="enOpts"></div>
+  <p class="note-text" id="enOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnEnAgain" data-k="en.again" data-ka="en.again"></button>
+  <h3 data-k="en.words"></h3>
+  <div id="enWords"></div>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2827,6 +2841,25 @@
   S("tt.needTime", "घंटा शून्य से तेईस और मिनट शून्य से उनसठ के बीच लिखिए।", "Write the hour from zero to twenty three and the minute from zero to fifty nine.");
   S("tt.full", "बीस समय ही सहेजे जा सकते हैं। पहले कोई एक हटाइए।", "Only twenty times can be saved. Delete one first.");
   S("tt.count", "{0} समय सहेजे हैं।", "{0} times are saved.");
+  S("st.english", "अंग्रेज़ी सीखिए", "Learn English");
+  S("st.englishAria", "रोज़ के अंग्रेज़ी शब्द और उनके अर्थ सुनने और अभ्यास करने की स्क्रीन खोलिए", "Open the screen that reads everyday English words with their meanings and lets you practise them");
+  S("en.note", "इस स्क्रीन में जो शब्द और वाक्य हैं, वे ऐप के अंदर ही रखे हैं, इंटरनेट की ज़रूरत नहीं। यह आपका उच्चारण नहीं सुन सकती और आपकी बोली को ठीक या ग़लत नहीं बता सकती, ऐसा कोई माइक जाँचने वाला हिस्सा ऐप में नहीं है। यह सिर्फ़ शब्द, अर्थ और एक आसान वाक्य सिखाती है, और अभ्यास में सही शब्द चुनने का जवाब देती है।", "The words and sentences here are stored inside the app, so no internet is needed. This screen cannot hear your pronunciation and cannot say whether your speech is right or wrong, because the app has no microphone marking. It teaches the word, its meaning and one easy sentence, and in practice it tells you whether you picked the right word.");
+  S("en.hint", "नीचे हर शब्द का बटन दबाइए, ऐप शब्द, उसका अर्थ और एक वाक्य बोलकर सुनाएगा। अभ्यास का बटन दबाइए तो अर्थ सुनकर सही अंग्रेज़ी शब्द चुनना है।", "Press any word button below and the app will speak the word, its meaning and a sentence. Press the practice button to hear a meaning and choose the right English word.");
+  S("en.practice", "अभ्यास शुरू करो", "Start practice");
+  S("en.ask", "इसका अंग्रेज़ी शब्द क्या है? {0}", "What is the English word for this? {0}");
+  S("en.right", "सही! {0}, यानी {1}। वाक्य: {2}", "Right! {0}, meaning {1}. The sentence: {2}");
+  S("en.wrong", "यह {0} है। सही जवाब {1} है।", "That is {0}. The right answer is {1}.");
+  S("en.done", "{0} शब्द अभ्यास हो गए, कुल {1}।", "{0} words practised, out of {1}.");
+  S("en.allDone", "सभी {0} शब्द अभ्यास हो गए हैं। शब्दों वाले हिस्से में दोबारा सुन सकते हैं।", "All {0} words have been practised. You can hear them again in the words part.");
+  S("en.words", "शब्द, अर्थ और वाक्य", "Words, meanings and sentences");
+  S("en.listen", "सुनो: {0}", "Listen: {0}");
+  S("en.optAria", "{0}, विकल्प {1}", "{0}, option {1}");
+  S("en.grp.daily", "रोज़ का काम", "Everyday");
+  S("en.grp.travel", "बाहर जाना", "Travel");
+  S("en.grp.health", "सेहत", "Health");
+  S("en.grp.work", "पढ़ाई और काम", "Study and work");
+  S("en.count", "{0} में से {1} शब्द अभ्यास हुए।", "{1} of {0} words practised.");
+  S("en.again", "फिर से सुनाओ", "Say that again");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3022,7 +3055,7 @@
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
-      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
+      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
@@ -5572,7 +5605,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"]
   };
 
 
@@ -10364,6 +10397,170 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v54: learn English, everyday words with meanings, and practice ---------- */
+  var EN_WORDS = [
+    { g: "daily", en: "water", hi: "पानी", ex: "I drink water.", exHi: "मैं पानी पीता हूँ।" },
+    { g: "daily", en: "food", hi: "खाना", ex: "The food is hot.", exHi: "खाना गरम है।" },
+    { g: "daily", en: "money", hi: "पैसा", ex: "I need money.", exHi: "मुझे पैसे चाहिए।" },
+    { g: "daily", en: "time", hi: "समय", ex: "What is the time?", exHi: "समय क्या हुआ है?" },
+    { g: "daily", en: "house", hi: "घर", ex: "My house is near.", exHi: "मेरा घर पास है।" },
+    { g: "daily", en: "work", hi: "काम", ex: "I have work today.", exHi: "आज मेरा काम है।" },
+    { g: "daily", en: "name", hi: "नाम", ex: "My name is Nitish.", exHi: "मेरा नाम नितीश है।" },
+    { g: "daily", en: "friend", hi: "दोस्त", ex: "He is my friend.", exHi: "वह मेरा दोस्त है।" },
+    { g: "daily", en: "morning", hi: "सुबह", ex: "I walk in the morning.", exHi: "मैं सुबह टहलता हूँ।" },
+    { g: "daily", en: "evening", hi: "शाम", ex: "We meet in the evening.", exHi: "हम शाम को मिलते हैं।" },
+    { g: "travel", en: "bus", hi: "बस", ex: "The bus is late.", exHi: "बस देर से है।" },
+    { g: "travel", en: "train", hi: "ट्रेन", ex: "The train is full.", exHi: "ट्रेन भरी है।" },
+    { g: "travel", en: "ticket", hi: "टिकट", ex: "I bought a ticket.", exHi: "मैंने टिकट खरीदा।" },
+    { g: "travel", en: "station", hi: "स्टेशन", ex: "The station is close.", exHi: "स्टेशन पास है।" },
+    { g: "travel", en: "road", hi: "सड़क", ex: "The road is busy.", exHi: "सड़क पर भीड़ है।" },
+    { g: "travel", en: "market", hi: "बाज़ार", ex: "I go to the market.", exHi: "मैं बाज़ार जाता हूँ।" },
+    { g: "travel", en: "hospital", hi: "अस्पताल", ex: "Take me to the hospital.", exHi: "मुझे अस्पताल ले चलिए।" },
+    { g: "travel", en: "address", hi: "पता", ex: "Tell me the address.", exHi: "मुझे पता बताइए।" },
+    { g: "travel", en: "left", hi: "बायाँ", ex: "Turn left here.", exHi: "यहाँ से बायाँ मुड़िए।" },
+    { g: "travel", en: "right", hi: "दायाँ", ex: "The shop is on the right.", exHi: "दुकान दायीं तरफ़ है।" },
+    { g: "health", en: "medicine", hi: "दवा", ex: "Take the medicine after food.", exHi: "दवा खाने के बाद लीजिए।" },
+    { g: "health", en: "doctor", hi: "डॉक्टर", ex: "The doctor is here.", exHi: "डॉक्टर यहाँ हैं।" },
+    { g: "health", en: "pain", hi: "दर्द", ex: "I have pain in my leg.", exHi: "मेरे पैर में दर्द है।" },
+    { g: "health", en: "fever", hi: "बुखार", ex: "I have a fever.", exHi: "मुझे बुखार है।" },
+    { g: "health", en: "help", hi: "मदद", ex: "I need help.", exHi: "मुझे मदद चाहिए।" },
+    { g: "health", en: "emergency", hi: "आपात स्थिति", ex: "This is an emergency.", exHi: "यह आपात स्थिति है।" },
+    { g: "health", en: "rest", hi: "आराम", ex: "Take some rest.", exHi: "थोड़ा आराम कीजिए।" },
+    { g: "health", en: "nurse", hi: "नर्स", ex: "The nurse is coming.", exHi: "नर्स आ रही हैं।" },
+    { g: "health", en: "blood", hi: "खून", ex: "The blood test is done.", exHi: "खून की जाँच हो गई।" },
+    { g: "health", en: "breath", hi: "साँस", ex: "I am short of breath.", exHi: "मुझे साँस लेने में तकलीफ़ है।" },
+    { g: "work", en: "teacher", hi: "शिक्षक", ex: "The teacher is kind.", exHi: "शिक्षक अच्छे हैं।" },
+    { g: "work", en: "book", hi: "किताब", ex: "This book is good.", exHi: "यह किताब अच्छी है।" },
+    { g: "work", en: "question", hi: "सवाल", ex: "I have a question.", exHi: "मेरा एक सवाल है।" },
+    { g: "work", en: "answer", hi: "जवाब", ex: "Give the answer.", exHi: "जवाब दीजिए।" },
+    { g: "work", en: "paper", hi: "कागज़", ex: "Sign this paper.", exHi: "इस कागज़ पर हस्ताक्षर कीजिए।" },
+    { g: "work", en: "pen", hi: "कलम", ex: "Where is my pen?", exHi: "मेरी कलम कहाँ है?" },
+    { g: "work", en: "exam", hi: "परीक्षा", ex: "The exam is on Monday.", exHi: "परीक्षा सोमवार को है।" },
+    { g: "work", en: "office", hi: "दफ़्तर", ex: "I work in an office.", exHi: "मैं दफ़्तर में काम करता हूँ।" },
+    { g: "work", en: "salary", hi: "तनख्वाह", ex: "The salary comes on the first.", exHi: "तनख्वाह पहली को आती है।" },
+    { g: "work", en: "leave", hi: "छुट्टी", ex: "I want leave tomorrow.", exHi: "मुझे कल छुट्टी चाहिए।" }
+  ];
+  var EN = { done: {}, cur: null, opts: [], last: "" };
+  function enLoad() {
+    try {
+      var raw = localStorage.getItem("bh_en");
+      if (raw) EN.done = JSON.parse(raw) || {};
+    } catch (e) { EN.done = {}; }
+    if (!EN.done || typeof EN.done !== "object") EN.done = {};
+  }
+  function enSave() { try { localStorage.setItem("bh_en", JSON.stringify(EN.done)); } catch (e) {} }
+  function enOut(txt) { var p = $("enOut"); if (p) p.textContent = txt || ""; }
+  function enSay(txt) { EN.last = txt || ""; enOut(txt); sayMsg(msg([{ text: txt }])); }
+  function enDoneCount() { return Object.keys(EN.done).length; }
+  function enCountLine() {
+    var p = $("enCount");
+    if (p) p.textContent = t("en.count", [String(EN_WORDS.length), String(enDoneCount())]);
+  }
+  function enSayWord(w) {
+    enSay(t("en.listen", [w.en]) + " " + w.hi + ". " + w.ex + " " + w.exHi);
+  }
+  function enRenderWords() {
+    var host = $("enWords");
+    if (!host) return;
+    host.innerHTML = "";
+    ["daily", "travel", "health", "work"].forEach(function (g) {
+      var h = document.createElement("h4");
+      h.textContent = t("en.grp." + g);
+      host.appendChild(h);
+      var ul = document.createElement("ul");
+      ul.className = "menu";
+      EN_WORDS.filter(function (w) { return w.g === g; }).forEach(function (w, i, arr) {
+        var li = document.createElement("li");
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn";
+        b.setAttribute("data-enword", w.en);
+        b.textContent = w.en + ", " + w.hi;
+        b.setAttribute("aria-label", t("home.itemAria", [i + 1, arr.length, w.en, w.hi + ". " + w.exHi]));
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      host.appendChild(ul);
+    });
+  }
+  function enRenderOpts() {
+    var host = $("enOpts");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!EN.cur || !EN.opts.length) return;
+    EN.opts.forEach(function (w, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-enopt", String(k));
+      b.textContent = w.en;
+      b.setAttribute("aria-label", t("en.optAria", [w.en, String(k + 1)]));
+      host.appendChild(b);
+    });
+  }
+  function enPractice() {
+    var pool = EN_WORDS.filter(function (w) { return !EN.done[w.en]; });
+    if (!pool.length) { EN.cur = null; enRenderOpts(); enSay(t("en.allDone", [String(EN_WORDS.length)])); return; }
+    var w = pool[Math.floor(Math.random() * pool.length)];
+    EN.cur = w;
+    var others = EN_WORDS.filter(function (x) { return x.en !== w.en; });
+    var picks = [];
+    while (picks.length < 3 && others.length) {
+      picks.push(others.splice(Math.floor(Math.random() * others.length), 1)[0]);
+    }
+    var opts = picks.concat([w]);
+    for (var i = opts.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = opts[i]; opts[i] = opts[j]; opts[j] = tmp;
+    }
+    EN.opts = opts;
+    enRenderOpts();
+    enSay(t("en.ask", [w.hi]));
+  }
+  function enAnswer(k) {
+    var w = EN.opts[k];
+    if (!w || !EN.cur) return;
+    if (w.en === EN.cur.en) {
+      EN.done[EN.cur.en] = (EN.done[EN.cur.en] || 0) + 1;
+      enSave();
+      enCountLine();
+      enSay(t("en.right", [EN.cur.en, EN.cur.hi, EN.cur.ex]) + " " + t("en.done", [String(enDoneCount()), String(EN_WORDS.length)]));
+      EN.cur = null;
+      EN.opts = [];
+      enRenderOpts();
+      return;
+    }
+    enSay(t("en.wrong", [w.en, EN.cur.en]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var wb = el.closest("[data-enword]");
+    if (wb) {
+      var id = wb.getAttribute("data-enword");
+      var w = null;
+      EN_WORDS.forEach(function (x) { if (x.en === id) w = x; });
+      if (w) enSayWord(w);
+      return;
+    }
+    var ob = el.closest("[data-enopt]");
+    if (ob) { enAnswer(+ob.getAttribute("data-enopt")); return; }
+  });
+  if ($("btnEnPractice")) $("btnEnPractice").addEventListener("click", enPractice);
+  if ($("btnEnAgain")) $("btnEnAgain").addEventListener("click", function () {
+    if (EN.last) sayMsg(msg([{ text: EN.last }]));
+  });
+  enterHooks.english = function () {
+    EN.cur = null;
+    EN.opts = [];
+    enLoad();
+    enCountLine();
+    enRenderWords();
+    enRenderOpts();
+    enOut("");
+    return { key: "en.hint" };
+  };
+
   /* ---------- v53: bus and train times he types himself, read back in order ---------- */
   var TT = { list: [], pending: -1 };
   var TT_MAX = 20;
@@ -10592,7 +10789,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v53", AB_DATE = "20 December 2026";
+  var AB_VER = "v54", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
