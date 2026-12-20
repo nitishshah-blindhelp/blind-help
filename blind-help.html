@@ -1282,6 +1282,23 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-spell" aria-labelledby="h-spell" hidden>
+  <h2 id="h-spell" tabindex="-1" data-k="st.spell"></h2>
+  <p class="note-text" data-k="sp.note"></p>
+  <p class="hint" data-k="sp.hint"></p>
+  <p class="note-text" id="spCount"></p>
+  <button type="button" class="btn" id="btnSpHear" data-k="sp.listen" data-ka="sp.listen"></button>
+  <button type="button" class="btn" id="btnSpPractice" data-k="sp.practice" data-ka="sp.practice"></button>
+  <div id="spAsk"></div>
+  <label for="spType" data-k="sp.type"></label>
+  <input type="text" id="spType" autocomplete="off" autocapitalize="none" spellcheck="false" data-ka="sp.type">
+  <button type="button" class="btn" id="btnSpCheck" data-k="sp.check" data-ka="sp.check"></button>
+  <p class="note-text" id="spOut" role="status" aria-live="polite"></p>
+  <h3 data-k="sp.words"></h3>
+  <div id="spWords"></div>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2947,6 +2964,23 @@
   S("hs.spentTag", "खर्च", "spent");
   S("hs.gotTag", "आया", "received");
   S("hs.count", "आज {0} एंट्री हैं।", "{0} entries today.");
+  S("st.spell", "स्पेलिंग का अभ्यास", "Spelling practice");
+  S("st.spellAria", "अंग्रेज़ी शब्द की स्पेलिंग सुनने और लिखकर अभ्यास करने की स्क्रीन खोलिए", "Open the screen where you hear English spellings and practise by typing them");
+  S("sp.note", "यह ऐप आपकी बोली नहीं सुन सकता, यह सिर्फ़ वह जाँचता है जो आप टाइप करते हैं। स्पेलिंग ठीक होने पर बोलकर बताता है, ग़लत होने पर सही स्पेलिंग अक्षर-अक्षर बोलता है।", "This app cannot hear your speech, it only checks what you type. When the spelling is right it says so, and when it is wrong it speaks the correct spelling letter by letter.");
+  S("sp.hint", "पहले कोई शब्द सुनिए, ऐप शब्द, उसका अर्थ और स्पेलिंग अक्षर-अक्षर बोलेगा। फिर अभ्यास में अर्थ सुनकर शब्द टाइप कीजिए और जाँच का बटन दबाइए।", "First hear a word: the app speaks the word, its meaning and its spelling letter by letter. Then in practice, hear the meaning, type the word and press the check button.");
+  S("sp.listen", "एक शब्द सुनाओ", "Hear a word");
+  S("sp.practice", "अभ्यास शुरू करो", "Start practice");
+  S("sp.type", "शब्द यहाँ टाइप कीजिए", "Type the word here");
+  S("sp.check", "जाँचो", "Check it");
+  S("sp.say", "{0}. स्पेलिंग: {1}. अर्थ: {2}।", "{0}. Spelling: {1}. Meaning: {2}.");
+  S("sp.ask", "अर्थ: {0}। जो शब्द आपने सुना था, वह टाइप कीजिए और जाँच दबाइए।", "The meaning is {0}. Type the word you heard and press check.");
+  S("sp.right", "सही! {0} ठीक लिखा। {1} में से {2} शब्द हो गए।", "Right! {0} is correct. {2} of {1} words done.");
+  S("sp.wrong", "ठीक नहीं। सही स्पेलिंग: {0}. मतलब {1}।", "Not right. The correct spelling is {0}. It means {1}.");
+  S("sp.need", "पहले शब्द टाइप कीजिए, फिर जाँच दबाइए।", "Type the word first, then press check.");
+  S("sp.allDone", "सभी {0} शब्दों का अभ्यास हो गया। अब शब्द सुनाकर दोबारा दोहरा सकते हैं।", "All {0} words have been practised. You can hear them again to revise.");
+  S("sp.count", "{0} में से {1} शब्द सही लिखे।", "{1} of {0} words spelled right.");
+  S("sp.words", "शब्द और उनकी स्पेलिंग", "Words and their spellings");
+  S("sp.itemAria", "{0}, स्पेलिंग {1}, अर्थ {2}", "{0}, spelling {1}, meaning {2}");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3141,7 +3175,7 @@
   (function () {
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -5692,7 +5726,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"]
   };
 
 
@@ -10484,6 +10518,108 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v57: spelling practice, hear it spelled, then type it ---------- */
+  var SP_WORDS = [
+    { en: "water", hi: "पानी" }, { en: "food", hi: "खाना" }, { en: "money", hi: "पैसा" },
+    { en: "time", hi: "समय" }, { en: "house", hi: "घर" }, { en: "name", hi: "नाम" },
+    { en: "friend", hi: "दोस्त" }, { en: "morning", hi: "सुबह" }, { en: "bus", hi: "बस" },
+    { en: "train", hi: "ट्रेन" }, { en: "ticket", hi: "टिकट" }, { en: "station", hi: "स्टेशन" },
+    { en: "market", hi: "बाज़ार" }, { en: "doctor", hi: "डॉक्टर" }, { en: "medicine", hi: "दवा" },
+    { en: "school", hi: "स्कूल" }, { en: "book", hi: "किताब" }, { en: "paper", hi: "कागज़" },
+    { en: "exam", hi: "परीक्षा" }, { en: "teacher", hi: "शिक्षक" }
+  ];
+  var SP = { done: {}, cur: null, last: "" };
+  function spLoad() {
+    try {
+      var raw = localStorage.getItem("bh_spell");
+      if (raw) SP.done = JSON.parse(raw) || {};
+    } catch (e) { SP.done = {}; }
+    if (!SP.done || typeof SP.done !== "object") SP.done = {};
+  }
+  function spSave() { try { localStorage.setItem("bh_spell", JSON.stringify(SP.done)); } catch (e) {} }
+  function spOut(txt) { var p = $("spOut"); if (p) p.textContent = txt || ""; }
+  function spSay(txt) { SP.last = txt || ""; spOut(txt); sayMsg(msg([{ text: txt }])); }
+  function spSpell(w) { return w.toUpperCase().split("").join(", "); }
+  function spDoneCount() { return Object.keys(SP.done).length; }
+  function spCountLine() {
+    var p = $("spCount");
+    if (p) p.textContent = t("sp.count", [String(SP_WORDS.length), String(spDoneCount())]);
+  }
+  function spRenderWords() {
+    var host = $("spWords");
+    if (!host) return;
+    host.innerHTML = "";
+    var ul = document.createElement("ul");
+    ul.className = "menu";
+    SP_WORDS.forEach(function (w) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-spword", w.en);
+      b.textContent = w.en;
+      b.setAttribute("aria-label", t("sp.itemAria", [w.en, spSpell(w.en), w.hi]));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+  function spHearWord(w) {
+    spSay(t("sp.say", [w.en, spSpell(w.en), w.hi]));
+  }
+  function spHearAny() {
+    var w = SP_WORDS[Math.floor(Math.random() * SP_WORDS.length)];
+    spHearWord(w);
+  }
+  function spPractice() {
+    var pool = SP_WORDS.filter(function (w) { return !SP.done[w.en]; });
+    if (!pool.length) { SP.cur = null; spSay(t("sp.allDone", [String(SP_WORDS.length)])); return; }
+    SP.cur = pool[Math.floor(Math.random() * pool.length)];
+    if ($("spType")) $("spType").value = "";
+    var ask = $("spAsk");
+    if (ask) ask.textContent = t("sp.ask", [SP.cur.hi]);
+    spSay(t("sp.ask", [SP.cur.hi]));
+  }
+  function spCheck() {
+    var raw = ($("spType") && $("spType").value ? $("spType").value : "").trim();
+    if (!SP.cur) { spSay(t("sp.need")); return; }
+    if (!raw) { spSay(t("sp.need")); return; }
+    if (raw.toLowerCase() === SP.cur.en) {
+      SP.done[SP.cur.en] = true;
+      spSave();
+      spCountLine();
+      spSay(t("sp.right", [SP.cur.en, String(SP_WORDS.length), String(spDoneCount())]));
+      SP.cur = null;
+      if ($("spType")) $("spType").value = "";
+      var ask = $("spAsk");
+      if (ask) ask.textContent = "";
+      return;
+    }
+    spSay(t("sp.wrong", [spSpell(SP.cur.en), SP.cur.hi]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-spword]");
+    if (!b) return;
+    var id = b.getAttribute("data-spword");
+    SP_WORDS.forEach(function (w) { if (w.en === id) spHearWord(w); });
+  });
+  if ($("btnSpHear")) $("btnSpHear").addEventListener("click", spHearAny);
+  if ($("btnSpPractice")) $("btnSpPractice").addEventListener("click", spPractice);
+  if ($("btnSpCheck")) $("btnSpCheck").addEventListener("click", spCheck);
+  enterHooks.spell = function () {
+    SP.cur = null;
+    spLoad();
+    spCountLine();
+    spRenderWords();
+    if ($("spType")) $("spType").value = "";
+    var ask = $("spAsk");
+    if (ask) ask.textContent = "";
+    spOut("");
+    return { key: "sp.hint" };
+  };
+
   /* ---------- v56: hisaab, his own money entries and the day's total ---------- */
   var HS = { list: [], pending: -1 };
   function hsLoad() {
@@ -11111,7 +11247,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v56", AB_DATE = "20 December 2026";
+  var AB_VER = "v57", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
