@@ -714,6 +714,7 @@
   <p class="note-text" data-k="ip.note"></p>
   <label for="ipFiles" data-k="sb.choose"></label>
   <input type="file" id="ipFiles" accept="image/*" multiple data-ka="sb.chooseAria">
+  <button type="button" class="btn small" id="btnIpSmall" aria-pressed="false" data-k="ip.smallBtn" data-ka="ip.smallBtnAria"></button>
   <button type="button" class="btn" id="btnIpMake" data-k="ip.make" data-ka="ip.make"></button>
   <p class="note-text" id="ipOut" role="status" aria-live="polite"></p>
   <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
@@ -2109,6 +2110,11 @@
   S("ip.note", "JPG और PNG फ़ोटो चलती हैं। iPhone की HEIC फ़ोटो ब्राउज़र में नहीं खुल सकतीं।", "JPG and PNG photos work. HEIC photos from an iPhone may not open in the browser.");
   S("ip.list", "{0} फ़ोटो चुनी गईं।", "{0} photos chosen.");
   S("ip.make", "पीडीएफ बनाओ", "Make the PDF");
+  S("ip.smallBtn", "छोटी पीडीएफ बनाओ", "Make the PDF smaller");
+  S("ip.smallBtnAria", "छोटी पीडीएफ का चुनाव बदलिए, ताकि भेजने में आसान हो", "Turn the smaller PDF on or off, so it is easier to send");
+  S("ip.smallOn", "अब पीडीएफ छोटी बनेगी। भेजने में आसान रहेगी।", "The PDF will be smaller now, easier to send.");
+  S("ip.smallOff", "अब पीडीएफ सामान्य बनेगी।", "The PDF will be normal size now.");
+  S("ip.sizeSaid", "पीडीएफ का आकार {0}.", "The PDF is {0}.");
   S("ip.working", "पीडीएफ बन रही है, ज़रा रुकिए।", "Making the PDF, please wait.");
   S("ip.done", "{0} पेज की पीडीएफ तैयार है: {1}", "The PDF is ready with {0} pages: {1}");
   S("ip.none", "पहले फ़ोटो चुनिए।", "Choose the photos first.");
@@ -6698,7 +6704,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.sos = function () { return { key: "sos.hint" }; };
 
   /* ---------- photos to PDF: a small hand-written PDF writer, one JPEG per page ---------- */
-  var IP = { files: [] };
+  var IP = { files: [], small: false };
   function ipShow(txt) { var p = $("ipOut"); if (p) p.textContent = txt; }
   $("ipFiles").addEventListener("change", function () {
     IP.files = Array.prototype.slice.call(this.files || []);
@@ -6717,7 +6723,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   }
   function ipJpeg(im) {
     var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
-    var max = 2000;
+    var max = IP.small ? 1200 : 2000;
     if (w > max || h > max) { var k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
     var c = document.createElement("canvas");
     c.width = w; c.height = h;
@@ -6725,7 +6731,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     g.fillStyle = "#ffffff";
     g.fillRect(0, 0, w, h);
     g.drawImage(im, 0, 0, w, h);
-    var b64 = c.toDataURL("image/jpeg", 0.86).split(",")[1];
+    var b64 = c.toDataURL("image/jpeg", IP.small ? 0.55 : 0.86).split(",")[1];
     var bin = atob(b64);
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -6789,12 +6795,19 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       try { blob = new Blob([pdfFromJpegs(good)], { type: "application/pdf" }); }
       catch (e) { ipShow(t("ip.fail")); say("ip.fail"); return; }
       download(blob, name);
-      var txt = t("ip.done", [good.length, name]) + (bad ? " " + t("ip.bad", [bad]) : "");
+      var kb = Math.max(1, Math.round(blob.size / 1024));
+      var txt = t("ip.done", [good.length, name]) + " " + t("ip.sizeSaid", [kb + " KB"]) + (bad ? " " + t("ip.bad", [bad]) : "");
       ipShow(txt);
       setTimeout(function () {
         sayMsg(msg([{ key: "ip.done", args: [good.length, name] }, bad ? { key: "ip.bad", args: [bad] } : null]));
       }, 2000);
     });
+  });
+  $("btnIpSmall").addEventListener("click", function () {
+    IP.small = !IP.small;
+    var b = $("btnIpSmall");
+    if (b) b.setAttribute("aria-pressed", IP.small ? "true" : "false");
+    say(IP.small ? "ip.smallOn" : "ip.smallOff");
   });
   $("btnIpAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.imgpdf" }, { key: "ip.hint" }, { key: "ip.note" }])); });
   enterHooks.imgpdf = function () { return { key: "ip.hint" }; };
