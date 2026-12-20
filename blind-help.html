@@ -440,6 +440,7 @@
   <button type="button" class="btn" data-go="doc" data-k="st.doc" data-ka="st.docAria"></button>
   <button type="button" class="btn" data-go="tts" data-k="st.tts" data-ka="st.ttsAria"></button>
   <button type="button" class="btn" data-go="calc" data-k="st.calc" data-ka="st.calcAria"></button>
+  <button type="button" class="btn" data-go="light" data-k="st.light" data-ka="st.lightAria"></button>
   <a class="btn" id="stAsst" href="https://app.instinct.com" target="_blank" rel="noopener" data-k="st.asst" data-ka="st.asstAria"></a>
   <button type="button" class="btn small" id="btnStAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
@@ -647,6 +648,18 @@
   <p class="hint" data-k="dc.note"></p>
   <button type="button" class="btn small" id="btnDcAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
+  <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-light" aria-labelledby="h-light" hidden>
+  <h2 id="h-light" tabindex="-1" data-k="st.light"></h2>
+  <p class="hint" data-k="lt.hint"></p>
+  <button type="button" class="btn" id="btnLtStart" data-k="lt.start" data-ka="lt.start"></button>
+  <button type="button" class="btn danger" id="btnLtStop" data-k="lt.stop" data-ka="lt.stop"></button>
+  <p class="note-text" id="ltOut" role="status" aria-live="polite"></p>
+  <video id="ltVideo" playsinline muted style="width:100%;max-height:1px;opacity:0.01"></video>
+  <button type="button" class="btn small" id="btnLtAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-backto="studio" data-k="backto.studio" data-ka="backto.studioAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -1403,6 +1416,16 @@
   S("home.reload", "नया संस्करण देखें", "Get the latest version");
   S("home.reloadAria", "ऐप का नया संस्करण देखिए, पेज फिर से खुलेगा", "Check for the newest version of the app; the page will reload");
   S("home.reloadSay", "नया संस्करण देख रहे हैं। पेज फिर से खुलेगा।", "Checking for the newest version. The page will reload.");
+  S("st.light", "रोशनी देखो (कैमरा)", "Check the light (camera)");
+  S("st.lightAria", "कैमरा खोलकर बताने वाली स्क्रीन खोलिए कि जगह रोशनी में है या अंधेरी", "Open the camera screen that says whether a place is bright or dark");
+  S("lt.hint", "कैमरा खोलकर ऐप बोलेगा कि जगह रोशनी में है या अंधेरी, और कितने प्रतिशत। कैमरा सामने की ओर रखिए।", "The app opens the camera and says whether the place is bright or dark, and by what percent. Point the camera forward.");
+  S("lt.start", "रोशनी नापो", "Measure the light");
+  S("lt.stop", "नापना बंद करो", "Stop measuring");
+  S("lt.bright", "रोशनी अच्छी है, {0} प्रतिशत।", "It is bright, {0} percent.");
+  S("lt.mid", "रोशनी ठीक-ठाक है, {0} प्रतिशत।", "The light is medium, {0} percent.");
+  S("lt.dark", "यहाँ अंधेरा है, {0} प्रतिशत।", "It is dark here, {0} percent.");
+  S("lt.noCam", "कैमरा नहीं मिला या अनुमति नहीं मिली। ब्राउज़र में कैमरा चालू कीजिए।", "The camera was not available or permission was not given. Allow the camera in the browser.");
+  S("lt.stopped", "नापना बंद हो गया।", "Measuring stopped.");
   S("st.calc", "गणना मशीन", "Calculator");
   S("st.calcAria", "जोड़, घटाव, गुणा, भाग और जड़ निकालने की स्क्रीन खोलिए, जवाब बोलकर सुनाई देगा", "Open the screen for adding, subtracting, multiplying, dividing and roots, with the answer spoken");
   S("cl.hint", "गणित लिखिए और बराबर दबाइए। नंबर, + - * / ( ) और ^ चलते हैं। जवाब बोलकर सुनाया जाएगा।", "Write the sum and press Equals. Numbers, + - * / ( ) and ^ work. The answer is spoken.");
@@ -2932,6 +2955,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["document", "दस्तावेज़"], say: function () { show("doc"); } },
       { k: ["text to speech", "आवाज़ में बदलो"], say: function () { show("tts"); } },
       { k: ["calculator", "कैलकुलेटर", "गणना", "हिसाब"], say: function () { show("calc"); } },
+      { k: ["light", "रोशनी", "उजाला"], say: function () { show("light"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4161,7 +4185,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     pp: ["pp.title", "pp.hint"], cd: ["cd.title", "cd.hint"], run: ["run.title", "run.hint"],
     studio: ["st.title"], music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
-    doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"]
+    doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"]
   };
 
 
@@ -5274,6 +5298,50 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     sayMsg(msg([{ key: "st.calc" }, { key: "cl.hint" }, { key: "cl.examples" }]));
   });
   enterHooks.calc = function () { return { key: "cl.hint" }; };
+
+
+  /* ---------- light and dark from the camera ---------- */
+  var LT = { stream: null, timer: null, last: -1 };
+  function ltShow(txt) { var p = $("ltOut"); if (p) p.textContent = txt; }
+  function ltStop() {
+    if (LT.timer) { clearInterval(LT.timer); LT.timer = null; }
+    if (LT.stream) {
+      LT.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      LT.stream = null;
+    }
+  }
+  function ltSay(pct) {
+    var key = pct >= 60 ? "lt.bright" : (pct >= 25 ? "lt.mid" : "lt.dark");
+    var txt = t(key, [pct]);
+    ltShow(txt);
+    speakUserText(txt);
+  }
+  $("btnLtStart").addEventListener("click", function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say("sb.unsupported"); return; }
+    ltStop();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (stream) {
+      LT.stream = stream;
+      var v = $("ltVideo");
+      v.srcObject = stream;
+      v.play().catch(function () {});
+      var cv = document.createElement("canvas");
+      cv.width = 32; cv.height = 24;
+      var g = cv.getContext("2d");
+      LT.timer = setInterval(function () {
+        try {
+          g.drawImage(v, 0, 0, cv.width, cv.height);
+          var d = g.getImageData(0, 0, cv.width, cv.height).data;
+          var sum = 0, n = 0;
+          for (var i = 0; i < d.length; i += 4) { sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; n++; }
+          var pct = Math.round(sum / n / 255 * 100);
+          if (LT.last < 0 || Math.abs(pct - LT.last) >= 8) { LT.last = pct; ltSay(pct); }
+        } catch (e) {}
+      }, 1500);
+    }).catch(function () { say("lt.noCam"); });
+  });
+  $("btnLtStop").addEventListener("click", function () { ltStop(); say("lt.stopped"); });
+  $("btnLtAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.light" }, { key: "lt.hint" }])); });
+  enterHooks.light = function () { return { key: "lt.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
