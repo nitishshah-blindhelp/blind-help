@@ -1042,6 +1042,7 @@
   <p class="note-text" id="inStatus" role="status" aria-live="polite"></p>
   <p class="note-text" data-k="in.openNote"></p>
   <button type="button" class="btn" id="btnInGo" data-k="in.btn" data-ka="in.btnAria" hidden></button>
+  <button type="button" class="btn small" id="btnInSkip" data-k="in.skip" data-ka="in.skipAria"></button>
   <h3 data-k="in.how"></h3>
   <p class="note-text" data-k="in.howAndroid"></p>
   <p class="note-text" data-k="in.howIphone"></p>
@@ -2555,7 +2556,7 @@
   S("al.stop", "अलार्म बंद करो", "Stop the alarm");
   S("al.awake", "स्क्रीन जगाए रखने की कोशिश की गई, जहाँ ब्राउज़र देता है।", "Asked the phone to keep the screen awake, where the browser allows it.");
   S("pf.title", "मेरा प्रोफ़ाइल", "My profile");
-  S("pf.note", "यह कोई खाता नहीं है और कोई पासवर्ड नहीं है। कुछ भी कहीं नहीं भेजा जाता; नाम और ईमेल सिर्फ़ इस फ़ोन में रहते हैं।", "This is not an account and there is no password. Nothing is sent anywhere; the name and email stay on this phone only.");
+  S("pf.note", "यह कोई खाता नहीं है और कोई पासवर्ड नहीं है। कुछ भी कहीं नहीं भेजा जाता; जो लिखा जाए वह सिर्फ़ इस फ़ोन में रहता है। ईमेल ज़रूरी नहीं है, उसे ख़ाली छोड़ना ठीक है, और नाम लिखकर ऐप सीधे खुल जाएगा।", "This is not an account and there is no password. Nothing is sent anywhere; whatever you type stays on this phone only. The email is optional, leaving it blank is fine, and the app opens as soon as the name is there.");
   S("pf.emailOpt", "ईमेल (ज़रूरी नहीं)", "Email (not required)");
   S("pf.save", "सेव करो", "Save");
   S("pf.clear", "नाम मिटाओ", "Clear my name");
@@ -2701,6 +2702,10 @@
   S("in.howIphone", "आईफ़ोन के सफ़ारी में नीचे शेयर का बटन दबाइए, फिर होम स्क्रीन पर जोड़ें चुनिए।", "In Safari on an iPhone, tap the Share button at the bottom, then choose Add to Home Screen.");
   S("in.offline", "इंस्टॉल के बाद भी समाचार जैसी चीज़ें इंटरनेट माँगती हैं। बाकी औज़ार बिना इंटरनेट भी चलते हैं।", "Even after installing, things like the news need the internet. The other tools work without it.");
   S("in.cache", "इंटरनेट मिलने पर ऐप अपनी नई कॉपी खुद ले लेता है।", "When there is internet, the app picks up its new copy by itself.");
+  S("in.skip", "बिना इंस्टॉल किए आगे बढ़ो", "Continue without installing");
+  S("in.skipAria", "बिना इंस्टॉल किए आगे बढ़ो, ऐप पूरा चलेगा", "Continue without installing, the app will work fully");
+  S("in.skipSay", "ठीक है, इंस्टॉल के बिना आगे बढ़ रहे हैं। ऐप पूरा चलेगा।", "All right, going on without installing. The app will work fully.");
+  S("in.first", "पहले ऐप फ़ोन पर इंस्टॉल कीजिए, ताकि यह होम स्क्रीन से एक टैप में खुले। इंस्टॉल का बटन नीचे है। अगर अभी इंस्टॉल नहीं करना है, तो नीचे बिना इंस्टॉल आगे बढ़ने वाला बटन दबाइए, ऐप पूरा चलेगा।", "First install the app on the phone so it opens in one tap from the home screen. The install button is below. If you do not want to install right now, press the continue without installing button below and the app will still work fully.");
   S("st.scanner", "दस्तावेज़ स्कैनर", "Document scanner");
   S("st.scannerAria", "काग़ज़ को कैमरे से स्कैन करके एक पीडीएफ बनाने की स्क्रीन खोलिए", "Open the screen that scans paper with the camera and makes one PDF");
   S("sc.hint", "कैमरा चालू कीजिए, काग़ज़ फ़्रेम में रखिए और हर पन्ने की तस्वीर लीजिए। सब पन्ने लेने के बाद एक पीडीएफ बनाइए।", "Turn the camera on, hold the page in the frame and take one picture for each page. When all pages are done, make one PDF.");
@@ -3207,6 +3212,8 @@
   S("ac.rate", "अभी बहुत बार कोशिश हो गई है। थोड़ी देर बाद, कुछ मिनट रुककर दोबारा कोशिश कीजिए।", "Too many attempts have been made just now. Wait a few minutes and try again.");
   S("ac.badEmail", "यह ईमेल ठीक नहीं लग रहा। ईमेल को फिर से देखकर लिखिए।", "That email does not look right. Please check it and type it again.");
   S("ac.fail", "अकाउंट नहीं बन सका। थोड़ी देर बाद दोबारा कोशिश कीजिए। अकाउंट के बिना भी ऐप पूरा चलता है।", "The account could not be made. Try again in a little while. The app works fully without an account too.");
+  S("ac.nameSaved", "सहेजा हुआ नाम: {0}", "Saved name: {0}");
+  S("ac.frag", "ईमेल पक्का हो गया, और आप सीधे साइन इन हैं। दोबारा पासवर्ड लिखने की ज़रूरत नहीं।", "Your email is confirmed and you are signed in already. You do not need to type the password again.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -4983,7 +4990,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function getProfile() {
     try {
       var p = JSON.parse(lsGet(K.profile, "null"));
-      if (p && typeof p === "object" && p.name && p.email) return p;
+      if (p && typeof p === "object" && p.name) return p;
     } catch (e) {}
     return null;
   }
@@ -5064,7 +5071,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var n1 = ($("setNum1").value || "").trim();
     var n2 = ($("setNum2").value || "").trim();
     if (name.length < 2) { say("set.badName"); return; }
-    if (!validEmail(email)) { say("set.badEmail"); return; }
+    if (email && !validEmail(email)) { say("set.badEmail"); return; }
     if (n1 && n1.replace(/[^0-9]/g, "").length < 3) { say("set.badNum1"); return; }
     if (n2 && n2.replace(/[^0-9]/g, "").length < 3) { say("set.badNum2"); return; }
     var okP = lsSet(K.profile, JSON.stringify({ name: name, email: email, ts: Date.now() }));
@@ -10744,6 +10751,30 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v65: on a fresh phone, install first, with a spoken way past it ---------- */
+  function frInstalled() {
+    try { return inStandalone(); } catch (e) { return false; }
+  }
+  function frSkipped() {
+    try { return lsGet("bh_skip_install", "0") === "1"; } catch (e) { return false; }
+  }
+  function frGoOn() {
+    try { lsSet("bh_skip_install", "1"); } catch (e) {}
+    show("profile");
+    say("in.skipSay");
+  }
+  if ($("btnInSkip")) $("btnInSkip").addEventListener("click", frGoOn);
+  function frRoute() {
+    try {
+      if (getProfile()) return;
+      if (frSkipped()) return;
+      if (frInstalled()) return;
+      show("install");
+      say("in.first");
+    } catch (e) {}
+  }
+  setTimeout(frRoute, 80);
+
   /* ---------- v63: an optional account, name and email only, through Supabase ---------- */
   var SB_URL = "https://zhuoccmpddkxkbtquwak.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpodW9jY21wZGRreGtidHF1d2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MzM0NDAsImV4cCI6MjExMzMwOTQ0MH0.eiQ0-43z-JnFXlCezzSRcyg7roGxZkuUuykS2dmw5R0";
@@ -10785,6 +10816,60 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       body: JSON.stringify(body)
     }).catch(function () {});
   }
+  function acJwt(token) {
+    try {
+      var part = String(token || "").split(".")[1];
+      if (!part) return null;
+      var b = atob(part.replace(/-/g, "+").replace(/_/g, "/"));
+      return JSON.parse(b);
+    } catch (e) { return null; }
+  }
+  function acFromFragment() {
+    var h = location.hash || "";
+    if (h.indexOf("access_token=") < 0) return null;
+    var q = {};
+    h.replace(/^#/, "").split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
+    });
+    if (!q.access_token) return null;
+    var c = acJwt(q.access_token) || {};
+    return { access_token: q.access_token, refresh_token: q.refresh_token || "",
+             email: c.email || "", uid: c.sub || "",
+             name: (c.user_metadata && c.user_metadata.name) || "" };
+  }
+  function acClearFragment() {
+    try {
+      if (location.hash && location.hash.indexOf("access_token=") >= 0) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch (e) {}
+  }
+  function acShowName(name) {
+    var p = $("acStatus");
+    if (!p || !name) return;
+    var who = AC.session && AC.session.email ? AC.session.email : "";
+    p.textContent = (who ? t("ac.signedIn", [who]) : t("ac.signedOut")) + " " + t("ac.nameSaved", [name]);
+  }
+  function acSyncProfile(s, fallbackName, cb) {
+    if (!s || !s.uid || !s.access_token) { if (cb) cb(null); return; }
+    var hdr = { "apikey": SB_KEY, "Authorization": "Bearer " + s.access_token };
+    fetch(SB_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(s.uid) + "&select=name,email", { headers: hdr })
+      .then(function (r) { return r.json().then(function (rows) { return { ok: r.ok, rows: rows }; }); })
+      .then(function (res) {
+        if (res.ok && res.rows && res.rows.length) { acShowName(res.rows[0].name); if (cb) cb(res.rows[0]); return; }
+        var nm = fallbackName || s.name || "";
+        if (!nm) { if (cb) cb(null); return; }
+        fetch(SB_URL + "/rest/v1/profiles", {
+          method: "POST",
+          headers: { "apikey": SB_KEY, "Content-Type": "application/json",
+                     "Authorization": "Bearer " + s.access_token, "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({ id: s.uid, name: nm, email: s.email || "" })
+        }).then(function () { acShowName(nm); if (cb) cb({ name: nm, email: s.email || "" }); })
+          .catch(function () { if (cb) cb(null); });
+      })
+      .catch(function () { if (cb) cb(null); });
+  }
   function acSessionFrom(data) {
     if (!data || !data.access_token) return null;
     return { access_token: data.access_token, refresh_token: data.refresh_token || "",
@@ -10815,7 +10900,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
           return;
         }
         var s = acSessionFrom(data);
-        if (s) { acSave(s); acProfile(s, name); acStatus(); acSay(t("ac.made")); }
+        if (s) { acSave(s); acProfile(s, name); acStatus(); acSyncProfile(s, name, null); acSay(t("ac.made")); }
         else { acSay(t("ac.checkMail")); }
       });
     }).catch(function () { AC.busy = false; acSay(t("ac.net")); });
@@ -10839,6 +10924,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
         acSave(s);
         acStatus();
         if ($("acPass")) $("acPass").value = "";
+        var typedName = ($("acName") && $("acName").value ? $("acName").value : "").trim();
+        acSyncProfile(s, typedName, null);
         acSay(t("ac.in"));
       });
     }).catch(function () { AC.busy = false; acSay(t("ac.net")); });
@@ -10857,13 +10944,26 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   if ($("btnAcSignUp")) $("btnAcSignUp").addEventListener("click", acSignUp);
   if ($("btnAcSignIn")) $("btnAcSignIn").addEventListener("click", acSignIn);
   if ($("btnAcSignOut")) $("btnAcSignOut").addEventListener("click", acSignOut);
+  function acTakeFragment() {
+    var s = acFromFragment();
+    if (!s) return false;
+    acSave(s);
+    acClearFragment();
+    acSyncProfile(s, s.name, null);
+    return true;
+  }
   enterHooks.account = function () {
     acLoad();
+    var fromLink = acTakeFragment();
     acStatus();
+    if (fromLink) acSay(t("ac.frag"));
     acOut("");
     if ($("acPass")) $("acPass").value = "";
     return { key: "ac.note" };
   };
+  setTimeout(function () {
+    try { if (acTakeFragment()) { acStatus(); } } catch (e) {}
+  }, 200);
 
   /* ---------- v62: voice notes, short memos kept in this phone ---------- */
   var VN = { items: [], rec: null, stream: null, chunks: [], pending: -1, url: "", db: null, busy: false };
@@ -12186,7 +12286,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v64", AB_DATE = "20 December 2026";
+  var AB_VER = "v65", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
