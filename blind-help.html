@@ -131,6 +131,7 @@
 <section class="screen" id="screen-home" aria-labelledby="h-home">
   <h2 id="h-home" tabindex="-1" data-k="home.title"></h2>
   <p class="hint" id="menuCount"></p>
+  <button type="button" class="btn small" id="btnSpeakTop" aria-pressed="true"></button>
   <button type="button" class="btn small" id="btnHomeShare" data-k="sh.menuBtn" data-ka="sh.menuBtnAria"></button>
   <button type="button" class="btn" id="btnWelcome" data-k="home.welcome" data-ka="home.welcomeAria"></button>
   <button type="button" class="btn danger" id="btnStopTop" data-k="common.stopSpeak" data-ka="common.stopSpeakAria"></button>
@@ -2483,6 +2484,7 @@
   S("eb.enTag", "अंग्रेज़ी", "English");
   S("eb.which", "कौन सी किताब खोलनी है", "Which book to open");
   S("eb.stopped", "पढ़ना रुक गया।", "Reading stopped.");
+  S("spk.topAria", "दबाने पर ऐप की आवाज़ चालू या बंद होगी। बंद होने पर सिर्फ़ TalkBack बोलेगा।", "Tap to turn the app voice on or off. When it is off only TalkBack speaks.");
   S("st.share", "ऐप शेयर करो", "Share this app");
   S("st.shareAria", "यह ऐप किसी और को भेजने की स्क्रीन खोलिए", "Open the screen for sending this app to someone else");
   S("sh.hint", "नीचे शेयर करो दबाइए, फिर जिसे भेजना है उसे चुनिए। अगर शेयर न खुले तो लिंक कॉपी करके कहीं भी भेज दीजिए।", "Tap Share below, then choose who to send it to. If sharing does not open, copy the link and send it anywhere.");
@@ -5525,6 +5527,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshShare();
     refreshRadio();
     refreshPhotosize();
+    refreshSpeakTop();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -9642,6 +9645,32 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "pr.hint" };
   };
   function refreshPhotosize() { prRenderQ(); prRenderOut(); }
+
+  /* ---------- the app voice, one tap from the top of the menu ---------- */
+  function spkTopLabel() {
+    return t("sp.voiceBtn", [pair(voiceOn ? "sp.on" : "sp.off")]);
+  }
+  function spkTopRefresh() {
+    var b = $("btnSpeakTop");
+    if (!b) return;
+    var lab = spkTopLabel();
+    b.textContent = lab;
+    b.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+    b.setAttribute("aria-label", lab + ". " + t("spk.topAria"));
+  }
+  $("btnSpeakTop").addEventListener("click", function () {
+    setVoiceOn(!voiceOn);
+    spkTopRefresh();
+  });
+  (function () {
+    var inner = setVoiceOn;
+    setVoiceOn = function (on, announce) {
+      inner(on, announce);
+      try { spkTopRefresh(); } catch (e) {}
+    };
+    spkTopRefresh();
+  })();
+  function refreshSpeakTop() { spkTopRefresh(); }
 
 
   /* the saved announcement settings */
