@@ -930,6 +930,26 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-recipes" aria-labelledby="h-recipes" hidden>
+  <h2 id="h-recipes" tabindex="-1" data-k="st.recipes"></h2>
+  <p class="hint" data-k="rc.hint"></p>
+  <p class="note-text" data-k="rc.note"></p>
+  <p class="note-text" data-k="rc.pick"></p>
+  <div id="rcList"></div>
+  <div id="rcRun" hidden>
+    <p class="note-text" id="rcName"></p>
+    <button type="button" class="btn small" id="btnRcIng" data-k="rc.ing" data-ka="rc.ing"></button>
+    <p class="note-text" id="rcStep" style="font-size:1.15rem"></p>
+    <button type="button" class="btn" id="btnRcNext" data-k="rc.next" data-ka="rc.next"></button>
+    <button type="button" class="btn" id="btnRcPrev" data-k="rc.prev" data-ka="rc.prev"></button>
+    <button type="button" class="btn small" id="btnRcRepeat" data-k="rc.repeat" data-ka="rc.repeat"></button>
+    <button type="button" class="btn small" id="btnRcList" data-k="rc.list" data-ka="rc.list"></button>
+  </div>
+  <p class="note-text" id="rcOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnRcAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -1763,7 +1783,7 @@
   S("ed.part2", "दूसरा हिस्सा बनाओ", "Make the second part");
   S("ed.need", "पहले कोई ऑडियो फ़ाइल चुनिए।", "Choose an audio file first.");
   S("ed.rendering", "आवाज़ तैयार हो रही है।", "Preparing the audio.");
-  S("rc.hint", "रिकॉर्ड शुरू करो दबाइए, बोलिए, फिर रिकॉर्ड बंद करो दबाइए। रिकॉर्डिंग सिर्फ़ इस फ़ोन में रहती है।", "Press Start recording, speak, then press Stop recording. The recording stays on this phone.");
+  S("rc.hint", "विधि चुनिए। फिर हर कदम सुनाया जाएगा; अगला और पिछला दबाकर आगे-पीछे जाइए। सामग्री का बटन अलग से सामग्री सुनाता है।", "Choose a recipe. Each step is read out; use Next and Previous to move. The ingredients button reads the ingredients on their own.");
   S("rc.time", "रिकॉर्डिंग चल रही है, {0} सेकंड।", "Recording, {0} seconds.");
   S("rc.done", "रिकॉर्डिंग तैयार, {0} सेकंड। सुनिए, फ़ाइल बनाइए, या एडिटर में खोलिए।", "The recording is ready, {0} seconds. Listen, make the file, or open it in the editor.");
   S("rc.mic", "माइक की अनुमति नहीं मिली। ब्राउज़र में माइक चालू कीजिए।", "Microphone permission was not given. Allow the microphone in the browser.");
@@ -2119,6 +2139,19 @@
   S("dr.sw", "दक्षिण-पश्चिम", "south-west");
   S("dr.w", "पश्चिम", "west");
   S("dr.nw", "उत्तर-पश्चिम", "north-west");
+  S("st.recipes", "पकाने की विधि", "Recipes");
+  S("st.recipesAria", "आसान पकाने की विधियाँ कदम दर कदम सुनने की स्क्रीन खोलिए", "Open easy recipes read out step by step");
+  S("rc.note", "गरम तवा, तेल और भाप से सावधान रहिए। बच्चे और आँखों की दृष्टि कम हो तो किसी की मदद लीजिए। ये घर की आम विधियाँ हैं।", "Be careful with a hot pan, hot oil and steam. If you are a child or your sight is limited, ask someone for help. These are ordinary home recipes.");
+  S("rc.pick", "विधि चुनिए", "Choose a recipe");
+  S("rc.ing", "सामग्री सुनाओ", "Say the ingredients");
+  S("rc.step", "कदम {0}, कुल {1}. {2}", "Step {0} of {1}. {2}");
+  S("rc.prev", "पिछला कदम", "Previous step");
+  S("rc.next", "अगला कदम", "Next step");
+  S("rc.repeat", "कदम फिर सुनाओ", "Say the step again");
+  S("rc.list", "विधि बदलो", "Change recipe");
+  S("rc.last", "यह आखिरी कदम है।", "That is the last step.");
+  S("rc.first", "यह पहला कदम है।", "That is the first step.");
+  S("rc.ingsaid", "सामग्री। {0}", "Ingredients. {0}");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2311,7 +2344,7 @@
   (function () {
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -3587,6 +3620,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["quiz", "क्विज़", "सवाल", "question"], say: function () { show("quiz"); } },
       { k: ["alarm", "अलार्म", "अलार्म लगाओ"], say: function () { show("alarm"); } },
       { k: ["direction", "कम्पास", "दिशा", "compass"], say: function () { show("direction"); } },
+      { k: ["recipe", "विधि", "पकाना", "cooking"], say: function () { show("recipes"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4849,7 +4883,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"]
   };
 
 
@@ -7854,6 +7888,122 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   $("btnDrAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.direction" }, { key: "dr.hint" }, { key: "dr.note" }])); });
   enterHooks.direction = function () { return { key: "dr.hint" }; };
+
+  /* ---------- recipes: ordinary home recipes, step by step ---------- */
+  var RECIPES = [
+    { id: "tea", name: { hi: "दो कप चाय", en: "Tea for two cups" },
+      ing: { hi: "डेढ़ कप पानी, आधा कप दूध, दो चम्मच चीनी, एक चम्मच चाय पत्ती, अदरक या इलायची।",
+             en: "One and a half cups of water, half a cup of milk, two teaspoons of sugar, one teaspoon of tea leaves, ginger or cardamom." },
+      steps: [
+        { hi: "डेढ़ कप पानी पैन में लेकर गैस पर रखिए।", en: "Put one and a half cups of water in a pan on the flame." },
+        { hi: "दो चम्मच चीनी और एक चम्मच चाय पत्ती डालकर उबलने दीजिए।", en: "Add two teaspoons of sugar and one teaspoon of tea leaves and let it boil." },
+        { hi: "आधा कप दूध डालिए और धीमी आँच पर उबाल आने दीजिए।", en: "Add half a cup of milk and let it come to a boil on a low flame." },
+        { hi: "चाहें तो कुटी अदरक या इलायची डाल दीजिए।", en: "If you like, add crushed ginger or cardamom." },
+        { hi: "जब रंग आपको ठीक लगे तो गैस बंद कर दीजिए।", en: "When the colour looks right to you, turn the flame off." },
+        { hi: "छन्नी से छानकर कपों में डालिए।", en: "Strain it through a sieve into the cups." }
+      ] },
+    { id: "poha", name: { hi: "पोहा", en: "Poha" },
+      ing: { hi: "दो कप पोहा, दो चम्मच तेल, एक चम्मच राई, एक प्याज, एक हरी मिर्च, आधा चम्मच हल्दी, नमक, नींबू और धनिया।",
+             en: "Two cups of poha, two tablespoons of oil, one teaspoon of mustard seeds, one onion, one green chilli, half a teaspoon of turmeric, salt, lemon and coriander." },
+      steps: [
+        { hi: "पोहा छन्नी में डालकर पानी से धोइए जब तक वह नरम हो जाए, फिर अलग रखिए।", en: "Put the poha in a sieve and rinse it under water until it softens, then keep it aside." },
+        { hi: "दो चम्मच तेल गरम कीजिए और उसमें राई डालकर चटकने दीजिए।", en: "Heat two tablespoons of oil and add the mustard seeds, letting them crackle." },
+        { hi: "कटा प्याज और हरी मिर्च डालकर प्याज नरम होने तक भूनिए।", en: "Add the chopped onion and green chilli and fry until the onion is soft." },
+        { hi: "हल्दी और नमक डालिए, फिर पोहा डालकर धीरे से मिलाइए।", en: "Add turmeric and salt, then add the poha and mix gently." },
+        { hi: "ढककर दो मिनट धीमी आँच पर रखिए।", en: "Cover it and leave it on a low flame for two minutes." },
+        { hi: "गैस बंद कीजिए, नींबू और धनिया डालिए, फिर परसिए।", en: "Turn the flame off, add lemon and coriander, then serve." }
+      ] },
+    { id: "khichdi", name: { hi: "खिचड़ी", en: "Khichdi" },
+      ing: { hi: "आधा कप चावल, आधा कप मूंग दाल, चार कप पानी, एक चम्मच नमक, आधा चम्मच हल्दी, एक चम्मच घी और जीरा।",
+             en: "Half a cup of rice, half a cup of moong dal, four cups of water, one teaspoon of salt, half a teaspoon of turmeric, one teaspoon of ghee and cumin seeds." },
+      steps: [
+        { hi: "चावल और मूंग दाल को साथ में दो-तीन बार धोइए।", en: "Wash the rice and the moong dal together two or three times." },
+        { hi: "दोनों कुकर में डालिए, चार कप पानी, नमक और हल्दी भी डालिए।", en: "Put both in a pressure cooker with four cups of water, salt and turmeric." },
+        { hi: "कुकर बंद कीजिए और मध्यम आँच पर तीन सीटी आने दीजिए।", en: "Close the cooker and let it give three whistles on a medium flame." },
+        { hi: "आँच बंद कीजिए और भाप निकलने का इंतज़ार कीजिए।", en: "Turn the flame off and wait for the steam to settle." },
+        { hi: "ढक्कन खोलिए और खिचड़ी को चलाइए।", en: "Open the lid and give the khichdi a stir." },
+        { hi: "एक चम्मच घी में जीरा भूनकर ऊपर से डालिए और गरम परसिए।", en: "Fry cumin seeds in a teaspoon of ghee, pour it over the top and serve hot." }
+      ] },
+    { id: "bhurji", name: { hi: "अंडा भुर्जी", en: "Egg bhurji" },
+      ing: { hi: "तीन अंडे, एक चम्मच तेल, एक प्याज, एक टमाटर, एक हरी मिर्च, नमक और धनिया।",
+             en: "Three eggs, one tablespoon of oil, one onion, one tomato, one green chilli, salt and coriander." },
+      steps: [
+        { hi: "तीन अंडे एक कटोरी में तोड़िए, चुटकी भर नमक डालकर फेंटिए।", en: "Break three eggs into a bowl, add a pinch of salt and beat them." },
+        { hi: "एक चम्मच तेल गरम करके कटा प्याज, टमाटर और हरी मिर्च डालिए।", en: "Heat a tablespoon of oil and add the chopped onion, tomato and green chilli." },
+        { hi: "प्याज नरम होने तक भूनिए।", en: "Fry until the onion is soft." },
+        { hi: "फेंटे अंडे डालिए और धीमी आँच पर चलाते रहिए।", en: "Pour in the beaten eggs and keep stirring on a low flame." },
+        { hi: "जब अंडा पक जाए और गीला न रहे तो गैस बंद कीजिए।", en: "When the egg is cooked and no longer runny, turn the flame off." },
+        { hi: "धनिया डालिए और रोटी या ब्रेड के साथ परसिए।", en: "Add coriander and serve with roti or bread." }
+      ] }
+  ];
+
+  /* ---------- recipes: a short list, read out step by step ---------- */
+  var RC = { cur: null, idx: 0 };
+  function rcShowList() {
+    var host = $("rcList");
+    host.innerHTML = "";
+    RECIPES.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-rc", r.id);
+      b.textContent = disp(r.name);
+      b.setAttribute("aria-label", disp(r.name));
+      host.appendChild(b);
+    });
+    $("rcRun").hidden = true;
+    host.hidden = false;
+  }
+  function rcStepMsg() {
+    var r = RC.cur;
+    return msg([{ key: "rc.step", args: [RC.idx + 1, r.steps.length, r.steps[RC.idx]] }]);
+  }
+  function rcRender(speak) {
+    var r = RC.cur;
+    var m = rcStepMsg();
+    $("rcName").textContent = disp(r.name);
+    $("rcStep").textContent = disp(m);
+    if (speak !== false) sayMsg(m);
+  }
+  function rcOpen(id) {
+    var r = null;
+    RECIPES.forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) return;
+    RC.cur = r;
+    RC.idx = 0;
+    $("rcList").hidden = true;
+    $("rcRun").hidden = false;
+    rcRender(true);
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-rc]");
+    if (b) rcOpen(b.getAttribute("data-rc"));
+  });
+  $("btnRcIng").addEventListener("click", function () {
+    if (!RC.cur) return;
+    var m = msg([{ key: "rc.ingsaid", args: [RC.cur.ing] }]);
+    var out = $("rcOut");
+    if (out) out.textContent = disp(m);
+    sayMsg(m);
+  });
+  $("btnRcNext").addEventListener("click", function () {
+    if (!RC.cur) return;
+    if (RC.idx >= RC.cur.steps.length - 1) { say("rc.last"); return; }
+    RC.idx++;
+    rcRender(true);
+  });
+  $("btnRcPrev").addEventListener("click", function () {
+    if (!RC.cur) return;
+    if (RC.idx <= 0) { say("rc.first"); return; }
+    RC.idx--;
+    rcRender(true);
+  });
+  $("btnRcRepeat").addEventListener("click", function () { if (RC.cur) rcRender(true); });
+  $("btnRcList").addEventListener("click", function () { RC.cur = null; rcShowList(); say("rc.pick"); });
+  $("btnRcAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.recipes" }, { key: "rc.hint" }, { key: "rc.note" }])); });
+  enterHooks.recipes = function () { rcShowList(); return { key: "rc.hint" }; };
 
 
   /* the saved announcement settings */
