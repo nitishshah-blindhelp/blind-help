@@ -1214,6 +1214,28 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-tt" aria-labelledby="h-tt" hidden>
+  <h2 id="h-tt" tabindex="-1" data-k="st.tt"></h2>
+  <p class="note-text" data-k="tt.note"></p>
+  <p class="hint" data-k="tt.hint"></p>
+  <label for="ttName" data-k="tt.name"></label>
+  <input type="text" id="ttName" autocomplete="off" data-ka="tt.name">
+  <label for="ttFrom" data-k="tt.from"></label>
+  <input type="text" id="ttFrom" autocomplete="off" data-ka="tt.from">
+  <label for="ttTo" data-k="tt.to"></label>
+  <input type="text" id="ttTo" autocomplete="off" data-ka="tt.to">
+  <label for="ttHour" data-k="tt.hour"></label>
+  <input type="number" id="ttHour" min="0" max="23" inputmode="numeric" value="9" data-ka="tt.hour">
+  <label for="ttMin" data-k="tt.min"></label>
+  <input type="number" id="ttMin" min="0" max="59" inputmode="numeric" value="0" data-ka="tt.min">
+  <button type="button" class="btn" id="btnTtAdd" data-k="tt.add" data-ka="tt.add"></button>
+  <h3 data-k="tt.list"></h3>
+  <div id="ttList"></div>
+  <button type="button" class="btn" id="btnTtNext" data-k="tt.next" data-ka="tt.next"></button>
+  <p class="note-text" id="ttOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2776,6 +2798,35 @@
   S("ms.front", "{0} औज़ार, {1} हिस्सों में। पहले हिस्सा चुनिए, फिर उसका औज़ार।", "{0} tools in {1} parts. Choose a part first, then the tool inside it.");
   S("ms.count", "{0} औज़ार", "{0} tools");
   S("ms.grpEveryday", "रोज़ का काम", "Everyday");
+  S("st.tt", "बस और ट्रेन का समय", "Bus and train timetables");
+  S("st.ttAria", "अपनी बस और ट्रेन के समय सहेजने और सुनने की स्क्रीन खोलिए", "Open the screen where you save your own bus and train times and hear them back");
+  S("tt.note", "यह स्क्रीन खुद किसी बस या ट्रेन का समय नहीं देख सकती। भारतीय रेलवे का पूछताछ पेज और आईआरसीटीसी लॉगिन और कैप्चा मांगते हैं, और ऐसा कोई खुला स्रोत नहीं है जिसे यह पेज पढ़ सके। इसलिए यहाँ सिर्फ़ वही समय रहते हैं जो आप खुद लिखते हैं, और ऐप उन्हें दिन के क्रम में बोलकर सुनाता है। असली चलने की स्थिति के लिए रेलवे की अपनी वेबसाइट देखनी पड़ती है।", "This screen cannot look up any bus or train time by itself. The Indian Railways enquiry page and IRCTC ask for a login and a captcha, and there is no open source this page can read. So the times here are only the ones you type in yourself, and the app reads them back in the order of the day. Real running status has to be checked on the railway's own website.");
+  S("tt.hint", "बस नंबर या ट्रेन का नाम, कहाँ से, कहाँ तक और समय लिखकर सहेजिए। हर समय दिन के क्रम में आएगा।", "Type the bus number or train name, where it goes from, where it goes to, and the time, then save it. Every time is kept in the order of the day.");
+  S("tt.name", "बस नंबर या ट्रेन का नाम", "Bus number or train name");
+  S("tt.from", "कहाँ से", "From");
+  S("tt.to", "कहाँ तक", "To");
+  S("tt.hour", "घंटा, शून्य से तेईस", "Hour, zero to twenty three");
+  S("tt.min", "मिनट, शून्य से उनसठ", "Minute, zero to fifty nine");
+  S("tt.add", "समय सहेजो", "Save the time");
+  S("tt.list", "सहेजे हुए समय, दिन के क्रम में", "Saved times, in the order of the day");
+  S("tt.none", "अभी कोई समय सहेजा नहीं है।", "No times saved yet.");
+  S("tt.next", "अगली बस या ट्रेन बताओ", "Tell me the next bus or train");
+  S("tt.del", "हटाओ", "Delete");
+  S("tt.delAria", "{0} का {1} बजे का समय हटाओ", "Delete {0} at {1}");
+  S("tt.sure", "{0}, {1} बजे का समय हटाना है? हाँ या रद्द चुनिए।", "Delete {0} at {1}? Choose yes or cancel.");
+  S("tt.yes", "हाँ, हटाओ", "Yes, delete");
+  S("tt.cancel", "रद्द", "Cancel");
+  S("tt.kept", "समय हटाया नहीं, वैसा ही है।", "Nothing deleted, the time is still there.");
+  S("tt.saved", "{0}, {1} बजे सहेज दिया। अब {2} समय सहेजे हैं।", "Saved {0} at {1}. You now have {2} times saved.");
+  S("tt.deleted", "{0} का समय हटा दिया।", "Deleted the time for {0}.");
+  S("tt.nextSay", "अगली {0}, {1} से {2}, {3} बजे।", "Next is {0}, from {1} to {2}, at {3}.");
+  S("tt.nextTomorrow", "आज और कोई समय नहीं बचा। कल का पहला, {0}, {1} से {2}, {3} बजे।", "Nothing else is left today. Tomorrow's first is {0}, from {1} to {2}, at {3}.");
+  S("tt.nextNone", "कोई समय सहेजा नहीं है, इसलिए अगली बस या ट्रेन नहीं बता सकता।", "No times are saved, so I cannot tell you the next bus or train.");
+  S("tt.needName", "पहले बस नंबर या ट्रेन का नाम लिखिए।", "First type the bus number or train name.");
+  S("tt.needPlace", "कहाँ से और कहाँ तक, दोनों लिखिए।", "Type both where it goes from and where it goes to.");
+  S("tt.needTime", "घंटा शून्य से तेईस और मिनट शून्य से उनसठ के बीच लिखिए।", "Write the hour from zero to twenty three and the minute from zero to fifty nine.");
+  S("tt.full", "बीस समय ही सहेजे जा सकते हैं। पहले कोई एक हटाइए।", "Only twenty times can be saved. Delete one first.");
+  S("tt.count", "{0} समय सहेजे हैं।", "{0} times are saved.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2970,7 +3021,7 @@
   (function () {
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -5521,7 +5572,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"]
   };
 
 
@@ -10313,6 +10364,138 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v53: bus and train times he types himself, read back in order ---------- */
+  var TT = { list: [], pending: -1 };
+  var TT_MAX = 20;
+  function ttLoad() {
+    try {
+      var raw = localStorage.getItem("bh_tt");
+      if (raw) TT.list = JSON.parse(raw) || [];
+    } catch (e) { TT.list = []; }
+    if (!Array.isArray(TT.list)) TT.list = [];
+  }
+  function ttSave() { try { localStorage.setItem("bh_tt", JSON.stringify(TT.list)); } catch (e) {} }
+  function ttOut(txt) { var p = $("ttOut"); if (p) p.textContent = txt || ""; }
+  function ttSay(txt) { ttOut(txt); sayMsg(msg([{ text: txt }])); }
+  function ttHHMM(h, m) { return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
+  function ttMins(r) { return r.h * 60 + r.m; }
+  function ttSorted() {
+    var copy = TT.list.slice();
+    copy.sort(function (a, b) { return ttMins(a) - ttMins(b); });
+    return copy;
+  }
+  function ttRender() {
+    var host = $("ttList");
+    if (!host) return;
+    host.innerHTML = "";
+    var rows = ttSorted();
+    if (!rows.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("tt.none");
+      host.appendChild(p);
+      return;
+    }
+    rows.forEach(function (r) {
+      var i = TT.list.indexOf(r);
+      var row = document.createElement("div");
+      row.className = "ctRow";
+      var line = document.createElement("p");
+      line.className = "note-text";
+      line.textContent = r.name + ", " + r.from + " " + t("tt.to") + " " + r.to + ", " + ttHHMM(r.h, r.m);
+      row.appendChild(line);
+      if (TT.pending === i) {
+        var q = document.createElement("p");
+        q.className = "note-text";
+        q.textContent = t("tt.sure", [r.name, ttHHMM(r.h, r.m)]);
+        row.appendChild(q);
+        var yes = document.createElement("button");
+        yes.type = "button";
+        yes.className = "btn danger";
+        yes.textContent = t("tt.yes");
+        yes.setAttribute("aria-label", t("tt.delAria", [r.name, ttHHMM(r.h, r.m)]));
+        yes.setAttribute("data-ttyes", String(i));
+        var no = document.createElement("button");
+        no.type = "button";
+        no.className = "btn small";
+        no.textContent = t("tt.cancel");
+        no.setAttribute("aria-label", t("tt.cancel"));
+        no.setAttribute("data-ttcancel", "1");
+        row.appendChild(yes);
+        row.appendChild(no);
+      } else {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn small";
+        del.textContent = t("tt.del");
+        del.setAttribute("aria-label", t("tt.delAria", [r.name, ttHHMM(r.h, r.m)]));
+        del.setAttribute("data-ttdel", String(i));
+        row.appendChild(del);
+      }
+      host.appendChild(row);
+    });
+  }
+  function ttAdd() {
+    var name = ($("ttName") && $("ttName").value ? $("ttName").value : "").trim();
+    var from = ($("ttFrom") && $("ttFrom").value ? $("ttFrom").value : "").trim();
+    var to = ($("ttTo") && $("ttTo").value ? $("ttTo").value : "").trim();
+    var h = parseInt($("ttHour") && $("ttHour").value, 10);
+    var m = parseInt($("ttMin") && $("ttMin").value, 10);
+    if (!name) { ttSay(t("tt.needName")); return; }
+    if (!from || !to) { ttSay(t("tt.needPlace")); return; }
+    if (!(h >= 0 && h <= 23) || !(m >= 0 && m <= 59)) { ttSay(t("tt.needTime")); return; }
+    if (TT.list.length >= TT_MAX) { ttSay(t("tt.full")); return; }
+    TT.list.push({ name: name, from: from, to: to, h: h, m: m });
+    TT.pending = -1;
+    ttSave();
+    ttRender();
+    if ($("ttName")) $("ttName").value = "";
+    ttSay(t("tt.saved", [name, ttHHMM(h, m), String(TT.list.length)]));
+  }
+  function ttNext() {
+    var rows = ttSorted();
+    if (!rows.length) { ttSay(t("tt.nextNone")); return; }
+    var d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+    var pick = null, tomorrow = false;
+    for (var i = 0; i < rows.length; i++) {
+      if (ttMins(rows[i]) > now) { pick = rows[i]; break; }
+    }
+    if (!pick) { pick = rows[0]; tomorrow = true; }
+    ttSay(t(tomorrow ? "tt.nextTomorrow" : "tt.nextSay", [pick.name, pick.from, pick.to, ttHHMM(pick.h, pick.m)]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-ttdel],[data-ttyes],[data-ttcancel]");
+    if (!b) return;
+    var i = -1, kind = "";
+    if (b.hasAttribute("data-ttdel")) { i = +b.getAttribute("data-ttdel"); kind = "del"; }
+    else if (b.hasAttribute("data-ttyes")) { i = +b.getAttribute("data-ttyes"); kind = "yes"; }
+    else { kind = "cancel"; i = TT.pending; }
+    if (kind === "cancel") { TT.pending = -1; ttRender(); ttSay(t("tt.kept")); return; }
+    var r = TT.list[i];
+    if (!r) return;
+    if (kind === "del") {
+      TT.pending = i;
+      ttRender();
+      ttSay(t("tt.sure", [r.name, ttHHMM(r.h, r.m)]));
+      return;
+    }
+    TT.pending = -1;
+    TT.list.splice(i, 1);
+    ttSave();
+    ttRender();
+    ttSay(t("tt.deleted", [r.name]));
+  });
+  if ($("btnTtAdd")) $("btnTtAdd").addEventListener("click", ttAdd);
+  if ($("btnTtNext")) $("btnTtNext").addEventListener("click", ttNext);
+  enterHooks.tt = function () {
+    TT.pending = -1;
+    ttLoad();
+    ttRender();
+    return { key: "tt.hint" };
+  };
+
   /* ---------- v52: a short front page, then one page per group ---------- */
   var MS_GROUPS = ["grp.everyday", "grp.read", "grp.audio", "grp.media", "grp.tools", "grp.app"];
   function msId(g) { return "grp-" + g.replace("grp.", ""); }
@@ -10409,7 +10592,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v52", AB_DATE = "20 December 2026";
+  var AB_VER = "v53", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
