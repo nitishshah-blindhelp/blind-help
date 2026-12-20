@@ -3204,6 +3204,9 @@
   S("ac.exists", "यह ईमेल पहले से अकाउंट में है। साइन इन कीजिए।", "This email already has an account. Sign in instead.");
   S("ac.net", "सर्वर तक नहीं पहुँच सका। इंटरनेट देखिए और दोबारा कोशिश कीजिए। अकाउंट के बिना भी ऐप पूरा चलता है।", "Could not reach the server. Check the internet and try again. The app works fully without an account too.");
   S("ac.busy", "अभी कुछ भेजा जा रहा है, थोड़ा रुकिए।", "Something is being sent right now, please wait.");
+  S("ac.rate", "अभी बहुत बार कोशिश हो गई है। थोड़ी देर बाद, कुछ मिनट रुककर दोबारा कोशिश कीजिए।", "Too many attempts have been made just now. Wait a few minutes and try again.");
+  S("ac.badEmail", "यह ईमेल ठीक नहीं लग रहा। ईमेल को फिर से देखकर लिखिए।", "That email does not look right. Please check it and type it again.");
+  S("ac.fail", "अकाउंट नहीं बन सका। थोड़ी देर बाद दोबारा कोशिश कीजिए। अकाउंट के बिना भी ऐप पूरा चलता है।", "The account could not be made. Try again in a little while. The app works fully without an account too.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -10766,6 +10769,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var who = AC.session && AC.session.email ? AC.session.email : "";
     p.textContent = who ? t("ac.signedIn", [who]) : t("ac.signedOut");
   }
+  var AC_REDIRECT = "https://nitishshah-blindhelp.github.io/blind-help/blind-help.html";
   function acPost(path, body, token) {
     var headers = { "apikey": SB_KEY, "Content-Type": "application/json" };
     if (token) headers["Authorization"] = "Bearer " + token;
@@ -10796,14 +10800,18 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (pass.length < 6) { acSay(t("ac.needPass")); return; }
     AC.busy = true;
     acSay(t("ac.working"));
-    acPost("/auth/v1/signup", { email: email, password: pass, data: { name: name } }).then(function (r) {
+    acPost("/auth/v1/signup?redirect_to=" + encodeURIComponent(AC_REDIRECT), { email: email, password: pass, data: { name: name } }).then(function (r) {
       return r.text().then(function (txt) {
         var data = {};
         try { data = JSON.parse(txt); } catch (e) {}
         AC.busy = false;
         if (!r.ok) {
-          if (r.status === 422 || (data && /already/i.test(JSON.stringify(data)))) { acSay(t("ac.exists")); return; }
-          acSay(t("ac.bad"));
+          var blob = "";
+          try { blob = (JSON.stringify(data) + " " + String(data.msg || "") + " " + String(data.error_description || "") + " " + String(data.error_code || "")).toLowerCase(); } catch (e) { blob = ""; }
+          if (r.status === 429 || /rate limit|too many|over_email_send_rate/.test(blob)) { acSay(t("ac.rate")); return; }
+          if (/already|user_already_exists|email_exists/.test(blob)) { acSay(t("ac.exists")); return; }
+          if (/invalid|not valid|email_address_invalid/.test(blob)) { acSay(t("ac.badEmail")); return; }
+          acSay(t("ac.fail"));
           return;
         }
         var s = acSessionFrom(data);
@@ -12178,7 +12186,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v63", AB_DATE = "20 December 2026";
+  var AB_VER = "v64", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
