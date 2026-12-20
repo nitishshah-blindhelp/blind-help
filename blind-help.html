@@ -1195,6 +1195,25 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-meds" aria-labelledby="h-meds" hidden>
+  <h2 id="h-meds" tabindex="-1" data-k="st.meds"></h2>
+  <p class="note-text" data-k="md.note"></p>
+  <p class="hint" data-k="md.hint"></p>
+  <label for="mdName" data-k="md.name"></label>
+  <input type="text" id="mdName" autocomplete="off" data-ka="md.name" data-kp="md.namePh">
+  <label for="mdHour" data-k="md.hour"></label>
+  <input type="number" id="mdHour" min="0" max="23" inputmode="numeric" value="8" data-ka="md.hour">
+  <label for="mdMin" data-k="md.min"></label>
+  <input type="number" id="mdMin" min="0" max="59" inputmode="numeric" value="0" data-ka="md.min">
+  <button type="button" class="btn" id="btnMdAdd" data-k="md.add" data-ka="md.add"></button>
+  <h3 data-k="md.list"></h3>
+  <div id="mdList"></div>
+  <button type="button" class="btn danger" id="btnMdStop" data-k="md.stop" data-ka="md.stop"></button>
+  <p class="note-text" id="mdOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnMdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2726,6 +2745,34 @@
   S("wr.noNet", "इंटरनेट नहीं मिला।", "There is no internet.");
   S("wr.got", "पेज मिल गया, {0} हिस्से हैं। पहला हिस्सा सुनिए।", "The page is here, in {0} parts. Listen to the first part.");
   S("wr.again", "फिर से सुनो", "Hear it again");
+  S("st.meds", "दवा की याद", "Medicine reminders");
+  S("st.medsAria", "दवा लेने के समय की याद दिलाने वाली स्क्रीन खोलिए", "Open the screen that reminds you of medicine times");
+  S("md.hint", "दवा का नाम और समय सहेजिए। ऐप खुला रहने पर उस समय दवा का नाम बोलकर याद दिलाएगा।", "Save the medicine name and the time. While the app is open it will speak the name at that time to remind you.");
+  S("md.note", "यह याद ऐप खुला होने पर ही आती है। ऐप बंद हो तो ऐप याद नहीं दिला सकता, इसके लिए फ़ोन का अपना अलार्म या घड़ी वाला ऐप इस्तेमाल कीजिए। कितनी दवा और कब लेनी है, यह डॉक्टर से पूछिए। यह ऐप दवा नहीं बताता।", "This reminder comes only while the app is open. If the app is closed it cannot remind you; for that use the phone's own alarm or clock app. Ask your doctor how much medicine to take and when. This app does not tell you any medicine.");
+  S("md.name", "दवा का नाम", "Medicine name");
+  S("md.namePh", "जैसे: बीपी की गोली", "For example: BP tablet");
+  S("md.time", "समय, घंटा और मिनट", "Time, hour and minute");
+  S("md.hour", "घंटा, 0 से 23", "Hour, 0 to 23");
+  S("md.min", "मिनट, 0 से 59", "Minute, 0 to 59");
+  S("md.add", "यह याद सहेजो", "Save this reminder");
+  S("md.list", "सहेजी हुई यादें", "Saved reminders");
+  S("md.none", "अभी कोई दवा की याद नहीं सहेजी है।", "No medicine reminder saved yet.");
+  S("md.saved", "{0} के लिए {1} बजे की याद सहेज दी गई।", "Saved a reminder for {0} at {1}.");
+  S("md.badName", "पहले दवा का नाम लिखिए।", "Type the medicine name first.");
+  S("md.badTime", "समय ठीक नहीं लगा। घंटा 0 से 23 और मिनट 0 से 59 के बीच होना चाहिए।", "That time does not look right. The hour has to be 0 to 23 and the minute 0 to 59.");
+  S("md.due", "दवा का समय हो गया: {0}. {1}", "It is time for your medicine: {0}. {1}");
+  S("md.dueName", "{0} लेने का समय है।", "It is time to take {0}.");
+  S("md.del", "हटाओ", "Delete");
+  S("md.delAria", "{0} की {1} बजे वाली याद हटाओ", "Delete the {1} reminder for {0}");
+  S("md.sure", "{0} की {1} बजे वाली याद हटानी है? हाँ, हटाओ दबाइए, या रद्द कीजिए।", "Delete the {1} reminder for {0}? Tap yes, delete, or cancel.");
+  S("md.yes", "हाँ, हटाओ", "Yes, delete");
+  S("md.cancel", "रद्द करो", "Cancel");
+  S("md.deleted", "{0} की याद हटा दी गई।", "The reminder for {0} was deleted.");
+  S("md.kept", "याद रहने दी गई।", "The reminder was kept.");
+  S("md.stop", "याद दिलाना बंद करो", "Stop the reminder");
+  S("md.stopped", "याद बंद हो गई।", "The reminder is stopped.");
+  S("md.count", "{0} यादें सहेजी हैं।", "{0} reminders saved.");
+  S("md.full", "बहुत यादें भर गईं। कोई एक हटाकर फिर जोड़िए।", "Too many reminders. Delete one and add again.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2920,7 +2967,7 @@
   (function () {
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -4208,6 +4255,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
       { k: ["webpage", "read a webpage", "वेबपेज पढ़ो", "link"], say: function () { show("webread"); } },
+      { k: ["medicine", "दवा", "tablet", "reminder"], say: function () { show("meds"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5470,7 +5518,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"]
   };
 
 
@@ -5709,6 +5757,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshRadio();
     refreshPhotosize();
     refreshEditor();
+    refreshMeds();
     refreshSpeakTop();
     refreshAbout();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
@@ -10120,6 +10169,146 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     sayMsg(msg([{ key: "st.webread" }, { key: "wr.hint" }, { key: "wr.note" }]));
   });
   enterHooks.webread = function () { return { key: "wr.hint" }; };
+
+  /* ---------- medicine reminders: names and times, spoken while the app is open ---------- */
+  var MD = { list: [], pending: -1, fired: {}, timer: null };
+  var MD_MAX = 20;
+  function mdLoad() {
+    try {
+      var raw = localStorage.getItem("bh_meds");
+      if (raw) MD.list = JSON.parse(raw) || [];
+    } catch (e) { MD.list = []; }
+    if (!Array.isArray(MD.list)) MD.list = [];
+  }
+  function mdSave() { try { localStorage.setItem("bh_meds", JSON.stringify(MD.list)); } catch (e) {} }
+  function mdOut(txt) { var p = $("mdOut"); if (p) p.textContent = txt || ""; }
+  function mdSay(txt) { mdOut(txt); sayMsg(msg([{ text: txt }])); }
+  function mdHHMM(h, m) { return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m; }
+  function mdRender() {
+    var host = $("mdList");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!MD.list.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("md.none");
+      host.appendChild(p);
+      return;
+    }
+    MD.list.forEach(function (r, i) {
+      var row = document.createElement("div");
+      row.className = "ctRow";
+      var line = document.createElement("p");
+      line.className = "note-text";
+      line.textContent = r.name + ", " + mdHHMM(r.h, r.m);
+      row.appendChild(line);
+      if (MD.pending === i) {
+        var q = document.createElement("p");
+        q.className = "note-text";
+        q.textContent = t("md.sure", [r.name, mdHHMM(r.h, r.m)]);
+        row.appendChild(q);
+        var yes = document.createElement("button");
+        yes.type = "button";
+        yes.className = "btn danger";
+        yes.textContent = t("md.yes");
+        yes.setAttribute("aria-label", t("md.delAria", [r.name, mdHHMM(r.h, r.m)]));
+        yes.setAttribute("data-mdyes", String(i));
+        var no = document.createElement("button");
+        no.type = "button";
+        no.className = "btn small";
+        no.textContent = t("md.cancel");
+        no.setAttribute("aria-label", t("md.cancel"));
+        no.setAttribute("data-mdcancel", "1");
+        row.appendChild(yes);
+        row.appendChild(no);
+      } else {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn small";
+        del.textContent = t("md.del");
+        del.setAttribute("aria-label", t("md.delAria", [r.name, mdHHMM(r.h, r.m)]));
+        del.setAttribute("data-mddel", String(i));
+        row.appendChild(del);
+      }
+      host.appendChild(row);
+    });
+  }
+  function mdCheck() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var stamp = d.toDateString() + " " + h + ":" + m;
+    MD.list.forEach(function (r, i) {
+      if (r.h === h && r.m === m && !MD.fired[i + "@" + stamp]) {
+        MD.fired[i + "@" + stamp] = true;
+        mdSay(t("md.due", [r.name, mdHHMM(h, m)]));
+      }
+    });
+  }
+  function mdStart() {
+    if (MD.timer) return;
+    MD.timer = setInterval(mdCheck, 20000);
+    mdCheck();
+  }
+  function mdAdd() {
+    var name = ($("mdName") && $("mdName").value ? $("mdName").value : "").trim();
+    var h = parseInt($("mdHour") && $("mdHour").value, 10);
+    var m = parseInt($("mdMin") && $("mdMin").value, 10);
+    if (!name) { mdSay(t("md.badName")); return; }
+    if (!(h >= 0 && h <= 23) || !(m >= 0 && m <= 59)) { mdSay(t("md.badTime")); return; }
+    if (MD.list.length >= MD_MAX) { mdSay(t("md.full")); return; }
+    MD.list.push({ name: name, h: h, m: m });
+    MD.pending = -1;
+    mdSave();
+    mdRender();
+    if ($("mdName")) $("mdName").value = "";
+    mdSay(t("md.saved", [name, mdHHMM(h, m)]));
+    mdStart();
+    mdCheck();
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-mddel],[data-mdyes],[data-mdcancel]");
+    if (!b) return;
+    var i = -1, kind = "";
+    if (b.hasAttribute("data-mddel")) { i = +b.getAttribute("data-mddel"); kind = "del"; }
+    else if (b.hasAttribute("data-mdyes")) { i = +b.getAttribute("data-mdyes"); kind = "yes"; }
+    else { kind = "cancel"; i = MD.pending; }
+    var r = MD.list[i];
+    if (kind === "cancel") {
+      MD.pending = -1;
+      mdRender();
+      mdSay(t("md.kept"));
+      return;
+    }
+    if (!r) return;
+    if (kind === "del") {
+      MD.pending = i;
+      mdRender();
+      mdSay(t("md.sure", [r.name, mdHHMM(r.h, r.m)]));
+      return;
+    }
+    MD.pending = -1;
+    MD.list.splice(i, 1);
+    mdSave();
+    mdRender();
+    mdSay(t("md.deleted", [r.name]));
+  });
+  $("btnMdAdd").addEventListener("click", mdAdd);
+  $("btnMdStop").addEventListener("click", function () {
+    try { if (typeof stopSpeaking === "function") stopSpeaking(); } catch (e) {}
+    mdSay(t("md.stopped"));
+  });
+  $("btnMdAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.meds" }, { key: "md.hint" }, { key: "md.note" }, { text: t("md.count", [MD.list.length]) }]));
+  });
+  enterHooks.meds = function () {
+    MD.pending = -1;
+    mdLoad();
+    mdRender();
+    mdStart();
+    return { key: "md.hint" };
+  };
+  function refreshMeds() { mdRender(); }
 
   /* ---------- Explore: the version line and the share button ---------- */
   var AB_VER = "v47", AB_DATE = "20 December 2026";
