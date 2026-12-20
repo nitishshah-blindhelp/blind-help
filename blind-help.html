@@ -1329,6 +1329,19 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-cashnotes" aria-labelledby="h-cashnotes" hidden>
+  <h2 id="h-cashnotes" tabindex="-1" data-k="st.cashnotes"></h2>
+  <p class="note-text" data-k="nt.note"></p>
+  <p class="hint" data-k="nt.hint"></p>
+  <p class="note-text" id="ntCount"></p>
+  <div id="ntList"></div>
+  <button type="button" class="btn" id="btnNtPractice" data-k="nt.practice" data-ka="nt.practice"></button>
+  <div id="ntOpts"></div>
+  <p class="note-text" id="ntOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnNtAgain" data-k="nt.again" data-ka="nt.again"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -3057,6 +3070,27 @@
   S("cv.c", "सेल्सियस", "Celsius");
   S("cv.f", "फ़ारेनहाइट", "Fahrenheit");
   S("cv.k", "केल्विन", "Kelvin");
+  S("st.cashnotes", "नोट पहचानो", "Identify notes");
+  S("st.cashnotesAria", "नोट पर उभरी छपाई से नोट पहचानने की स्क्रीन खोलिए", "Open the screen that teaches how to tell one note from another by touch");
+  S("nt.note", "ये बातें भारतीय रिज़र्व बैंक की अपनी वेबसाइट से ली गई हैं और आज, 20 दिसंबर 2026 को देखी गई हैं। ऐप नोट को देख या छू नहीं सकता, यह सिर्फ़ बताता है कि क्या टटोलना है और सवाल पूछता है। अगर नोट ठीक न लगे तो उसे लेने से मना कीजिए और बैंक में जाँच कराइए। यहाँ सिक्कों की जानकारी नहीं है।", "These details are taken from the Reserve Bank of India's own website and were checked today, 20 December 2026. The app cannot see or feel a note, it only says what to feel for and asks questions. If a note does not feel right, refuse it and have a bank check it. Coins are not covered here.");
+  S("nt.hint", "हर नोट का बटन दबाइए, ऐप बताएगा कि उस पर कौन सा उभरा हुआ चिह्न है और कितनी ब्लीड लाइनें हैं। फिर अभ्यास का बटन दबाकर सवाल का जवाब दीजिए।", "Press the button for a note and the app says which raised mark it has and how many bleed lines. Then press practice and answer the questions.");
+  S("nt.practice", "अभ्यास शुरू करो", "Start practice");
+  S("nt.count", "{0} में से {1} सवाल सही हुए।", "{1} of {0} questions right.");
+  S("nt.ask", "{0} के नोट पर उभरा हुआ पहचान चिह्न कौन सा है?", "Which raised identification mark is on the {0} note?");
+  S("nt.right", "सही! {0} पर {1} है।", "Right! The {0} note has a {1}.");
+  S("nt.wrong", "यह {0} है। {1} पर {2} होता है।", "That is the {0}. The {1} note has a {2}.");
+  S("nt.optAria", "{0}, विकल्प {1}", "{0}, option {1}");
+  S("nt.say", "{0} का नोट। पहचान चिह्न: {1}, उभरी हुई छपाई में, नोट के सामने वाले हिस्से पर। {2}", "The {0} note. Identification mark: {1}, in raised print on the front of the note. {2}");
+  S("nt.tri", "त्रिभुज", "triangle");
+  S("nt.circle", "वृत्त", "circle");
+  S("nt.letterH", "अंग्रेज़ी अक्षर एच", "the letter H");
+  S("nt.rect", "आड़ा आयत", "horizontal rectangle");
+  S("nt.lines100", "कोणीय ब्लीड लाइनें चार हैं, दो ब्लॉक में। अंक नोट के बीच में उभरी छपाई में हैं।", "It has four angular bleed lines in two blocks, and the numerals in the middle are in raised print.");
+  S("nt.lines200", "कोणीय ब्लीड लाइनें चार हैं और उनके बीच दो वृत्त हैं।", "It has four angular bleed lines with two circles in between.");
+  S("nt.lines500", "कोणीय ब्लीड लाइनें पाँच हैं, तीन ब्लॉक में। अंक नोट के बीच में उभरी छपाई में हैं।", "It has five angular bleed lines in three blocks, and the numerals in the middle are in raised print.");
+  S("nt.lines2000", "कोणीय ब्लीड लाइनें सात हैं। रिज़र्व बैंक के मुताबिक़ दो हज़ार के नोट अब भी क़ानूनी तौर पर चलन में हैं।", "It has seven angular bleed lines. The Reserve Bank says two thousand rupee notes are still legal tender.");
+  S("nt.again", "फिर से सुनाओ", "Say that again");
+  S("nt.allDone", "सभी {0} सवाल हो गए। नोटों वाले बटन से दोबारा सुन सकते हैं।", "All {0} questions are done. You can hear the notes again with their buttons.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3256,7 +3290,7 @@
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
-      ["calc", "grp.tools"], ["conv", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
+      ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
@@ -5802,7 +5836,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"]
   };
 
 
@@ -10594,6 +10628,117 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v60: which note is which, by the raised mark and the bleed lines ---------- */
+  var NT = { cur: null, opts: [], done: {}, last: "" };
+  var NT_NOTES = [
+    { v: "100", mark: "nt.tri", lines: "nt.lines100" },
+    { v: "200", mark: "nt.letterH", lines: "nt.lines200" },
+    { v: "500", mark: "nt.circle", lines: "nt.lines500" },
+    { v: "2000", mark: "nt.rect", lines: "nt.lines2000" }
+  ];
+  function ntLoad() {
+    try {
+      var raw = localStorage.getItem("bh_notes");
+      if (raw) NT.done = JSON.parse(raw) || {};
+    } catch (e) { NT.done = {}; }
+    if (!NT.done || typeof NT.done !== "object") NT.done = {};
+  }
+  function ntSave() { try { localStorage.setItem("bh_notes", JSON.stringify(NT.done)); } catch (e) {} }
+  function ntOut(txt) { var p = $("ntOut"); if (p) p.textContent = txt || ""; }
+  function ntSay(txt) { NT.last = txt || ""; ntOut(txt); sayMsg(msg([{ text: txt }])); }
+  function ntDoneCount() { return Object.keys(NT.done).length; }
+  function ntCountLine() {
+    var p = $("ntCount");
+    if (p) p.textContent = t("nt.count", [String(NT_NOTES.length), String(ntDoneCount())]);
+  }
+  function ntSpeakNote(n) {
+    ntSay(t("nt.say", [n.v, t(n.mark), t(n.lines)]));
+  }
+  function ntRender() {
+    var host = $("ntList");
+    if (!host) return;
+    host.innerHTML = "";
+    var ul = document.createElement("ul");
+    ul.className = "menu";
+    NT_NOTES.forEach(function (n) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-ntnote", n.v);
+      b.textContent = n.v;
+      b.setAttribute("aria-label", n.v + ". " + t(n.mark));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+  function ntRenderOpts() {
+    var host = $("ntOpts");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!NT.cur || !NT.opts.length) return;
+    NT.opts.forEach(function (m, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-ntopt", String(k));
+      b.textContent = t(m);
+      b.setAttribute("aria-label", t("nt.optAria", [t(m), String(k + 1)]));
+      host.appendChild(b);
+    });
+  }
+  function ntPractice() {
+    var pool = NT_NOTES.filter(function (n) { return !NT.done[n.v]; });
+    if (!pool.length) { NT.cur = null; NT.opts = []; ntRenderOpts(); ntSay(t("nt.allDone", [String(NT_NOTES.length)])); return; }
+    var n = pool[Math.floor(Math.random() * pool.length)];
+    NT.cur = n;
+    NT.opts = ["nt.tri", "nt.circle", "nt.letterH", "nt.rect"];
+    ntRenderOpts();
+    ntSay(t("nt.ask", [n.v]));
+  }
+  function ntAnswer(k) {
+    var m = NT.opts[k];
+    if (!m || !NT.cur) return;
+    if (m === NT.cur.mark) {
+      NT.done[NT.cur.v] = true;
+      ntSave();
+      ntCountLine();
+      ntSay(t("nt.right", [NT.cur.v, t(m)]) + " " + t(NT.cur.lines));
+      NT.cur = null;
+      NT.opts = [];
+      ntRenderOpts();
+      return;
+    }
+    ntSay(t("nt.wrong", [t(m), NT.cur.v, t(NT.cur.mark)]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var nb = el.closest("[data-ntnote]");
+    if (nb) {
+      var v = nb.getAttribute("data-ntnote");
+      NT_NOTES.forEach(function (n) { if (n.v === v) ntSpeakNote(n); });
+      return;
+    }
+    var ob = el.closest("[data-ntopt]");
+    if (ob) { ntAnswer(+ob.getAttribute("data-ntopt")); return; }
+  });
+  if ($("btnNtPractice")) $("btnNtPractice").addEventListener("click", ntPractice);
+  if ($("btnNtAgain")) $("btnNtAgain").addEventListener("click", function () {
+    if (NT.last) sayMsg(msg([{ text: NT.last }]));
+  });
+  enterHooks.cashnotes = function () {
+    NT.cur = null;
+    NT.opts = [];
+    ntLoad();
+    ntCountLine();
+    ntRender();
+    ntRenderOpts();
+    ntOut("");
+    return { key: "nt.hint" };
+  };
+
   /* ---------- v59: change one unit into another, spoken ---------- */
   var CV = { kind: "", from: "", to: "", last: "" };
   var CV_KINDS = [
@@ -11532,7 +11677,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v59", AB_DATE = "20 December 2026";
+  var AB_VER = "v60", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
