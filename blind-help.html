@@ -1031,6 +1031,23 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-scanner" aria-labelledby="h-scanner" hidden>
+  <h2 id="h-scanner" tabindex="-1" data-k="st.scanner"></h2>
+  <p class="hint" data-k="sc.hint"></p>
+  <p class="note-text" data-k="sc.note"></p>
+  <button type="button" class="btn" id="btnScStart" data-k="sc.start" data-ka="sc.start"></button>
+  <button type="button" class="btn small" id="btnScStop" data-k="sc.stop" data-ka="sc.stop"></button>
+  <video id="scVideo" playsinline muted autoplay style="width:100%;max-height:38vh;background:#000;border:4px solid #fff;border-radius:12px"></video>
+  <button type="button" class="btn" id="btnScShot" data-k="sc.shot" data-ka="sc.shotAria"></button>
+  <h3 data-k="sc.pages"></h3>
+  <div id="scList"></div>
+  <button type="button" class="btn" id="btnScPdf" data-k="sc.pdf" data-ka="sc.pdf"></button>
+  <button type="button" class="btn small" id="btnScShare" data-k="sc.share" data-ka="sc.shareAria" hidden></button>
+  <p class="note-text" id="scOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnScAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2333,6 +2350,35 @@
   S("in.howIphone", "आईफ़ोन के सफ़ारी में नीचे शेयर का बटन दबाइए, फिर होम स्क्रीन पर जोड़ें चुनिए।", "In Safari on an iPhone, tap the Share button at the bottom, then choose Add to Home Screen.");
   S("in.offline", "इंस्टॉल के बाद भी समाचार जैसी चीज़ें इंटरनेट माँगती हैं। बाकी औज़ार बिना इंटरनेट भी चलते हैं।", "Even after installing, things like the news need the internet. The other tools work without it.");
   S("in.cache", "इंटरनेट मिलने पर ऐप अपनी नई कॉपी खुद ले लेता है।", "When there is internet, the app picks up its new copy by itself.");
+  S("st.scanner", "दस्तावेज़ स्कैनर", "Document scanner");
+  S("st.scannerAria", "काग़ज़ को कैमरे से स्कैन करके एक पीडीएफ बनाने की स्क्रीन खोलिए", "Open the screen that scans paper with the camera and makes one PDF");
+  S("sc.hint", "कैमरा चालू कीजिए, काग़ज़ फ़्रेम में रखिए और हर पन्ने की तस्वीर लीजिए। सब पन्ने लेने के बाद एक पीडीएफ बनाइए।", "Turn the camera on, hold the page in the frame and take one picture for each page. When all pages are done, make one PDF.");
+  S("sc.note", "यह स्कैनर काग़ज़ का किनारा नहीं ढूँढता और तिरछा नहीं करता, इसलिए काग़ज़ सीधा रखिए। बनी पीडीएफ में तस्वीरें हैं, पढ़ने लायक अक्षर नहीं; अक्षर चाहिए तो लिखा पढ़ो वाला औज़ार अलग है।", "This scanner does not find the edges of the page and does not straighten it, so hold the page square. The PDF holds pictures, not readable text; for text there is a separate read-the-writing tool.");
+  S("sc.start", "कैमरा चालू करो", "Start the camera");
+  S("sc.stop", "कैमरा बंद करो", "Stop the camera");
+  S("sc.shot", "इस पन्ने की तस्वीर लो", "Capture this page");
+  S("sc.shotAria", "इस पन्ने की तस्वीर लो और सूची में जोड़ो", "Capture this page and add it to the list");
+  S("sc.pdf", "सारे पन्नों की एक पीडीएफ बनाओ", "Make one PDF of all the pages");
+  S("sc.pages", "लिए हुए पन्ने", "Pages captured");
+  S("sc.none", "अभी कोई पन्ना नहीं लिया।", "No page captured yet.");
+  S("sc.got", "पन्ना {0} जुड़ गया। अब अगला पन्ना रखिए और फिर तस्वीर लीजिए।", "Page {0} added. Now hold the next page and capture again.");
+  S("sc.removed", "पन्ना {0} हटा दिया गया।", "Page {0} removed.");
+  S("sc.removeAria", "पन्ना {0} हटाओ", "Remove page {0}");
+  S("sc.rm", "हटाओ", "Remove");
+  S("sc.pageN", "पन्ना {0}", "Page {0}");
+  S("sc.need", "पहले कम से कम एक पन्ना लीजिए।", "Capture at least one page first.");
+  S("sc.working", "पीडीएफ बन रही है, ज़रा रुकिए।", "Making the PDF, please wait.");
+  S("sc.done", "पीडीएफ तैयार है, {0} पन्ने, नाम {1}. डाउनलोड शुरू हो गया है।", "The PDF is ready, {0} pages, named {1}. The download has started.");
+  S("sc.fail", "पीडीएफ नहीं बन सकी। एक बार फिर कोशिश कीजिए।", "The PDF could not be made. Please try once more.");
+  S("sc.share", "पीडीएफ शेयर करो", "Share the PDF");
+  S("sc.shareAria", "बनी हुई पीडीएफ दूसरे ऐप से शेयर करो", "Share the finished PDF with another app");
+  S("sc.noShare", "इस ब्राउज़र में सीधे शेयर नहीं हो सकता। पीडीएफ डाउनलोड हो चुकी है, उसे फ़ाइलों में देखिए।", "This browser cannot share directly. The PDF is already downloaded, find it in your files.");
+  S("sc.shared", "शेयर खुल रहा है।", "Opening share.");
+  S("sc.noCam", "कैमरा नहीं खुल सका। ब्राउज़र में कैमरे की इजाज़त दीजिए, फिर कोशिश कीजिए।", "The camera did not open. Allow the camera in the browser, then try again.");
+  S("sc.camOn", "कैमरा चालू है। काग़ज़ फ़्रेम में रखिए और तस्वीर लेने का बटन दबाइए।", "The camera is on. Hold the page in the frame and press capture.");
+  S("sc.camOff", "कैमरा बंद हो गया।", "The camera is off.");
+  S("sc.count", "{0} पन्ने लिए हैं।", "{0} pages captured.");
+  S("sc.notReady", "पहले कैमरा चालू कीजिए।", "Start the camera first.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2532,7 +2578,7 @@
       ["vid", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
-      ["pdftools", "grp.tools"], ["ocr", "grp.tools"],
+      ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
       ["speech", "grp.app"], ["voice", "grp.app"], ["install", "grp.app"], ["settings", "grp.app"],
       ["care", "grp.app"], ["about", "grp.app"]
@@ -3806,6 +3852,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["emergency contacts", "contacts", "आपातकालीन संपर्क", "संपर्क"], say: function () { show("contacts"); } },
       { k: ["birthday", "birthdays", "जन्मदिन"], say: function () { show("bdays"); } },
       { k: ["install", "इंस्टॉल", "home screen", "होम स्क्रीन"], say: function () { show("install"); } },
+      { k: ["scanner", "scan", "स्कैनर", "स्कैन"], say: function () { show("scanner"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5068,7 +5115,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"]
   };
 
 
@@ -5301,6 +5348,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshStudio();
     refreshContacts();
     refreshBdays();
+    refreshScanner();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -8747,6 +8795,158 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       navigator.serviceWorker.register("./sw.js").catch(function () {});
     }
   } catch (e) {}
+
+  /* ---------- document scanner: camera, pages, one PDF ---------- */
+  var SC = { stream: null, pages: [], blob: null, name: "" };
+  function scOut(txt) { var p = $("scOut"); if (p) p.textContent = txt || ""; }
+  function scSay(txt) { scOut(txt); sayMsg(msg([{ text: txt }])); }
+  function scVideoReady() {
+    var v = $("scVideo");
+    return !!(v && v.videoWidth && v.videoHeight);
+  }
+  function scStopCam() {
+    if (SC.stream) {
+      SC.stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} });
+      SC.stream = null;
+    }
+    var v = $("scVideo");
+    if (v) { try { v.srcObject = null; } catch (e) {} }
+  }
+  function scStartCam() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scSay(t("sc.noCam")); return; }
+    scStopCam();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false })
+      .then(function (st) {
+        SC.stream = st;
+        var v = $("scVideo");
+        if (v) { v.srcObject = st; try { v.play(); } catch (e) {} }
+        scSay(t("sc.camOn"));
+      })
+      .catch(function () { scSay(t("sc.noCam")); });
+  }
+  function scRender() {
+    var host = $("scList");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!SC.pages.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("sc.none");
+      host.appendChild(p);
+      return;
+    }
+    SC.pages.forEach(function (pg, i) {
+      var row = document.createElement("div");
+      row.className = "ctRow";
+      var line = document.createElement("p");
+      line.className = "note-text";
+      line.textContent = t("sc.pageN", [i + 1]);
+      row.appendChild(line);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn small";
+      b.textContent = t("sc.rm");
+      b.setAttribute("aria-label", t("sc.removeAria", [i + 1]));
+      b.setAttribute("data-scrm", String(i));
+      row.appendChild(b);
+      host.appendChild(row);
+    });
+  }
+  function scShot() {
+    if (!scVideoReady()) { scSay(t("sc.notReady")); return; }
+    var v = $("scVideo");
+    var w = v.videoWidth, h = v.videoHeight;
+    var max = 2000;
+    if (w > max || h > max) { var k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+    var c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    var g = c.getContext("2d");
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, w, h);
+    try { g.drawImage(v, 0, 0, w, h); } catch (e) { scSay(t("sc.fail")); return; }
+    SC.pages.push({ url: c.toDataURL("image/jpeg", 0.86), w: w, h: h });
+    SC.blob = null;
+    var sh = $("btnScShare");
+    if (sh) sh.hidden = true;
+    scRender();
+    scSay(t("sc.got", [SC.pages.length]));
+  }
+  function scImgToJpeg(pg) {
+    return new Promise(function (res, rej) {
+      var im = new Image();
+      im.onload = function () {
+        try { res(ipJpeg(im)); } catch (e) { rej(e); }
+      };
+      im.onerror = function () { rej(new Error("bad")); };
+      im.src = pg.url;
+    });
+  }
+  function scMakePdf() {
+    if (!SC.pages.length) { scSay(t("sc.need")); return; }
+    scSay(t("sc.working"));
+    var good = [], chain = Promise.resolve();
+    SC.pages.forEach(function (pg) {
+      chain = chain.then(function () {
+        return scImgToJpeg(pg).then(function (j) { good.push(j); }).catch(function () {});
+      });
+    });
+    chain.then(function () {
+      if (!good.length) { scSay(t("sc.fail")); return; }
+      var name = "blind-help-scan-" + good.length + ".pdf";
+      try { SC.blob = new Blob([pdfFromJpegs(good)], { type: "application/pdf" }); }
+      catch (e) { scSay(t("sc.fail")); return; }
+      SC.name = name;
+      download(SC.blob, name);
+      var sh = $("btnScShare");
+      if (sh) sh.hidden = !(navigator.canShare && window.File);
+      scSay(t("sc.done", [good.length, name]));
+    });
+  }
+  function scShare() {
+    if (!SC.blob) { scSay(t("sc.noShare")); return; }
+    try {
+      var f = new File([SC.blob], SC.name, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        scSay(t("sc.shared"));
+        navigator.share({ files: [f], title: SC.name }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    scSay(t("sc.noShare"));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-scrm]");
+    if (!b) return;
+    var i = +b.getAttribute("data-scrm");
+    if (!(i >= 0 && i < SC.pages.length)) return;
+    SC.pages.splice(i, 1);
+    SC.blob = null;
+    var sh = $("btnScShare");
+    if (sh) sh.hidden = true;
+    scRender();
+    scSay(t("sc.removed", [i + 1]));
+  });
+  $("btnScStart").addEventListener("click", scStartCam);
+  $("btnScStop").addEventListener("click", function () { scStopCam(); scSay(t("sc.camOff")); });
+  $("btnScShot").addEventListener("click", scShot);
+  $("btnScPdf").addEventListener("click", scMakePdf);
+  $("btnScShare").addEventListener("click", scShare);
+  $("btnScAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.scanner" }, { key: "sc.hint" }, { key: "sc.note" }, { text: t("sc.count", [SC.pages.length]) }]));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var back = el.closest("#screen-scanner [data-back]");
+    if (back) scStopCam();
+  });
+  enterHooks.scanner = function () {
+    scRender();
+    return { key: "sc.hint" };
+  };
+  function refreshScanner() { scRender(); }
 
 
   /* the saved announcement settings */
