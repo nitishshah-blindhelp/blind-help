@@ -1140,6 +1140,41 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-editor" aria-labelledby="h-editor" hidden>
+  <h2 id="h-editor" tabindex="-1" data-k="st.editor"></h2>
+  <p class="hint" data-k="ed.hint"></p>
+  <p class="note-text" data-k="ed.note"></p>
+  <label for="edFiles" data-k="ed.pick"></label>
+  <input type="file" id="edFiles" accept="image/*" data-ka="ed.pick">
+  <h3 data-k="ed.brightH"></h3>
+  <button type="button" class="btn" id="btnEdBrighter" data-k="ed.brighter" data-ka="ed.brighter"></button>
+  <button type="button" class="btn" id="btnEdDarker" data-k="ed.darker" data-ka="ed.darker"></button>
+  <h3 data-k="ed.contrastH"></h3>
+  <button type="button" class="btn" id="btnEdMoreC" data-k="ed.moreContrast" data-ka="ed.moreContrast"></button>
+  <button type="button" class="btn" id="btnEdLessC" data-k="ed.lessContrast" data-ka="ed.lessContrast"></button>
+  <h3 data-k="ed.colourH"></h3>
+  <button type="button" class="btn" id="btnEdWarmer" data-k="ed.warmer" data-ka="ed.warmer"></button>
+  <button type="button" class="btn" id="btnEdCooler" data-k="ed.cooler" data-ka="ed.cooler"></button>
+  <button type="button" class="btn small" id="btnEdMoreCol" data-k="ed.moreColour" data-ka="ed.moreColour"></button>
+  <button type="button" class="btn small" id="btnEdLessCol" data-k="ed.lessColour" data-ka="ed.lessColour"></button>
+  <h3 data-k="ed.cropH"></h3>
+  <button type="button" class="btn small" id="btnEdCropT" data-k="ed.cropT" data-ka="ed.cropT"></button>
+  <button type="button" class="btn small" id="btnEdCropB" data-k="ed.cropB" data-ka="ed.cropB"></button>
+  <button type="button" class="btn small" id="btnEdCropL" data-k="ed.cropL" data-ka="ed.cropL"></button>
+  <button type="button" class="btn small" id="btnEdCropR" data-k="ed.cropR" data-ka="ed.cropR"></button>
+  <button type="button" class="btn small" id="btnEdCropReset" data-k="ed.cropReset" data-ka="ed.cropReset"></button>
+  <h3 data-k="ed.turnL"></h3>
+  <button type="button" class="btn" id="btnEdTurnL" data-k="ed.turnL" data-ka="ed.turnL"></button>
+  <button type="button" class="btn" id="btnEdTurnR" data-k="ed.turnR" data-ka="ed.turnR"></button>
+  <h3 data-k="ed.filterH"></h3>
+  <div id="edFilters"></div>
+  <button type="button" class="btn" id="btnEdMake" data-k="ed.make" data-ka="ed.make"></button>
+  <button type="button" class="btn small" id="btnEdShare" data-k="ed.share" data-ka="ed.shareAria" hidden></button>
+  <p class="note-text" id="edOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnEdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2600,6 +2635,53 @@
   S("ab.shareAria", "यह ऐप किसी और को भेजने की स्क्रीन खोलिए", "Open the screen for sending this app to someone else");
   S("ab.again", "सब कुछ फिर से सुनो", "Hear it all again");
   S("ab.againAria", "एक्सप्लोर की सारी बात फिर से सुनिए", "Hear everything about the app again");
+  S("st.editor", "फ़ोटो एडिटर", "Photo editor");
+  S("st.editorAria", "फ़ोटो काटने, रोशनी और रंग बदलने की स्क्रीन खोलिए", "Open the screen for cropping a photo and changing its light and colour");
+  S("ed.hint", "पहले फ़ोटो चुनिए। फिर नीचे के बटन से बदलाव कीजिए। हर बदलाव बोलकर बताया जाएगा। तैयार होने पर फ़ोटो बनाओ दबाइए।", "Choose a photo first. Then change it with the buttons below. Every change is spoken. When it looks right, press make the picture.");
+  S("ed.note", "यहाँ खींचकर काटने की सुविधा नहीं है, किनारे बटन से कटते हैं। नतीजा जेपीजी बनता है, इसलिए पारदर्शी हिस्सा सफ़ेद हो जाता है। फ़ोटो इसी फ़ोन में बदलती है, कहीं जाती नहीं।", "There is no dragging to crop here; the edges are trimmed with buttons. The result is a JPEG, so see-through parts turn white. The photo is changed on this phone and is not sent anywhere.");
+  S("ed.pick", "फ़ोटो चुनो", "Choose a photo");
+  S("ed.picked", "फ़ोटो चुन ली गई। अब बदलाव कीजिए।", "Photo chosen. Now change it as you like.");
+  S("ed.none", "पहले फ़ोटो चुनिए।", "Choose a photo first.");
+  S("ed.turnL", "बाईं ओर घुमाओ", "Turn left");
+  S("ed.turnR", "दाईं ओर घुमाओ", "Turn right");
+  S("ed.turned", "अब {0} डिग्री घुमी हुई है।", "It is now turned {0} degrees.");
+  S("ed.brightH", "रोशनी", "Light");
+  S("ed.brighter", "ज़्यादा रोशनी", "Brighter");
+  S("ed.darker", "कम रोशनी", "Darker");
+  S("ed.brightSaid", "रोशनी अब {0} है।", "Light is now {0}.");
+  S("ed.contrastH", "साफ़ और धुँधला", "Sharpness");
+  S("ed.moreContrast", "ज़्यादा साफ़", "More contrast");
+  S("ed.lessContrast", "कम साफ़", "Less contrast");
+  S("ed.contrastSaid", "साफ़पन अब {0} है।", "Contrast is now {0}.");
+  S("ed.colourH", "रंग", "Colour");
+  S("ed.warmer", "गरम रंग", "Warmer");
+  S("ed.cooler", "ठंडे रंग", "Cooler");
+  S("ed.moreColour", "रंग गाढ़े", "More colour");
+  S("ed.lessColour", "रंग हल्के", "Less colour");
+  S("ed.colourSaid", "रंग अब {0} है।", "Colour is now {0}.");
+  S("ed.cropH", "किनारे काटो", "Trim the edges");
+  S("ed.cropT", "ऊपर से काटो", "Trim the top");
+  S("ed.cropB", "नीचे से काटो", "Trim the bottom");
+  S("ed.cropL", "बाएँ से काटो", "Trim the left");
+  S("ed.cropR", "दाएँ से काटो", "Trim the right");
+  S("ed.cropReset", "काटना हटाओ", "Undo the trimming");
+  S("ed.cropSaid", "काटा हुआ: ऊपर {0}, नीचे {1}, बाएँ {2}, दाएँ {3} प्रतिशत।", "Trimmed: top {0}, bottom {1}, left {2}, right {3} percent.");
+  S("ed.cropDone", "काटना हटा दिया गया।", "The trimming is undone.");
+  S("ed.cropMax", "इससे ज़्यादा नहीं काटा जा सकता।", "It cannot be trimmed further.");
+  S("ed.filterH", "नाम वाले रंग", "Named looks");
+  S("ed.fNone", "सामान्य", "Normal");
+  S("ed.fBw", "काला और सफ़ेद", "Black and white");
+  S("ed.fWarm", "चमकीला और गरम", "Bright and warm");
+  S("ed.fStrong", "ज़्यादा साफ़ और गाढ़ा", "Strong and deep");
+  S("ed.filterSaid", "अब {0} वाला रूप है।", "The look is now {0}.");
+  S("ed.make", "फ़ोटो बनाओ", "Make the picture");
+  S("ed.working", "फ़ोटो बन रही है, ज़रा रुकिए।", "Making the picture, please wait.");
+  S("ed.done", "फ़ोटो तैयार है, {0} पहले, अब {1}, नाप {2} गुणा {3}. डाउनलोड शुरू हो गया है।", "The picture is ready, {0} before, {1} now, size {2} by {3}. The download has started.");
+  S("ed.fail", "फ़ोटो नहीं बन सकी। दूसरी फ़ोटो चुनिए।", "The picture could not be made. Choose another photo.");
+  S("ed.share", "फ़ोटो शेयर करो", "Share the picture");
+  S("ed.shareAria", "बनी हुई फ़ोटो दूसरे ऐप से शेयर करो", "Share the finished picture with another app");
+  S("ed.noShare", "इस ब्राउज़र में सीधे शेयर नहीं हो सकता। फ़ोटो डाउनलोड हो चुकी है, फ़ाइलों में देखिए।", "This browser cannot share directly. The picture is downloaded already, find it in your files.");
+  S("ed.shared", "शेयर खुल रहा है।", "Opening share.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2798,7 +2880,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
-      ["vid", "grp.media"], ["photosize", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
+      ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -4080,6 +4162,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["share", "शेयर", "भेजो"], say: function () { show("share"); } },
       { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
+      { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5342,7 +5425,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"]
   };
 
 
@@ -5580,6 +5663,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshShare();
     refreshRadio();
     refreshPhotosize();
+    refreshEditor();
     refreshSpeakTop();
     refreshAbout();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
@@ -9732,6 +9816,168 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     spkTopRefresh();
   })();
   function refreshSpeakTop() { spkTopRefresh(); }
+
+  /* ---------- photo editor: spoken steps, no drag handles ---------- */
+  var ED = { file: null, img: null, rot: 0, bright: 0, contrast: 0, warm: 0, sat: 0,
+             crop: { t: 0, b: 0, l: 0, r: 0 }, filter: "none", blob: null };
+  var ED_FILTERS = [
+    { id: "none", key: "ed.fNone" }, { id: "bw", key: "ed.fBw" },
+    { id: "warm", key: "ed.fWarm" }, { id: "strong", key: "ed.fStrong" }
+  ];
+  function edOut(txt) { var p = $("edOut"); if (p) p.textContent = txt || ""; }
+  function edSay(txt) { edOut(txt); sayMsg(msg([{ text: txt }])); }
+  function edSize(b) {
+    if (b >= 1024 * 1024) return (Math.round(b / 1024 / 102.4) / 10) + " MB";
+    return Math.max(1, Math.round(b / 1024)) + " KB";
+  }
+  function edRenderFilters() {
+    var host = $("edFilters");
+    if (!host) return;
+    host.innerHTML = "";
+    ED_FILTERS.forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (ED.filter === f.id ? "" : " small");
+      b.textContent = t(f.key);
+      b.setAttribute("aria-label", t(f.key));
+      b.setAttribute("aria-pressed", ED.filter === f.id ? "true" : "false");
+      b.setAttribute("data-edf", f.id);
+      host.appendChild(b);
+    });
+  }
+  function edCropSaid() {
+    return t("ed.cropSaid", [ED.crop.t, ED.crop.b, ED.crop.l, ED.crop.r]);
+  }
+  function edLoad(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () { URL.revokeObjectURL(u); res(im); };
+      im.onerror = function () { URL.revokeObjectURL(u); rej(new Error("bad")); };
+      im.src = u;
+    });
+  }
+  function edDraw() {
+    var im = ED.img;
+    var w = im.naturalWidth, h = im.naturalHeight;
+    var turned = (ED.rot % 180) !== 0;
+    var cw = turned ? h : w, ch = turned ? w : h;
+    var sx = Math.round(cw * ED.crop.l / 100), sy = Math.round(ch * ED.crop.t / 100);
+    var sw = Math.max(1, Math.round(cw * (100 - ED.crop.l - ED.crop.r) / 100));
+    var sh = Math.max(1, Math.round(ch * (100 - ED.crop.t - ED.crop.b) / 100));
+    var c = document.createElement("canvas");
+    c.width = sw; c.height = sh;
+    var g = c.getContext("2d");
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, sw, sh);
+    var bright = 1 + ED.bright / 100, con = 1 + ED.contrast / 100, sat = 1 + ED.sat / 100;
+    var f = "brightness(" + bright + ") contrast(" + con + ") saturate(" + sat + ")";
+    if (ED.filter === "bw") f += " grayscale(1)";
+    if (ED.filter === "warm") f += " sepia(0.25)";
+    if (ED.filter === "strong") f += " contrast(1.35)";
+    try { g.filter = f; } catch (e) {}
+    g.save();
+    g.translate(-sx, -sy);
+    if (ED.rot === 90) { g.translate(h, 0); g.rotate(Math.PI / 2); }
+    else if (ED.rot === 180) { g.translate(w, h); g.rotate(Math.PI); }
+    else if (ED.rot === 270) { g.translate(0, w); g.rotate(-Math.PI / 2); }
+    g.drawImage(im, 0, 0, w, h);
+    g.restore();
+    try { g.filter = "none"; } catch (e) {}
+    if (ED.warm) {
+      g.fillStyle = ED.warm > 0 ? "rgba(255,140,0," + (ED.warm / 100 * 0.5) + ")" : "rgba(0,120,255," + (-ED.warm / 100 * 0.5) + ")";
+      g.fillRect(0, 0, sw, sh);
+    }
+    return c;
+  }
+  function edMake() {
+    if (!ED.img) { edSay(t("ed.none")); return; }
+    edSay(t("ed.working"));
+    try {
+      var c = edDraw();
+      var url = c.toDataURL("image/jpeg", 0.9);
+      var b64 = url.split(",")[1] || "";
+      var bin = atob(b64);
+      var u8 = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      ED.blob = new Blob([u8], { type: "image/jpeg" });
+      var name = "edited-" + ((ED.file && ED.file.name) || "photo.jpg").replace(/\.[a-z0-9]+$/i, "") + ".jpg";
+      download(ED.blob, name);
+      var m = t("ed.done", [edSize(ED.file ? ED.file.size : 0), edSize(ED.blob.size), c.width, c.height]);
+      edSay(m);
+      var sh = $("btnEdShare");
+      if (sh) sh.hidden = !(navigator.canShare && window.File);
+    } catch (e) { edSay(t("ed.fail")); }
+  }
+  $("edFiles").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    ED.file = f;
+    ED.rot = 0; ED.bright = 0; ED.contrast = 0; ED.warm = 0; ED.sat = 0;
+    ED.crop = { t: 0, b: 0, l: 0, r: 0 }; ED.filter = "none"; ED.blob = null;
+    var sh = $("btnEdShare");
+    if (sh) sh.hidden = true;
+    edLoad(f).then(function (im) { ED.img = im; edRenderFilters(); edSay(t("ed.picked")); })
+      .catch(function () { ED.img = null; edSay(t("ed.fail")); });
+  });
+  function edNeed() { if (!ED.img) { edSay(t("ed.none")); return false; } return true; }
+  $("btnEdBrighter").addEventListener("click", function () { if (!edNeed()) return; ED.bright = Math.min(60, ED.bright + 10); edSay(t("ed.brightSaid", [ED.bright])); });
+  $("btnEdDarker").addEventListener("click", function () { if (!edNeed()) return; ED.bright = Math.max(-60, ED.bright - 10); edSay(t("ed.brightSaid", [ED.bright])); });
+  $("btnEdMoreC").addEventListener("click", function () { if (!edNeed()) return; ED.contrast = Math.min(60, ED.contrast + 10); edSay(t("ed.contrastSaid", [ED.contrast])); });
+  $("btnEdLessC").addEventListener("click", function () { if (!edNeed()) return; ED.contrast = Math.max(-60, ED.contrast - 10); edSay(t("ed.contrastSaid", [ED.contrast])); });
+  $("btnEdWarmer").addEventListener("click", function () { if (!edNeed()) return; ED.warm = Math.min(60, ED.warm + 10); edSay(t("ed.colourSaid", [ED.warm])); });
+  $("btnEdCooler").addEventListener("click", function () { if (!edNeed()) return; ED.warm = Math.max(-60, ED.warm - 10); edSay(t("ed.colourSaid", [ED.warm])); });
+  $("btnEdMoreCol").addEventListener("click", function () { if (!edNeed()) return; ED.sat = Math.min(60, ED.sat + 10); edSay(t("ed.colourSaid", [ED.sat])); });
+  $("btnEdLessCol").addEventListener("click", function () { if (!edNeed()) return; ED.sat = Math.max(-60, ED.sat - 10); edSay(t("ed.colourSaid", [ED.sat])); });
+  $("btnEdTurnL").addEventListener("click", function () { if (!edNeed()) return; ED.rot = (ED.rot + 270) % 360; edSay(t("ed.turned", [ED.rot])); });
+  $("btnEdTurnR").addEventListener("click", function () { if (!edNeed()) return; ED.rot = (ED.rot + 90) % 360; edSay(t("ed.turned", [ED.rot])); });
+  function edCrop(edge) {
+    if (!edNeed()) return;
+    if (ED.crop.t + ED.crop.b + ED.crop.l + ED.crop.r > 70) { edSay(t("ed.cropMax")); return; }
+    ED.crop[edge] = Math.min(45, ED.crop[edge] + 5);
+    edSay(edCropSaid());
+  }
+  $("btnEdCropT").addEventListener("click", function () { edCrop("t"); });
+  $("btnEdCropB").addEventListener("click", function () { edCrop("b"); });
+  $("btnEdCropL").addEventListener("click", function () { edCrop("l"); });
+  $("btnEdCropR").addEventListener("click", function () { edCrop("r"); });
+  $("btnEdCropReset").addEventListener("click", function () {
+    ED.crop = { t: 0, b: 0, l: 0, r: 0 };
+    edSay(t("ed.cropDone"));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-edf]");
+    if (!b) return;
+    var id = b.getAttribute("data-edf");
+    ED.filter = id;
+    edRenderFilters();
+    var k = "ed.fNone";
+    ED_FILTERS.forEach(function (f) { if (f.id === id) k = f.key; });
+    edSay(t("ed.filterSaid", [t(k)]));
+  });
+  $("btnEdMake").addEventListener("click", edMake);
+  $("btnEdShare").addEventListener("click", function () {
+    if (!ED.blob) { edSay(t("ed.noShare")); return; }
+    try {
+      var f = new File([ED.blob], "edited.jpg", { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        edSay(t("ed.shared"));
+        navigator.share({ files: [f], title: "Blind Help photo" }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    edSay(t("ed.noShare"));
+  });
+  $("btnEdAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.editor" }, { key: "ed.hint" }, { key: "ed.note" }]));
+  });
+  enterHooks.editor = function () {
+    edRenderFilters();
+    return { key: "ed.hint" };
+  };
+  function refreshEditor() { edRenderFilters(); }
 
   /* ---------- Explore: the version line and the share button ---------- */
   var AB_VER = "v47", AB_DATE = "20 December 2026";
