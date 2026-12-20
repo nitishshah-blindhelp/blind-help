@@ -1342,6 +1342,20 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-timesense" aria-labelledby="h-timesense" hidden>
+  <h2 id="h-timesense" tabindex="-1" data-k="st.timesense"></h2>
+  <p class="note-text" data-k="ts.note"></p>
+  <p class="hint" data-k="ts.hint"></p>
+  <p class="note-text" id="tsCount"></p>
+  <h3 data-k="ts.pick"></h3>
+  <div id="tsPick"></div>
+  <button type="button" class="btn" id="btnTsStart" data-k="ts.start" data-ka="ts.start"></button>
+  <button type="button" class="btn" id="btnTsStop" data-k="ts.stop" data-ka="ts.stop"></button>
+  <p class="note-text" id="tsOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnTsAgain" data-k="ts.again" data-ka="ts.again"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2218,7 +2232,7 @@
   S("dc.make", "दस्तावेज़ बनाओ", "Make the document");
   S("dc.md", "मार्कडाउन (.md) में सहेजिए", "Save as markdown (.md)");
   S("dc.note", "सिर्फ़ टेक्स्ट और मार्कडाउन फ़ाइल बनती है। लिखा हुआ सुनने के लिए ऐप में \"लिखा हुआ सुनें\" और \"टेक्स्ट फ़ाइल सुनें\" पहले से हैं।", "Only text and markdown files are made here. To hear written text, the app already has \"Listen to written text\" and \"Listen to a text file\".");
-  S("ts.hint", "लिखिए और फ़ोन की कोई भी आवाज़ चुनकर सुनिए। रफ़्तार और सुर बदल सकते हैं।", "Write something and choose any voice on the phone to read it. You can change the speed and the pitch.");
+  S("ts.hint", "पहले तय कीजिए कि कितने समय का अंदाज़ लगाना है, फिर शुरू दबाइए। जब आपको लगे कि समय पूरा हो गया, बंद दबाइए। ऐप बताएगा कि आप कितना आगे या पीछे रहे।", "First choose how long you are guessing, then press start. When you think the time is up, press stop. The app will say how far early or late you were.");
   S("st.news", "समाचार बुलेटिन", "News bulletin");
   S("st.newsAria", "समाचार लिखकर आवाज़ और संगीत के साथ बुलेटिन बनाने की स्क्रीन खोलिए", "Open the screen for writing the news and making a bulletin with voice and music");
   S("nw.hint", "हर ख़बर एक लाइन में लिखिए: पहले हेडलाइन, फिर | लगाकर पूरी ख़बर। नीचे बुलेटिन बनाइए।", "Write each item on one line: the headline first, then a | and the full story. Make the bulletin below.");
@@ -2244,7 +2258,7 @@
   S("ts.pitch", "सुर: {0}", "Pitch: {0}");
   S("ts.speak", "सुनाओ", "Speak it");
   S("ts.noVoices", "इस फ़ोन में कोई आवाज़ नहीं मिली। फ़ोन की सेटिंग्स में Text-to-speech देखिए।", "No voice was found on this phone. Look in the phone's settings under Text-to-speech.");
-  S("ts.note", "यह आवाज़ सीधे बजती है। ब्राउज़र इसे फ़ाइल में सहेजने नहीं देता, इसलिए यहाँ सिर्फ़ सुनाया जाता है।", "This voice plays straight away. The browser does not let a page save it as a file, so here it is only spoken.");
+  S("ts.note", "यह ऐप आपके लिए समय नहीं गिन सकता, यह सिर्फ़ मापता है कि आपने शुरू और बंद कब दबाया। अभ्यास से अंदाज़ा बेहतर होता है। बीच में घड़ी या फ़ोन न देखिए, वरना अभ्यास का मतलब नहीं रहेगा।", "This app cannot feel time for you, it only measures when you pressed start and stop. Practice makes the guess better. Do not look at a clock or phone in between, or the practice loses its point.");
   S("st.colour", "रंग पहचानो (कैमरा)", "Colour detector (camera)");
   S("st.colourAria", "कैमरा खोलकर सामने के रंग का नाम बताने वाली स्क्रीन खोलिए", "Open the camera screen that says the name of the colour in front of you");
   S("co.hint", "कैमरा खोलकर ऐप सामने के रंग का नाम बोलेगा। जिस चीज़ का रंग जानना है, कैमरा उस पर रखिए। रंग बदलेगा तो ऐप नया रंग बोलेगा।", "The app opens the camera and says the name of the colour in front of you. Point the camera at the thing you want to know. When the colour changes, the app says the new one.");
@@ -3091,6 +3105,23 @@
   S("nt.lines2000", "कोणीय ब्लीड लाइनें सात हैं। रिज़र्व बैंक के मुताबिक़ दो हज़ार के नोट अब भी क़ानूनी तौर पर चलन में हैं।", "It has seven angular bleed lines. The Reserve Bank says two thousand rupee notes are still legal tender.");
   S("nt.again", "फिर से सुनाओ", "Say that again");
   S("nt.allDone", "सभी {0} सवाल हो गए। नोटों वाले बटन से दोबारा सुन सकते हैं।", "All {0} questions are done. You can hear the notes again with their buttons.");
+  S("st.timesense", "समय का अंदाज़", "Time sense");
+  S("st.timesenseAria", "बिना घड़ी देखे समय का अंदाज़ लगाने का अभ्यास करने की स्क्रीन खोलिए", "Open the screen where you practise guessing when a set time is over, without looking at a clock");
+  S("ts.pick", "कितने समय का अंदाज़", "How long a guess");
+  S("ts.start", "शुरू", "Start");
+  S("ts.stop", "बंद, मुझे लगता है समय हो गया", "Stop, I think the time is up");
+  S("ts.started", "शुरू। {0} सेकंड का अंदाज़ा लगाइए। जब लगे कि समय हो गया, बंद दबाइए।", "Started. Guess {0} seconds. When you think the time is up, press stop.");
+  S("ts.already", "पहले शुरू दबाइए, फिर बंद।", "Press start first, then stop.");
+  S("ts.early", "आपने {0} सेकंड पर बंद किया। {1} सेकंड पहले। अंदाज़ा थोड़ा तेज़ था।", "You stopped at {0} seconds. That is {1} seconds early. Your guess was a little fast.");
+  S("ts.late", "आपने {0} सेकंड पर बंद किया। {1} सेकंड देर से। अंदाज़ा थोड़ा धीमा था।", "You stopped at {0} seconds. That is {1} seconds late. Your guess was a little slow.");
+  S("ts.exact", "आपने {0} सेकंड पर बंद किया। बिल्कुल ठीक! अंदाज़ा सही था।", "You stopped at {0} seconds. Exactly right!");
+  S("ts.close", "आपने {0} सेकंड पर बंद किया, सिर्फ़ {1} सेकंड का फ़र्क़। बहुत अच्छा अंदाज़ा।", "You stopped at {0} seconds, only {1} seconds off. Very good guess.");
+  S("ts.count", "{0} में से {1} बार पाँच सेकंड के अंदर का अंदाज़ा।", "{1} of {0} guesses were within five seconds.");
+  S("ts.secs30", "तीस सेकंड", "thirty seconds");
+  S("ts.secs60", "एक मिनट", "one minute");
+  S("ts.secs120", "दो मिनट", "two minutes");
+  S("ts.secs300", "पाँच मिनट", "five minutes");
+  S("ts.again", "फिर से सुनाओ", "Say that again");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3290,7 +3321,7 @@
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
-      ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
+      ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
@@ -5836,7 +5867,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"]
   };
 
 
@@ -10628,6 +10659,95 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v61: how good is his sense of time, measured honestly ---------- */
+  var TS = { target: 0, startedAt: 0, running: false, tries: 0, good: 0, last: "" };
+  var TS_TARGETS = [
+    { secs: 30, key: "ts.secs30" },
+    { secs: 60, key: "ts.secs60" },
+    { secs: 120, key: "ts.secs120" },
+    { secs: 300, key: "ts.secs300" }
+  ];
+  function tsLoad() {
+    try {
+      var raw = localStorage.getItem("bh_timesense");
+      if (raw) { var o = JSON.parse(raw) || {}; TS.tries = o.tries || 0; TS.good = o.good || 0; }
+    } catch (e) {}
+  }
+  function tsSave() { try { localStorage.setItem("bh_timesense", JSON.stringify({ tries: TS.tries, good: TS.good })); } catch (e) {} }
+  function tsOut(txt) { var p = $("tsOut"); if (p) p.textContent = txt || ""; }
+  function tsSay(txt) { TS.last = txt || ""; tsOut(txt); sayMsg(msg([{ text: txt }])); }
+  function tsCountLine() {
+    var p = $("tsCount");
+    if (p) p.textContent = t("ts.count", [String(TS.tries), String(TS.good)]);
+  }
+  function tsRender() {
+    var host = $("tsPick");
+    if (!host) return;
+    host.innerHTML = "";
+    var ul = document.createElement("ul");
+    ul.className = "menu";
+    TS_TARGETS.forEach(function (x) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-tstarget", String(x.secs));
+      b.textContent = t(x.key);
+      b.setAttribute("aria-label", t(x.key));
+      if (TS.target === x.secs) b.setAttribute("aria-pressed", "true");
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+  function tsStart() {
+    if (!TS.target) { tsSay(t("ts.already")); return; }
+    TS.startedAt = Date.now();
+    TS.running = true;
+    tsSay(t("ts.started", [String(TS.target)]));
+  }
+  function tsStop() {
+    if (!TS.running || !TS.startedAt) { tsSay(t("ts.already")); return; }
+    var elapsed = Math.round((Date.now() - TS.startedAt) / 1000);
+    var diff = elapsed - TS.target;
+    TS.running = false;
+    TS.startedAt = 0;
+    TS.tries = TS.tries + 1;
+    var abs = Math.abs(diff);
+    if (abs <= 5) TS.good = TS.good + 1;
+    tsSave();
+    tsCountLine();
+    if (diff === 0) { tsSay(t("ts.exact", [String(elapsed)])); return; }
+    if (abs <= 5) { tsSay(t("ts.close", [String(elapsed), String(abs)])); return; }
+    if (diff < 0) { tsSay(t("ts.early", [String(elapsed), String(abs)])); return; }
+    tsSay(t("ts.late", [String(elapsed), String(abs)]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-tstarget]");
+    if (!b) return;
+    TS.target = +b.getAttribute("data-tstarget");
+    TS.running = false;
+    TS.startedAt = 0;
+    tsRender();
+    tsOut("");
+  });
+  if ($("btnTsStart")) $("btnTsStart").addEventListener("click", tsStart);
+  if ($("btnTsStop")) $("btnTsStop").addEventListener("click", tsStop);
+  if ($("btnTsAgain")) $("btnTsAgain").addEventListener("click", function () {
+    if (TS.last) sayMsg(msg([{ text: TS.last }]));
+  });
+  enterHooks.timesense = function () {
+    TS.running = false;
+    TS.startedAt = 0;
+    tsLoad();
+    tsCountLine();
+    tsRender();
+    tsOut("");
+    return { key: "ts.hint" };
+  };
+
   /* ---------- v60: which note is which, by the raised mark and the bleed lines ---------- */
   var NT = { cur: null, opts: [], done: {}, last: "" };
   var NT_NOTES = [
@@ -11677,7 +11797,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v60", AB_DATE = "20 December 2026";
+  var AB_VER = "v61", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
