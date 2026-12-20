@@ -131,6 +131,7 @@
 <section class="screen" id="screen-home" aria-labelledby="h-home">
   <h2 id="h-home" tabindex="-1" data-k="home.title"></h2>
   <p class="hint" id="menuCount"></p>
+  <button type="button" class="btn small" id="btnHomeShare" data-k="sh.menuBtn" data-ka="sh.menuBtnAria"></button>
   <button type="button" class="btn" id="btnWelcome" data-k="home.welcome" data-ka="home.welcomeAria"></button>
   <button type="button" class="btn danger" id="btnStopTop" data-k="common.stopSpeak" data-ka="common.stopSpeakAria"></button>
   <div id="missedBox" hidden>
@@ -1020,6 +1021,7 @@
   <p class="note-text" data-k="in.note"></p>
   <h3 data-k="in.status"></h3>
   <p class="note-text" id="inStatus" role="status" aria-live="polite"></p>
+  <p class="note-text" data-k="in.openNote"></p>
   <button type="button" class="btn" id="btnInGo" data-k="in.btn" data-ka="in.btnAria" hidden></button>
   <h3 data-k="in.how"></h3>
   <p class="note-text" data-k="in.howAndroid"></p>
@@ -1066,6 +1068,17 @@
   </div>
   <p class="note-text" id="ebOut" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" id="btnEbAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-share" aria-labelledby="h-share" hidden>
+  <h2 id="h-share" tabindex="-1" data-k="st.share"></h2>
+  <p class="hint" data-k="sh.hint"></p>
+  <p class="note-text" id="shText"></p>
+  <button type="button" class="btn" id="btnShGo" data-k="sh.btn" data-ka="sh.btnAria"></button>
+  <button type="button" class="btn" id="btnShCopy" data-k="sh.copy" data-ka="sh.copyAria"></button>
+  <p class="note-text" id="shOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnShAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2362,6 +2375,10 @@
   S("in.ready", "इंस्टॉल का बटन तैयार है। नीचे इंस्टॉल करो दबाइए।", "The install button is ready. Tap Install below.");
   S("in.noOffer", "यह ब्राउज़र अभी इंस्टॉल का बटन नहीं दे रहा। नीचे दिए तरीके से होम स्क्रीन पर जोड़िए।", "This browser is not offering the install button right now. Add it to the home screen the way described below.");
   S("in.btn", "इंस्टॉल करो", "Install");
+  S("in.openBtn", "ऐप खोलो", "Open the app");
+  S("in.openAria", "इंस्टॉल किया हुआ ऐप खोलो", "Open the installed app");
+  S("in.opened", "ऐप खुल रहा है। होम स्क्रीन के आइकन से यह बिना ब्राउज़र के खुलता है।", "Opening the app. The home screen icon opens it without the browser.");
+  S("in.openNote", "इंस्टॉल होने के बाद यह बटन ऐप खोलता है। असली इंस्टॉल किया ऐप होम स्क्रीन के आइकन से खुलता है, क्योंकि वेब पेज सीधे इंस्टॉल किए ऐप को नहीं खोल सकता।", "Once installed this button opens the app. The really installed app opens from the home screen icon, because a web page cannot launch the installed app by itself.");
   S("in.btnAria", "ऐप अभी इंस्टॉल करो", "Install the app now");
   S("in.accepted", "इंस्टॉल हो गया। अब होम स्क्रीन पर ऐप का आइकन मिलेगा।", "Installed. There is now an app icon on the home screen.");
   S("in.dismissed", "इंस्टॉल रद्द हो गया। जब चाहें फिर दबा सकते हैं।", "Install was cancelled. You can tap it again whenever you like.");
@@ -2425,6 +2442,24 @@
   S("eb.enTag", "अंग्रेज़ी", "English");
   S("eb.which", "कौन सी किताब खोलनी है", "Which book to open");
   S("eb.stopped", "पढ़ना रुक गया।", "Reading stopped.");
+  S("st.share", "ऐप शेयर करो", "Share this app");
+  S("st.shareAria", "यह ऐप किसी और को भेजने की स्क्रीन खोलिए", "Open the screen for sending this app to someone else");
+  S("sh.hint", "नीचे शेयर करो दबाइए, फिर जिसे भेजना है उसे चुनिए। अगर शेयर न खुले तो लिंक कॉपी करके कहीं भी भेज दीजिए।", "Tap Share below, then choose who to send it to. If sharing does not open, copy the link and send it anywhere.");
+  S("sh.text", "Blind Help, एक बोलने वाला ऐप, जो देख नहीं सकते उनके लिए बनाया गया है। समय, बैटरी, अलार्म, प्राथमिक मदद, आपातकालीन संपर्क, जन्मदिन, किताबें, समाचार और बहुत कुछ। खोलिए: {0}", "Blind Help, a talking app made for people who cannot see. Time, battery, alarms, first aid, emergency contacts, birthdays, books, news and more. Open it: {0}");
+  S("sh.btn", "शेयर करो", "Share");
+  S("sh.btnAria", "यह ऐप शेयर करो, किसे भेजना है चुनिए", "Share this app and choose who to send it to");
+  S("sh.copy", "लिंक कॉपी करो", "Copy the link");
+  S("sh.copyAria", "ऐप का लिंक कॉपी करो", "Copy the link of the app");
+  S("sh.copied", "लिंक कॉपी हो गया। अब जहाँ चाहें चिपकाकर भेज दीजिए।", "The link is copied. Paste it anywhere and send it.");
+  S("sh.copyFail", "लिंक कॉपी नहीं हो सका। लिंक यह है: {0}", "The link could not be copied. Here is the link: {0}");
+  S("sh.noShare", "इस ब्राउज़र में सीधे शेयर नहीं हो सकता। नीचे से लिंक कॉपी करके भेजिए।", "This browser cannot share directly. Copy the link below and send it.");
+  S("sh.shared", "शेयर खुल रहा है, जिसे भेजना है उसे चुनिए।", "Opening share, choose who to send it to.");
+  S("sh.cancel", "शेयर रद्द हो गया। लिंक कॉपी करके भी भेज सकते हैं।", "Sharing was cancelled. You can also copy the link and send it.");
+  S("sh.fail", "शेयर नहीं खुल सका। नीचे से लिंक कॉपी करके भेजिए।", "Sharing did not open. Copy the link below and send it.");
+  S("sh.menuBtn", "ऐप शेयर करो", "Share app");
+  S("sh.menuBtnAria", "यह ऐप किसी और को भेजने का बटन", "Button to send this app to someone else");
+  S("sh.link", "ऐप का लिंक: {0}", "The link of the app: {0}");
+  S("sh.open", "ऐप का लिंक खोलो", "Open the app's link");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2627,7 +2662,7 @@
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
       ["speech", "grp.app"], ["voice", "grp.app"], ["install", "grp.app"], ["settings", "grp.app"],
-      ["care", "grp.app"], ["about", "grp.app"]
+      ["care", "grp.app"], ["share", "grp.app"], ["about", "grp.app"]
     ];
     var byId = {};
     MENU.forEach(function (m) { byId[m.id] = m; });
@@ -3900,6 +3935,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["install", "इंस्टॉल", "home screen", "होम स्क्रीन"], say: function () { show("install"); } },
       { k: ["scanner", "scan", "स्कैनर", "स्कैन"], say: function () { show("scanner"); } },
       { k: ["ebooks", "books", "किताब", "किताबें", "book"], say: function () { show("ebooks"); } },
+      { k: ["share", "शेयर", "भेजो"], say: function () { show("share"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5162,7 +5198,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"]
   };
 
 
@@ -5397,6 +5433,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshBdays();
     refreshScanner();
     refreshEbooks();
+    refreshShare();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -8789,11 +8826,21 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (IN.ev) return t("in.ready");
     return t("in.notInstalled") + " " + t("in.noOffer");
   }
+  function inInstalled() { return IN.done || inStandalone(); }
   function inRefresh() {
     var p = $("inStatus");
     if (p) p.textContent = inStatusText();
     var b = $("btnInGo");
-    if (b) b.hidden = !IN.ev;
+    if (!b) return;
+    if (inInstalled()) {
+      b.hidden = false;
+      b.textContent = t("in.openBtn");
+      b.setAttribute("aria-label", t("in.openAria"));
+    } else {
+      b.textContent = t("in.btn");
+      b.setAttribute("aria-label", t("in.btnAria"));
+      b.hidden = !IN.ev;
+    }
   }
   function inOutMsg(txt) {
     var p = $("inOut");
@@ -8812,6 +8859,12 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     inOutMsg(t("in.accepted"));
   });
   $("btnInGo").addEventListener("click", function () {
+    if (inInstalled() && !IN.ev) {
+      var opened = t("in.opened");
+      inOutMsg(opened);
+      try { window.open((typeof APP_URL_FULL !== "undefined" ? APP_URL_FULL : location.href), "_blank"); } catch (e) {}
+      return;
+    }
     if (!IN.ev) { inOutMsg(t("in.noOffer")); return; }
     var ev = IN.ev;
     var pp = null;
@@ -9152,6 +9205,71 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "eb.hint" };
   };
   function refreshEbooks() { ebRenderResults(); }
+
+  /* ---------- share this app: the phone's own share, or copy the link ---------- */
+  var APP_URL_FULL = "https://nitishshah-blindhelp.github.io/blind-help/blind-help.html";
+  function shOut(txt) { var p = $("shOut"); if (p) p.textContent = txt || ""; }
+  function shSay(txt) { shOut(txt); sayMsg(msg([{ text: txt }])); }
+  function shInvite() { return t("sh.text", [APP_URL_FULL]); }
+  function shFill() {
+    var p = $("shText");
+    if (p) p.textContent = shInvite();
+  }
+  function shCopyLink() {
+    var done = function () { shSay(t("sh.copied")); };
+    var fail = function () { shSay(t("sh.copyFail", [APP_URL_FULL])); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(APP_URL_FULL).then(done).catch(function () { shLegacyCopy(done, fail); });
+        return;
+      }
+    } catch (e) {}
+    shLegacyCopy(done, fail);
+  }
+  function shLegacyCopy(done, fail) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = APP_URL_FULL;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) done(); else fail();
+    } catch (e) { fail(); }
+  }
+  function shGo() {
+    var txt = shInvite();
+    if (navigator.share) {
+      shSay(t("sh.shared"));
+      navigator.share({ title: "Blind Help", text: txt }).then(function () {
+        shOut("");
+      }).catch(function (err) {
+        var cancelled = err && (err.name === "AbortError" || /abort|cancel/i.test(String(err.name || "")));
+        shOut(t(cancelled ? "sh.cancel" : "sh.fail"));
+      });
+      return;
+    }
+    shSay(t("sh.noShare"));
+  }
+  $("btnShGo").addEventListener("click", shGo);
+  $("btnShCopy").addEventListener("click", shCopyLink);
+  $("btnShAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.share" }, { key: "sh.hint" }, { text: shInvite() }]));
+  });
+  $("btnHomeShare").addEventListener("click", function () {
+    if (navigator.share) { shGo(); return; }
+    show("share");
+    shFill();
+    sayMsg(msg([{ key: "sh.noShare" }]));
+  });
+  enterHooks.share = function () {
+    shFill();
+    return { key: "sh.hint" };
+  };
+  function refreshShare() { shFill(); }
 
 
   /* the saved announcement settings */
