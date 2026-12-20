@@ -971,6 +971,22 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-contacts" aria-labelledby="h-contacts" hidden>
+  <h2 id="h-contacts" tabindex="-1" data-k="st.contacts"></h2>
+  <p class="hint" data-k="ct.hint"></p>
+  <p class="note-text" data-k="ct.note"></p>
+  <label for="ctName" data-k="ct.name"></label>
+  <input type="text" id="ctName" autocomplete="off" data-ka="ct.name" data-kp="ct.namePh">
+  <label for="ctNum" data-k="ct.num"></label>
+  <input type="tel" id="ctNum" inputmode="tel" autocomplete="off" data-ka="ct.num" data-kp="ct.numPh">
+  <button type="button" class="btn" id="btnCtAdd" data-k="ct.add" data-ka="ct.add"></button>
+  <h3 data-k="ct.list"></h3>
+  <div id="ctList"></div>
+  <p class="note-text" id="ctOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnCtAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2187,6 +2203,32 @@
   S("fa.list", "दूसरी चोट चुनो", "Choose another injury");
   S("fa.last", "यह आखिरी कदम है। अब 112 पर कब कॉल करें, वह सुनिए।", "That is the last step. Now listen to when to call 112.");
   S("fa.first", "यह पहला कदम है।", "That is the first step.");
+  S("st.contacts", "आपातकालीन संपर्क", "Emergency contacts");
+  S("st.contactsAria", "अपने भरोसे के लोगों के नंबर सहेजिए और एक टैप में कॉल या मैसेज कीजिए", "Save the numbers of people you trust, then call or message them in one tap");
+  S("ct.hint", "अपने लोगों का नाम और नंबर सहेजिए। हर नाम के आगे कॉल और मैसेज का बटन आएगा। सब कुछ इसी फ़ोन में रहता है।", "Save your people's names and numbers. Each name gets a Call button and a Message button. Everything stays on this phone.");
+  S("ct.note", "यह पेज फ़ोन का डायलर या मैसेजिंग ऐप नंबर भरकर खोलता है। कॉल या मैसेज भेजने के लिए आपको वहाँ हरा बटन दबाना होगा। यह पेज खुद कॉल नहीं कर सकता और फ़ोन की संपर्क सूची नहीं पढ़ सकता।", "This page opens the phone's dialler or messaging app with the number filled in. You press the green button there to call or send. This page cannot make the call itself and cannot read the phone's contact list.");
+  S("ct.name", "नाम", "Name");
+  S("ct.namePh", "जैसे: मम्मी", "For example: Mummy");
+  S("ct.num", "नंबर", "Number");
+  S("ct.numPh", "दस अंकों का नंबर", "Ten digit number");
+  S("ct.add", "यह संपर्क सहेजो", "Save this contact");
+  S("ct.list", "सहेजे हुए संपर्क", "Saved contacts");
+  S("ct.none", "अभी कोई संपर्क सहेजा नहीं है।", "No contact saved yet.");
+  S("ct.call", "कॉल करें", "Call");
+  S("ct.msg", "मैसेज करें", "Message");
+  S("ct.del", "हटाओ", "Delete");
+  S("ct.callAria", "{0} को कॉल करें, नंबर {1}", "Call {0} on {1}");
+  S("ct.msgAria", "{0} को मैसेज करें, नंबर {1}", "Message {0} on {1}");
+  S("ct.delAria", "{0} का नंबर हटाओ", "Delete the number of {0}");
+  S("ct.saved", "{0} सहेज दिया गया, नंबर {1}.", "Saved {0}, number {1}.");
+  S("ct.badName", "पहले नाम लिखिए।", "Type a name first.");
+  S("ct.badNum", "नंबर ठीक नहीं लगा। कम से कम तीन अंक लिखिए।", "That number does not look right. Type at least three digits.");
+  S("ct.deleted", "{0} हटा दिया गया।", "Deleted {0}.");
+  S("ct.dialing", "{0}, नंबर {1}. डायलर खुल रहा है, हरा बटन दबाइए।", "{0}, number {1}. The dialler is opening, press the green button.");
+  S("ct.messaging", "{0}, नंबर {1}. मैसेजिंग ऐप खुल रहा है, वहाँ मैसेज लिखकर भेजिए।", "{0}, number {1}. The messaging app is opening, type the message there and send.");
+  S("ct.count", "{0} संपर्क सहेजे हैं।", "{0} contacts saved.");
+  S("ct.full", "बहुत संपर्क भर गए। पहले कोई एक हटाइए, फिर नया जोड़िए।", "Too many contacts. Delete one first, then add a new one.");
+  S("ct.needNum", "पहले नंबर लिखिए।", "Type a number first.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2379,7 +2421,7 @@
   (function () {
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -3657,6 +3699,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["direction", "कम्पास", "दिशा", "compass"], say: function () { show("direction"); } },
       { k: ["recipe", "विधि", "पकाना", "cooking"], say: function () { show("recipes"); } },
       { k: ["first aid", "प्राथमिक मदद", "फर्स्ट एड", "चोट"], say: function () { show("firstaid"); } },
+      { k: ["emergency contacts", "contacts", "आपातकालीन संपर्क", "संपर्क"], say: function () { show("contacts"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4919,7 +4962,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"]
   };
 
 
@@ -5150,6 +5193,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function refreshNewScreens() {
     fillContactLines();
     refreshStudio();
+    refreshContacts();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -8189,6 +8233,120 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnFaList").addEventListener("click", function () { FA.cur = null; faShowList(); say("fa.pick"); });
   $("btnFaAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.firstaid" }, { key: "fa.hint" }, { key: "fa.note" }])); });
   enterHooks.firstaid = function () { faShowList(); return { key: "fa.hint" }; };
+
+  /* ---------- emergency contacts: his own people, one tap to call or message ---------- */
+  var CT = { list: [] };
+  var CT_MAX = 20;
+  function ctLoad() {
+    try {
+      var raw = localStorage.getItem("bh_contacts");
+      if (raw) CT.list = JSON.parse(raw) || [];
+    } catch (e) { CT.list = []; }
+    if (!Array.isArray(CT.list)) CT.list = [];
+  }
+  function ctSave() {
+    try { localStorage.setItem("bh_contacts", JSON.stringify(CT.list)); } catch (e) {}
+  }
+  function ctOut(txt) { var p = $("ctOut"); if (p) p.textContent = txt || ""; }
+  function ctClean(n) { return String(n || "").replace(/[^0-9+]/g, ""); }
+  function ctRender() {
+    var host = $("ctList");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!CT.list.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("ct.none");
+      host.appendChild(p);
+      return;
+    }
+    CT.list.forEach(function (c, i) {
+      var row = document.createElement("div");
+      row.className = "ctRow";
+      var nm = document.createElement("p");
+      nm.className = "note-text";
+      nm.textContent = c.name + ", " + c.num;
+      row.appendChild(nm);
+      var call = document.createElement("button");
+      call.type = "button";
+      call.className = "btn";
+      call.textContent = t("ct.call");
+      call.setAttribute("aria-label", t("ct.callAria", [c.name, c.num]));
+      call.setAttribute("data-ctcall", String(i));
+      var msg = document.createElement("button");
+      msg.type = "button";
+      msg.className = "btn";
+      msg.textContent = t("ct.msg");
+      msg.setAttribute("aria-label", t("ct.msgAria", [c.name, c.num]));
+      msg.setAttribute("data-ctmsg", String(i));
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn small";
+      del.textContent = t("ct.del");
+      del.setAttribute("aria-label", t("ct.delAria", [c.name]));
+      del.setAttribute("data-ctdel", String(i));
+      row.appendChild(call);
+      row.appendChild(msg);
+      row.appendChild(del);
+      host.appendChild(row);
+    });
+  }
+  function ctAdd() {
+    var nameEl = $("ctName"), numEl = $("ctNum");
+    var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
+    var num = ctClean(numEl && numEl.value ? numEl.value : "");
+    if (!name) { say("ct.badName"); ctOut(t("ct.badName")); return; }
+    if (num.replace(/[^0-9]/g, "").length < 3) { say("ct.badNum"); ctOut(t("ct.badNum")); return; }
+    if (CT.list.length >= CT_MAX) { say("ct.full"); ctOut(t("ct.full")); return; }
+    CT.list.push({ name: name, num: num });
+    ctSave();
+    ctRender();
+    if (nameEl) nameEl.value = "";
+    if (numEl) numEl.value = "";
+    var m = t("ct.saved", [name, num]);
+    ctOut(m);
+    sayMsg(msg([{ text: m }]));
+    if (nameEl) { try { nameEl.focus(); } catch (e) {} }
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-ctcall],[data-ctmsg],[data-ctdel]");
+    if (!b) return;
+    var ci = -1, kind = "";
+    if (b.hasAttribute("data-ctcall")) { ci = +b.getAttribute("data-ctcall"); kind = "call"; }
+    else if (b.hasAttribute("data-ctmsg")) { ci = +b.getAttribute("data-ctmsg"); kind = "msg"; }
+    else { ci = +b.getAttribute("data-ctdel"); kind = "del"; }
+    var c = CT.list[ci];
+    if (!c) return;
+    if (kind === "del") {
+      CT.list.splice(ci, 1);
+      ctSave();
+      ctRender();
+      var dm = t("ct.deleted", [c.name]);
+      ctOut(dm);
+      sayMsg(msg([{ text: dm }]));
+      return;
+    }
+    var clean = ctClean(c.num);
+    if (!clean) { say("ct.needNum"); return; }
+    var m2 = t(kind === "call" ? "ct.dialing" : "ct.messaging", [c.name, clean]);
+    ctOut(m2);
+    sayMsg(msg([{ text: m2 }]));
+    try { window.location.href = (kind === "call" ? "tel:" : "sms:") + clean; }
+    catch (e) { ctOut(t("ct.badNum")); }
+  });
+  $("btnCtAdd").addEventListener("click", ctAdd);
+  $("btnCtAgain").addEventListener("click", function () {
+    var n = CT.list.length;
+    sayMsg(msg([{ key: "st.contacts" }, { key: "ct.hint" }, { key: "ct.note" }, { text: t("ct.count", [n]) }]));
+  });
+  enterHooks.contacts = function () {
+    ctLoad();
+    ctRender();
+    return { key: "ct.hint" };
+  };
+  function refreshContacts() { ctLoad(); ctRender(); }
 
 
   /* the saved announcement settings */
