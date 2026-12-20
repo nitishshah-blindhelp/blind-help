@@ -987,6 +987,27 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-bdays" aria-labelledby="h-bdays" hidden>
+  <h2 id="h-bdays" tabindex="-1" data-k="st.bdays"></h2>
+  <p class="hint" data-k="bd.hint"></p>
+  <p class="note-text" data-k="bd.note"></p>
+  <label for="bdName" data-k="bd.name"></label>
+  <input type="text" id="bdName" autocomplete="off" data-ka="bd.name" data-kp="bd.namePh">
+  <label for="bdDay" data-k="bd.day"></label>
+  <input type="number" id="bdDay" min="1" max="31" inputmode="numeric" data-ka="bd.day" value="1">
+  <label for="bdMonth" data-k="bd.month"></label>
+  <input type="number" id="bdMonth" min="1" max="12" inputmode="numeric" data-ka="bd.month" value="1">
+  <label for="bdYear" data-k="bd.year"></label>
+  <input type="number" id="bdYear" min="1900" max="2100" inputmode="numeric" data-ka="bd.year" placeholder="">
+  <button type="button" class="btn" id="btnBdAdd" data-k="bd.add" data-ka="bd.add"></button>
+  <h3 data-k="bd.list"></h3>
+  <div id="bdList"></div>
+  <button type="button" class="btn" id="btnBdNext" data-k="bd.next" data-ka="bd.next"></button>
+  <p class="note-text" id="bdOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnBdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2235,6 +2256,41 @@
   S("ct.cancelAria", "रद्द करो, संपर्क रहने दो", "Cancel, keep the contact");
   S("ct.kept", "{0} रहने दिया गया।", "Kept {0}.");
   S("ct.needNum", "पहले नंबर लिखिए।", "Type a number first.");
+  S("st.bdays", "जन्मदिन", "Birthdays");
+  S("st.bdaysAria", "सहेजे हुए जन्मदिन और अगला जन्मदिन किसका है, यह सुनने की स्क्रीन", "Screen for saved birthdays and whose birthday is next");
+  S("bd.hint", "अपने लोगों का जन्मदिन सहेजिए। ऐप बताएगा कि अगला जन्मदिन किसका है और कितने दिन बाद है।", "Save your people's birthdays. The app says whose birthday is next and how many days away it is.");
+  S("bd.note", "ऐप खुला हो तभी जन्मदिन याद दिला सकता है। बंद रहने पर फ़ोन में सूचना नहीं भेज सकता, और फ़ोन की संपर्क सूची या कैलेंडर नहीं पढ़ सकता।", "The app can remind you only while it is open. It cannot send a notification when it is closed, and cannot read the phone's contacts or calendar.");
+  S("bd.name", "नाम", "Name");
+  S("bd.namePh", "जैसे: मम्मी", "For example: Mummy");
+  S("bd.day", "दिन, 1 से 31", "Day, 1 to 31");
+  S("bd.month", "महीना, 1 से 12", "Month, 1 to 12");
+  S("bd.year", "साल, पता हो तो। नहीं पता तो खाली छोड़िए", "Year, if you know it. Leave it empty if you do not");
+  S("bd.add", "यह जन्मदिन सहेजो", "Save this birthday");
+  S("bd.list", "सहेजे हुए जन्मदिन, अगला सबसे ऊपर", "Saved birthdays, the next one at the top");
+  S("bd.none", "अभी कोई जन्मदिन सहेजा नहीं है।", "No birthday saved yet.");
+  S("bd.next", "अगला जन्मदिन किसका है", "Whose birthday is next");
+  S("bd.del", "हटाओ", "Delete");
+  S("bd.delAria", "{0} का जन्मदिन हटाओ", "Delete the birthday of {0}");
+  S("bd.sure", "{0} का जन्मदिन हटाना है? हाँ, हटाओ दबाइए, या रद्द कीजिए।", "Delete the birthday of {0}? Tap yes, delete, or cancel.");
+  S("bd.yes", "हाँ, हटाओ", "Yes, delete");
+  S("bd.yesAria", "हाँ, {0} का जन्मदिन हटाओ", "Yes, delete the birthday of {0}");
+  S("bd.cancel", "रद्द करो", "Cancel");
+  S("bd.cancelAria", "रद्द करो, जन्मदिन रहने दो", "Cancel, keep the birthday");
+  S("bd.kept", "{0} का जन्मदिन रहने दिया गया।", "Kept the birthday of {0}.");
+  S("bd.deleted", "{0} का जन्मदिन हटा दिया गया।", "Deleted the birthday of {0}.");
+  S("bd.saved", "{0} का जन्मदिन सहेज दिया, {1} {2}.", "Saved the birthday of {0}, {1} {2}.");
+  S("bd.badName", "पहले नाम लिखिए।", "Type a name first.");
+  S("bd.badDay", "दिन 1 से 31 के बीच होना चाहिए।", "The day has to be between 1 and 31.");
+  S("bd.badMonth", "महीना 1 से 12 के बीच होना चाहिए।", "The month has to be between 1 and 12.");
+  S("bd.badYear", "साल ठीक नहीं लगा। चार अंकों का साल लिखिए, या खाली छोड़िए।", "That year does not look right. Type a four digit year, or leave it empty.");
+  S("bd.todayShort", "आज", "today");
+  S("bd.tomorrowShort", "कल", "tomorrow");
+  S("bd.inDaysShort", "{0} दिन बाद", "in {0} days");
+  S("bd.turns", "{0} साल के होंगे", "turns {0}");
+  S("bd.today", "आज {0} का जन्मदिन है।", "Today is the birthday of {0}.");
+  S("bd.nextIs", "अगला जन्मदिन {0} का है, {1} {2} को, {3}.", "The next birthday is {0}'s, on {1} {2}, {3}.");
+  S("bd.count", "{0} जन्मदिन सहेजे हैं।", "{0} birthdays saved.");
+  S("bd.full", "बहुत जन्मदिन भर गए। पहले कोई एक हटाइए, फिर नया जोड़िए।", "Too many birthdays saved. Delete one first, then add a new one.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2427,7 +2483,7 @@
   (function () {
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -3706,6 +3762,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["recipe", "विधि", "पकाना", "cooking"], say: function () { show("recipes"); } },
       { k: ["first aid", "प्राथमिक मदद", "फर्स्ट एड", "चोट"], say: function () { show("firstaid"); } },
       { k: ["emergency contacts", "contacts", "आपातकालीन संपर्क", "संपर्क"], say: function () { show("contacts"); } },
+      { k: ["birthday", "birthdays", "जन्मदिन"], say: function () { show("bdays"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4968,7 +5025,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"]
   };
 
 
@@ -5200,6 +5257,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     fillContactLines();
     refreshStudio();
     refreshContacts();
+    refreshBdays();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -8396,6 +8454,188 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "ct.hint" };
   };
   function refreshContacts() { ctLoad(); ctRender(); }
+
+  /* ---------- month names for the birthday list ---------- */
+  var BDMONTH = [
+    { hi: "जनवरी", en: "January" }, { hi: "फ़रवरी", en: "February" }, { hi: "मार्च", en: "March" },
+    { hi: "अप्रैल", en: "April" }, { hi: "मई", en: "May" }, { hi: "जून", en: "June" },
+    { hi: "जुलाई", en: "July" }, { hi: "अगस्त", en: "August" }, { hi: "सितंबर", en: "September" },
+    { hi: "अक्टूबर", en: "October" }, { hi: "नवंबर", en: "November" }, { hi: "दिसंबर", en: "December" }
+  ];
+
+  /* ---------- birthdays: whose birthday is next, and how far away ---------- */
+  var BD = { list: [], pending: -1 };
+  var BD_MAX = 40;
+  function bdLoad() {
+    try {
+      var raw = localStorage.getItem("bh_bdays");
+      if (raw) BD.list = JSON.parse(raw) || [];
+    } catch (e) { BD.list = []; }
+    if (!Array.isArray(BD.list)) BD.list = [];
+  }
+  function bdSave() {
+    try { localStorage.setItem("bh_bdays", JSON.stringify(BD.list)); } catch (e) {}
+  }
+  function bdOut(txt) { var p = $("bdOut"); if (p) p.textContent = txt || ""; }
+  function bdNextOn(d, m) {
+    var t = new Date();
+    t.setHours(0, 0, 0, 0);
+    var y = t.getFullYear();
+    var cand = new Date(y, m - 1, d);
+    cand.setHours(0, 0, 0, 0);
+    if (cand.getTime() < t.getTime()) cand = new Date(y + 1, m - 1, d);
+    var days = Math.round((cand.getTime() - t.getTime()) / 86400000);
+    return { days: days, year: cand.getFullYear() };
+  }
+  function bdWhen(days) {
+    if (days === 0) return t("bd.todayShort");
+    if (days === 1) return t("bd.tomorrowShort");
+    return t("bd.inDaysShort", [days]);
+  }
+  function bdRowText(b) {
+    var nx = bdNextOn(b.day, b.month);
+    var mname = disp(BDMONTH[b.month - 1] || { hi: "", en: "" });
+    var s = b.name + ", " + b.day + " " + mname + ". " + bdWhen(nx.days);
+    if (b.year) s += ". " + t("bd.turns", [nx.year - b.year]);
+    return s;
+  }
+  function bdSorted() {
+    return BD.list.map(function (b, i) {
+      return { b: b, i: i, days: bdNextOn(b.day, b.month).days };
+    }).sort(function (a, c) { return a.days - c.days; });
+  }
+  function bdRender() {
+    var host = $("bdList");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!BD.list.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("bd.none");
+      host.appendChild(p);
+      return;
+    }
+    bdSorted().forEach(function (row) {
+      var b = row.b, i = row.i;
+      var box = document.createElement("div");
+      box.className = "ctRow";
+      var line = document.createElement("p");
+      line.className = "note-text";
+      line.textContent = bdRowText(b);
+      box.appendChild(line);
+      if (BD.pending === i) {
+        var q = document.createElement("p");
+        q.className = "note-text";
+        q.textContent = t("bd.sure", [b.name]);
+        box.appendChild(q);
+        var yes = document.createElement("button");
+        yes.type = "button";
+        yes.className = "btn danger";
+        yes.textContent = t("bd.yes");
+        yes.setAttribute("aria-label", t("bd.yesAria", [b.name]));
+        yes.setAttribute("data-bdyes", String(i));
+        var no = document.createElement("button");
+        no.type = "button";
+        no.className = "btn small";
+        no.textContent = t("bd.cancel");
+        no.setAttribute("aria-label", t("bd.cancelAria"));
+        no.setAttribute("data-bdcancel", "1");
+        box.appendChild(yes);
+        box.appendChild(no);
+        host.appendChild(box);
+        return;
+      }
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn small";
+      del.textContent = t("bd.del");
+      del.setAttribute("aria-label", t("bd.delAria", [b.name]));
+      del.setAttribute("data-bddel", String(i));
+      box.appendChild(del);
+      host.appendChild(box);
+    });
+  }
+  function bdAdd() {
+    var nameEl = $("bdName"), dEl = $("bdDay"), mEl = $("bdMonth"), yEl = $("bdYear");
+    var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
+    var d = parseInt(dEl && dEl.value ? dEl.value : "", 10);
+    var m = parseInt(mEl && mEl.value ? mEl.value : "", 10);
+    var ys = (yEl && yEl.value ? String(yEl.value) : "").trim();
+    var y = ys ? parseInt(ys, 10) : 0;
+    if (!name) { say("bd.badName"); bdOut(t("bd.badName")); return; }
+    if (!(d >= 1 && d <= 31)) { say("bd.badDay"); bdOut(t("bd.badDay")); return; }
+    if (!(m >= 1 && m <= 12)) { say("bd.badMonth"); bdOut(t("bd.badMonth")); return; }
+    if (ys && !(y >= 1900 && y <= 2100)) { say("bd.badYear"); bdOut(t("bd.badYear")); return; }
+    if (BD.list.length >= BD_MAX) { say("bd.full"); bdOut(t("bd.full")); return; }
+    BD.list.push({ name: name, day: d, month: m, year: y });
+    BD.pending = -1;
+    bdSave();
+    bdRender();
+    if (nameEl) nameEl.value = "";
+    var mm = t("bd.saved", [name, d, disp(BDMONTH[m - 1])]);
+    bdOut(mm);
+    sayMsg(msg([{ text: mm }]));
+    if (nameEl) { try { nameEl.focus(); } catch (e) {} }
+  }
+  function bdSayNext() {
+    if (!BD.list.length) { say("bd.none"); bdOut(t("bd.none")); return; }
+    var top = bdSorted()[0].b;
+    var nx = bdNextOn(top.day, top.month);
+    var mname = disp(BDMONTH[top.month - 1] || { hi: "", en: "" });
+    var m = nx.days === 0
+      ? t("bd.today", [top.name])
+      : t("bd.nextIs", [top.name, top.day, mname, bdWhen(nx.days)]);
+    bdOut(m);
+    sayMsg(msg([{ text: m }]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-bddel],[data-bdyes],[data-bdcancel]");
+    if (!b) return;
+    var ci = -1, kind = "";
+    if (b.hasAttribute("data-bddel")) { ci = +b.getAttribute("data-bddel"); kind = "del"; }
+    else if (b.hasAttribute("data-bdyes")) { ci = +b.getAttribute("data-bdyes"); kind = "yes"; }
+    else { kind = "cancel"; ci = BD.pending; }
+    var rec = BD.list[ci];
+    if (kind === "cancel") {
+      var kept = rec ? rec.name : "";
+      BD.pending = -1;
+      bdRender();
+      var km = t("bd.kept", [kept]);
+      bdOut(km);
+      sayMsg(msg([{ text: km }]));
+      return;
+    }
+    if (!rec) return;
+    if (kind === "del") {
+      BD.pending = ci;
+      bdRender();
+      var qm = t("bd.sure", [rec.name]);
+      bdOut(qm);
+      sayMsg(msg([{ text: qm }]));
+      return;
+    }
+    BD.pending = -1;
+    BD.list.splice(ci, 1);
+    bdSave();
+    bdRender();
+    var dm = t("bd.deleted", [rec.name]);
+    bdOut(dm);
+    sayMsg(msg([{ text: dm }]));
+  });
+  $("btnBdAdd").addEventListener("click", bdAdd);
+  $("btnBdNext").addEventListener("click", bdSayNext);
+  $("btnBdAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.bdays" }, { key: "bd.hint" }, { key: "bd.note" }, { text: t("bd.count", [BD.list.length]) }]));
+  });
+  enterHooks.bdays = function () {
+    BD.pending = -1;
+    bdLoad();
+    bdRender();
+    return { key: "bd.hint" };
+  };
+  function refreshBdays() { bdLoad(); bdRender(); }
 
 
   /* the saved announcement settings */
