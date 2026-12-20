@@ -1017,6 +1017,7 @@
 
 <section class="screen" id="screen-install" aria-labelledby="h-install" hidden>
   <h2 id="h-install" tabindex="-1" data-k="st.install"></h2>
+  <p class="note-text" data-k="in.iconFirst"></p>
   <p class="hint" data-k="in.hint"></p>
   <p class="note-text" data-k="in.note"></p>
   <h3 data-k="in.status"></h3>
@@ -1079,6 +1080,20 @@
   <button type="button" class="btn" id="btnShCopy" data-k="sh.copy" data-ka="sh.copyAria"></button>
   <p class="note-text" id="shOut" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" id="btnShAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-radio" aria-labelledby="h-radio" hidden>
+  <h2 id="h-radio" tabindex="-1" data-k="st.radio"></h2>
+  <p class="hint" data-k="rd.hint"></p>
+  <p class="note-text" data-k="rd.note"></p>
+  <h3 data-k="rd.list"></h3>
+  <div id="rdList"></div>
+  <h3 data-k="rd.what"></h3>
+  <p class="note-text" id="rdNow" role="status" aria-live="polite"></p>
+  <button type="button" class="btn danger" id="btnRdStop" data-k="rd.stop" data-ka="rd.stopAria"></button>
+  <p class="note-text" id="rdOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnRdAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2375,10 +2390,11 @@
   S("in.ready", "इंस्टॉल का बटन तैयार है। नीचे इंस्टॉल करो दबाइए।", "The install button is ready. Tap Install below.");
   S("in.noOffer", "यह ब्राउज़र अभी इंस्टॉल का बटन नहीं दे रहा। नीचे दिए तरीके से होम स्क्रीन पर जोड़िए।", "This browser is not offering the install button right now. Add it to the home screen the way described below.");
   S("in.btn", "इंस्टॉल करो", "Install");
-  S("in.openBtn", "ऐप खोलो", "Open the app");
-  S("in.openAria", "इंस्टॉल किया हुआ ऐप खोलो", "Open the installed app");
-  S("in.opened", "ऐप खुल रहा है। होम स्क्रीन के आइकन से यह बिना ब्राउज़र के खुलता है।", "Opening the app. The home screen icon opens it without the browser.");
-  S("in.openNote", "इंस्टॉल होने के बाद यह बटन ऐप खोलता है। असली इंस्टॉल किया ऐप होम स्क्रीन के आइकन से खुलता है, क्योंकि वेब पेज सीधे इंस्टॉल किए ऐप को नहीं खोल सकता।", "Once installed this button opens the app. The really installed app opens from the home screen icon, because a web page cannot launch the installed app by itself.");
+  S("in.openBtn", "ब्राउज़र में खोलो", "Open in the browser");
+  S("in.openAria", "ऐप को ब्राउज़र में खोलो", "Open the app in the browser");
+  S("in.opened", "ब्राउज़र में खुल रहा है। इंस्टॉल किया हुआ ऐप होम स्क्रीन के आइकन से खुलता है।", "Opening in the browser. The installed app opens from the home screen icon.");
+  S("in.openNote", "यह बटन ऐप को ब्राउज़र में खोलता है। इंस्टॉल किए हुए ऐप को सीधे खोलना वेब पेज के हाथ में नहीं है।", "This button opens the app in the browser. A web page cannot launch the installed app by itself.");
+  S("in.iconFirst", "इंस्टॉल होने पर होम स्क्रीन पर ऐप का आइकन बनता है। ऐप खोलने के लिए उसी आइकन को दबाइए, तब यह बिना ब्राउज़र के खुलता है।", "Once installed there is an app icon on the home screen. Tap that icon to open the app; it then opens without the browser.");
   S("in.btnAria", "ऐप अभी इंस्टॉल करो", "Install the app now");
   S("in.accepted", "इंस्टॉल हो गया। अब होम स्क्रीन पर ऐप का आइकन मिलेगा।", "Installed. There is now an app icon on the home screen.");
   S("in.dismissed", "इंस्टॉल रद्द हो गया। जब चाहें फिर दबा सकते हैं।", "Install was cancelled. You can tap it again whenever you like.");
@@ -2460,6 +2476,20 @@
   S("sh.menuBtnAria", "यह ऐप किसी और को भेजने का बटन", "Button to send this app to someone else");
   S("sh.link", "ऐप का लिंक: {0}", "The link of the app: {0}");
   S("sh.open", "ऐप का लिंक खोलो", "Open the app's link");
+  S("st.radio", "रेडियो", "Radio");
+  S("st.radioAria", "इंटरनेट के रेडियो स्टेशन सुनने की स्क्रीन खोलिए", "Open the screen for listening to internet radio stations");
+  S("rd.hint", "जो स्टेशन सुनना है उसका बटन दबाइए। रुकने के लिए बंद करो दबाइए।", "Press the button of the station you want to hear. Press Stop to stop it.");
+  S("rd.note", "यह स्टेशन इंटरनेट से चलते हैं, इसलिए डेटा लगेगा। ये सब सरकारी या सार्वजनिक रेडियो के खुले स्ट्रीम हैं और भारत के बाहर के हैं। भारत में ऑल इंडिया रेडियो का स्ट्रीम ऐसी किस्म का है जो ब्राउज़र सीधे नहीं चला सकता, इसलिए वह यहाँ नहीं है। कोई स्टेशन बंद हो जाए तो दूसरा चुनिए। ऐप बंद करने पर आवाज़ भी बंद हो जाती है।", "These stations play over the internet, so they use data. They are all open streams of public broadcasters from outside India. All India Radio uses a stream format a browser cannot play directly, so it is not listed here. If a station stops, choose another. The sound stops when the app is closed.");
+  S("rd.playing", "चल रहा है: {0}", "Playing: {0}");
+  S("rd.stopped", "बंद हो गया।", "Stopped.");
+  S("rd.loading", "{0} खुल रहा है, ज़रा रुकिए।", "Opening {0}, please wait.");
+  S("rd.fail", "यह स्टेशन नहीं चल पाया। इंटरनेट देखिए या दूसरा स्टेशन चुनिए।", "This station did not start. Check the internet or choose another station.");
+  S("rd.stop", "बंद करो", "Stop");
+  S("rd.stopAria", "चल रहा स्टेशन बंद करो", "Stop the station that is playing");
+  S("rd.play", "चलाओ", "Play");
+  S("rd.now", "अभी कुछ नहीं चल रहा।", "Nothing is playing right now.");
+  S("rd.list", "स्टेशन", "Stations");
+  S("rd.what", "क्या चल रहा है", "What is playing");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2651,17 +2681,17 @@
   /* ---------- v22: every studio tool is its own row on the main menu ---------- */
   (function () {
     var order = [
-      ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
+      ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
-      ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
+      ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
-      ["speech", "grp.app"], ["voice", "grp.app"], ["install", "grp.app"], ["settings", "grp.app"],
+      ["speech", "grp.app"], ["voice", "grp.app"], ["settings", "grp.app"],
       ["care", "grp.app"], ["share", "grp.app"], ["about", "grp.app"]
     ];
     var byId = {};
@@ -3936,6 +3966,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["scanner", "scan", "स्कैनर", "स्कैन"], say: function () { show("scanner"); } },
       { k: ["ebooks", "books", "किताब", "किताबें", "book"], say: function () { show("ebooks"); } },
       { k: ["share", "शेयर", "भेजो"], say: function () { show("share"); } },
+      { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5198,7 +5229,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"]
   };
 
 
@@ -5434,6 +5465,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshScanner();
     refreshEbooks();
     refreshShare();
+    refreshRadio();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -8852,7 +8884,19 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     IN.ev = e;
     inRefresh();
   });
+  function inHideRow() {
+    try {
+      if (!inStandalone()) return;
+      var rows = document.querySelectorAll('#homeMenu [data-go="install"]');
+      Array.prototype.forEach.call(rows, function (r) {
+        var li = r.closest ? r.closest("li") : null;
+        if (li && li.parentNode) li.parentNode.removeChild(li);
+      });
+    } catch (e) {}
+  }
+  setTimeout(inHideRow, 0);
   window.addEventListener("appinstalled", function () {
+    setTimeout(inHideRow, 0);
     IN.ev = null;
     IN.done = true;
     inRefresh();
@@ -9270,6 +9314,97 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "sh.hint" };
   };
   function refreshShare() { shFill(); }
+
+  /* ---------- the stations, each checked to answer with audio ---------- */
+  var RADIO = [
+    { id: "rp", name: { hi: "रेडियो पैराडाइज़, मिली जुली संगीत", en: "Radio Paradise, mixed music" }, url: "https://stream.radioparadise.com/mp3-128" },
+    { id: "fip", name: { hi: "एफ़ आई पी, जैज़ और दुनिया का संगीत", en: "FIP, jazz and world music" }, url: "https://icecast.radiofrance.fr/fip-midfi.mp3" },
+    { id: "fipworld", name: { hi: "एफ़ आई पी वर्ल्ड, दुनिया का संगीत", en: "FIP World, music from around the world" }, url: "https://icecast.radiofrance.fr/fipworld-midfi.mp3" },
+    { id: "king", name: { hi: "क्लासिकल किंग एफ़ एम, शास्त्रीय संगीत", en: "Classical KING FM, classical music" }, url: "https://classicalking.streamguys1.com/king-fm-mp3" },
+    { id: "franceinfo", name: { hi: "फ़्रांस इन्फ़ो, फ़्रेंच में समाचार", en: "France Info, news in French" }, url: "https://icecast.radiofrance.fr/franceinfo-midfi.mp3" }
+  ];
+
+  /* ---------- radio: a short list of public streams, play and stop ---------- */
+  var RD = { audio: null, cur: null };
+  function rdOut(txt) { var p = $("rdOut"); if (p) p.textContent = txt || ""; }
+  function rdNow(txt) { var p = $("rdNow"); if (p) p.textContent = txt || ""; }
+  function rdSay(txt) { rdOut(txt); sayMsg(msg([{ text: txt }])); }
+  function rdRender() {
+    var host = $("rdList");
+    if (!host) return;
+    host.innerHTML = "";
+    RADIO.forEach(function (st) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = disp(st.name);
+      b.setAttribute("aria-label", t("rd.play") + " " + disp(st.name));
+      b.setAttribute("data-rd", st.id);
+      host.appendChild(b);
+    });
+  }
+  function rdStop(quiet) {
+    var old = RD.audio;
+    RD.audio = null;
+    if (old) {
+      try { old.pause(); } catch (e) {}
+      try { old.removeAttribute("src"); } catch (e) {}
+      try { old.load(); } catch (e) {}
+    }
+    RD.cur = null;
+    rdNow("");
+    if (!quiet) rdSay(t("rd.stopped"));
+  }
+  function rdPlay(id) {
+    var st = null;
+    RADIO.forEach(function (x) { if (x.id === id) st = x; });
+    if (!st) return;
+    rdStop(true);
+    rdSay(t("rd.loading", [disp(st.name)]));
+    var a = new Audio();
+    a.preload = "none";
+    a.src = st.url;
+    RD.audio = a;
+    RD.cur = st;
+    var p = a.play();
+    if (p && p.then) {
+      p.then(function () {
+        var m = t("rd.playing", [disp(st.name)]);
+        rdNow(m);
+        rdOut("");
+      }).catch(function () {
+        if (RD.audio !== a) return;
+        rdNow("");
+        rdSay(t("rd.fail"));
+        rdStop(true);
+      });
+    } else {
+      rdNow(t("rd.playing", [disp(st.name)]));
+      rdOut("");
+    }
+    a.addEventListener("error", function () { if (RD.audio !== a) return; rdSay(t("rd.fail")); rdStop(true); });
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-rd]");
+    if (!b) return;
+    rdPlay(b.getAttribute("data-rd"));
+  });
+  $("btnRdStop").addEventListener("click", function () { rdStop(false); });
+  $("btnRdAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.radio" }, { key: "rd.hint" }, { key: "rd.note" }]));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    if (el.closest("#screen-radio [data-back]")) rdStop(true);
+  });
+  enterHooks.radio = function () {
+    rdRender();
+    return { key: "rd.hint" };
+  };
+  function refreshRadio() { rdRender(); }
 
 
   /* the saved announcement settings */
