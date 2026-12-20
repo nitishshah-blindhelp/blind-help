@@ -1048,6 +1048,27 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-ebooks" aria-labelledby="h-ebooks" hidden>
+  <h2 id="h-ebooks" tabindex="-1" data-k="st.ebooks"></h2>
+  <p class="hint" data-k="eb.hint"></p>
+  <p class="note-text" data-k="eb.note"></p>
+  <label for="ebQ" data-k="eb.q"></label>
+  <input type="search" id="ebQ" autocomplete="off" data-ka="eb.q" data-kp="eb.qPh">
+  <button type="button" class="btn" id="btnEbGo" data-k="eb.go" data-ka="eb.go"></button>
+  <div id="ebResults"></div>
+  <div id="ebRun" hidden>
+    <p class="note-text" id="ebTitle"></p>
+    <p class="note-text" id="ebPart" style="font-size:1.15rem"></p>
+    <button type="button" class="btn" id="btnEbNext" data-k="eb.next" data-ka="eb.next"></button>
+    <button type="button" class="btn" id="btnEbPrev" data-k="eb.prev" data-ka="eb.prev"></button>
+    <button type="button" class="btn small" id="btnEbRepeat" data-k="eb.repeat" data-ka="eb.repeat"></button>
+    <button type="button" class="btn small" id="btnEbBack" data-k="eb.back" data-ka="eb.back"></button>
+  </div>
+  <p class="note-text" id="ebOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnEbAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2379,6 +2400,31 @@
   S("sc.camOff", "कैमरा बंद हो गया।", "The camera is off.");
   S("sc.count", "{0} पन्ने लिए हैं।", "{0} pages captured.");
   S("sc.notReady", "पहले कैमरा चालू कीजिए।", "Start the camera first.");
+  S("st.ebooks", "मुफ़्त किताबें", "Free eBooks");
+  S("st.ebooksAria", "विकीसोर्स से मुफ़्त किताबें खोजकर सुनने की स्क्रीन खोलिए", "Open the screen for finding free books from Wikisource and hearing them");
+  S("eb.hint", "किताब का नाम या लेखक लिखकर खोजिए। नतीजे बटन की तरह आएंगे। किताब खोलने पर ऐप एक-एक हिस्सा पढ़कर सुनाएगा।", "Type a book name or a writer and search. Results come as buttons. When you open a book the app reads it aloud one part at a time.");
+  S("eb.note", "किताबें विकीसोर्स से आती हैं, जहाँ वे किताबें रहती हैं जिनका कॉपीराइट खत्म हो चुका है। हिंदी किताबें पहले दिखती हैं। इंटरनेट चाहिए। प्रोजेक्ट गुटेनबर्ग ब्राउज़र से किताब नहीं देता, इसलिए वह यहाँ नहीं है। कुछ पन्ने किताब की सूची भी होते हैं, किताब नहीं।", "The books come from Wikisource, which keeps books whose copyright has ended. Hindi books are shown first. It needs internet. Project Gutenberg does not let a browser fetch its books, so it is not used here. Some pages are a book's index rather than the book itself.");
+  S("eb.q", "किताब का नाम या लेखक", "Book name or writer");
+  S("eb.qPh", "जैसे: प्रेमचंद", "For example: Premchand");
+  S("eb.go", "किताबें खोजो", "Search books");
+  S("eb.searching", "खोज रहे हैं, ज़रा रुकिए।", "Searching, please wait.");
+  S("eb.found", "{0} किताबें मिलीं। हिंदी वाली पहले हैं।", "{0} books found. The Hindi ones are first.");
+  S("eb.none", "कुछ नहीं मिला। दूसरा नाम लिखकर देखिए।", "Nothing found. Try another name.");
+  S("eb.noNet", "इंटरनेट नहीं मिला या विकीसोर्स नहीं खुला, इसलिए किताबें नहीं आ सकीं।", "There was no internet, or Wikisource did not answer, so the books could not be loaded.");
+  S("eb.opening", "किताब खुल रही है, ज़रा रुकिए।", "Opening the book, please wait.");
+  S("eb.part", "हिस्सा {0}, कुल {1}. {2}", "Part {0} of {1}. {2}");
+  S("eb.next", "अगला हिस्सा", "Next part");
+  S("eb.prev", "पिछला हिस्सा", "Previous part");
+  S("eb.repeat", "हिस्सा फिर सुनाओ", "Say the part again");
+  S("eb.back", "खोज के नतीजों पर वापस", "Back to the search results");
+  S("eb.last", "यह आखिरी हिस्सा है।", "That is the last part.");
+  S("eb.first", "यह पहला हिस्सा है।", "That is the first part.");
+  S("eb.empty", "इस पन्ने पर पढ़ने लायक कुछ नहीं मिला। दूसरी किताब चुनिए।", "There is nothing readable on this page. Choose another book.");
+  S("eb.pick", "किताब चुनिए", "Choose a book");
+  S("eb.hiTag", "हिंदी", "Hindi");
+  S("eb.enTag", "अंग्रेज़ी", "English");
+  S("eb.which", "कौन सी किताब खोलनी है", "Which book to open");
+  S("eb.stopped", "पढ़ना रुक गया।", "Reading stopped.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2572,7 +2618,7 @@
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
-      ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
+      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
@@ -3853,6 +3899,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["birthday", "birthdays", "जन्मदिन"], say: function () { show("bdays"); } },
       { k: ["install", "इंस्टॉल", "home screen", "होम स्क्रीन"], say: function () { show("install"); } },
       { k: ["scanner", "scan", "स्कैनर", "स्कैन"], say: function () { show("scanner"); } },
+      { k: ["ebooks", "books", "किताब", "किताबें", "book"], say: function () { show("ebooks"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5115,7 +5162,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"]
   };
 
 
@@ -5349,6 +5396,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshContacts();
     refreshBdays();
     refreshScanner();
+    refreshEbooks();
     if (SC_BOX[currentScreen]) renderShortcutList(currentScreen);
   }
 
@@ -8947,6 +8995,163 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "sc.hint" };
   };
   function refreshScanner() { scRender(); }
+
+  /* ---------- free eBooks: search Wikisource, read one part at a time ---------- */
+  var EB = { items: [], cur: null, parts: [], idx: 0 };
+  function ebOut(txt) { var p = $("ebOut"); if (p) p.textContent = txt || ""; }
+  function ebSay(txt) { ebOut(txt); sayMsg(msg([{ text: txt }])); }
+  function ebUrl(lang, params) {
+    var base = "https://" + lang + ".wikisource.org/w/api.php?format=json&origin=*&";
+    var out = [];
+    Object.keys(params).forEach(function (k) {
+      out.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+    });
+    return base + out.join("&");
+  }
+  function ebGet(url) {
+    return new Promise(function (res, rej) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; rej(new Error("timeout")); } }, 9000);
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (done) return;
+        done = true; clearTimeout(timer); res(j);
+      }).catch(function (e) {
+        if (done) return;
+        done = true; clearTimeout(timer); rej(e);
+      });
+    });
+  }
+  function ebSearchIn(lang, q) {
+    return ebGet(ebUrl(lang, { action: "query", list: "search", srsearch: q, srlimit: "8" }))
+      .then(function (j) {
+        var hits = (j && j.query && j.query.search) || [];
+        return hits.map(function (h) { return { lang: lang, title: h.title }; });
+      })
+      .catch(function () { return []; });
+  }
+  function ebRenderResults() {
+    var host = $("ebResults");
+    if (!host) return;
+    host.innerHTML = "";
+    if (!EB.items.length) return;
+    var h = document.createElement("h3");
+    h.textContent = t("eb.which");
+    host.appendChild(h);
+    EB.items.forEach(function (it, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      var tag = it.lang === "hi" ? t("eb.hiTag") : t("eb.enTag");
+      b.textContent = it.title + " (" + tag + ")";
+      b.setAttribute("aria-label", it.title + ", " + tag);
+      b.setAttribute("data-eb", String(i));
+      host.appendChild(b);
+    });
+  }
+  function ebSearch() {
+    var q = ($("ebQ") && $("ebQ").value ? $("ebQ").value : "").trim();
+    if (!q) { ebSay(t("eb.none")); return; }
+    ebSay(t("eb.searching"));
+    $("ebRun").hidden = true;
+    ebSearchIn("hi", q).then(function (hi) {
+      return ebSearchIn("en", q).then(function (en) {
+        EB.items = hi.concat(en).slice(0, 12);
+        if (!EB.items.length) { ebSay(t("eb.noNet")); return; }
+        ebRenderResults();
+        ebSay(t("eb.found", [EB.items.length]));
+      });
+    }).catch(function () { ebSay(t("eb.noNet")); });
+  }
+  function ebSplit(text) {
+    var clean = String(text || "").replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+    if (!clean) return [];
+    var bits = clean.split(/(?<=[।.!?])\s+|\n+/);
+    var parts = [], cur = "";
+    bits.forEach(function (s) {
+      s = s.trim();
+      if (!s) return;
+      if ((cur + " " + s).length > 420 && cur) { parts.push(cur); cur = s; }
+      else cur = cur ? (cur + " " + s) : s;
+    });
+    if (cur) parts.push(cur);
+    return parts;
+  }
+  function ebOpen(lang, title) {
+    ebSay(t("eb.opening"));
+    var url = ebUrl(lang, { action: "query", prop: "extracts", explaintext: "1", exlimit: "1", titles: title });
+    ebGet(url).then(function (j) {
+      var pages = (j && j.query && j.query.pages) || {};
+      var txt = "";
+      Object.keys(pages).forEach(function (k) { txt = pages[k].extract || ""; });
+      if (!txt) {
+        return ebGet(ebUrl(lang, { action: "parse", page: title, prop: "text", formatversion: "2" }))
+          .then(function (j2) {
+            var html = (j2 && j2.parse && j2.parse.text) || "";
+            var d = document.createElement("div");
+            d.innerHTML = html;
+            return d.textContent || "";
+          });
+      }
+      return txt;
+    }).then(function (txt) {
+      EB.parts = ebSplit(txt);
+      if (!EB.parts.length) { ebSay(t("eb.empty")); return; }
+      EB.cur = { lang: lang, title: title };
+      EB.idx = 0;
+      $("ebResults").hidden = true;
+      $("ebRun").hidden = false;
+      $("ebTitle").textContent = title + " (" + (lang === "hi" ? t("eb.hiTag") : t("eb.enTag")) + ")";
+      ebRender(true);
+    }).catch(function () { ebSay(t("eb.noNet")); });
+  }
+  function ebRender(speak) {
+    var m = t("eb.part", [EB.idx + 1, EB.parts.length, EB.parts[EB.idx]]);
+    var p = $("ebPart");
+    if (p) p.textContent = m;
+    if (speak !== false) sayMsg(msg([{ text: m }]));
+  }
+  $("btnEbGo").addEventListener("click", ebSearch);
+  $("btnEbNext").addEventListener("click", function () {
+    if (!EB.parts.length) return;
+    if (EB.idx >= EB.parts.length - 1) { ebSay(t("eb.last")); return; }
+    EB.idx++;
+    ebRender(true);
+  });
+  $("btnEbPrev").addEventListener("click", function () {
+    if (!EB.parts.length) return;
+    if (EB.idx <= 0) { ebSay(t("eb.first")); return; }
+    EB.idx--;
+    ebRender(true);
+  });
+  $("btnEbRepeat").addEventListener("click", function () { if (EB.parts.length) ebRender(true); });
+  $("btnEbBack").addEventListener("click", function () {
+    EB.cur = null; EB.parts = []; EB.idx = 0;
+    $("ebRun").hidden = true;
+    $("ebResults").hidden = false;
+    ebRenderResults();
+    ebSay(t("eb.pick"));
+  });
+  $("btnEbAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.ebooks" }, { key: "eb.hint" }, { key: "eb.note" }]));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-eb]");
+    if (!b) return;
+    var i = +b.getAttribute("data-eb");
+    var it = EB.items[i];
+    if (!it) return;
+    ebOpen(it.lang, it.title);
+  });
+  enterHooks.ebooks = function () {
+    ebRenderResults();
+    return { key: "eb.hint" };
+  };
+  function refreshEbooks() { ebRenderResults(); }
 
 
   /* the saved announcement settings */
