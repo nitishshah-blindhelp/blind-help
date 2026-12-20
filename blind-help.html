@@ -143,6 +143,13 @@
   <button type="button" class="btn" id="btnDate" data-k="time.btnDate" data-ka="time.btnDateAria"></button>
   <button type="button" class="btn" id="btnBoth" data-k="time.btnBoth" data-ka="time.btnBothAria"></button>
   <div class="card" id="timeCard" hidden><p class="note-text" id="timeText"></p></div>
+  <h3 data-k="ta.head"></h3>
+  <p class="note-text" data-k="ta.note"></p>
+  <button type="button" class="btn" id="btnTaToggle" data-k="ta.on" data-ka="ta.on"></button>
+  <button type="button" class="btn small" id="btnTa15" data-k="ta.min15" data-ka="ta.min15"></button>
+  <button type="button" class="btn small" id="btnTa30" data-k="ta.min30" data-ka="ta.min30"></button>
+  <button type="button" class="btn small" id="btnTa60" data-k="ta.hour" data-ka="ta.hour"></button>
+  <p class="note-text" id="taState" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2002,6 +2009,18 @@
   S("qz.cats", "श्रेणी बदलो", "Change category");
   S("qz.empty", "इस श्रेणी में अभी सवाल नहीं हैं।", "There are no questions in this category yet.");
   S("qz.currentnote", "समसामयिकी के सवाल समय-समय पर जोड़े जाते हैं। अभी इनमें {0} सवाल हैं।", "The current affairs questions are added to from time to time. There are {0} of them now.");
+  S("ta.head", "समय की घोषणा", "Time announcements");
+  S("ta.note", "यह सिर्फ़ तब बोलता है जब ऐप खुला हो। फ़ोन में ऐप बंद हो तो वेब पेज नहीं बोल सकता, इसलिए बंद ऐप से समय नहीं सुनाया जा सकता।", "This only speaks while the app is open. A web page cannot speak once the phone has it closed, so the time cannot be announced from a closed app.");
+  S("ta.on", "घोषणा चालू करो", "Turn announcements on");
+  S("ta.off", "घोषणा बंद करो", "Turn announcements off");
+  S("ta.min15", "हर 15 मिनट", "Every 15 minutes");
+  S("ta.min30", "हर 30 मिनट", "Every 30 minutes");
+  S("ta.hour", "हर 1 घंटा", "Every hour");
+  S("ta.isOn", "घोषणा चालू है, हर {0}। अगली घोषणा {1} पर।", "Announcements are on, every {0}. The next one is at {1}.");
+  S("ta.isOff", "समय की घोषणा बंद है।", "Time announcements are off.");
+  S("ta.wasOn", "समय की घोषणा चालू कर दी, हर {0}।", "Time announcements are on, every {0}.");
+  S("ta.wasOff", "समय की घोषणा बंद कर दी।", "Time announcements are off now.");
+  S("ta.now", "समय है {0}।", "The time is {0}.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -7385,6 +7404,78 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "qz.hint" };
   };
 
+  /* ---------- time announcements: speak the time on a timer while the app is open ---------- */
+  var TA = { on: false, mins: 30, timer: null };
+  function taLoad() {
+    try {
+      var raw = localStorage.getItem("bh_timeann");
+      if (raw) { var o = JSON.parse(raw); TA.on = !!o.on; TA.mins = o.mins === 15 || o.mins === 60 ? o.mins : 30; }
+    } catch (e) {}
+  }
+  function taSave() {
+    try { localStorage.setItem("bh_timeann", JSON.stringify({ on: TA.on, mins: TA.mins })); } catch (e) {}
+  }
+  function taHHMM(d) {
+    var h = d.getHours(), m = d.getMinutes();
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+  function taNextAt() {
+    var ms = TA.mins * 60000, now = Date.now();
+    return new Date(Math.ceil(now / ms) * ms);
+  }
+  function taLine() {
+    var every = t("ta.min" + TA.mins);
+    if (TA.mins === 60) every = t("ta.hour");
+    var txt = TA.on ? t("ta.isOn", [every, taHHMM(taNextAt())]) : t("ta.isOff");
+    var el = $("taState");
+    if (el) el.textContent = txt;
+    var b = $("btnTaToggle");
+    if (b) {
+      var k = TA.on ? "ta.off" : "ta.on";
+      b.setAttribute("data-k", k);
+      b.setAttribute("data-ka", k);
+      b.textContent = t(k);
+      b.setAttribute("aria-label", t(k));
+      b.setAttribute("aria-pressed", TA.on ? "true" : "false");
+    }
+    ["15", "30", "60"].forEach(function (n) {
+      var bb = $("btnTa" + n);
+      if (bb) bb.setAttribute("aria-pressed", String(TA.mins) === n ? "true" : "false");
+    });
+    return txt;
+  }
+  function taSchedule() {
+    if (TA.timer) { clearTimeout(TA.timer); TA.timer = null; }
+    if (!TA.on) return;
+    var wait = taNextAt().getTime() - Date.now();
+    if (wait < 500) wait = 500;
+    TA.timer = setTimeout(function () {
+      var d = new Date();
+      var p = msg([{ key: "ta.now", args: [taHHMM(d)] }]);
+      sayMsg(p);
+      if (currentScreen === "time") { var el = $("taState"); if (el) el.textContent = disp(p); }
+      taSchedule();
+    }, wait);
+  }
+  function taSet(on, mins) {
+    TA.on = on;
+    if (mins) TA.mins = mins;
+    taSave();
+    taSchedule();
+    var txt = taLine();
+    var p = msg([{ text: txt }]);
+    sayMsg(p);
+  }
+  $("btnTaToggle").addEventListener("click", function () { taSet(!TA.on); });
+  $("btnTa15").addEventListener("click", function () { taSet(true, 15); });
+  $("btnTa30").addEventListener("click", function () { taSet(true, 30); });
+  $("btnTa60").addEventListener("click", function () { taSet(true, 60); });
+  enterHooks.time = function () { taLine(); return { key: "time.hint" }; };
+
+
+  /* the saved time announcement setting */
+  taLoad();
+  taSchedule();
 
   /* check for a newer version: say it, then reload the page */
   $("btnReload").addEventListener("click", function () {
