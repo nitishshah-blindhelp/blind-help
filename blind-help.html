@@ -157,6 +157,14 @@
   <h2 id="h-battery" tabindex="-1" data-k="battery.title"></h2>
   <button type="button" class="btn" id="btnBattery" data-k="battery.btn" data-ka="battery.btnAria"></button>
   <div class="card" id="batteryCard" hidden><p class="note-text" id="batteryText"></p></div>
+  <h3 data-k="ba.head"></h3>
+  <p class="note-text" data-k="ba.note"></p>
+  <p class="note-text" data-k="ba.warnNote"></p>
+  <button type="button" class="btn" id="btnBaToggle" data-k="ba.on" data-ka="ba.on"></button>
+  <button type="button" class="btn small" id="btnBa15" data-k="ba.min15" data-ka="ba.min15"></button>
+  <button type="button" class="btn small" id="btnBa30" data-k="ba.min30" data-ka="ba.min30"></button>
+  <button type="button" class="btn small" id="btnBa60" data-k="ba.hour" data-ka="ba.hour"></button>
+  <p class="note-text" id="baState" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2021,6 +2029,19 @@
   S("ta.wasOn", "समय की घोषणा चालू कर दी, हर {0}।", "Time announcements are on, every {0}.");
   S("ta.wasOff", "समय की घोषणा बंद कर दी।", "Time announcements are off now.");
   S("ta.now", "समय है {0}।", "The time is {0}.");
+  S("ba.head", "बैटरी की घोषणा", "Battery announcements");
+  S("ba.note", "यह सिर्फ़ तब बोलता है जब ऐप खुला हो। ऐप बंद होने पर बैटरी नहीं बताई जा सकती।", "This only speaks while the app is open. The battery cannot be announced when the app is closed.");
+  S("ba.warnNote", "बैटरी 20 प्रतिशत से नीचे और फिर 10 प्रतिशत से नीचे जाने पर ऐप ज़ोर से चेतावनी बोलेगा, चाहे समय-समय की घोषणा बंद हो।", "When the battery drops below 20 percent, and again below 10, the app says a loud warning even if the timed announcements are off.");
+  S("ba.on", "बैटरी घोषणा चालू करो", "Turn battery announcements on");
+  S("ba.off", "बैटरी घोषणा बंद करो", "Turn battery announcements off");
+  S("ba.min15", "हर 15 मिनट", "Every 15 minutes");
+  S("ba.min30", "हर 30 मिनट", "Every 30 minutes");
+  S("ba.hour", "हर 1 घंटा", "Every hour");
+  S("ba.isOn", "बैटरी की घोषणा चालू है, हर {0}।", "Battery announcements are on, every {0}.");
+  S("ba.isOff", "बैटरी की घोषणा बंद है।", "Battery announcements are off.");
+  S("ba.low20", "सावधान, बैटरी 20 प्रतिशत से नीचे है। चार्जर लगाइए।", "Careful, the battery is below 20 percent. Please charge the phone.");
+  S("ba.low10", "सावधान, बैटरी 10 प्रतिशत से नीचे है। फ़ोन बंद हो सकता है, तुरंत चार्जर लगाइए।", "Careful, the battery is below 10 percent. The phone may switch off, please charge it now.");
+  S("ba.unsupported", "यह ब्राउज़र बैटरी की जानकारी नहीं देता।", "This browser does not report the battery.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -7472,10 +7493,90 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnTa60").addEventListener("click", function () { taSet(true, 60); });
   enterHooks.time = function () { taLine(); return { key: "time.hint" }; };
 
+  /* ---------- battery announcements and the low battery warning ---------- */
+  var BA = { on: false, mins: 30, timer: null, warned20: false, warned10: false, bat: null };
+  function baLoad() {
+    try {
+      var raw = localStorage.getItem("bh_battann");
+      if (raw) { var o = JSON.parse(raw); BA.on = !!o.on; BA.mins = o.mins === 15 || o.mins === 60 ? o.mins : 30; }
+    } catch (e) {}
+  }
+  function baSave() {
+    try { localStorage.setItem("bh_battann", JSON.stringify({ on: BA.on, mins: BA.mins })); } catch (e) {}
+  }
+  function baEvery() {
+    if (BA.mins === 60) return t("ba.hour");
+    return t("ba.min" + BA.mins);
+  }
+  function baLine() {
+    var txt = BA.on ? t("ba.isOn", [baEvery()]) : t("ba.isOff");
+    var el = $("baState");
+    if (el) el.textContent = txt;
+    var b = $("btnBaToggle");
+    if (b) {
+      var k = BA.on ? "ba.off" : "ba.on";
+      b.setAttribute("data-k", k);
+      b.setAttribute("data-ka", k);
+      b.textContent = t(k);
+      b.setAttribute("aria-label", t(k));
+      b.setAttribute("aria-pressed", BA.on ? "true" : "false");
+    }
+    ["15", "30", "60"].forEach(function (n) {
+      var bb = $("btnBa" + n);
+      if (bb) bb.setAttribute("aria-pressed", String(BA.mins) === n ? "true" : "false");
+    });
+    return txt;
+  }
+  function baSpeakNow() {
+    if (!navigator.getBattery) { say("ba.unsupported"); return; }
+    navigator.getBattery().then(function (b) {
+      var pct = Math.round(b.level * 100);
+      var p = pair("battery.said", [pct, pair(b.charging ? "battery.charging" : "battery.notCharging")]);
+      sayMsg(p);
+      if (currentScreen === "battery") showText("batteryText", "batteryCard", disp(p));
+    }).catch(function () { say("ba.unsupported"); });
+  }
+  function baSchedule() {
+    if (BA.timer) { clearTimeout(BA.timer); BA.timer = null; }
+    if (!BA.on) return;
+    BA.timer = setTimeout(function () {
+      baSpeakNow();
+      baSchedule();
+    }, BA.mins * 60000);
+  }
+  function baWatch() {
+    if (!navigator.getBattery || BA.bat) return;
+    navigator.getBattery().then(function (b) {
+      BA.bat = b;
+      var check = function () {
+        var lvl = b.level;
+        if (lvl <= 0.2 && !BA.warned20) { BA.warned20 = true; sayMsg(pair("ba.low20")); }
+        if (lvl <= 0.1 && !BA.warned10) { BA.warned10 = true; sayMsg(pair("ba.low10")); }
+      };
+      try { b.addEventListener("levelchange", check); } catch (e) {}
+      check();
+    }).catch(function () {});
+  }
+  function baSet(on, mins) {
+    BA.on = on;
+    if (mins) BA.mins = mins;
+    baSave();
+    baSchedule();
+    sayMsg(msg([{ text: baLine() }]));
+  }
+  $("btnBaToggle").addEventListener("click", function () { baSet(!BA.on); });
+  $("btnBa15").addEventListener("click", function () { baSet(true, 15); });
+  $("btnBa30").addEventListener("click", function () { baSet(true, 30); });
+  $("btnBa60").addEventListener("click", function () { baSet(true, 60); });
+  enterHooks.battery = function () { baLine(); return { key: "battery.hint" }; };
 
-  /* the saved time announcement setting */
+
+  /* the saved announcement settings */
   taLoad();
   taSchedule();
+  baLoad();
+  baSchedule();
+  baWatch();
 
   /* check for a newer version: say it, then reload the page */
   $("btnReload").addEventListener("click", function () {
