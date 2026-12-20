@@ -1299,6 +1299,18 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-thought" aria-labelledby="h-thought" hidden>
+  <h2 id="h-thought" tabindex="-1" data-k="st.thought"></h2>
+  <p class="note-text" data-k="dt.note"></p>
+  <p class="hint" data-k="dt.hint"></p>
+  <button type="button" class="btn" id="btnDtToday" data-k="dt.today" data-ka="dt.today"></button>
+  <button type="button" class="btn small" id="btnDtNext" data-k="dt.next" data-ka="dt.next"></button>
+  <button type="button" class="btn small" id="btnDtPrev" data-k="dt.prev" data-ka="dt.prev"></button>
+  <button type="button" class="btn small" id="btnDtAgain" data-k="dt.again" data-ka="dt.again"></button>
+  <p class="note-text" id="dtShow" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2981,6 +2993,16 @@
   S("sp.count", "{0} में से {1} शब्द सही लिखे।", "{1} of {0} words spelled right.");
   S("sp.words", "शब्द और उनकी स्पेलिंग", "Words and their spellings");
   S("sp.itemAria", "{0}, स्पेलिंग {1}, अर्थ {2}", "{0}, spelling {1}, meaning {2}");
+  S("st.thought", "आज का विचार", "Thought for today");
+  S("st.thoughtAria", "आज का एक छोटा विचार सुनने की स्क्रीन खोलिए", "Open the screen that speaks one short thought for today");
+  S("dt.note", "ये विचार इसी ऐप में लिखे हुए हैं, किसी इंटरनेट स्रोत या किसी बड़े व्यक्ति के भाषण से नहीं आते। कोई नाम या हवाला नहीं जोड़ा गया है, क्योंकि किसी को ग़लत तरीके से कहा हुआ नहीं दिखाना है। ये सिर्फ़ छोटी हिम्मत देने वाली बातें हैं, इलाज या धार्मिक आदेश नहीं।", "These lines are written inside this app. They do not come from an internet source or from any well known person's speech, and no name or quotation is attached, because nobody should be shown saying something they did not say. They are only short encouraging lines, not treatment and not a religious instruction.");
+  S("dt.hint", "आज का विचार सुनने के लिए पहला बटन दबाइए। अगले और पिछले बटन से सारे विचार एक-एक करके सुन सकते हैं।", "Press the first button to hear today's thought. The next and previous buttons walk through all of them, one at a time.");
+  S("dt.today", "आज का विचार सुनाओ", "Hear today's thought");
+  S("dt.next", "अगला विचार", "Next thought");
+  S("dt.prev", "पिछला विचार", "Previous thought");
+  S("dt.again", "फिर से सुनाओ", "Say that again");
+  S("dt.say", "विचार {0}, कुल {1}। {2}", "Thought {0} of {1}. {2}");
+  S("dt.todaySay", "आज का विचार। {0}", "Today's thought. {0}");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3175,7 +3197,7 @@
   (function () {
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -5726,7 +5748,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"]
   };
 
 
@@ -10518,6 +10540,80 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v58: a short thought for each day, written into the app ---------- */
+  var DT_LINES = [
+    { hi: "आज एक काम चुनिए और उसे पूरा कीजिए, बाकी कल के लिए रहने दीजिए।", en: "Pick one thing today and finish it. Let the rest wait for tomorrow." },
+    { hi: "जो आप कर सकते हैं, वही आज की सबसे बड़ी ताक़त है।", en: "What you can do today is the biggest strength you have." },
+    { hi: "धीरे चलना भी चलना है, रुकना नहीं।", en: "Walking slowly is still walking, not stopping." },
+    { hi: "मदद माँगना कमज़ोरी नहीं, समझदारी है।", en: "Asking for help is not weakness, it is good sense." },
+    { hi: "आज किसी एक इंसान से प्यार से बात कीजिए।", en: "Speak kindly to one person today." },
+    { hi: "ग़लती से सीखना भी सीखना है।", en: "Learning from a mistake is still learning." },
+    { hi: "आराम करना भी काम का हिस्सा है।", en: "Resting is part of the work too." },
+    { hi: "जो आज मुश्किल लग रहा है, वह कल आसान हो सकता है।", en: "What feels hard today can feel easy tomorrow." },
+    { hi: "अपनी रफ़्तार से चलिए, किसी से आगे निकलने की जल्दी नहीं।", en: "Go at your own pace. There is no hurry to overtake anyone." },
+    { hi: "पानी पीजिए, गहरी साँस लीजिए, फिर अगला काम कीजिए।", en: "Drink some water, take a deep breath, then do the next thing." },
+    { hi: "जो चीज़ आपके हाथ में नहीं है, उसकी चिंता छोड़िए।", en: "Let go of the worry about what is not in your hands." },
+    { hi: "रोज़ थोड़ा-थोड़ा करने से बड़ा काम भी पूरा हो जाता है।", en: "A little every day finishes even a big job." },
+    { hi: "अपने आप से वैसे बोलिए जैसे अपने दोस्त से बोलते हैं।", en: "Talk to yourself the way you talk to a friend." },
+    { hi: "आज किसी का धन्यवाद कहिए, छोटा सा ही सही।", en: "Thank someone today, even for something small." },
+    { hi: "जो आपने अब तक किया है, वह कम नहीं है।", en: "What you have already done is not a small thing." },
+    { hi: "मन भारी हो तो बैठ जाइए, फिर उठिए।", en: "If your mind feels heavy, sit down for a moment, then get up again." },
+    { hi: "साफ़ आवाज़ में बोलिए, आपकी बात सुनने लायक है।", en: "Speak up clearly. What you have to say is worth hearing." },
+    { hi: "आज का दिन बीत जाएगा, उसमें से एक अच्छी बात याद रखिए।", en: "Today will pass. Keep one good thing from it." },
+    { hi: "जिस काम से डर लगे, उसे छोटे हिस्सों में बाँटिए।", en: "Break the task that scares you into small parts." },
+    { hi: "आप अकेले नहीं हैं, बात करने के लिए कोई है।", en: "You are not alone. There is someone to talk to." },
+    { hi: "जो हो गया उसे स्वीकार कीजिए, और जो अब भी हो सकता है उस पर काम कीजिए।", en: "Accept what has happened, and work on what is still possible." },
+    { hi: "हर दिन थोड़ा सा अभ्यास, बड़ा फ़र्क़ करता है।", en: "A little practice every day makes a big difference." },
+    { hi: "किसी की मदद कीजिए, छोटी सी ही सही।", en: "Help someone, even in a small way." },
+    { hi: "आज अपने लिए पाँच मिनट ज़रूर निकालिए।", en: "Take five minutes for yourself today." },
+    { hi: "जो आप कर रहे हैं, उसे पूरे ध्यान से कीजिए।", en: "Do what you are doing with your full attention." },
+    { hi: "थकान बताती है कि आपने मेहनत की है, यह कमज़ोरी नहीं।", en: "Being tired shows you worked hard. It is not weakness." },
+    { hi: "जो समझ न आए, उसे पूछ लीजिए, यह शर्म की बात नहीं।", en: "Ask about what you do not understand. It is nothing to be ashamed of." },
+    { hi: "आज एक पुराना काम निपटा दीजिए, मन हल्का लगेगा।", en: "Finish one old job today and your mind will feel lighter." },
+    { hi: "अच्छा सुनना भी अच्छा बोलने जितना ज़रूरी है।", en: "Listening well matters as much as speaking well." },
+    { hi: "कल की तैयारी आज की छोटी आदत से होती है।", en: "Tomorrow is prepared by a small habit today." }
+  ];
+  var DT = { i: -1, last: "" };
+  function dtOut(txt) { var p = $("dtShow"); if (p) p.textContent = txt || ""; }
+  function dtSay(txt) { DT.last = txt || ""; dtOut(txt); sayMsg(msg([{ text: txt }])); }
+  function dtTodayIndex() {
+    var d = new Date();
+    var start = new Date(d.getFullYear(), 0, 1);
+    var day = Math.floor((d - start) / 86400000);
+    return ((day % DT_LINES.length) + DT_LINES.length) % DT_LINES.length;
+  }
+  function dtLine(i) {
+    var L = DT_LINES[i];
+    return disp({ hi: L.hi, en: L.en });
+  }
+  function dtSpeak(i, today) {
+    var line = dtLine(i);
+    var txt = today ? t("dt.todaySay", [line]) : t("dt.say", [String(i + 1), String(DT_LINES.length), line]);
+    dtSay(txt);
+  }
+  if ($("btnDtToday")) $("btnDtToday").addEventListener("click", function () {
+    DT.i = dtTodayIndex();
+    dtSpeak(DT.i, true);
+  });
+  if ($("btnDtNext")) $("btnDtNext").addEventListener("click", function () {
+    if (DT.i < 0) DT.i = dtTodayIndex();
+    DT.i = (DT.i + 1) % DT_LINES.length;
+    dtSpeak(DT.i, false);
+  });
+  if ($("btnDtPrev")) $("btnDtPrev").addEventListener("click", function () {
+    if (DT.i < 0) DT.i = dtTodayIndex();
+    DT.i = (DT.i - 1 + DT_LINES.length) % DT_LINES.length;
+    dtSpeak(DT.i, false);
+  });
+  if ($("btnDtAgain")) $("btnDtAgain").addEventListener("click", function () {
+    if (DT.last) sayMsg(msg([{ text: DT.last }]));
+  });
+  enterHooks.thought = function () {
+    DT.i = -1;
+    dtOut("");
+    return { key: "dt.hint" };
+  };
+
   /* ---------- v57: spelling practice, hear it spelled, then type it ---------- */
   var SP_WORDS = [
     { en: "water", hi: "पानी" }, { en: "food", hi: "खाना" }, { en: "money", hi: "पैसा" },
@@ -11247,7 +11343,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v57", AB_DATE = "20 December 2026";
+  var AB_VER = "v58", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
