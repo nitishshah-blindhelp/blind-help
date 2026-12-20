@@ -1175,6 +1175,26 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-webread" aria-labelledby="h-webread" hidden>
+  <h2 id="h-webread" tabindex="-1" data-k="st.webread"></h2>
+  <p class="hint" data-k="wr.hint"></p>
+  <p class="note-text" data-k="wr.note"></p>
+  <label for="wrUrl" data-k="wr.url"></label>
+  <input type="url" id="wrUrl" autocomplete="off" inputmode="url" data-ka="wr.url" data-kp="wr.urlPh">
+  <button type="button" class="btn" id="btnWrGo" data-k="wr.go" data-ka="wr.go"></button>
+  <div id="wrRun" hidden>
+    <p class="note-text" id="wrTitle"></p>
+    <p class="note-text" id="wrPart" style="font-size:1.15rem"></p>
+    <button type="button" class="btn" id="btnWrNext" data-k="wr.next" data-ka="wr.next"></button>
+    <button type="button" class="btn" id="btnWrPrev" data-k="wr.prev" data-ka="wr.prev"></button>
+    <button type="button" class="btn small" id="btnWrRepeat" data-k="wr.repeat" data-ka="wr.repeat"></button>
+    <button type="button" class="btn danger" id="btnWrStop" data-k="wr.stop" data-ka="wr.stop"></button>
+  </div>
+  <p class="note-text" id="wrOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnWrAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2682,6 +2702,30 @@
   S("ed.shareAria", "बनी हुई फ़ोटो दूसरे ऐप से शेयर करो", "Share the finished picture with another app");
   S("ed.noShare", "इस ब्राउज़र में सीधे शेयर नहीं हो सकता। फ़ोटो डाउनलोड हो चुकी है, फ़ाइलों में देखिए।", "This browser cannot share directly. The picture is downloaded already, find it in your files.");
   S("ed.shared", "शेयर खुल रहा है।", "Opening share.");
+  S("st.webread", "वेबपेज पढ़ो", "Read a webpage");
+  S("st.webreadAria", "लिंक डालकर वेबपेज सुनने की स्क्रीन खोलिए", "Open the screen where a link can be pasted and the page read aloud");
+  S("wr.hint", "पेज का लिंक नीचे डालिए और पढ़ो दबाइए। ऐप पेज से सिर्फ़ पढ़ने लायक लिखा निकालेगा और हिस्सों में सुनाएगा।", "Paste the link of the page below and press read. The app keeps only the readable writing and reads it in parts.");
+  S("wr.note", "यह सिर्फ़ वही पेज पढ़ सकता है जो ब्राउज़र से सीधे माँगने पर मिल जाए। बड़ी साइटें अक्सर मना कर देती हैं, जैसे गूगल, फ़ेसबुक, इंस्टाग्राम, यूट्यूब, और बड़े अख़बारों की साइटें। विकिपीडिया, विकीसोर्स, सरकारी पेज और आम लेख वाले पेज आम तौर पर खुल जाते हैं। जिस पेज में लॉगिन चाहिए वह नहीं खुलेगा।", "It can only read a page that answers a direct request from the browser. Big sites often refuse, such as Google, Facebook, Instagram, YouTube, and the big newspaper sites. Wikipedia, Wikisource, government pages and ordinary article pages usually open. A page that needs a login will not open.");
+  S("wr.url", "पेज का लिंक", "The link of the page");
+  S("wr.urlPh", "जैसे: https://hi.wikipedia.org/wiki/दिल्ली", "For example: https://en.wikipedia.org/wiki/Delhi");
+  S("wr.go", "पेज पढ़ो", "Read the page");
+  S("wr.loading", "पेज खोल रहे हैं, ज़रा रुकिए।", "Opening the page, please wait.");
+  S("wr.part", "हिस्सा {0}, कुल {1}. {2}", "Part {0} of {1}. {2}");
+  S("wr.next", "अगला हिस्सा", "Next part");
+  S("wr.prev", "पिछला हिस्सा", "Previous part");
+  S("wr.repeat", "हिस्सा फिर सुनाओ", "Say the part again");
+  S("wr.stop", "पढ़ना बंद करो", "Stop reading");
+  S("wr.stopped", "पढ़ना रुक गया।", "Reading stopped.");
+  S("wr.last", "यह आखिरी हिस्सा है।", "That is the last part.");
+  S("wr.first", "यह पहला हिस्सा है।", "That is the first part.");
+  S("wr.noUrl", "पहले पेज का लिंक डालिए।", "Paste the link of the page first.");
+  S("wr.badUrl", "यह लिंक ठीक नहीं लगा। पूरा लिंक डालिए, जैसे https:// से शुरू होने वाला।", "That link does not look right. Paste the whole link, the one that starts with https://.");
+  S("wr.fail", "पेज नहीं खुला। इंटरनेट देखिए, या हो सकता है यह साइट ब्राउज़र से सीधे पढ़ने न देती हो।", "The page did not open. Check the internet, or this site may not let a browser read it directly.");
+  S("wr.blocked", "यह साइट अपना पेज सीधे पढ़ने नहीं देती। ऐसी साइटों में गूगल, फ़ेसबुक, इंस्टाग्राम, यूट्यूब और बड़े अख़बार शामिल हैं। विकिपीडिया या किसी आम लेख वाले पेज से कोशिश कीजिए।", "This site does not let its page be read directly. Such sites include Google, Facebook, Instagram, YouTube and the big newspapers. Try Wikipedia or an ordinary article page.");
+  S("wr.empty", "इस पेज पर पढ़ने लायक लिखा कुछ नहीं मिला।", "There is no readable writing on this page.");
+  S("wr.noNet", "इंटरनेट नहीं मिला।", "There is no internet.");
+  S("wr.got", "पेज मिल गया, {0} हिस्से हैं। पहला हिस्सा सुनिए।", "The page is here, in {0} parts. Listen to the first part.");
+  S("wr.again", "फिर से सुनो", "Hear it again");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2877,7 +2921,7 @@
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
-      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
+      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
@@ -4163,6 +4207,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
+      { k: ["webpage", "read a webpage", "वेबपेज पढ़ो", "link"], say: function () { show("webread"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -5425,7 +5470,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"]
   };
 
 
@@ -9978,6 +10023,103 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { key: "ed.hint" };
   };
   function refreshEditor() { edRenderFilters(); }
+
+  /* ---------- read a webpage: fetch, strip, read in parts ---------- */
+  var WR = { parts: [], idx: 0, url: "" };
+  function wrOut(txt) { var p = $("wrOut"); if (p) p.textContent = txt || ""; }
+  function wrSay(txt) { wrOut(txt); sayMsg(msg([{ text: txt }])); }
+  function wrClean(html) {
+    var doc = null;
+    try { doc = new DOMParser().parseFromString(html, "text/html"); } catch (e) { doc = null; }
+    if (!doc) return "";
+    ["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "iframe", "svg"].forEach(function (tag) {
+      Array.prototype.forEach.call(doc.querySelectorAll(tag), function (el) {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
+    });
+    var main = doc.querySelector("main") || doc.querySelector("article") || doc.body;
+    var txt = main ? (main.innerText || main.textContent || "") : "";
+    return String(txt).replace(/\r/g, "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+  }
+  function wrSplit(text) {
+    var bits = String(text || "").split(/(?<=[।.!?])\s+|\n+/);
+    var parts = [], cur = "";
+    bits.forEach(function (s) {
+      s = s.trim();
+      if (!s) return;
+      if ((cur + " " + s).length > 480 && cur) { parts.push(cur); cur = s; }
+      else cur = cur ? (cur + " " + s) : s;
+    });
+    if (cur) parts.push(cur);
+    return parts;
+  }
+  function wrRender(speak) {
+    var m = t("wr.part", [WR.idx + 1, WR.parts.length, WR.parts[WR.idx]]);
+    var p = $("wrPart");
+    if (p) p.textContent = m;
+    if (speak !== false) sayMsg(msg([{ text: m }]));
+  }
+  function wrGo() {
+    var raw = ($("wrUrl") && $("wrUrl").value ? $("wrUrl").value : "").trim();
+    if (!raw) { wrSay(t("wr.noUrl")); return; }
+    var url = raw;
+    if (!/^https?:\/\//i.test(url)) {
+      if (/^[a-z0-9.\-]+\.[a-z]{2,}/i.test(url)) url = "https://" + url;
+      else { wrSay(t("wr.badUrl")); return; }
+    }
+    if (!navigator.onLine) { wrSay(t("wr.noNet")); return; }
+    WR.url = url;
+    wrSay(t("wr.loading"));
+    $("wrRun").hidden = true;
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; wrSay(t("wr.fail")); } }, 12000);
+    fetch(url, { mode: "cors", credentials: "omit", redirect: "follow" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        var txt = wrClean(html);
+        WR.parts = wrSplit(txt);
+        if (!WR.parts.length) { wrSay(t("wr.empty")); return; }
+        WR.idx = 0;
+        var tp = $("wrTitle");
+        if (tp) tp.textContent = url;
+        $("wrRun").hidden = false;
+        wrSay(t("wr.got", [WR.parts.length]));
+        wrRender(true);
+      })
+      .catch(function (err) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        var msg = String(err && err.message || "");
+        wrSay(/http 40|http 5|failed to fetch|networkerror|load failed/i.test(msg) ? t("wr.blocked") : t("wr.fail"));
+      });
+  }
+  $("btnWrGo").addEventListener("click", wrGo);
+  $("btnWrNext").addEventListener("click", function () {
+    if (!WR.parts.length) return;
+    if (WR.idx >= WR.parts.length - 1) { wrSay(t("wr.last")); return; }
+    WR.idx++;
+    wrRender(true);
+  });
+  $("btnWrPrev").addEventListener("click", function () {
+    if (!WR.parts.length) return;
+    if (WR.idx <= 0) { wrSay(t("wr.first")); return; }
+    WR.idx--;
+    wrRender(true);
+  });
+  $("btnWrRepeat").addEventListener("click", function () { if (WR.parts.length) wrRender(true); });
+  $("btnWrStop").addEventListener("click", function () {
+    try { if (typeof stopSpeaking === "function") stopSpeaking(); } catch (e) {}
+    wrSay(t("wr.stopped"));
+  });
+  $("btnWrAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.webread" }, { key: "wr.hint" }, { key: "wr.note" }]));
+  });
+  enterHooks.webread = function () { return { key: "wr.hint" }; };
 
   /* ---------- Explore: the version line and the share button ---------- */
   var AB_VER = "v47", AB_DATE = "20 December 2026";
