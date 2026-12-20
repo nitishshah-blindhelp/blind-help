@@ -1250,6 +1250,21 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-yoga" aria-labelledby="h-yoga" hidden>
+  <h2 id="h-yoga" tabindex="-1" data-k="st.yoga"></h2>
+  <p class="note-text" data-k="yg.note"></p>
+  <p class="hint" data-k="yg.hint"></p>
+  <h3 data-k="yg.pick"></h3>
+  <div id="ygList"></div>
+  <button type="button" class="btn" id="btnYgStart" data-k="yg.start" data-ka="yg.start"></button>
+  <button type="button" class="btn small" id="btnYgNext" data-k="yg.next" data-ka="yg.next"></button>
+  <button type="button" class="btn small" id="btnYgWhole" data-k="yg.whole" data-ka="yg.whole"></button>
+  <button type="button" class="btn danger" id="btnYgStop" data-k="yg.stop" data-ka="yg.stop"></button>
+  <p class="note-text" id="ygNow" role="status" aria-live="polite"></p>
+  <p class="note-text" id="ygOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2860,6 +2875,37 @@
   S("en.grp.work", "पढ़ाई और काम", "Study and work");
   S("en.count", "{0} में से {1} शब्द अभ्यास हुए।", "{1} of {0} words practised.");
   S("en.again", "फिर से सुनाओ", "Say that again");
+  S("st.yoga", "योग और एक्सरसाइज़", "Yoga and exercise");
+  S("st.yogaAria", "बोलकर सिखाई जाने वाली हल्की एक्सरसाइज़ की स्क्रीन खोलिए", "Open the screen that speaks easy exercise routines step by step");
+  S("yg.note", "यह ऐप आपका शरीर नहीं देख सकता और यह नहीं बता सकता कि कोई क़दम आपके लिए सही है या नहीं। यह सिर्फ़ क़दम बोलकर सुनाता है और समय गिनता है। कहीं दर्द हो तो तुरंत रुक जाइए। चोट, दिल की बीमारी, या प्रेग्नेंसी हो तो शुरू करने से पहले डॉक्टर से पूछिए। यहाँ कुछ भी डॉक्टर की सलाह नहीं है।", "This app cannot see your body and cannot tell whether a movement is right for you. It only speaks the steps and keeps the time. If anything hurts, stop at once. If you have an injury, a heart problem, or are pregnant, ask a doctor before you start. Nothing here is medical advice.");
+  S("yg.hint", "पहले कोई रुटीन चुनिए। शुरू का बटन दबाने पर ऐप हर क़दम बोलेगा और उसका समय पूरा होने पर अगला क़दम बोलेगा। बीच में रोक भी सकते हैं।", "Choose a routine first. When you press start, the app speaks each step and speaks the next one when its time is over. You can stop in the middle.");
+  S("yg.pick", "रुटीन चुनिए", "Choose a routine");
+  S("yg.start", "शुरू करो", "Start");
+  S("yg.stop", "रोक दो", "Stop");
+  S("yg.next", "अगला क़दम", "Next step");
+  S("yg.whole", "पूरा रुटीन सुनाओ", "Speak the whole routine");
+  S("yg.stopped", "रुक गया। जब चाहें फिर शुरू कीजिए।", "Stopped. Start again whenever you like.");
+  S("yg.stepOf", "क़दम {0}, कुल {1}। {2}", "Step {0} of {1}. {2}");
+  S("yg.secs", "{0} सेकंड।", "{0} seconds.");
+  S("yg.done", "रुटीन पूरा हुआ। अब आराम कीजिए और पानी पीजिए।", "The routine is finished. Rest now and drink some water.");
+  S("yg.none", "पहले कोई रुटीन चुनिए।", "Choose a routine first.");
+  S("yg.choose", "{0}, {1} क़दम", "{0}, {1} steps");
+  S("yg.morning", "सुबह की स्ट्रेचिंग", "Morning stretching");
+  S("yg.chair", "कुर्सी पर बैठकर", "Sitting on a chair");
+  S("yg.sleep", "सोने से पहले", "Before sleep");
+  S("yg.s1", "सीधे खड़े हो जाइए, पैर कंधे के बराबर। धीरे-धीरे गहरी साँस लीजिए।", "Stand straight with your feet as wide as your shoulders. Breathe in slowly and deeply.");
+  S("yg.s2", "दोनों हाथ ऊपर कीजिए और छत की तरफ़ खींचिए। ज़ोर न लगाइए।", "Raise both arms up and stretch towards the ceiling. Do not force it.");
+  S("yg.s3", "कमर को धीरे-धीरे दायीं तरफ़ मोड़िए, फिर बायीं तरफ़।", "Turn your waist slowly to the right, then to the left.");
+  S("yg.s4", "गर्दन को धीरे-धीरे दायें और बायें घुमाइए। ज़ोर बिल्कुल न लगाइए।", "Turn your neck slowly to the right and to the left. Do not force it at all.");
+  S("yg.s5", "साँस छोड़ते हुए हाथ नीचे कीजिए और आराम कीजिए।", "Breathe out, bring your arms down and relax.");
+  S("yg.s6", "कुर्सी पर सीधे बैठिए, पीठ सीधी रखिए, पैर ज़मीन पर।", "Sit straight on the chair, keep your back straight and your feet on the floor.");
+  S("yg.s7", "कंधों को ऊपर उठाकर छोड़िए, तीन बार।", "Lift your shoulders up and let them drop, three times.");
+  S("yg.s8", "पैर की उँगलियाँ ऊपर और नीचे कीजिए, दस बार।", "Move your toes up and down, ten times.");
+  S("yg.s9", "गहरी साँस लीजिए और छोड़िए, पाँच बार।", "Breathe in deeply and breathe out, five times.");
+  S("yg.s10", "लेट जाइए और हाथ शरीर के पास रखिए।", "Lie down and keep your arms near your body.");
+  S("yg.s11", "पैर की मांसपेशियाँ कसकर छोड़ दीजिए।", "Tighten the muscles of your legs and then let them go.");
+  S("yg.s12", "कंधों को ढीला छोड़िए और जबड़ा ढीला कीजिए।", "Let your shoulders drop and let your jaw relax.");
+  S("yg.s13", "धीरे-धीरे साँस लीजिए और छोड़िए, दस बार। साँस की गिनती मन में कीजिए।", "Breathe in and out slowly, ten times. Count the breaths in your mind.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3054,7 +3100,7 @@
   (function () {
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -5605,7 +5651,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"]
   };
 
 
@@ -10397,6 +10443,121 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v55: yoga and exercise, spoken routines with a timer ---------- */
+  var YG = {
+    r: -1, i: -1, timer: null,
+    list: [
+      { id: "morning", name: "yg.morning", steps: [
+        { k: "yg.s1", secs: 30 }, { k: "yg.s2", secs: 20 }, { k: "yg.s3", secs: 30 },
+        { k: "yg.s4", secs: 20 }, { k: "yg.s5", secs: 20 } ] },
+      { id: "chair", name: "yg.chair", steps: [
+        { k: "yg.s6", secs: 20 }, { k: "yg.s7", secs: 30 }, { k: "yg.s8", secs: 20 }, { k: "yg.s9", secs: 40 } ] },
+      { id: "sleep", name: "yg.sleep", steps: [
+        { k: "yg.s10", secs: 20 }, { k: "yg.s11", secs: 30 }, { k: "yg.s12", secs: 20 }, { k: "yg.s13", secs: 40 } ] }
+    ]
+  };
+  function ygNow(txt) { var p = $("ygNow"); if (p) p.textContent = txt || ""; }
+  function ygOut(txt) { var p = $("ygOut"); if (p) p.textContent = txt || ""; }
+  function ygSay(txt) { ygOut(txt); sayMsg(msg([{ text: txt }])); }
+  function ygClear() { if (YG.timer) { clearTimeout(YG.timer); YG.timer = null; } }
+  function ygRender() {
+    var host = $("ygList");
+    if (!host) return;
+    host.innerHTML = "";
+    var ul = document.createElement("ul");
+    ul.className = "menu";
+    YG.list.forEach(function (r, i) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-ygr", String(i));
+      b.textContent = t(r.name);
+      b.setAttribute("aria-label", t("yg.choose", [t(r.name), String(r.steps.length)]) + (i === YG.r ? ". " + t("yg.pick") : ""));
+      if (i === YG.r) b.setAttribute("aria-pressed", "true");
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  }
+  function ygPick(i) {
+    ygClear();
+    YG.r = i;
+    YG.i = -1;
+    ygRender();
+    var r = YG.list[i];
+    ygNow("");
+    ygSay(t("yg.choose", [t(r.name), String(r.steps.length)]));
+  }
+  function ygSpeakStep() {
+    var r = YG.list[YG.r];
+    if (!r) return;
+    if (YG.i >= r.steps.length) {
+      ygClear();
+      ygNow("");
+      ygSay(t("yg.done"));
+      return;
+    }
+    var st = r.steps[YG.i];
+    var line = t("yg.stepOf", [String(YG.i + 1), String(r.steps.length), t(st.k)]) + " " + t("yg.secs", [String(st.secs)]);
+    ygNow(t("yg.stepOf", [String(YG.i + 1), String(r.steps.length), t(st.k)]));
+    ygSay(line);
+    ygClear();
+    YG.timer = setTimeout(function () {
+      YG.i = YG.i + 1;
+      ygSpeakStep();
+    }, st.secs * 1000);
+  }
+  function ygStart() {
+    if (YG.r < 0) { ygSay(t("yg.none")); return; }
+    ygClear();
+    YG.i = 0;
+    ygSpeakStep();
+  }
+  function ygNext() {
+    if (YG.r < 0) { ygSay(t("yg.none")); return; }
+    ygClear();
+    YG.i = YG.i + 1;
+    if (YG.i < 0) YG.i = 0;
+    ygSpeakStep();
+  }
+  function ygStop() {
+    ygClear();
+    YG.i = -1;
+    ygNow("");
+    ygSay(t("yg.stopped"));
+  }
+  function ygWhole() {
+    if (YG.r < 0) { ygSay(t("yg.none")); return; }
+    ygClear();
+    var r = YG.list[YG.r];
+    var parts = [{ text: t("yg.choose", [t(r.name), String(r.steps.length)]) }];
+    r.steps.forEach(function (st, k) {
+      parts.push({ text: t("yg.stepOf", [String(k + 1), String(r.steps.length), t(st.k)]) });
+    });
+    ygOut(t(r.name));
+    sayMsg(msg(parts));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-ygr]");
+    if (!b) return;
+    ygPick(+b.getAttribute("data-ygr"));
+  });
+  if ($("btnYgStart")) $("btnYgStart").addEventListener("click", ygStart);
+  if ($("btnYgNext")) $("btnYgNext").addEventListener("click", ygNext);
+  if ($("btnYgStop")) $("btnYgStop").addEventListener("click", ygStop);
+  if ($("btnYgWhole")) $("btnYgWhole").addEventListener("click", ygWhole);
+  enterHooks.yoga = function () {
+    ygClear();
+    YG.i = -1;
+    ygNow("");
+    ygOut("");
+    ygRender();
+    return { key: "yg.hint" };
+  };
+
   /* ---------- v54: learn English, everyday words with meanings, and practice ---------- */
   var EN_WORDS = [
     { g: "daily", en: "water", hi: "पानी", ex: "I drink water.", exHi: "मैं पानी पीता हूँ।" },
@@ -10789,7 +10950,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v54", AB_DATE = "20 December 2026";
+  var AB_VER = "v55", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
