@@ -559,6 +559,27 @@
 <section class="screen" id="screen-pod" aria-labelledby="h-pod" hidden>
   <h2 id="h-pod" tabindex="-1" data-k="st.pod"></h2>
   <p class="hint" data-k="pd.hint"></p>
+
+  <h3 data-k="pd.scriptH"></h3>
+  <p class="hint" data-k="pd.pasteHint"></p>
+  <label for="pdScript" data-k="pd.scriptLabel"></label>
+  <textarea id="pdScript" data-ka="pd.scriptLabel"></textarea>
+  <button type="button" class="btn small" id="btnPdSpeak" data-k="pd.speakOnly" data-ka="pd.speakOnly"></button>
+  <button type="button" class="btn small" id="btnPodRecScript" data-k="pd.recordScript" data-ka="pd.recordScript"></button>
+  <p class="note-text" data-k="pd.recordScriptHint"></p>
+
+  <h3 data-k="pd.fileH"></h3>
+  <p class="hint" data-k="pd.fileHint"></p>
+  <label for="pdFile" data-k="pd.filePick"></label>
+  <input type="file" id="pdFile" accept=".txt,text/plain" data-ka="pd.filePick">
+  <p class="note-text" id="pdFileOut" role="status" aria-live="polite"></p>
+
+  <h3 data-k="pd.photoH"></h3>
+  <p class="hint" data-k="pd.photoHint"></p>
+  <label for="pdPhoto" data-k="pd.photoPick"></label>
+  <input type="file" id="pdPhoto" accept="image/*" data-ka="pd.photoPick">
+  <p class="note-text" id="pdPhotoOut" role="status" aria-live="polite" data-k="pd.photoNone"></p>
+
   <h3 data-k="pd.voice"></h3>
   <button type="button" class="btn" id="btnPodRec" data-k="sb.rec" data-ka="sb.recAria"></button>
   <button type="button" class="btn danger" id="btnPodRecStop" data-k="sb.recStop" data-ka="sb.recStopAria"></button>
@@ -577,14 +598,12 @@
   <p class="note-text" id="pdMusicLvl"></p>
   <button type="button" class="btn small" id="btnPdMusicDown" data-k="sb.less" data-ka="sb.lessAria"></button>
   <button type="button" class="btn small" id="btnPdMusicUp" data-k="sb.more" data-ka="sb.moreAria"></button>
+
+  <p class="hint" data-k="pd.routeNote"></p>
   <button type="button" class="btn" id="btnPodBuild" data-k="pd.build" data-ka="sb.exportAria"></button>
-  <h3 data-k="pd.script"></h3>
-  <p class="hint" data-k="pd.scriptNote"></p>
-  <textarea id="pdScript" data-ka="pd.script"></textarea>
-  <button type="button" class="btn small" id="btnPdSpeak" data-k="pd.scriptSpeak" data-ka="sb.playAria"></button>
+  <button type="button" class="btn" id="btnPodVideo" data-k="pd.makeVideo" data-ka="pd.makeVideo"></button>
   <button type="button" class="btn small" id="btnPodAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
-  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2227,6 +2246,27 @@
   S("rc.time", "रिकॉर्डिंग चल रही है, {0} सेकंड।", "Recording, {0} seconds.");
   S("rc.done", "रिकॉर्डिंग तैयार, {0} सेकंड। सुनिए, फ़ाइल बनाइए, या एडिटर में खोलिए।", "The recording is ready, {0} seconds. Listen, make the file, or open it in the editor.");
   S("rc.mic", "माइक की अनुमति नहीं मिली। ब्राउज़र में माइक चालू कीजिए।", "Microphone permission was not given. Allow the microphone in the browser.");
+  S("pd.scriptH", "स्क्रिप्ट या कहानी", "The script");
+  S("pd.pasteHint", "नीचे के बक्से को एक बार टैप कीजिए, फिर उसी बक्से को देर तक दबाकर पेस्ट चुनिए। जो लिखा है वह पूरा, जैसा है वैसा ही रखा जाएगा।", "Tap the box below once, then press and hold it and choose Paste. Whatever is written stays whole, exactly as it is.");
+  S("pd.scriptLabel", "अपनी स्क्रिप्ट यहाँ लिखिए या पेस्ट कीजिए", "Write or paste your script here");
+  S("pd.speakOnly", "फ़ोन की आवाज़ में सुनाओ (कोई फ़ाइल नहीं बनती)", "Speak it in the phone voice (no file is made)");
+  S("pd.recordScript", "अपनी आवाज़ में रिकॉर्ड करो", "Record it in my own voice");
+  S("pd.recordScriptHint", "रिकॉर्ड दबाने के बाद स्क्रिप्ट पढ़िए, फिर रोकिए। यही आवाज़ फ़ाइल में जाएगी।", "After you press record, read the script, then stop. This voice is what goes into the file.");
+  S("pd.fileH", "स्क्रिप्ट फ़ाइल से पढ़ो", "Read the script from a file");
+  S("pd.fileHint", "txt फ़ाइल चुनिए, उसका पूरा लिखा हुआ ऊपर के बक्से में आ जाएगा। PDF या फ़ोटो इस ब्राउज़र में पढ़े नहीं जा सकते, उनका लिखा कॉपी करके बक्से में पेस्ट कीजिए।", "Choose a txt file and all of its text goes into the box above. A PDF or a photo cannot be read in this browser; copy their text and paste it into the box.");
+  S("pd.filePick", "स्क्रिप्ट की txt फ़ाइल चुनिए", "Choose a txt file for the script");
+  S("pd.fileOk", "फ़ाइल पढ़ ली, {0} अक्षर। पूरी स्क्रिप्ट जैसी थी वैसी रखी गई है, कुछ काटा नहीं गया।", "The file is read, {0} characters. The whole script is kept as it was, nothing cut.");
+  S("pd.fileBad", "यह फ़ाइल पढ़ी नहीं जा सकी: {0}। txt फ़ाइल चुनिए, या लिखा हुआ बक्से में पेस्ट कीजिए।", "That file could not be read: {0}. Choose a txt file, or paste the text into the box.");
+  S("pd.photoH", "पॉडकास्ट की तस्वीर", "The podcast picture");
+  S("pd.photoHint", "अपनी तस्वीर चुनिए। यही तस्वीर वीडियो में दिखेगी। तस्वीर न चुनें तो सादा कार्ड रहेगा, कोई दूसरी तस्वीर नहीं लगाई जाएगी।", "Choose your own picture. That picture is what shows in the video. If you choose none, a plain card is used and nothing else is put in its place.");
+  S("pd.photoPick", "तस्वीर चुनिए", "Choose a picture");
+  S("pd.photoOk", "तस्वीर चुन ली गई: {0}।", "Picture chosen: {0}.");
+  S("pd.photoNone", "अभी कोई तस्वीर नहीं चुनी। वीडियो में सादा कार्ड रहेगा।", "No picture chosen yet. The video will use a plain card.");
+  S("pd.routeNote", "यहाँ दो रास्ते हैं। फ़ोन की आवाज़ वाला बटन सिर्फ़ सुनाता है, कोई फ़ाइल नहीं बनाता। फ़ाइल बनाने के लिए अपनी आवाज़ रिकॉर्ड कीजिए या ऑडियो फ़ाइल चुनिए, फिर फ़ाइल बनाओ दबाइए; तब WAV फ़ाइल डाउनलोड होती है।", "There are two routes here. The phone-voice button only speaks and makes no file. To get a file, record your own voice or choose an audio file, then press make the file; that downloads a WAV.");
+  S("pd.makeVideo", "तस्वीर के साथ वीडियो बनाओ", "Make a video with the picture");
+  S("pd.videoNeedVoice", "पहले आवाज़ रिकॉर्ड कीजिए या ऑडियो फ़ाइल चुनिए, फिर वीडियो बनाइए।", "Record your voice or choose an audio file first, then make the video.");
+  S("pd.videoDone", "वीडियो तैयार है, डाउनलोड शुरू हो गया है।", "The video is ready and the download has started.");
+  S("pd.voiceReady", "आवाज़ रिकॉर्ड हो गई। अब फ़ाइल बनाओ दबाइए, या तस्वीर के साथ वीडियो बनाइए।", "Your voice is recorded. Now press make the file, or make a video with your picture.");
   S("pd.hint", "चार कदम: 1 अपनी आवाज़ रिकॉर्ड या चुनिए, 2 शुरू का संगीत, 3 अंत का संगीत, 4 आवाज़ों की मात्रा। फिर फ़ाइल बनाइए।", "Four steps: 1 record or choose your voice, 2 the opening music, 3 the closing music, 4 the levels. Then make the file.");
   S("pd.voice", "1. अपनी आवाज़", "1. Your voice");
   S("pd.intro", "2. शुरू का संगीत (चाहें तो)", "2. Opening music (optional)");
@@ -6231,7 +6271,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     ac: null, buf: null, vol: 1, key: 0, speed: 1, eqL: 0, eqM: 0, eqH: 0, echo: false, verb: false, fade: false,
     bpm: 100, pat: { kick: [1,0,0,0,1,0,0,0], snare: [0,0,1,0,0,0,1,0], hat: [1,1,1,1,1,1,1,1], tone: [1,0,0,1,0,0,1,0] },
     seqTimer: null, playing: null, rec: null, recTimer: null,
-    podVoice: null, podIntro: null, podOutro: null, podVL: 1, podML: 0.35,
+    podVoice: null, podIntro: null, podOutro: null, podPhoto: null, podVL: 1, podML: 0.35,
     photos: [], secs: 3, tsVoices: [], tsIdx: 0, tsRate: 1, tsPitch: 1, adMusic: null, vdMusic: null
   };
   var MU_ROWS = ["kick", "snare", "hat", "tone"], MU_STEPS = 8;
@@ -6749,10 +6789,105 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       })
       .catch(function () { say("sb.fail"); });
   });
+  /* the script box: whole text, nothing cut, plus a txt file that fills it */
+  function pdScriptText() { return String(($("pdScript") && $("pdScript").value) || ""); }
   $("btnPdSpeak").addEventListener("click", function () {
-    var txt = String($("pdScript").value || "").trim();
+    var txt = pdScriptText().trim();
     if (!txt) { say("run.empty"); return; }
     speakWithBed(txt, ST.podIntro);
+  });
+  $("pdFile").addEventListener("change", function () {
+    var f = (this.files && this.files[0]) || null;
+    var out = $("pdFileOut");
+    if (!f) return;
+    var isText = /\.txt$/i.test(f.name) || f.type === "text/plain";
+    if (!isText) {
+      var bad = t("pd.fileBad", [f.name]);
+      if (out) out.textContent = bad;
+      sayMsg(msg([{ text: bad }]));
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var text = String(fr.result || "");
+      if ($("pdScript")) $("pdScript").value = text;
+      var ok = t("pd.fileOk", [text.length]);
+      if (out) out.textContent = ok;
+      sayMsg(msg([{ text: ok }]));
+    };
+    fr.onerror = function () {
+      var bad = t("pd.fileBad", [f.name]);
+      if (out) out.textContent = bad;
+      sayMsg(msg([{ text: bad }]));
+    };
+    fr.readAsText(f);
+  });
+  $("btnPodRecScript").addEventListener("click", function () {
+    micStart(function (blob) {
+      ST.podVoice = blob;
+      say("pd.voiceReady");
+    });
+  });
+  $("pdPhoto").addEventListener("change", function () {
+    var f = (this.files && this.files[0]) || null;
+    var out = $("pdPhotoOut");
+    if (!f) return;
+    ST.podPhoto = f;
+    var ok = t("pd.photoOk", [f.name]);
+    if (out) out.textContent = ok;
+    sayMsg(msg([{ text: ok }]));
+  });
+  /* a downloadable video: the chosen picture, or a plain card, over the finished audio */
+  $("btnPodVideo").addEventListener("click", function () {
+    if (!ST.podVoice) { say("pd.videoNeedVoice"); return; }
+    if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { say("sb.unsupported"); return; }
+    var ac = audioCtx();
+    if (!ac) { say("sb.unsupported"); return; }
+    say("sb.working");
+    var vb = null, ib = null, ob = null;
+    decodeBlob(ST.podVoice)
+      .then(function (b) { vb = b; return ST.podIntro ? decodeBlob(ST.podIntro) : null; })
+      .then(function (b) { ib = b; return ST.podOutro ? decodeBlob(ST.podOutro) : null; })
+      .then(function (b) { ob = b; return mixPodcast(vb, ib, ob); })
+      .then(function (out) {
+        var cv = document.createElement("canvas");
+        cv.width = 720; cv.height = 720;
+        var g2 = cv.getContext("2d");
+        function card() {
+          g2.fillStyle = "#1b1b1b"; g2.fillRect(0, 0, 720, 720);
+          g2.fillStyle = "#ffffff"; g2.font = "bold 44px sans-serif"; g2.textAlign = "center";
+          g2.fillText("Blind Help", 360, 340);
+          g2.font = "30px sans-serif";
+          g2.fillText(t("pd.photoNone"), 360, 400);
+        }
+        function start() {
+          var vstream = cv.captureStream(25);
+          var dest = ac.createMediaStreamDestination();
+          var src = ac.createBufferSource(); src.buffer = out;
+          src.connect(dest); src.start();
+          var mime = pickMime();
+          var mr;
+          try { mr = mime ? new MediaRecorder(new MediaStream(vstream.getVideoTracks().concat(dest.stream.getAudioTracks())), { mimeType: mime }) : new MediaRecorder(new MediaStream(vstream.getVideoTracks().concat(dest.stream.getAudioTracks()))); }
+          catch (e) { say("sb.unsupported"); return; }
+          var chunks = [];
+          mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          mr.onstop = function () {
+            download(new Blob(chunks, { type: mime || "video/webm" }), "blind-help-podcast.webm");
+            say("pd.videoDone");
+          };
+          mr.start();
+          setTimeout(function () { try { mr.stop(); } catch (e) {} }, Math.ceil(out.duration * 1000) + 400);
+        }
+        if (ST.podPhoto) {
+          loadImage(ST.podPhoto).then(function (img) {
+            var s2 = Math.max(720 / img.width, 720 / img.height);
+            var w = img.width * s2, h = img.height * s2;
+            g2.drawImage(img, (720 - w) / 2, (720 - h) / 2, w, h);
+            start();
+          }).catch(function () { card(); start(); });
+        } else { card(); start(); }
+      })
+      .catch(function () { say("sb.fail"); });
   });
   $("btnPodAgain").addEventListener("click", function () {
     sayMsg(msg([{ key: "st.pod" }, { key: "pd.hint" }, { key: "pd.voiceLevel", args: [ST.podVL.toFixed(2)] }, { key: "pd.musicLevel", args: [ST.podML.toFixed(2)] }]));
@@ -12377,7 +12512,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v71", AB_DATE = "20 December 2026";
+  var AB_VER = "v72", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
