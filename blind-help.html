@@ -3723,6 +3723,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   var LANG = "both";
   var LANGS = [
     { id: "ne", native: "नेपाली", english: "Nepali", code: "ne-NP", say: "भाषा अब नेपाली छ।" },
+    { id: "as", native: "অসমীয়া", english: "Assamese", code: "as-IN", say: "ভাষা এতিয়া অসমীয়া।" },
     { id: "both", native: "दोनों / Both", english: "Hindi and English", code: "hi-IN", say: "" },
     { id: "hi", native: "हिंदी", english: "Hindi", code: "hi-IN", say: "भाषा अब हिंदी है।" },
     { id: "en", native: "English", english: "English", code: "en-IN", say: "The language is now English." },
@@ -3739,7 +3740,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     { id: "mai", native: "मैथिली", english: "Maithili", code: "hi-IN", say: "भाषा आब मैथिली अछि।" }
   ];
   var LANG_IDS = LANGS.map(function (l) { return l.id; });
-  var EXTRA = ["bn", "ta", "te", "kn", "ml", "mr", "gu", "pa", "ur", "bho", "mai", "ne"];
+  var EXTRA = ["bn", "ta", "te", "kn", "ml", "mr", "gu", "pa", "ur", "bho", "mai", "as", "ne"];
 
   function langInfo(id) {
     for (var i = 0; i < LANGS.length; i++) { if (LANGS[i].id === id) return LANGS[i]; }
@@ -12318,7 +12319,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v69", AB_DATE = "20 December 2026";
+  var AB_VER = "v70", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
