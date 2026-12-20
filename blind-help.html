@@ -1375,16 +1375,16 @@
   <h2 id="h-account" tabindex="-1" data-k="st.account"></h2>
   <p class="note-text" data-k="ac.note"></p>
   <p class="hint" data-k="ac.hint"></p>
-  <p class="note-text" data-k="ac.emailNote"></p>
+  <p class="note-text" data-k="ac.codeNote"></p>
   <p class="note-text" id="acStatus" role="status" aria-live="polite"></p>
   <label for="acName" data-k="ac.name"></label>
   <input type="text" id="acName" autocomplete="name" data-ka="ac.name">
   <label for="acEmail" data-k="ac.email"></label>
   <input type="email" id="acEmail" autocomplete="email" inputmode="email" data-ka="ac.email">
-  <label for="acPass" data-k="ac.pass"></label>
-  <input type="password" id="acPass" autocomplete="current-password" data-ka="ac.pass">
-  <button type="button" class="btn" id="btnAcSignUp" data-k="ac.signup" data-ka="ac.signup"></button>
-  <button type="button" class="btn" id="btnAcSignIn" data-k="ac.signin" data-ka="ac.signin"></button>
+  <button type="button" class="btn" id="btnAcSend" data-k="ac.send" data-ka="ac.send"></button>
+  <label for="acCode" data-k="ac.code"></label>
+  <input type="text" id="acCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-ka="ac.code"></input>
+  <button type="button" class="btn" id="btnAcVerify" data-k="ac.verify" data-ka="ac.verify"></button>
   <button type="button" class="btn small" id="btnAcSignOut" data-k="ac.signout" data-ka="ac.signout"></button>
   <p class="note-text" id="acOut" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
@@ -3187,7 +3187,7 @@
   S("st.account", "अकाउंट, चाहें तो", "Account, only if you want");
   S("st.accountAria", "अकाउंट बनाने या साइन इन करने की स्क्रीन खोलिए, यह ज़रूरी नहीं है", "Open the screen to make an account or sign in. It is not needed");
   S("ac.note", "अकाउंट बनाना ज़रूरी नहीं है। बिना अकाउंट भी ऐप की हर स्क्रीन पूरी तरह चलती है। अकाउंट सिर्फ़ आपका नाम और ईमेल रखता है, ताकि आगे चलकर आप वही ईमेल डालकर साइन इन कर सकें। आपके नोट्स, आवाज़ के नोट्स, संपर्क, दवाइयाँ और हिसाब इस अकाउंट में नहीं जाते, वे इसी फ़ोन में रहते हैं जैसे अभी हैं।", "An account is not needed. Every screen of the app works fully without one. An account keeps only your name and email, so that later you can sign in again with that email. Your notes, voice notes, contacts, medicines and hisaab do not go into this account, they stay on this phone exactly as they are now.");
-  S("ac.hint", "नया अकाउंट बनाने के लिए नाम, ईमेल और पासवर्ड भरकर अकाउंट बनाओ दबाइए। बना हुआ अकाउंट है तो ईमेल और पासवर्ड भरकर साइन इन दबाइए।", "To make a new account, fill your name, email and password and press make account. If you already have one, fill your email and password and press sign in.");
+  S("ac.hint", "नाम और ईमेल भरकर कोड भेजो दबाइए, फिर ईमेल में आए छह अंक लिखकर साइन इन कीजिए। पासवर्ड की ज़रूरत नहीं।", "Fill your name and email and press send the code, then type the six digits from the email and press sign in with the code. No password is needed.");
   S("ac.emailNote", "ईमेल में एक लिंक आएगा, उसे खोलकर पक्का कीजिए, उसके बाद ही साइन इन चलेगा। लिंक न दिखे तो स्पैम या जंक फ़ोल्डर भी देखिए।", "An email with a link will come. Open it and confirm, and only after that will signing in work. If you do not see the link, look in the spam or junk folder too.");
   S("ac.name", "नाम", "Name");
   S("ac.email", "ईमेल", "Email");
@@ -3214,6 +3214,13 @@
   S("ac.fail", "अकाउंट नहीं बन सका। थोड़ी देर बाद दोबारा कोशिश कीजिए। अकाउंट के बिना भी ऐप पूरा चलता है।", "The account could not be made. Try again in a little while. The app works fully without an account too.");
   S("ac.nameSaved", "सहेजा हुआ नाम: {0}", "Saved name: {0}");
   S("ac.frag", "ईमेल पक्का हो गया, और आप सीधे साइन इन हैं। दोबारा पासवर्ड लिखने की ज़रूरत नहीं।", "Your email is confirmed and you are signed in already. You do not need to type the password again.");
+  S("ac.codeNote", "पासवर्ड की ज़रूरत नहीं है। ईमेल पर छह अंकों का कोड आएगा, उसे यहाँ लिखिए। कोड न दिखे तो स्पैम या जंक फ़ोल्डर भी देखिए।", "No password is needed. A six digit code will come to your email; type it here. If you do not see the code, look in the spam or junk folder too.");
+  S("ac.send", "कोड भेजो", "Send the code");
+  S("ac.verify", "कोड से साइन इन", "Sign in with the code");
+  S("ac.code", "छह अंकों का कोड", "The six digit code");
+  S("ac.codeSent", "{0} पर कोड भेज दिया। ईमेल देखिए, और न दिखे तो स्पैम या जंक फ़ोल्डर भी देखिए।", "A code has been sent to {0}. Check the email, and if you do not see it, look in the spam or junk folder too.");
+  S("ac.needCode", "छह अंकों का कोड लिखिए, जो ईमेल में आया है।", "Type the six digit code that came in the email.");
+  S("ac.badCode", "यह कोड ठीक नहीं है या पुराना हो गया। नया कोड भेजिए और वह लिखिए।", "That code is not right or has expired. Send a new code and type that one.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -10778,7 +10785,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   /* ---------- v63: an optional account, name and email only, through Supabase ---------- */
   var SB_URL = "https://zhuoccmpddkxkbtquwak.supabase.co";
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpodW9jY21wZGRreGtidHF1d2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MzM0NDAsImV4cCI6MjExMzMwOTQ0MH0.eiQ0-43z-JnFXlCezzSRcyg7roGxZkuUuykS2dmw5R0";
-  var AC = { session: null, busy: false };
+  var AC = { session: null, busy: false, email: "", name: "" };
   function acLoad() {
     try {
       var raw = localStorage.getItem("bh_acct");
@@ -10875,57 +10882,55 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return { access_token: data.access_token, refresh_token: data.refresh_token || "",
              email: (data.user && data.user.email) || "", uid: (data.user && data.user.id) || "" };
   }
-  function acSignUp() {
+  function acBad(blob, status) {
+    var b = String(blob || "").toLowerCase();
+    if (status === 429 || /rate limit|too many|over_email_send_rate/.test(b)) { acSay(t("ac.rate")); return; }
+    if (/already|user_already_exists|email_exists/.test(b)) { acSay(t("ac.exists")); return; }
+    if (/token|otp|expired|incorrect/.test(b)) { acSay(t("ac.badCode")); return; }
+    if (/email_address_invalid|invalid email|not valid|invalid format|unable to validate email/.test(b)) { acSay(t("ac.badEmail")); return; }
+    acSay(t("ac.fail"));
+  }
+  function acSendCode() {
     if (AC.busy) { acSay(t("ac.busy")); return; }
     var name = ($("acName") && $("acName").value ? $("acName").value : "").trim();
     var email = ($("acEmail") && $("acEmail").value ? $("acEmail").value : "").trim();
-    var pass = ($("acPass") && $("acPass").value ? $("acPass").value : "");
-    if (!name) { acSay(t("ac.needName")); return; }
     if (!email) { acSay(t("ac.needEmail")); return; }
-    if (pass.length < 6) { acSay(t("ac.needPass")); return; }
+    if (!validEmail(email)) { acSay(t("ac.badEmail")); return; }
     AC.busy = true;
+    AC.name = name;
     acSay(t("ac.working"));
-    acPost("/auth/v1/signup?redirect_to=" + encodeURIComponent(AC_REDIRECT), { email: email, password: pass, data: { name: name } }).then(function (r) {
+    acPost("/auth/v1/otp", { email: email, create_user: true, data: { name: name } }).then(function (r) {
       return r.text().then(function (txt) {
         var data = {};
         try { data = JSON.parse(txt); } catch (e) {}
         AC.busy = false;
-        if (!r.ok) {
-          var blob = "";
-          try { blob = (JSON.stringify(data) + " " + String(data.msg || "") + " " + String(data.error_description || "") + " " + String(data.error_code || "")).toLowerCase(); } catch (e) { blob = ""; }
-          if (r.status === 429 || /rate limit|too many|over_email_send_rate/.test(blob)) { acSay(t("ac.rate")); return; }
-          if (/already|user_already_exists|email_exists/.test(blob)) { acSay(t("ac.exists")); return; }
-          if (/invalid|not valid|email_address_invalid/.test(blob)) { acSay(t("ac.badEmail")); return; }
-          acSay(t("ac.fail"));
-          return;
-        }
-        var s = acSessionFrom(data);
-        if (s) { acSave(s); acProfile(s, name); acStatus(); acSyncProfile(s, name, null); acSay(t("ac.made")); }
-        else { acSay(t("ac.checkMail")); }
+        if (!r.ok) { acBad(JSON.stringify(data) + " " + txt, r.status); return; }
+        AC.email = email;
+        acSay(t("ac.codeSent", [email]));
+        if ($("acCode")) { try { $("acCode").focus(); } catch (e) {} }
       });
     }).catch(function () { AC.busy = false; acSay(t("ac.net")); });
   }
-  function acSignIn() {
+  function acVerifyCode() {
     if (AC.busy) { acSay(t("ac.busy")); return; }
-    var email = ($("acEmail") && $("acEmail").value ? $("acEmail").value : "").trim();
-    var pass = ($("acPass") && $("acPass").value ? $("acPass").value : "");
+    var email = AC.email || ($("acEmail") && $("acEmail").value ? $("acEmail").value : "").trim();
+    var code = ($("acCode") && $("acCode").value ? $("acCode").value : "").replace(/[^0-9]/g, "");
     if (!email) { acSay(t("ac.needEmail")); return; }
-    if (pass.length < 6) { acSay(t("ac.needPass")); return; }
+    if (code.length !== 6) { acSay(t("ac.needCode")); return; }
     AC.busy = true;
     acSay(t("ac.working"));
-    acPost("/auth/v1/token?grant_type=password", { email: email, password: pass }).then(function (r) {
+    acPost("/auth/v1/verify", { email: email, token: code, type: "email" }).then(function (r) {
       return r.text().then(function (txt) {
         var data = {};
         try { data = JSON.parse(txt); } catch (e) {}
         AC.busy = false;
-        if (!r.ok) { acSay(t("ac.bad")); return; }
+        if (!r.ok) { acBad(JSON.stringify(data) + " " + txt, r.status); return; }
         var s = acSessionFrom(data);
-        if (!s) { acSay(t("ac.bad")); return; }
+        if (!s) { acSay(t("ac.badCode")); return; }
         acSave(s);
         acStatus();
-        if ($("acPass")) $("acPass").value = "";
-        var typedName = ($("acName") && $("acName").value ? $("acName").value : "").trim();
-        acSyncProfile(s, typedName, null);
+        if ($("acCode")) $("acCode").value = "";
+        acSyncProfile(s, AC.name || ($("acName") && $("acName").value ? $("acName").value : ""), null);
         acSay(t("ac.in"));
       });
     }).catch(function () { AC.busy = false; acSay(t("ac.net")); });
@@ -10934,15 +10939,15 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var s = AC.session;
     acSave(null);
     acStatus();
-    if ($("acPass")) $("acPass").value = "";
+    if ($("acCode")) $("acCode").value = "";
     acSay(t("ac.out"));
     if (s && s.access_token) {
       fetch(SB_URL + "/auth/v1/logout", { method: "POST",
         headers: { "apikey": SB_KEY, "Authorization": "Bearer " + s.access_token } }).catch(function () {});
     }
   }
-  if ($("btnAcSignUp")) $("btnAcSignUp").addEventListener("click", acSignUp);
-  if ($("btnAcSignIn")) $("btnAcSignIn").addEventListener("click", acSignIn);
+  if ($("btnAcSend")) $("btnAcSend").addEventListener("click", acSendCode);
+  if ($("btnAcVerify")) $("btnAcVerify").addEventListener("click", acVerifyCode);
   if ($("btnAcSignOut")) $("btnAcSignOut").addEventListener("click", acSignOut);
   function acTakeFragment() {
     var s = acFromFragment();
@@ -10958,7 +10963,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     acStatus();
     if (fromLink) acSay(t("ac.frag"));
     acOut("");
-    if ($("acPass")) $("acPass").value = "";
+    if ($("acCode")) $("acCode").value = "";
     return { key: "ac.note" };
   };
   setTimeout(function () {
@@ -12286,7 +12291,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v65", AB_DATE = "20 December 2026";
+  var AB_VER = "v66", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
