@@ -1356,6 +1356,20 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-voicenotes" aria-labelledby="h-voicenotes" hidden>
+  <h2 id="h-voicenotes" tabindex="-1" data-k="st.voicenotes"></h2>
+  <p class="note-text" data-k="vn.note"></p>
+  <p class="hint" data-k="vn.hint"></p>
+  <p class="note-text" id="vnCount"></p>
+  <button type="button" class="btn" id="btnVnRec" data-k="vn.rec" data-ka="vn.rec"></button>
+  <button type="button" class="btn danger" id="btnVnStop" data-k="vn.stop" data-ka="vn.stop"></button>
+  <audio id="vnAudio" controls style="width:100%"></audio>
+  <h3 data-k="vn.list"></h3>
+  <div id="vnList"></div>
+  <p class="note-text" id="vnOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -3122,6 +3136,30 @@
   S("ts.secs120", "दो मिनट", "two minutes");
   S("ts.secs300", "पाँच मिनट", "five minutes");
   S("ts.again", "फिर से सुनाओ", "Say that again");
+  S("st.voicenotes", "आवाज़ के नोट्स", "Voice notes");
+  S("st.voicenotesAria", "अपनी आवाज़ में छोटे नोट्स रिकॉर्ड करने और सुनने की स्क्रीन खोलिए", "Open the screen where you record short notes in your own voice and play them back");
+  S("vn.note", "रिकॉर्डिंग सिर्फ़ तब होती है जब आप रिकॉर्ड दबाते हैं और ऐप खुला रहता है। नोट्स इसी फ़ोन में, इस ऐप के अपने संग्रह में रहते हैं, कहीं भेजे नहीं जाते। ऐप का डेटा मिटाने पर या ऐप हटाने पर नोट्स भी मिट जाते हैं। भेजने के लिए नोट को सहेजकर शेयर कीजिए।", "Recording happens only while you press record and the app stays open. The notes stay on this phone, in this app's own storage, and are not sent anywhere. Clearing the app's data or removing the app deletes them too. To send one, save it and share it.");
+  S("vn.hint", "रिकॉर्ड दबाइए और बोलिए, फिर रोककर सहेजिए। हर नोट के आगे सुनने और हटाने के बटन हैं। हटाने से पहले ऐप पूछेगा।", "Press record and speak, then stop and save. Every note has a play button and a delete button. The app asks before deleting.");
+  S("vn.rec", "रिकॉर्ड करो", "Record");
+  S("vn.stop", "रोको और सहेजो", "Stop and save");
+  S("vn.list", "सहेजे हुए नोट्स", "Saved notes");
+  S("vn.none", "अभी कोई नोट सहेजा नहीं है।", "No notes saved yet.");
+  S("vn.recording", "रिकॉर्ड हो रहा है। बोलिए।", "Recording. Speak now.");
+  S("vn.saved", "नोट सहेज गया। अब {0} नोट हैं।", "Note saved. There are {0} notes now.");
+  S("vn.noteLabel", "नोट {0}", "Note {0}");
+  S("vn.play", "सुनो", "Play");
+  S("vn.playAria", "{0} सुनो", "Play {0}");
+  S("vn.del", "हटाओ", "Delete");
+  S("vn.delAria", "{0} हटाओ", "Delete {0}");
+  S("vn.sure", "{0} हटाना है? हाँ या रद्द चुनिए।", "Delete {0}? Choose yes or cancel.");
+  S("vn.yes", "हाँ, हटाओ", "Yes, delete");
+  S("vn.cancel", "रद्द", "Cancel");
+  S("vn.kept", "नोट हटाया नहीं, वैसा ही है।", "Nothing deleted, the note is still there.");
+  S("vn.deleted", "{0} हटा दिया।", "Deleted {0}.");
+  S("vn.playing", "{0} चल रहा है।", "Playing {0}.");
+  S("vn.micNo", "माइक नहीं मिला। फ़ोन की सेटिंग में ऐप को माइक की इजाज़त दीजिए, फिर दोबारा कोशिश कीजिए।", "The microphone could not be opened. Allow the microphone for this app in the phone's settings, then try again.");
+  S("vn.stopFirst", "पहले रिकॉर्ड दबाइए।", "Press record first.");
+  S("vn.count", "{0} नोट सहेजे हैं।", "{0} notes are saved.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3319,7 +3357,7 @@
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
-      ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
+      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
@@ -5867,7 +5905,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"]
   };
 
 
@@ -10659,6 +10697,189 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v62: voice notes, short memos kept in this phone ---------- */
+  var VN = { items: [], rec: null, stream: null, chunks: [], pending: -1, url: "", db: null, busy: false };
+  function vnOut(txt) { var p = $("vnOut"); if (p) p.textContent = txt || ""; }
+  function vnSay(txt) { vnOut(txt); sayMsg(msg([{ text: txt }])); }
+  function vnOpenDb(cb) {
+    if (VN.db) { cb(VN.db); return; }
+    var req;
+    try { req = indexedDB.open("bh_voice_notes", 1); } catch (e) { cb(null); return; }
+    req.onupgradeneeded = function () {
+      try { req.result.createObjectStore("notes", { keyPath: "id" }); } catch (e) {}
+    };
+    req.onsuccess = function () { VN.db = req.result; cb(VN.db); };
+    req.onerror = function () { cb(null); };
+  }
+  function vnAll(cb) {
+    vnOpenDb(function (db) {
+      if (!db) { cb(VN.items); return; }
+      var out = [];
+      var tx = db.transaction("notes", "readonly");
+      var rq = tx.objectStore("notes").openCursor();
+      rq.onsuccess = function () {
+        var cur = rq.result;
+        if (cur) { out.push(cur.value); cur.continue(); }
+        else { out.sort(function (a, b) { return a.ts - b.ts; }); cb(out); }
+      };
+      rq.onerror = function () { cb(VN.items); };
+    });
+  }
+  function vnPut(item, cb) {
+    vnOpenDb(function (db) {
+      if (!db) { VN.items.push(item); if (cb) cb(); return; }
+      var tx = db.transaction("notes", "readwrite");
+      tx.objectStore("notes").put(item);
+      tx.oncomplete = function () { if (cb) cb(); };
+      tx.onerror = function () { if (cb) cb(); };
+    });
+  }
+  function vnDelete(id, cb) {
+    vnOpenDb(function (db) {
+      if (!db) { VN.items = VN.items.filter(function (x) { return x.id !== id; }); if (cb) cb(); return; }
+      var tx = db.transaction("notes", "readwrite");
+      tx.objectStore("notes").delete(id);
+      tx.oncomplete = function () { if (cb) cb(); };
+      tx.onerror = function () { if (cb) cb(); };
+    });
+  }
+  function vnLabel(i) { return t("vn.noteLabel", [String(i + 1)]); }
+  function vnRender() {
+    var host = $("vnList");
+    if (!host) return;
+    host.innerHTML = "";
+    var count = $("vnCount");
+    if (count) count.textContent = t("vn.count", [String(VN.items.length)]);
+    if (!VN.items.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("vn.none");
+      host.appendChild(p);
+      return;
+    }
+    VN.items.forEach(function (n, i) {
+      var row = document.createElement("div");
+      row.className = "ctRow";
+      var line = document.createElement("p");
+      line.className = "note-text";
+      line.textContent = vnLabel(i);
+      row.appendChild(line);
+      var play = document.createElement("button");
+      play.type = "button";
+      play.className = "btn small";
+      play.textContent = t("vn.play");
+      play.setAttribute("aria-label", t("vn.playAria", [vnLabel(i)]));
+      play.setAttribute("data-vnplay", n.id);
+      row.appendChild(play);
+      if (VN.pending === n.id) {
+        var q = document.createElement("p");
+        q.className = "note-text";
+        q.textContent = t("vn.sure", [vnLabel(i)]);
+        row.appendChild(q);
+        var yes = document.createElement("button");
+        yes.type = "button";
+        yes.className = "btn danger";
+        yes.textContent = t("vn.yes");
+        yes.setAttribute("aria-label", t("vn.delAria", [vnLabel(i)]));
+        yes.setAttribute("data-vnyes", n.id);
+        var no = document.createElement("button");
+        no.type = "button";
+        no.className = "btn small";
+        no.textContent = t("vn.cancel");
+        no.setAttribute("aria-label", t("vn.cancel"));
+        no.setAttribute("data-vncancel", "1");
+        row.appendChild(yes);
+        row.appendChild(no);
+      } else {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn small";
+        del.textContent = t("vn.del");
+        del.setAttribute("aria-label", t("vn.delAria", [vnLabel(i)]));
+        del.setAttribute("data-vndel", n.id);
+        row.appendChild(del);
+      }
+      host.appendChild(row);
+    });
+  }
+  function vnRefresh() {
+    vnAll(function (rows) { VN.items = rows; vnRender(); });
+  }
+  function vnStart() {
+    if (VN.rec) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      vnSay(t("vn.micNo"));
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      VN.stream = stream;
+      VN.chunks = [];
+      var mr = new MediaRecorder(stream);
+      VN.rec = mr;
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) VN.chunks.push(e.data); };
+      mr.onstop = function () {
+        var blob = new Blob(VN.chunks, { type: VN.chunks[0] ? VN.chunks[0].type : "audio/webm" });
+        VN.chunks = [];
+        if (VN.stream) { VN.stream.getTracks().forEach(function (tr) { try { tr.stop(); } catch (e) {} }); VN.stream = null; }
+        VN.rec = null;
+        if (!blob.size) { vnSay(t("vn.micNo")); return; }
+        var item = { id: "vn" + Date.now(), ts: Date.now(), blob: blob };
+        vnPut(item, function () { VN.pending = -1; vnRefresh(); vnSay(t("vn.saved", [String(VN.items.length + 1)])); });
+      };
+      mr.start();
+      vnSay(t("vn.recording"));
+    }).catch(function () { vnSay(t("vn.micNo")); });
+  }
+  function vnStop() {
+    if (!VN.rec) { vnSay(t("vn.stopFirst")); return; }
+    try { VN.rec.stop(); } catch (e) { VN.rec = null; }
+  }
+  function vnPlay(id) {
+    var found = null;
+    VN.items.forEach(function (n, i) { if (n.id === id) found = { n: n, i: i }; });
+    if (!found) return;
+    var a = $("vnAudio");
+    if (!a) return;
+    try { if (VN.url) URL.revokeObjectURL(VN.url); } catch (e) {}
+    VN.url = URL.createObjectURL(found.n.blob);
+    a.src = VN.url;
+    try { a.play(); } catch (e) {}
+    vnSay(t("vn.playing", [vnLabel(found.i)]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var pb = el.closest("[data-vnplay]");
+    if (pb) { vnPlay(pb.getAttribute("data-vnplay")); return; }
+    var db = el.closest("[data-vndel]");
+    if (db) {
+      VN.pending = db.getAttribute("data-vndel");
+      vnRender();
+      var di = -1;
+      VN.items.forEach(function (x, i) { if (x.id === VN.pending) di = i; });
+      vnSay(t("vn.sure", [vnLabel(di < 0 ? 0 : di)]));
+      return;
+    }
+    var cb2 = el.closest("[data-vncancel]");
+    if (cb2) { VN.pending = -1; vnRender(); vnSay(t("vn.kept")); return; }
+    var yb = el.closest("[data-vnyes]");
+    if (yb) {
+      var id = yb.getAttribute("data-vnyes");
+      var yi = -1;
+      VN.items.forEach(function (x, i) { if (x.id === id) yi = i; });
+      VN.pending = -1;
+      vnDelete(id, function () { vnRefresh(); vnSay(t("vn.deleted", [vnLabel(yi < 0 ? 0 : yi)])); });
+    }
+  });
+  if ($("btnVnRec")) $("btnVnRec").addEventListener("click", vnStart);
+  if ($("btnVnStop")) $("btnVnStop").addEventListener("click", vnStop);
+  enterHooks.voicenotes = function () {
+    VN.pending = -1;
+    vnOut("");
+    vnRefresh();
+    return { key: "vn.hint" };
+  };
+
   /* ---------- v61: how good is his sense of time, measured honestly ---------- */
   var TS = { target: 0, startedAt: 0, running: false, tries: 0, good: 0, last: "" };
   var TS_TARGETS = [
@@ -11797,7 +12018,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v61", AB_DATE = "20 December 2026";
+  var AB_VER = "v62", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
