@@ -950,6 +950,26 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-firstaid" aria-labelledby="h-firstaid" hidden>
+  <h2 id="h-firstaid" tabindex="-1" data-k="st.firstaid"></h2>
+  <p class="hint" data-k="fa.hint"></p>
+  <p class="note-text" data-k="fa.note"></p>
+  <p class="note-text" data-k="fa.pick"></p>
+  <div id="faList"></div>
+  <div id="faRun" hidden>
+    <p class="note-text" id="faName"></p>
+    <p class="note-text" id="faStep" style="font-size:1.15rem"></p>
+    <button type="button" class="btn" id="btnFaNext" data-k="fa.next" data-ka="fa.next"></button>
+    <button type="button" class="btn" id="btnFaPrev" data-k="fa.prev" data-ka="fa.prev"></button>
+    <button type="button" class="btn small" id="btnFaRepeat" data-k="fa.repeat" data-ka="fa.repeat"></button>
+    <button type="button" class="btn danger" id="btnFaCall" data-k="fa.callBtn" data-ka="fa.callBtn"></button>
+    <button type="button" class="btn small" id="btnFaList" data-k="fa.list" data-ka="fa.list"></button>
+  </div>
+  <p class="note-text" id="faOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnFaAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2152,6 +2172,20 @@
   S("rc.last", "यह आखिरी कदम है।", "That is the last step.");
   S("rc.first", "यह पहला कदम है।", "That is the first step.");
   S("rc.ingsaid", "सामग्री। {0}", "Ingredients. {0}");
+  S("st.firstaid", "प्राथमिक मदद (फ़र्स्ट एड)", "First aid");
+  S("st.firstaidAria", "चोट लगने पर तुरंत करने वाले कदम सुनने की स्क्रीन खोलिए", "Open the screen of first aid steps to follow at once after an injury");
+  S("fa.hint", "जिस चोट का सामना है उसे चुनिए। ऐप कदम दर कदम बताएगा, और यह भी कि कब 112 पर कॉल करना है।", "Choose the injury you are facing. The app gives the steps one at a time, and says when to call 112.");
+  S("fa.note", "यह आम प्राथमिक मदद है, डॉक्टर का इलाज नहीं। जहाँ 112 पर कॉल करना कहा गया है वहाँ देर न कीजिए। हालत बिगड़े तो तुरंत अस्पताल जाइए।", "This is ordinary first aid, not a doctor's treatment. Where it says to call 112, do not wait. If the person gets worse, get to a hospital at once.");
+  S("fa.pick", "चोट चुनिए", "Choose the injury");
+  S("fa.step", "कदम {0}, कुल {1}. {2}", "Step {0} of {1}. {2}");
+  S("fa.callBtn", "112 पर कब कॉल करें", "When to call 112");
+  S("fa.call", "इन हालतों में 112 पर कॉल कीजिए या तुरंत अस्पताल ले जाइए। {0}", "Call 112 or get to a hospital at once in these cases. {0}");
+  S("fa.prev", "पिछला कदम", "Previous step");
+  S("fa.next", "अगला कदम", "Next step");
+  S("fa.repeat", "कदम फिर सुनाओ", "Say the step again");
+  S("fa.list", "दूसरी चोट चुनो", "Choose another injury");
+  S("fa.last", "यह आखिरी कदम है। अब 112 पर कब कॉल करें, वह सुनिए।", "That is the last step. Now listen to when to call 112.");
+  S("fa.first", "यह पहला कदम है।", "That is the first step.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -2344,7 +2378,7 @@
   (function () {
     var order = [
       ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -3621,6 +3655,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["alarm", "अलार्म", "अलार्म लगाओ"], say: function () { show("alarm"); } },
       { k: ["direction", "कम्पास", "दिशा", "compass"], say: function () { show("direction"); } },
       { k: ["recipe", "विधि", "पकाना", "cooking"], say: function () { show("recipes"); } },
+      { k: ["first aid", "प्राथमिक मदद", "फर्स्ट एड", "चोट"], say: function () { show("firstaid"); } },
       { k: ["notepad", "नोटपैड"], say: function () { show("np"); } },
       { k: ["excel", "एक्सेल", "एक्सल"], say: function () { show("xl"); } },
       { k: ["powerpoint", "पावरपॉइंट", "पॉवरपॉइंट", "ppt"], say: function () { show("pp"); } },
@@ -4883,7 +4918,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"]
   };
 
 
@@ -8004,6 +8039,136 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnRcList").addEventListener("click", function () { RC.cur = null; rcShowList(); say("rc.pick"); });
   $("btnRcAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.recipes" }, { key: "rc.hint" }, { key: "rc.note" }])); });
   enterHooks.recipes = function () { rcShowList(); return { key: "rc.hint" }; };
+
+  /* ---------- first aid: standard steps, and plainly when to call 112 ---------- */
+  var FIRSTAID = [
+    { id: "bleed", name: { hi: "बहुत खून बहना", en: "Heavy bleeding from a cut" },
+      when: { hi: "खून दस मिनट दबाने पर भी न रुके, खून फव्वारे की तरह निकले, या घायल पीला, ठंडा या बेहोश लगे।",
+              en: "the bleeding does not stop after ten minutes of firm pressure, the blood spurts, or the person looks pale, cold or faint." },
+      steps: [
+        { hi: "साफ़ कपड़ा या गॉज़ लेकर घाव पर सीधा ज़ोर लगाइए।", en: "Press a clean cloth or gauze straight down on the wound." },
+        { hi: "ज़ोर बनाए रखिए, कपड़ा हटाइए नहीं। खून भिगो दे तो ऊपर से दूसरा कपड़ा रखकर और ज़ोर दीजिए।", en: "Keep pressing and do not take the cloth off. If it soaks through, put another cloth on top and press harder." },
+        { hi: "घायल हिस्से को दिल से ऊपर उठाइए।", en: "Raise the injured part above the level of the heart." },
+        { hi: "घायल को लेटाइए, ठंड से बचाइए और शांत रखिए।", en: "Lay the person down, keep them warm and calm." },
+        { hi: "जल्दी अस्पताल ले जाइए।", en: "Get them to a hospital quickly." }
+      ] },
+    { id: "burn", name: { hi: "जलना", en: "A burn" },
+      when: { hi: "जला हिस्सा हथेली से बड़ा हो, चेहरे, हाथ, जोड़ या गुप्त अंग पर हो, त्वचा सफ़ेद या काली दिखे, या जलने वाला बच्चा या बुज़ुर्ग हो।",
+              en: "the burn is bigger than the person's palm, is on the face, hands, a joint or the genitals, the skin looks white or black, or the person is a child or elderly." },
+      steps: [
+        { hi: "जले हिस्से को बहते ठंडे पानी में बीस मिनट तक रखिए।", en: "Hold the burnt part under cool running water for twenty minutes." },
+        { hi: "बर्फ, टूथपेस्ट, मक्खन या तेल कभी न लगाइए।", en: "Never put ice, toothpaste, butter or oil on it." },
+        { hi: "जले हिस्से के पास की अंगूठी, घड़ी और कसे कपड़े निकाल दीजिए।", en: "Take off rings, watches and tight clothes near the burn." },
+        { hi: "ढीला साफ़ कपड़ा या क्लिंग फ़िल्म ऊपर रखिए, फोड़े नहीं फोड़िए।", en: "Cover it loosely with a clean cloth or cling film, and do not burst any blister." },
+        { hi: "दर्द और जलन बढ़े तो अस्पताल जाइए।", en: "If the pain and burning get worse, go to a hospital." }
+      ] },
+    { id: "choke", name: { hi: "गले में कुछ फँसना", en: "Choking" },
+      when: { hi: "व्यक्ति खाँस, बोल या साँस न ले पाए। तुरंत 112 पर कॉल कीजिए और तब तक नीचे के कदम कीजिए।",
+              en: "the person cannot cough, speak or breathe. Call 112 at once and keep doing the steps below until help comes." },
+      steps: [
+        { hi: "अगर खाँस सकते हैं तो खाँसने दीजिए, पीठ न थपथपाइए।", en: "If they can cough, let them cough and do not slap their back." },
+        { hi: "खाँस न पाएँ तो पीठ के बीच पाँच बार ज़ोर से थपथपाइए।", en: "If they cannot cough, give five firm back blows between the shoulder blades." },
+        { hi: "फिर पेट में नाभि के ऊपर पाँच बार अंदर-ऊपर दबाइए।", en: "Then give five abdominal thrusts, pressing in and up just above the navel." },
+        { hi: "पाँच थपथपाना और पाँच दबाना दोहराइए जब तक चीज़ न निकले।", en: "Repeat five back blows and five thrusts until the object comes out." },
+        { hi: "बेहोश हो जाएँ तो 112 पर कॉल कीजिए और साँस की जाँच कीजिए।", en: "If they go unconscious, call 112 and check their breathing." }
+      ] },
+    { id: "faint", name: { hi: "बेहोशी", en: "Fainting" },
+      when: { hi: "एक मिनट में होश न आए, साँस ठीक न लगे, या गिरने से सिर पर चोट लगी हो।",
+              en: "they do not come round within a minute, their breathing looks wrong, or they hit their head when they fell." },
+      steps: [
+        { hi: "व्यक्ति को सीधा लिटाइए और पैर थोड़े ऊपर उठाइए।", en: "Lay the person flat and raise their legs a little." },
+        { hi: "गले के कसे कपड़े ढीले कीजिए और हवा आने दीजिए।", en: "Loosen tight clothing at the neck and let fresh air in." },
+        { hi: "होश आने पर थोड़ा पानी धीरे-धीरे पिलाइए।", en: "Once they are awake, let them sip a little water slowly." },
+        { hi: "उठने में जल्दी न कीजिए, पहले बैठने दीजिए, फिर खड़ा कीजिए।", en: "Do not let them stand up quickly; sit them up first, then stand." }
+      ] },
+    { id: "snake", name: { hi: "साँप का काटना", en: "A snake bite" },
+      when: { hi: "हर साँप के काटने पर तुरंत अस्पताल जाइए और 112 पर कॉल कीजिए। देर मत कीजिए।",
+              en: "every snake bite needs a hospital at once. Call 112 and do not wait." },
+      steps: [
+        { hi: "व्यक्ति को शांत रखिए और ज़्यादा चलने न दीजिए।", en: "Keep the person calm and stop them walking about." },
+        { hi: "काटे हिस्से से अंगूठी, घड़ी और कसे कपड़े निकालिए।", en: "Remove rings, watches and tight clothes from the bitten limb." },
+        { hi: "काटे हिस्से को दिल से नीचे रखिए।", en: "Keep the bitten limb below the level of the heart." },
+        { hi: "चीरा न लगाइए, मुँह से ज़हर न चूसिए, रस्सी से कसकर न बाँधिए।", en: "Do not cut it, do not suck the poison out, and do not tie a tight band." },
+        { hi: "जल्द से जल्द अस्पताल पहुँचाइए।", en: "Get to a hospital as fast as you can." }
+      ] },
+    { id: "electric", name: { hi: "करंट लगना", en: "Electric shock" },
+      when: { hi: "करंट लगने पर हमेशा 112 पर कॉल कीजिए, चाहे व्यक्ति ठीक लगे।",
+              en: "always call 112 after an electric shock, even if the person seems fine." },
+      steps: [
+        { hi: "पहले मेन स्विच बंद कीजिए। जब तक करंट चालू है, व्यक्ति को हाथ न लगाइए।", en: "Switch off the main supply first. Do not touch the person while the current is on." },
+        { hi: "सूखी लकड़ी या रबर से व्यक्ति को तार से अलग कीजिए।", en: "Use dry wood or rubber to move the person away from the wire." },
+        { hi: "साँस और होश की जाँच कीजिए।", en: "Check their breathing and whether they are conscious." },
+        { hi: "साँस न आ रही हो तो 112 पर कॉल कीजिए और उनके बताए तरीके से साँस दीजिए।", en: "If they are not breathing, call 112 and follow their instructions for rescue breathing." },
+        { hi: "जला हुआ हिस्सा साफ़ कपड़े से ढकिए।", en: "Cover any burn with a clean cloth." }
+      ] }
+  ];
+
+  /* ---------- first aid: steps one at a time, and when to call 112 ---------- */
+  var FA = { cur: null, idx: 0 };
+  function faShowList() {
+    var host = $("faList");
+    host.innerHTML = "";
+    FIRSTAID.forEach(function (r) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-fa", r.id);
+      b.textContent = disp(r.name);
+      b.setAttribute("aria-label", disp(r.name));
+      host.appendChild(b);
+    });
+    $("faRun").hidden = true;
+    host.hidden = false;
+  }
+  function faStepMsg() {
+    var r = FA.cur;
+    return msg([{ key: "fa.step", args: [FA.idx + 1, r.steps.length, r.steps[FA.idx]] }]);
+  }
+  function faRender(speak) {
+    var m = faStepMsg();
+    $("faName").textContent = disp(FA.cur.name);
+    $("faStep").textContent = disp(m);
+    if (speak !== false) sayMsg(m);
+  }
+  function faOpen(id) {
+    var r = null;
+    FIRSTAID.forEach(function (x) { if (x.id === id) r = x; });
+    if (!r) return;
+    FA.cur = r;
+    FA.idx = 0;
+    $("faList").hidden = true;
+    $("faRun").hidden = false;
+    faRender(true);
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-fa]");
+    if (b) faOpen(b.getAttribute("data-fa"));
+  });
+  $("btnFaNext").addEventListener("click", function () {
+    if (!FA.cur) return;
+    if (FA.idx >= FA.cur.steps.length - 1) { say("fa.last"); return; }
+    FA.idx++;
+    faRender(true);
+  });
+  $("btnFaPrev").addEventListener("click", function () {
+    if (!FA.cur) return;
+    if (FA.idx <= 0) { say("fa.first"); return; }
+    FA.idx--;
+    faRender(true);
+  });
+  $("btnFaRepeat").addEventListener("click", function () { if (FA.cur) faRender(true); });
+  $("btnFaCall").addEventListener("click", function () {
+    if (!FA.cur) return;
+    var m = msg([{ key: "fa.call", args: [FA.cur.when] }]);
+    var out = $("faOut");
+    if (out) out.textContent = disp(m);
+    sayMsg(m);
+  });
+  $("btnFaList").addEventListener("click", function () { FA.cur = null; faShowList(); say("fa.pick"); });
+  $("btnFaAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.firstaid" }, { key: "fa.hint" }, { key: "fa.note" }])); });
+  enterHooks.firstaid = function () { faShowList(); return { key: "fa.hint" }; };
 
 
   /* the saved announcement settings */
