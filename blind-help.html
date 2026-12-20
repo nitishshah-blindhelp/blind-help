@@ -1265,6 +1265,23 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-hisaab" aria-labelledby="h-hisaab" hidden>
+  <h2 id="h-hisaab" tabindex="-1" data-k="st.hisaab"></h2>
+  <p class="note-text" data-k="hs.note"></p>
+  <p class="hint" data-k="hs.hint"></p>
+  <label for="hsWhat" data-k="hs.what"></label>
+  <input type="text" id="hsWhat" autocomplete="off" data-ka="hs.what">
+  <label for="hsAmt" data-k="hs.amount"></label>
+  <input type="text" id="hsAmt" inputmode="decimal" autocomplete="off" data-ka="hs.amount">
+  <button type="button" class="btn" id="btnHsSpent" data-k="hs.spent" data-ka="hs.spent"></button>
+  <button type="button" class="btn" id="btnHsGot" data-k="hs.got" data-ka="hs.got"></button>
+  <h3 data-k="hs.list"></h3>
+  <p class="note-text" id="hsTotal" role="status" aria-live="polite"></p>
+  <div id="hsList"></div>
+  <p class="note-text" id="hsOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-quiz" aria-labelledby="h-quiz" hidden>
   <h2 id="h-quiz" tabindex="-1" data-k="st.quiz"></h2>
   <p class="hint" data-k="qz.hint"></p>
@@ -2906,6 +2923,30 @@
   S("yg.s11", "पैर की मांसपेशियाँ कसकर छोड़ दीजिए।", "Tighten the muscles of your legs and then let them go.");
   S("yg.s12", "कंधों को ढीला छोड़िए और जबड़ा ढीला कीजिए।", "Let your shoulders drop and let your jaw relax.");
   S("yg.s13", "धीरे-धीरे साँस लीजिए और छोड़िए, दस बार। साँस की गिनती मन में कीजिए।", "Breathe in and out slowly, ten times. Count the breaths in your mind.");
+  S("st.hisaab", "हिसाब", "Hisaab, my money book");
+  S("st.hisaabAria", "अपने खर्च और आए पैसे लिखने और आज का हिसाब सुनने की स्क्रीन खोलिए", "Open the screen where you write your spending and money received, and hear today's total");
+  S("hs.note", "यह सिर्फ़ वही हिसाब रखता है जो आप खुद लिखते हैं। यह बैंक से नहीं जुड़ता, न ही एसएमएस या यूपीआई पढ़ता है, और यह नहीं बता सकता कि कोई भुगतान सच में हुआ या नहीं। रकम और नाम आपके फ़ोन में ही रहते हैं।", "This keeps only the entries you type yourself. It does not connect to a bank, it does not read SMS or UPI, and it cannot tell whether a payment really happened. The amounts and names stay on your phone.");
+  S("hs.hint", "किस चीज़ का और कितने रुपये, लिखकर बताइए कि खर्च हुआ या आया। ऐप आज का जोड़ बोलकर सुनाएगा।", "Type what it was for and how many rupees, then say whether it was spent or received. The app will speak today's total.");
+  S("hs.what", "किस चीज़ का", "What for");
+  S("hs.amount", "रकम, रुपये में", "Amount, in rupees");
+  S("hs.spent", "खर्च जोड़ो", "Add money spent");
+  S("hs.got", "आया हुआ जोड़ो", "Add money received");
+  S("hs.list", "आज का हिसाब", "Today's entries");
+  S("hs.none", "आज कोई एंट्री नहीं है।", "No entries today.");
+  S("hs.total", "आज खर्च {0} रुपये, आया {1} रुपये, बचा {2} रुपये।", "Today spent {0} rupees, received {1} rupees, left {2} rupees.");
+  S("hs.saved", "{0}, {1} रुपये जोड़ दिए।", "Added {0}, {1} rupees.");
+  S("hs.deleted", "{0} की एंट्री हटा दी।", "Deleted the entry for {0}.");
+  S("hs.del", "हटाओ", "Delete");
+  S("hs.delAria", "{0}, {1} रुपये की एंट्री हटाओ", "Delete the entry {0}, {1} rupees");
+  S("hs.sure", "{0}, {1} रुपये की एंट्री हटानी है? हाँ या रद्द चुनिए।", "Delete {0}, {1} rupees? Choose yes or cancel.");
+  S("hs.yes", "हाँ, हटाओ", "Yes, delete");
+  S("hs.cancel", "रद्द", "Cancel");
+  S("hs.kept", "एंट्री हटाई नहीं, वैसी ही है।", "Nothing deleted, the entry is still there.");
+  S("hs.needWhat", "पहले लिखिए किस चीज़ का है।", "First type what it was for.");
+  S("hs.needAmt", "रकम शून्य से बड़ी लिखिए, जैसे 40 या 12.50।", "Write an amount bigger than zero, like 40 or 12.50.");
+  S("hs.spentTag", "खर्च", "spent");
+  S("hs.gotTag", "आया", "received");
+  S("hs.count", "आज {0} एंट्री हैं।", "{0} entries today.");
 
   /* ---------- shop explore and computer commands (v6) ---------- */
   S("shop.explore", "एक्सप्लोर: दुकान के बारे में", "Explore shop");
@@ -3100,7 +3141,7 @@
   (function () {
     var order = [
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
-      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["profile", "grp.everyday"],
+      ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
@@ -5651,7 +5692,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"]
   };
 
 
@@ -10443,6 +10484,126 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
   function refreshMeds() { mdRender(); }
 
+  /* ---------- v56: hisaab, his own money entries and the day's total ---------- */
+  var HS = { list: [], pending: -1 };
+  function hsLoad() {
+    try {
+      var raw = localStorage.getItem("bh_hisaab");
+      if (raw) HS.list = JSON.parse(raw) || [];
+    } catch (e) { HS.list = []; }
+    if (!Array.isArray(HS.list)) HS.list = [];
+  }
+  function hsSave() { try { localStorage.setItem("bh_hisaab", JSON.stringify(HS.list)); } catch (e) {} }
+  function hsOut(txt) { var p = $("hsOut"); if (p) p.textContent = txt || ""; }
+  function hsSay(txt) { hsOut(txt); sayMsg(msg([{ text: txt }])); }
+  function hsToday() {
+    var d = new Date(), stamp = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    return HS.list.filter(function (r) { return r.day === stamp; });
+  }
+  function hsMoney(n) {
+    var v = Math.round(n * 100) / 100;
+    return String(v);
+  }
+  function hsRender() {
+    var host = $("hsList");
+    if (!host) return;
+    host.innerHTML = "";
+    var rows = hsToday();
+    var spent = 0, got = 0;
+    rows.forEach(function (r) { if (r.dir === "spent") spent += r.amt; else got += r.amt; });
+    var tot = $("hsTotal");
+    if (tot) tot.textContent = t("hs.total", [hsMoney(spent), hsMoney(got), hsMoney(got - spent)]) + " " + t("hs.count", [String(rows.length)]);
+    if (!rows.length) {
+      var p = document.createElement("p");
+      p.className = "note-text";
+      p.textContent = t("hs.none");
+      host.appendChild(p);
+      return;
+    }
+    rows.forEach(function (r) {
+      var i = HS.list.indexOf(r);
+      var row = document.createElement("div");
+      row.className = "ctRow";
+      var line = document.createElement("p");
+      line.className = "note-text";
+      line.textContent = r.what + ", " + hsMoney(r.amt) + " " + t(r.dir === "spent" ? "hs.spentTag" : "hs.gotTag");
+      row.appendChild(line);
+      if (HS.pending === i) {
+        var q = document.createElement("p");
+        q.className = "note-text";
+        q.textContent = t("hs.sure", [r.what, hsMoney(r.amt)]);
+        row.appendChild(q);
+        var yes = document.createElement("button");
+        yes.type = "button";
+        yes.className = "btn danger";
+        yes.textContent = t("hs.yes");
+        yes.setAttribute("aria-label", t("hs.delAria", [r.what, hsMoney(r.amt)]));
+        yes.setAttribute("data-hsyes", String(i));
+        var no = document.createElement("button");
+        no.type = "button";
+        no.className = "btn small";
+        no.textContent = t("hs.cancel");
+        no.setAttribute("aria-label", t("hs.cancel"));
+        no.setAttribute("data-hscancel", "1");
+        row.appendChild(yes);
+        row.appendChild(no);
+      } else {
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn small";
+        del.textContent = t("hs.del");
+        del.setAttribute("aria-label", t("hs.delAria", [r.what, hsMoney(r.amt)]));
+        del.setAttribute("data-hsdel", String(i));
+        row.appendChild(del);
+      }
+      host.appendChild(row);
+    });
+  }
+  function hsAdd(dir) {
+    var what = ($("hsWhat") && $("hsWhat").value ? $("hsWhat").value : "").trim();
+    var raw = ($("hsAmt") && $("hsAmt").value ? $("hsAmt").value : "").trim();
+    var amt = parseFloat(raw.replace(/,/g, ""));
+    if (!what) { hsSay(t("hs.needWhat")); return; }
+    if (!(amt > 0) || !isFinite(amt)) { hsSay(t("hs.needAmt")); return; }
+    var d = new Date();
+    HS.list.push({ what: what, amt: Math.round(amt * 100) / 100, dir: dir,
+                   day: d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(), ts: d.getTime() });
+    HS.pending = -1;
+    hsSave();
+    hsRender();
+    if ($("hsWhat")) $("hsWhat").value = "";
+    if ($("hsAmt")) $("hsAmt").value = "";
+    hsSay(t("hs.saved", [what, hsMoney(amt)]));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-hsdel],[data-hsyes],[data-hscancel]");
+    if (!b) return;
+    var i = -1, kind = "";
+    if (b.hasAttribute("data-hsdel")) { i = +b.getAttribute("data-hsdel"); kind = "del"; }
+    else if (b.hasAttribute("data-hsyes")) { i = +b.getAttribute("data-hsyes"); kind = "yes"; }
+    else { kind = "cancel"; i = HS.pending; }
+    if (kind === "cancel") { HS.pending = -1; hsRender(); hsSay(t("hs.kept")); return; }
+    var r = HS.list[i];
+    if (!r) return;
+    if (kind === "del") { HS.pending = i; hsRender(); hsSay(t("hs.sure", [r.what, hsMoney(r.amt)])); return; }
+    HS.pending = -1;
+    HS.list.splice(i, 1);
+    hsSave();
+    hsRender();
+    hsSay(t("hs.deleted", [r.what]));
+  });
+  if ($("btnHsSpent")) $("btnHsSpent").addEventListener("click", function () { hsAdd("spent"); });
+  if ($("btnHsGot")) $("btnHsGot").addEventListener("click", function () { hsAdd("got"); });
+  enterHooks.hisaab = function () {
+    HS.pending = -1;
+    hsLoad();
+    hsRender();
+    hsOut("");
+    return { key: "hs.hint" };
+  };
+
   /* ---------- v55: yoga and exercise, spoken routines with a timer ---------- */
   var YG = {
     r: -1, i: -1, timer: null,
@@ -10950,7 +11111,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- Explore: the version line and the share button ---------- */
-  var AB_VER = "v55", AB_DATE = "20 December 2026";
+  var AB_VER = "v56", AB_DATE = "20 December 2026";
   function abFill() {
     var v = $("abVer");
     if (v) v.textContent = t("ab.ver", [AB_VER, AB_DATE]);
