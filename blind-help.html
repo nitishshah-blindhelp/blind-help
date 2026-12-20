@@ -959,6 +959,7 @@
   <div id="faRun" hidden>
     <p class="note-text" id="faName"></p>
     <p class="note-text" id="faStep" style="font-size:1.15rem"></p>
+    <p class="note-text" id="faNote" hidden></p>
     <button type="button" class="btn" id="btnFaNext" data-k="fa.next" data-ka="fa.next"></button>
     <button type="button" class="btn" id="btnFaPrev" data-k="fa.prev" data-ka="fa.prev"></button>
     <button type="button" class="btn small" id="btnFaRepeat" data-k="fa.repeat" data-ka="fa.repeat"></button>
@@ -8042,6 +8043,18 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
 
   /* ---------- first aid: standard steps, and plainly when to call 112 ---------- */
   var FIRSTAID = [
+    { id: "cpr", name: { hi: "साँस रुक जाना (सीपीआर)", en: "Not breathing (CPR)" },
+      when: { hi: "व्यक्ति जवाब न दे और साँस सामान्य न चले, तो बिना देर किए 112 पर कॉल कीजिए।",
+              en: "the person does not respond and is not breathing normally. Call 112 without waiting." },
+      note: { hi: "यह कार्ड सीपीआर सिखाता नहीं, सिर्फ़ याद दिलाता है। यहाँ जान-बूझकर कोई गिनती या अनुपात नहीं दिया गया है। सीपीआर का अभ्यास किसी प्रशिक्षक से कीजिए। 112 वाले जो कहें, वही कीजिए।",
+              en: "This card does not teach CPR, it only reminds you. No counts or ratios are given here on purpose. Learn CPR practice from a trainer. Do what the 112 operator tells you." },
+      steps: [
+        { hi: "व्यक्ति को आवाज़ दीजिए और कंधे पर थपथपाइए। देखिए वह जवाब देता है या नहीं।", en: "Call the person and tap their shoulder. See whether they respond." },
+        { hi: "जवाब न मिले तो ज़ोर से मदद के लिए पुकारिए, और तुरंत 112 पर कॉल कीजिए, फ़ोन स्पीकर पर रखिए।", en: "If there is no response, shout for help and call 112 at once, with the phone on speaker." },
+        { hi: "अगर साँस सामान्य न चल रही हो और आपको प्रशिक्षण मिला हो, तो सीने के बीच में हथेली की जड़ से ज़ोर से और तेज़ दबाइए।", en: "If the person is not breathing normally and you have been trained, press hard and fast in the centre of the chest with the heel of your hand." },
+        { hi: "मदद आने या साँस लौटने तक दबाना बंद न कीजिए।", en: "Do not stop until help arrives or the person starts breathing." },
+        { hi: "प्रशिक्षण न हो तो भी 112 पर कॉल कीजिए, व्यक्ति के पास बैठिए और 112 वाले जो कहें वह कीजिए।", en: "If you have not been trained, still call 112, stay with the person and do what the 112 operator tells you." }
+      ] },
     { id: "bleed", name: { hi: "बहुत खून बहना", en: "Heavy bleeding from a cut" },
       when: { hi: "खून दस मिनट दबाने पर भी न रुके, खून फव्वारे की तरह निकले, या घायल पीला, ठंडा या बेहोश लगे।",
               en: "the bleeding does not stop after ten minutes of firm pressure, the blood spurts, or the person looks pale, cold or faint." },
@@ -8118,6 +8131,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       host.appendChild(b);
     });
     $("faRun").hidden = true;
+    var nn = $("faNote");
+    if (nn) { nn.hidden = true; nn.textContent = ""; }
     host.hidden = false;
   }
   function faStepMsg() {
@@ -8127,6 +8142,11 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function faRender(speak) {
     var m = faStepMsg();
     $("faName").textContent = disp(FA.cur.name);
+    var n2 = $("faNote");
+    if (n2) {
+      if (FA.cur.note) { n2.textContent = disp(FA.cur.note); n2.hidden = false; }
+      else { n2.textContent = ""; n2.hidden = true; }
+    }
     $("faStep").textContent = disp(m);
     if (speak !== false) sayMsg(m);
   }
