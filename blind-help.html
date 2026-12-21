@@ -4916,6 +4916,15 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       if (sub[1]) bits.push({ key: sub[1] });
       return bits;
     }
+    /* A screen that exists is never announced as missing. If it has a heading,
+       speak that heading. Only a screen that is truly absent says so. */
+    var el = $("screen-" + id);
+    if (el) {
+      var h = el.querySelector("h2");
+      var txt = h ? String(h.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (txt) return [{ text: txt }];
+      return [];
+    }
     return [{ key: "nav.noScreen" }];
   }
 
