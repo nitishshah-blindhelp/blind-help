@@ -4926,6 +4926,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
        speak that heading. Only a screen that is truly absent says so. */
     var el = $("screen-" + id);
     if (el) {
+      if (typeof enterHooks[id] === "function") return [];
       var h = el.querySelector("h2");
       var txt = h ? String(h.textContent || "").replace(/\s+/g, " ").trim() : "";
       if (txt) return [{ text: txt }];
@@ -14903,6 +14904,34 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       })(g);
     });
   }
+  /* ---------- the News part also lists the news channels themselves ---------- */
+  function newsChannelList() {
+    var out = [];
+    for (var i = 0; i < TV_CH.length; i++) {
+      var c = TV_CH[i];
+      if (c.g === "news" || c.i === "ddnews" || c.i === "ddindia") out.push(c);
+    }
+    return out;
+  }
+  function msNewsFill() {
+    var ul = $("menu-grp-news");
+    if (!ul || ul.getAttribute("data-ch") === "1") return;
+    ul.setAttribute("data-ch", "1");
+    var list = newsChannelList();
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-news-ch", c.i);
+      var label = c.hi + " / " + c.n;
+      b.textContent = label;
+      b.setAttribute("aria-label", label + ". " + t("tv.playAria"));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
   function msRender() {
     msEnsure();
     var ul = $("homeMenu");
@@ -14952,6 +14981,19 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     show(msId(g));
   });
   renderHomeMenu = function () { msRender(); };
+  (function () {
+    var oldMsRender = msRender;
+    msRender = function () { oldMsRender(); msNewsFill(); };
+  })();
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-news-ch]");
+    if (!b) return;
+    var id = b.getAttribute("data-news-ch");
+    show("tv");
+    try { tvPlay(id); } catch (err) {}
+  });
   var MS_IDX = -1;
   grpJump = function (dir) {
     MS_IDX = (MS_IDX + dir + MS_GROUPS.length) % MS_GROUPS.length;
