@@ -11481,7 +11481,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
         var b = document.createElement("button");
         b.type = "button";
         b.className = "btn small";
-        b.textContent = rdName(st);
+        b.textContent = st.n;
         b.setAttribute("aria-label", t("rd.noStreamAria", [rdPairOf(st)]));
         b.setAttribute("data-rdnos", st.i);
         host.appendChild(b);
@@ -11640,7 +11640,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var nb = el.closest("[data-rdnos]");
     if (nb) {
       var stx = rdById(nb.getAttribute("data-rdnos"));
-      if (stx) rdSay(t("rd.noStream", [rdPairOf(stx)]));
+      if (stx) sayMsg(msg([{ key: "rd.noStream", args: [rdPairOf(stx)] }]));
       return;
     }
     var stb = el.closest("[data-rdst]");
