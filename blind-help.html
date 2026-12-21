@@ -921,6 +921,31 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-bhojpuri" aria-labelledby="h-bhojpuri" hidden>
+  <h2 id="h-bhojpuri" tabindex="-1" data-k="bh.title"></h2>
+  <p class="hint" data-k="bh.intro"></p>
+  <button type="button" class="btn" data-bh="https://archive.org/download/pardeshiya-ke-chithiya-likhave/Pardeshiya%20ke%20chithiya%20likhave.mp3">परदेसिया के चिट्ठिया लिखवे / Pardeshiya Ke Chithiya Likhave</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/ghar-hi-mein-maai-ke-bulaiev/Ghar%20Hi%20Mein%20Maai%20Ke%20Bulaiev.mp3">घर ही में माई के बुलाइए / Ghar Hi Mein Maai Ke Bulaiev</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/aangana-duware-sagare/Aangana%20Duware%20Sagare.mp3">आँगना दुआरे सगरे / Aangana Duware Sagare</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/ghar-se-nikallaiy-amma_202107/Ghar-Se-Nikallaiy-Amma.mp3">घर से निकलइय अम्मा / Ghar Se Nikallaiy Amma</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/aie-ho-dada/Aie%20Ho%20Dada.mp3">आए हो दादा / Aie Ho Dada</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/palkan-ki-chaav-mein/Palkan%20Ki%20Chaav%20Mein.mp3">पलकन की छाँव में / Palkan Ki Chaav Mein</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/ShailbalaShatak-4/ShailbalaShatak-4.mp3">शैलबाला शतक 4 / Shailbala Shatak 4</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-1543-AC/ICCR-1543-AC_SIDE_A.mp3">भोजपुरी लोकगीत — राकेश उपाध्याय (भाग 1) / Bhojpuri folk songs by Rakesh Upadhyay (part 1)</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-1543-AC/ICCR-1543-AC_SIDE_B.mp3">भोजपुरी लोकगीत — राकेश उपाध्याय (भाग 2) / Bhojpuri folk songs by Rakesh Upadhyay (part 2)</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-750-AC/ICCR-750-AC_SIDE_A.mp3">भोजपुरी गीत, भजन, ग़ज़ल — द्वारिका मिश्र (भाग 1) / Bhojpuri geet, bhajan, ghazal by Dwarika Mishra (part 1)</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-750-AC/ICCR-750-AC_SIDE_B.mp3">भोजपुरी गीत, भजन, ग़ज़ल — द्वारिका मिश्र (भाग 2) / Bhojpuri geet, bhajan, ghazal by Dwarika Mishra (part 2)</button>
+  <button type="button" class="btn danger" id="btnBhStop" data-k="bh.stop" data-ka="bh.stopAria"></button>
+  <audio id="bhAudio" playsinline></audio>
+  <p class="note-text" id="bhOut" role="status" aria-live="polite"></p>
+  <h3 data-k="bh.kathaH"></h3>
+  <p class="hint" data-k="bh.noKatha"></p>
+  <h3 data-k="bh.radioH"></h3>
+  <p class="hint" data-k="bh.noRadio"></p>
+  <button type="button" class="btn small" id="btnBhAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-calc" aria-labelledby="h-calc" hidden>
   <h2 id="h-calc" tabindex="-1" data-k="st.calc"></h2>
   <p class="hint" data-k="cl.hint"></p>
@@ -2634,6 +2659,17 @@
   S("co.cWhite", "सफ़ेद", "white");
   S("co.cGrey", "स्लेटी", "grey");
   S("co.cBlack", "काला", "black");
+  S("bh.title", "भोजपुरी गीत", "Bhojpuri songs");
+  S("bh.intro", "नीचे दिए गए गीत सीधे ऐप के अंदर चलते हैं। कोई गाना दबाइये। रोकने के लिए गाना रोको दबाइये।", "The songs below play inside the app. Press any song. Press Stop the song to stop it.");
+  S("bh.playing", "{0} चल रहा है।", "Playing {0}.");
+  S("bh.fail", "यह गाना नहीं चल पाया। इंटरनेट जाँचिए या दूसरा गाना दबाइये।", "This song did not play. Check the internet or press another song.");
+  S("bh.stop", "गाना रोको", "Stop the song");
+  S("bh.stopAria", "चल रहा गाना रोकिए", "Stop the song that is playing");
+  S("bh.stopped", "गाना बंद हो गया।", "The song stopped.");
+  S("bh.kathaH", "कथा और कहानी", "Katha and stories");
+  S("bh.noKatha", "भोजपुरी कथा या कहानी का ऐसा ऑडियो नहीं मिला जो ऐप के अंदर चले। इसलिए यहाँ सिर्फ़ गीत हैं।", "No Bhojpuri katha or story audio was found that plays inside the app, so this page has songs only.");
+  S("bh.radioH", "भोजपुरी रेडियो", "Bhojpuri radio");
+  S("bh.noRadio", "भोजपुरी रेडियो का ऐसा स्टेशन अभी नहीं मिला जो ऐप के अंदर पक्का चले। जब मिलेगा, यहीं जोड़ दिया जाएगा।", "No Bhojpuri radio station was found yet that reliably plays inside the app. When one is found it will be added here.");
   S("co.clothH", "कपड़े का रंग", "Colour of clothes");
   S("co.clothNote", "यह बटन कपड़े का रंग बताता है, साथ में हल्का या गहरा, और सादा या छापा। कपड़ा कैमरे के सामने सीधा और थोड़ा दूर रखिए।", "This button tells the colour of the cloth, with light or dark, and plain or patterned. Hold the cloth straight in front of the camera, a little away from it.");
   S("co.cloth", "कपड़े का रंग देखो", "Colour of clothes");
@@ -3849,6 +3885,12 @@
       label: { hi: "समय और तारीख", en: "Time and date" },
       hint: { hi: "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", en: "Press Tell me the time, Tell me today's date, or Tell me both." },
       help: { hi: "बटन दबाइए, ऐप बोलकर बताएगा कि अभी कितने बजे हैं और आज कौन सी तारीख और दिन है।", en: "Press a button and the app says the time now, and today's date and day." }
+    },
+    {
+      id: "bhojpuri",
+      label: { hi: "भोजपुरी गीत", en: "Bhojpuri songs" },
+      hint: { hi: "भोजपुरी के गीत सीधे ऐप में चलते हैं। कोई गाना दबाइये।", en: "Bhojpuri songs play right inside the app. Press any song." },
+      help: { hi: "भोजपुरी के गीतों की सूची। कोई भी गाना दबाने पर वहीं ऐप के अंदर चलता है। कथा या कहानी का ऐसा ऑडियो नहीं मिला जो ऐप में चले, इसलिए यहाँ सिर्फ़ गीत हैं।", en: "A list of Bhojpuri songs. Press any song and it plays inside the app. No katha or story audio was found that plays in the app, so this page has songs only." }
     },
     {
       id: "battery",
@@ -8298,6 +8340,33 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnClAgain").addEventListener("click", function () {
     sayMsg(msg([{ key: "st.calc" }, { key: "cl.hint" }, { key: "cl.examples" }]));
   });
+  /* ---------- Bhojpuri songs: they play inside the app ---------- */
+  function bhOut(txt) { var p = $("bhOut"); if (p) p.textContent = txt || ""; }
+  function bhStopSong(quiet) {
+    var a = $("bhAudio");
+    if (a) { try { a.pause(); } catch (e) {} try { a.removeAttribute("src"); a.load(); } catch (e) {} }
+    if (!quiet) { bhOut(t("bh.stopped")); say("bh.stopped"); }
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-bh]");
+    if (!b) return;
+    var url = b.getAttribute("data-bh");
+    var name = (b.textContent || "").replace(/\s+/g, " ").trim();
+    var a = $("bhAudio");
+    if (!a || !url) return;
+    try { a.pause(); } catch (er) {}
+    a.src = url;
+    a.onerror = function () { bhOut(t("bh.fail")); say("bh.fail"); };
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { bhOut(t("bh.fail")); say("bh.fail"); });
+    bhOut(t("bh.playing", [name]));
+    sayMsg(msg([{ key: "bh.playing", args: [name] }]));
+  });
+  if ($("btnBhStop")) $("btnBhStop").addEventListener("click", function () { bhStopSong(false); });
+  if ($("btnBhAgain")) $("btnBhAgain").addEventListener("click", function () { sayMsg(msg([{ key: "bh.title" }, { key: "bh.intro" }])); });
+  enterHooks.bhojpuri = function () { return { key: "bh.intro" }; };
   enterHooks.calc = function () { return { key: "cl.hint" }; };
 
 
