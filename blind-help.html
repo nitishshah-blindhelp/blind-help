@@ -12394,7 +12394,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      Reading written text — the browser OCR engine, loaded only when the
      button is first pressed so the app itself stays small.
      ===================================================================== */
-  var OCR = { loaded: false, loading: false, worker: null, langs: "hin+eng", busy: false };
+  var OCR = { loaded: false, loading: false, worker: null, workerNum: null, loadingNum: false, scripting: false, langs: "hin+eng", busy: false };
 
   function ocrOut(txt) { var p = $("camReadOut"); if (p) p.textContent = txt || ""; }
   function ocrSay(key, args) {
@@ -12411,39 +12411,55 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     b.setAttribute("aria-label", t(key) + " " + t("cam.langBothAria"));
   }
 
-  function ocrLoad(cb) {
-    if (OCR.worker) { cb(); return; }
-    if (OCR.loading) { setTimeout(function () { ocrLoad(cb); }, 400); return; }
-    OCR.loading = true;
-    var start = function () {
-      try {
-        OCR.worker = window.Tesseract.createWorker(OCR.langs, 1, {
-          logger: function () {},
-          workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
-          corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0/",
-          langPath: "https://tessdata.projectnaptha.com/4.0.0"
-        });
-        OCR.worker.then(function (w) {
-          OCR.worker = w;
-          OCR.loading = false;
-          cb();
-        }).catch(function () {
-          OCR.worker = null;
-          OCR.loading = false;
-          ocrSay("cam.readFail");
-        });
-      } catch (e) {
-        OCR.worker = null;
-        OCR.loading = false;
-        ocrSay("cam.readFail");
-      }
-    };
-    if (window.Tesseract) { start(); return; }
+  function ocrScript(cb) {
+    if (window.Tesseract) { cb(); return; }
+    if (OCR.scripting) { setTimeout(function () { ocrScript(cb); }, 400); return; }
+    OCR.scripting = true;
     var s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
-    s.onload = start;
-    s.onerror = function () { OCR.loading = false; ocrSay("cam.readFail"); };
+    s.onload = function () { OCR.scripting = false; cb(); };
+    s.onerror = function () {
+      OCR.scripting = false; OCR.loading = false; OCR.loadingNum = false;
+      ocrSay("cam.readFail");
+    };
     document.head.appendChild(s);
+  }
+
+  function ocrMake(lang) {
+    return window.Tesseract.createWorker(lang, 1, {
+      logger: function () {},
+      workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+      corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0/",
+      langPath: "https://tessdata.projectnaptha.com/4.0.0"
+    });
+  }
+
+  /* Two reading engines. The Hindi engine reads Hindi words well but it
+     mangles Latin digits — it read a printed 12/2027 as 2/2027. So the words
+     come from the Hindi engine and every number is read again by the English
+     engine, which reads digits correctly. A number is spoken only when both
+     reads back the same digits; otherwise it is replaced with three dots and
+     he is told the number was not clear. */
+  function ocrLoad(cb) {
+    if (OCR.worker && OCR.workerNum) { cb(); return; }
+    if (OCR.loading || OCR.loadingNum) { setTimeout(function () { ocrLoad(cb); }, 400); return; }
+    var ready = function () { if (OCR.worker && OCR.workerNum) cb(); };
+    ocrScript(function () {
+      if (!OCR.worker) {
+        OCR.loading = true;
+        try {
+          ocrMake(OCR.langs).then(function (w) { OCR.worker = w; OCR.loading = false; ready(); })
+            .catch(function () { OCR.worker = null; OCR.loading = false; ocrSay("cam.readFail"); });
+        } catch (e) { OCR.loading = false; ocrSay("cam.readFail"); }
+      }
+      if (!OCR.workerNum) {
+        OCR.loadingNum = true;
+        try {
+          ocrMake("eng").then(function (w) { OCR.workerNum = w; OCR.loadingNum = false; ready(); })
+            .catch(function () { OCR.workerNum = null; OCR.loadingNum = false; ocrSay("cam.readFail"); });
+        } catch (e) { OCR.loadingNum = false; ocrSay("cam.readFail"); }
+      }
+    });
   }
 
   function ocrFrame(scale) {
@@ -12460,40 +12476,48 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return c;
   }
 
-  /* every number, date and amount in a block of text, normalised so that
-     "12/2027" and "12 / 2027" compare as the same thing */
-  function ocrNumbers(txt) {
-    var m = String(txt).match(/[0-9][0-9\s\/\.,:\-]*[0-9]|[0-9]/g) || [];
+  function ocrToks(txt) {
+    var m = String(txt).match(/[0-9][0-9\/\.\-,:]*/g) || [];
     var out = [];
-    for (var i = 0; i < m.length; i++) {
-      var v = m[i].replace(/\s+/g, "");
-      if (v.length > 0) out.push(v);
-    }
+    for (var i = 0; i < m.length; i++) out.push(m[i].replace(/\s+/g, ""));
     return out;
   }
-  function ocrSameNumbers(a, b) {
-    if (a.length !== b.length) return false;
-    var x = a.slice().sort(), y = b.slice().sort();
-    for (var i = 0; i < x.length; i++) { if (x[i] !== y[i]) return false; }
-    return true;
+  function ocrSuffix(a, b) {
+    return b === a || (b.length > a.length && b.slice(b.length - a.length) === a);
   }
-  function ocrMaskNumbers(txt, bad) {
-    var out = String(txt);
-    for (var i = 0; i < bad.length; i++) {
-      if (!bad[i]) continue;
-      var re = new RegExp(bad[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
-      out = out.replace(re, "\u2026");
+  function ocrPick(a, list) {
+    var hit = null, n = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (ocrSuffix(a, list[i])) { if (hit !== list[i]) n++; hit = list[i]; }
     }
-    return out;
+    return (n === 1) ? hit : null;
+  }
+  /* Put the trusted digits into the text. A number is only kept when the
+     English read backs it; anything else becomes three dots. */
+  function ocrMerge(text, d1, d2) {
+    var tt = ocrToks(text), out = [], bad = false, idx = 0;
+    var positional = (tt.length === d1.length && tt.length === d2.length);
+    for (var i = 0; i < tt.length; i++) {
+      var a = tt[i], rep = null;
+      if (positional && d1[i] === d2[i] && ocrSuffix(a, d1[i])) rep = d1[i];
+      else {
+        var p1 = ocrPick(a, d1), p2 = ocrPick(a, d2);
+        if (p1 && p1 === p2) rep = p1;
+      }
+      if (rep === null) { bad = true; rep = "\u2026"; }
+      out.push(rep);
+    }
+    var txt = String(text).replace(/[0-9][0-9\/\.\-,:]*/g, function () { return out[idx++]; });
+    return { text: txt, uncertain: bad };
   }
 
   function ocrClean(txt) {
     return String(txt || "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
   }
 
-  /* read the same paper twice, at two sizes. Text is spoken from the first
-     read, but a number is only spoken when both reads agree on it; where they
-     disagree the number is dropped and he is told to hold it again. */
+  /* read the paper three times: words with the Hindi engine, numbers twice
+     with the English engine at two sizes. Numbers are only spoken when the
+     two number reads agree with each other and with the words. */
   function camRead() {
     if (OCR.busy) return;
     var small = ocrFrame(1);
@@ -12503,38 +12527,28 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var first = !OCR.worker;
     ocrSay(first ? "cam.readFirst" : "cam.reading");
     ocrLoad(function () {
-      var w = OCR.worker;
-      if (!w || !w.recognize) { OCR.busy = false; ocrSay("cam.readFail"); return; }
-      var passA = w.recognize(small.toDataURL("image/jpeg", 0.95));
-      passA.then(function (ra) {
-        var a = ocrClean(ra && ra.data ? ra.data.text : "");
-        if (!a || a.length < 2) { OCR.busy = false; ocrSay("cam.readNone"); return; }
-        w.recognize(big.toDataURL("image/jpeg", 0.95)).then(function (rb) {
-          OCR.busy = false;
-          var b = ocrClean(rb && rb.data ? rb.data.text : "");
-          var na = ocrNumbers(a), nb = ocrNumbers(b);
-          var agree = ocrSameNumbers(na, nb);
-          var shown = a.length > 600 ? a.slice(0, 600) + "\u2026" : a;
-          if (!agree) {
-            var inB = {};
-            for (var i = 0; i < nb.length; i++) inB[nb[i]] = (inB[nb[i]] || 0) + 1;
-            var bad = [];
-            for (var j = 0; j < na.length; j++) {
-              if (inB[na[j]]) { inB[na[j]]--; bad.push(""); }
-              else bad.push(na[j]);
-            }
-            shown = ocrMaskNumbers(shown, bad);
+      var wt = OCR.worker, wn = OCR.workerNum;
+      if (!wt || !wt.recognize || !wn || !wn.recognize) { OCR.busy = false; ocrSay("cam.readFail"); return; }
+      var smallUrl = small.toDataURL("image/jpeg", 0.95);
+      var bigUrl = big.toDataURL("image/jpeg", 0.95);
+      wt.recognize(smallUrl).then(function (rt) {
+        var raw = ocrClean(rt && rt.data ? rt.data.text : "");
+        if (!raw || raw.length < 2) { OCR.busy = false; ocrSay("cam.readNone"); return; }
+        wn.setParameters({ tessedit_pageseg_mode: "6", tessedit_char_whitelist: "" }).then(function () {
+          return wn.recognize(smallUrl);
+        }).then(function (r1) {
+          var d1 = ocrToks(r1 && r1.data ? r1.data.text : "");
+          return wn.recognize(bigUrl).then(function (r2) {
+            var d2 = ocrToks(r2 && r2.data ? r2.data.text : "");
+            var m = ocrMerge(raw, d1, d2);
+            OCR.busy = false;
+            var shown = m.text.length > 600 ? m.text.slice(0, 600) + "\u2026" : m.text;
             ocrOut(shown);
-            sayMsg(msg([{ key: "cam.readDigits" }, { key: "cam.readOk", args: [shown] }]));
-            return;
-          }
-          ocrOut(shown);
-          sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+            if (m.uncertain) sayMsg(msg([{ key: "cam.readDigits" }, { key: "cam.readOk", args: [shown] }]));
+            else sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+          });
         }).catch(function () { OCR.busy = false; ocrSay("cam.readNone"); });
-      }).catch(function () {
-        OCR.busy = false;
-        ocrSay("cam.readNone");
-      });
+      }).catch(function () { OCR.busy = false; ocrSay("cam.readNone"); });
     });
   }
 
