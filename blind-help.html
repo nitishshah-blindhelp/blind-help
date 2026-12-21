@@ -3253,6 +3253,7 @@
   S("ab.title", "एक्सप्लोर, ऐप की पूरी जानकारी", "Explore, all about the app");
   S("aa.title", "ऐप के बारे में", "About the app");
   S("st.cam", "कैमरा", "Camera");
+  S("cam.vidReady", "सीधा है। वीडियो शुरू करने के लिए वीडियो शुरू करो बटन दबाइए।", "It is straight. Press Start video when you want to begin.");
   S("st.camAria", "कैमरा खोलिए: फ़ोटो, वीडियो और सीधा रखने की सलाह", "Open the camera: photo, video and straight-holding guidance");
   S("cam.hint", "कैमरा खुलते ही फ़ोन सीधा रखने की सलाह बोली जाती है। सलाह सिर्फ़ तब बोली जाती है जब बात बदलती है, ताकि बार-बार न बोले।", "As soon as the camera opens it starts telling you how to hold the phone. It only speaks when the advice changes, so it does not chatter.");
   S("cam.note", "कैमरा और माइक के लिए ब्राउज़र अनुमति मांगेगा, हाँ दबाइए। फ़ोटो और वीडियो फ़ोन में ही रहते हैं, कहीं नहीं जाते।", "The browser will ask for camera and microphone permission; press allow. Photos and videos stay on your phone, they are not uploaded anywhere.");
@@ -5374,6 +5375,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["tv", "टीवी", "television", "चैनल", "channel"], say: function () { show("tv"); } },
       { k: ["about the app", "app ke baare", "ऐप के बारे में", "जानकारी"], say: function () { show("aboutapp"); } },
       { k: ["camera", "कैमरा", "photo", "फ़ोटो", "selfie", "वीडियो"], say: function () { show("cam"); } },
+      { k: ["video shuru", "recording shuru", "वीडियो शुरू"], say: function () { show("cam"); CAM.intent = "video"; camRecordStart(); } },
+      { k: ["video band", "recording band", "वीडियो बंद"], say: function () { camRecordStop(); } },
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
       { k: ["webpage", "read a webpage", "वेबपेज पढ़ो", "link"], say: function () { show("webread"); } },
@@ -12075,7 +12078,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      sharpness are measured from the camera picture itself.
      ===================================================================== */
   var CAM = {
-    stream: null, mode: "environment", running: false, auto: true,
+    stream: null, mode: "environment", intent: "photo", running: false, auto: true,
     tilt: null, loop: null, lastKey: "", okSince: 0, lastShot: 0,
     rec: null, chunks: [], recStart: 0, blobUrl: "", blobKind: "", blob: null
   };
@@ -12219,6 +12222,11 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       camSayOnce(key);
       return;
     }
+    if (CAM.intent === "video") {
+      CAM.okSince = 0;
+      if (!CAM.rec) camSayOnce("cam.vidReady");
+      return;
+    }
     camSayOnce("cam.g.ok");
     var now = Date.now();
     if (!CAM.okSince) CAM.okSince = now;
@@ -12329,10 +12337,10 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     b.setAttribute("aria-pressed", CAM.auto ? "true" : "false");
   }
 
-  $("btnCamSelfie").addEventListener("click", function () { CAM.okSince = 0; camStart("user"); });
-  $("btnCamBack").addEventListener("click", function () { CAM.okSince = 0; camStart("environment"); });
+  $("btnCamSelfie").addEventListener("click", function () { CAM.intent = "photo"; CAM.okSince = 0; camStart("user"); });
+  $("btnCamBack").addEventListener("click", function () { CAM.intent = "photo"; CAM.okSince = 0; camStart("environment"); });
   $("btnCamShot").addEventListener("click", function () { camCapture(); });
-  $("btnCamRec").addEventListener("click", function () { camRecordStart(); });
+  $("btnCamRec").addEventListener("click", function () { CAM.intent = "video"; camRecordStart(); });
   $("btnCamRecStop").addEventListener("click", function () { camRecordStop(); });
   $("btnCamStop").addEventListener("click", function () { camStopAll(false); });
   $("btnCamShare").addEventListener("click", function () { camShare(); });
