@@ -2488,6 +2488,10 @@
   S("ed.part2", "दूसरा हिस्सा बनाओ", "Make the second part");
   S("ed.need", "पहले कोई ऑडियो फ़ाइल चुनिए।", "Choose an audio file first.");
   S("ed.rendering", "आवाज़ तैयार हो रही है।", "Preparing the audio.");
+  S("time.hint", "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", "Press Tell me the time, Tell me today's date, or Tell me both.");
+  S("battery.hint", "बैटरी बताओ बटन दबाइए। ऐप बताएगा कितने प्रतिशत बैटरी है और चार्ज हो रही है या नहीं।", "Press the Tell me the battery button. The app says what percent is left and whether it is charging.");
+  S("rv.hint", "रिकॉर्ड दबाइए और बोलिए, फिर रोककर सहेजिए। सहेजी हुई आवाज़ नीचे सुन सकते हैं।", "Press record and speak, then stop and save. You can hear the saved recording below.");
+  S("tx.hint", "नीचे लिखा हुआ टेक्स्ट डालिए, फिर बोलो दबाइए। ऐप उसे आवाज़ में पढ़कर सुनाएगा।", "Type or paste your text below, then press speak. The app reads it aloud.");
   S("rc.hint", "विधि चुनिए। फिर हर कदम सुनाया जाएगा; अगला और पिछला दबाकर आगे-पीछे जाइए। सामग्री का बटन अलग से सामग्री सुनाता है।", "Choose a recipe. Each step is read out; use Next and Previous to move. The ingredients button reads the ingredients on their own.");
   S("rc.time", "रिकॉर्डिंग चल रही है, {0} सेकंड।", "Recording, {0} seconds.");
   S("rc.done", "रिकॉर्डिंग तैयार, {0} सेकंड। सुनिए, फ़ाइल बनाइए, या एडिटर में खोलिए।", "The recording is ready, {0} seconds. Listen, make the file, or open it in the editor.");
@@ -7463,7 +7467,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     }).catch(function () { say("sb.fail"); });
   });
   $("btnRecAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.rec" }, { key: "rc.hint" }])); });
-  enterHooks.rec = function () { return { key: "rc.hint" }; };
+  enterHooks.rec = function () { return { key: "rv.hint" }; };
 
   /* ---------- podcast ---------- */
   function pdLines() {
@@ -8255,7 +8259,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { key: "ts.voices", args: [ST.tsVoices.length] },
       { key: "ts.rate", args: [ST.tsRate.toFixed(2)] }, { key: "ts.pitch", args: [ST.tsPitch.toFixed(2)] }, { key: "ts.note" }]));
   });
-  enterHooks.tts = function () { tsFill(); return { key: "ts.hint" }; };
+  enterHooks.tts = function () { tsFill(); return { key: "tx.hint" }; };
 
 
   /* ---------- calculator ---------- */
