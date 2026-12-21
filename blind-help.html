@@ -11690,7 +11690,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function tvLabel(ch) { return disp(tvPair(ch)); }
   function tvOut(txt) { var p = $("tvOut"); if (p) p.textContent = txt || ""; }
   function tvNow(txt) { var p = $("tvNow"); if (p) p.textContent = txt || ""; }
-  function tvSay(txt) { tvOut(txt); sayMsg(msg([{ text: txt }])); }
+  function tvSayKey(key, args) { var p = pair(key, args); tvOut(disp(p)); sayMsg(msg([{ key: key, args: args }])); }
   function tvCurId() { return lsGet(K.tvCh, ""); }
   function tvChosenLine() {
     var ch = tvById(tvCurId());
@@ -11735,14 +11735,14 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     };
     var s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";
-    s.onerror = function () { TV.loading = false; tvSay(t("tv.noApi")); };
+    s.onerror = function () { TV.loading = false; tvSayKey("tv.noApi"); };
     document.head.appendChild(s);
   }
 
   function tvOpenSite(ch) {
     var txt = t("tv.ytOnly", [tvPair(ch)]);
     tvOut(txt);
-    sayMsg(msg([{ text: txt }, { key: "tv.ytSay", args: [tvPair(ch)] }]));
+    sayMsg(msg([{ key: "tv.ytOnly", args: [tvPair(ch)] }, { key: "tv.ytSay", args: [tvPair(ch)] }]));
     try { window.open(ch.u, "_blank"); } catch (e) {}
   }
 
@@ -11753,7 +11753,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     tvSetCur(id);
     TV.want = id; TV.tries = 0;
     tvNow(t("tv.starting", [tvPair(ch)]));
-    if (!quiet) sayMsg(msg([{ text: t("tv.starting", [tvPair(ch)]) }]));
+    if (!quiet) sayMsg(msg([{ key: "tv.starting", args: [tvPair(ch)] }]));
     tvEnsureApi(function () {
       try {
         if (TV.player && TV.player.loadVideoById) {
@@ -11784,10 +11784,10 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       var list = TV_CH.filter(function (c) { return !c.open; });
       var i = list.indexOf(ch);
       var nxt = list[(i + 1 + list.length) % list.length];
-      tvSay(t("tv.fail", [tvPair(ch)]));
+      tvSayKey("tv.fail", [tvPair(ch)]);
       setTimeout(function () { tvPlay(nxt.i, true); }, 1200);
     } else {
-      tvSay(t("tv.failAll"));
+      tvSayKey("tv.failAll");
     }
   }
 
@@ -11796,7 +11796,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     clearTimeout(TV.timer);
     try { if (TV.player && TV.player.stopVideo) TV.player.stopVideo(); } catch (e) {}
     tvNow(t("tv.now"));
-    if (!quiet) tvSay(t("tv.stopped"));
+    if (!quiet) tvSayKey("tv.stopped");
   }
 
   function tvStep() {
@@ -11815,14 +11815,14 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   $("btnTvPlay").addEventListener("click", function () {
     var id = tvCurId();
-    if (!id) { tvSay(t("tv.noChosen")); return; }
+    if (!id) { tvSayKey("tv.noChosen"); return; }
     tvPlay(id);
   });
   $("btnTvStop").addEventListener("click", function () { tvStop(false); });
   $("btnTvNext").addEventListener("click", tvStep);
   $("btnTvYt").addEventListener("click", function () {
     var ch = tvById(tvCurId());
-    if (!ch) { tvSay(t("tv.noChosen")); return; }
+    if (!ch) { tvSayKey("tv.noChosen"); return; }
     tvOut(t("tv.ytSay", [tvPair(ch)]));
     try { window.open(ch.u, "_blank"); } catch (e) {}
     sayMsg(msg([{ key: "tv.ytSay", args: [tvPair(ch)] }]));
