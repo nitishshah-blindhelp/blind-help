@@ -4692,6 +4692,39 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     return [{ key: "nav.noScreen" }];
   }
 
+  /* ---------- the phone's back button: one step per level ----------
+     Every screen, and every opened group inside radio, is one step. Back at
+     home is the only place where back leaves the app. */
+  var NAV = { stack: [{ screen: "home", open: "" }], silent: false };
+  function navDesc(st) { return (st.screen || "") + "|" + (st.open || ""); }
+  function navRecord(st) {
+    var top = NAV.stack[NAV.stack.length - 1];
+    if (navDesc(top) === navDesc(st)) { top.screen = st.screen; top.open = st.open || ""; return; }
+    NAV.stack.push({ screen: st.screen, open: st.open || "" });
+    try { history.pushState({ bhStep: NAV.stack.length }, ""); } catch (e) {}
+  }
+  function navBack() {
+    if (NAV.stack.length > 1) {
+      try { history.back(); return; } catch (e) {}
+    }
+    goHome(currentScreen);
+  }
+  function navApply(st) {
+    NAV.silent = true;
+    try {
+      if (st.screen === "radio") {
+        RD.open = st.open || "";
+        try { rdRenderStates(); rdRenderStations(); } catch (e) {}
+      }
+      if (st.screen !== currentScreen || st.screen === "radio") show(st.screen, null, true);
+    } finally { NAV.silent = false; }
+  }
+  window.addEventListener("popstate", function () {
+    if (NAV.stack.length > 1) NAV.stack.pop();
+    var st = NAV.stack[NAV.stack.length - 1] || { screen: "home", open: "" };
+    navApply(st);
+  });
+
   function show(id, extraParts, quiet) {
     var target = $("screen-" + id);
     if (!target) {
@@ -4714,6 +4747,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (extraParts) parts = parts.concat(extraParts);
     focusHeading(target);
     sayMsg(msg(parts), quiet);
+    if (!NAV.silent) navRecord({ screen: id, open: (id === "radio") ? (RD.open || "") : "" });
   }
 
   function goHome(fromId) {
@@ -4756,7 +4790,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       if (up) { openerByScreen[up] = backto; show(up); return; }
     }
     var back = el.closest("[data-back]");
-    if (back) { goHome(currentScreen); return; }
+    if (back) { navBack(); return; }
   });
 
   /* =====================================================================
@@ -11647,9 +11681,14 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (stb) { rdPlay(stb.getAttribute("data-rdst")); return; }
     var sb = el.closest("[data-rdstate]");
     if (sb) {
-      RD.open = sb.getAttribute("data-rdstate") || "";
+      var wantKey = sb.getAttribute("data-rdstate") || "";
+      if (!wantKey && NAV.stack.length > 1 && NAV.stack[NAV.stack.length - 1].screen === "radio") {
+        try { history.back(); return; } catch (e) {}
+      }
+      RD.open = wantKey;
       rdRenderStates();
       rdRenderStations();
+      navRecord({ screen: "radio", open: RD.open });
       if (RD.open === "__OLD") sayMsg(msg([{ key: "rd.oldGroup" }, { key: "rd.oldNote" }]));
       else if (RD.open) sayMsg(msg([{ text: t("rd.stationsH", [rdStatePair(RD.open)]) }]));
       return;
