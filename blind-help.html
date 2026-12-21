@@ -3273,6 +3273,7 @@
   S("cam.readNone", "कुछ पढ़ा नहीं जा सका। काग़ज़ को रोशनी में सीधा रखिए और फिर दबाइए।", "Nothing could be read. Hold the paper straight in good light and press again.");
   S("cam.readFail", "पढ़ने का इंजन नहीं खुल पाया। इंटरनेट जाँचिए।", "The reading engine could not load. Check the internet.");
   S("cam.readOk", "पढ़ा गया: {0}", "It says: {0}");
+  S("cam.readDigits", "कुछ नंबर साफ़ नहीं पढ़े गए। जहाँ तीन बिंदु हैं वहाँ नंबर पक्का नहीं है। काग़ज़ को थोड़ा पास और सीधा रखकर फिर दबाइए।", "Some numbers were not read clearly. Where there are three dots, the number is not certain. Hold the paper a little closer and straight, then press again.");
   S("st.camAria", "कैमरा खोलिए: फ़ोटो, वीडियो और सीधा रखने की सलाह", "Open the camera: photo, video and straight-holding guidance");
   S("cam.hint", "कैमरा खुलते ही फ़ोन सीधा रखने की सलाह बोली जाती है। सलाह सिर्फ़ तब बोली जाती है जब बात बदलती है, ताकि बार-बार न बोले।", "As soon as the camera opens it starts telling you how to hold the phone. It only speaks when the advice changes, so it does not chatter.");
   S("cam.note", "कैमरा और माइक के लिए ब्राउज़र अनुमति मांगेगा, हाँ दबाइए। फ़ोटो और वीडियो फ़ोन में ही रहते हैं, कहीं नहीं जाते।", "The browser will ask for camera and microphone permission; press allow. Photos and videos stay on your phone, they are not uploaded anywhere.");
@@ -12445,34 +12446,91 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     document.head.appendChild(s);
   }
 
-  function ocrFrame() {
+  function ocrFrame(scale) {
     var v = camVideo();
     if (!v || !v.videoWidth) return null;
+    var s = scale || 1;
     var c = document.createElement("canvas");
-    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.width = Math.round(v.videoWidth * s);
+    c.height = Math.round(v.videoHeight * s);
     var g = c.getContext("2d");
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
     try { g.drawImage(v, 0, 0, c.width, c.height); } catch (e) { return null; }
     return c;
   }
 
+  /* every number, date and amount in a block of text, normalised so that
+     "12/2027" and "12 / 2027" compare as the same thing */
+  function ocrNumbers(txt) {
+    var m = String(txt).match(/[0-9][0-9\s\/\.,:\-]*[0-9]|[0-9]/g) || [];
+    var out = [];
+    for (var i = 0; i < m.length; i++) {
+      var v = m[i].replace(/\s+/g, "");
+      if (v.length > 0) out.push(v);
+    }
+    return out;
+  }
+  function ocrSameNumbers(a, b) {
+    if (a.length !== b.length) return false;
+    var x = a.slice().sort(), y = b.slice().sort();
+    for (var i = 0; i < x.length; i++) { if (x[i] !== y[i]) return false; }
+    return true;
+  }
+  function ocrMaskNumbers(txt, bad) {
+    var out = String(txt);
+    for (var i = 0; i < bad.length; i++) {
+      if (!bad[i]) continue;
+      var re = new RegExp(bad[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+      out = out.replace(re, "\u2026");
+    }
+    return out;
+  }
+
+  function ocrClean(txt) {
+    return String(txt || "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+  }
+
+  /* read the same paper twice, at two sizes. Text is spoken from the first
+     read, but a number is only spoken when both reads agree on it; where they
+     disagree the number is dropped and he is told to hold it again. */
   function camRead() {
     if (OCR.busy) return;
-    var c = ocrFrame();
-    if (!c) { ocrSay("cam.noCam"); return; }
+    var small = ocrFrame(1);
+    var big = ocrFrame(1.6);
+    if (!small || !big) { ocrSay("cam.noCam"); return; }
     OCR.busy = true;
     var first = !OCR.worker;
     ocrSay(first ? "cam.readFirst" : "cam.reading");
     ocrLoad(function () {
       var w = OCR.worker;
       if (!w || !w.recognize) { OCR.busy = false; ocrSay("cam.readFail"); return; }
-      w.recognize(c.toDataURL("image/jpeg", 0.9)).then(function (res) {
-        OCR.busy = false;
-        var txt = (res && res.data && res.data.text) ? String(res.data.text) : "";
-        txt = txt.replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
-        if (!txt || txt.length < 2) { ocrSay("cam.readNone"); return; }
-        var shown = txt.length > 600 ? txt.slice(0, 600) + "…" : txt;
-        ocrOut(shown);
-        sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+      var passA = w.recognize(small.toDataURL("image/jpeg", 0.95));
+      passA.then(function (ra) {
+        var a = ocrClean(ra && ra.data ? ra.data.text : "");
+        if (!a || a.length < 2) { OCR.busy = false; ocrSay("cam.readNone"); return; }
+        w.recognize(big.toDataURL("image/jpeg", 0.95)).then(function (rb) {
+          OCR.busy = false;
+          var b = ocrClean(rb && rb.data ? rb.data.text : "");
+          var na = ocrNumbers(a), nb = ocrNumbers(b);
+          var agree = ocrSameNumbers(na, nb);
+          var shown = a.length > 600 ? a.slice(0, 600) + "\u2026" : a;
+          if (!agree) {
+            var inB = {};
+            for (var i = 0; i < nb.length; i++) inB[nb[i]] = (inB[nb[i]] || 0) + 1;
+            var bad = [];
+            for (var j = 0; j < na.length; j++) {
+              if (inB[na[j]]) { inB[na[j]]--; bad.push(""); }
+              else bad.push(na[j]);
+            }
+            shown = ocrMaskNumbers(shown, bad);
+            ocrOut(shown);
+            sayMsg(msg([{ key: "cam.readDigits" }, { key: "cam.readOk", args: [shown] }]));
+            return;
+          }
+          ocrOut(shown);
+          sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+        }).catch(function () { OCR.busy = false; ocrSay("cam.readNone"); });
       }).catch(function () {
         OCR.busy = false;
         ocrSay("cam.readNone");
