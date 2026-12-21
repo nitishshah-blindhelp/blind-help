@@ -1244,10 +1244,6 @@
   <h3 data-k="tv.bhaktiH"></h3>
   <div id="tvBhakti"></div>
 
-  <h3 data-k="tv.odH"></h3>
-  <p class="hint" data-k="tv.odNote"></p>
-  <div id="tvOd"></div>
-
   <button type="button" class="btn small" id="btnTvAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" id="btnTvBack" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -11749,12 +11745,6 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     { i: "timesnow", g: "news", n: "Times Now Navbharat", hi: "टाइम्स नाउ नवभारत", k: "tv.k.news", v: "cyIw5ngy6mo", u: "https://www.youtube.com/channel/UCMk9Tdc-d1BIcAFaSppiVkw/live" },
     { i: "aastha", g: "bhakti", n: "Aastha", hi: "आस्था", k: "tv.k.bhakti", v: "P1chg99gi7E", u: "https://www.youtube.com/@aasthachannel/live" },
     { i: "aasthabhajan", g: "bhakti", n: "Aastha Bhajan", hi: "आस्था भजन", k: "tv.k.bhakti", v: "EMdeiun9GY0", u: "https://www.youtube.com/@aasthabhajan/live" },
-    { i: "ytbhojpuri", g: "yt", n: "Bhojpuri Cinema", hi: "भोजपुरी सिनेमा", k: "tv.k.bhojpuri", open: 1, u: "https://www.youtube.com/@bhojpuricinema/live" },
-    { i: "ytgoldmines", g: "yt", n: "Goldmines Bhojpuri", hi: "गोल्डमाइंस भोजपुरी", k: "tv.k.bhojpuri", open: 1, u: "https://www.youtube.com/@goldminesbhojpuri/live" },
-    { i: "ytwave", g: "yt", n: "Wave Music Bhojpuri", hi: "वेव म्यूज़िक भोजपुरी", k: "tv.k.bhojpuri", open: 1, u: "https://www.youtube.com/@wavemusicbhojpuri/live" },
-    { i: "ytsadhna", g: "yt", n: "Sadhna TV", hi: "साधना टीवी", k: "tv.k.devyt", open: 1, u: "https://www.youtube.com/@sadhnatv/live" },
-    { i: "ytshubh", g: "yt", n: "Shubh TV", hi: "शुभ टीवी", k: "tv.k.devyt", open: 1, u: "https://www.youtube.com/@shubhtv/live" },
-    { i: "ytdisha", g: "yt", n: "Disha TV", hi: "दिशा टीवी", k: "tv.k.devyt", open: 1, u: "https://www.youtube.com/@dishatv/live" }
   ];
   var TV = { player: null, loading: false, cb: null, want: "", tries: 0, timer: null };
 
@@ -11795,7 +11785,6 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     tvButtons($("tvDd"), TV_CH.filter(function (c) { return c.g === "dd"; }));
     tvButtons($("tvNews"), TV_CH.filter(function (c) { return c.g === "news"; }));
     tvButtons($("tvBhakti"), TV_CH.filter(function (c) { return c.g === "bhakti"; }));
-    tvButtons($("tvOd"), TV_CH.filter(function (c) { return c.g === "yt"; }));
     tvChosenLine();
   }
   function refreshTV() { tvRender(); }
