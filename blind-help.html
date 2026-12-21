@@ -156,6 +156,38 @@
 </section>
 
 
+
+<style>
+#camBox{position:relative;width:100%;max-width:480px;background:#000;margin:0 0 12px}
+#camBox video{width:100%;display:block}
+</style>
+<section class="screen" id="screen-cam" aria-labelledby="h-cam" hidden>
+  <h2 id="h-cam" tabindex="-1" data-k="st.cam"></h2>
+  <p class="hint" data-k="cam.hint"></p>
+  <p class="note-text" data-k="cam.note"></p>
+
+  <div id="camBox"><video id="camVideo" muted playsinline autoplay></video></div>
+  <p class="note-text" id="camGuide" role="status" aria-live="polite"></p>
+
+  <button type="button" class="btn" id="btnCamSelfie" data-k="cam.selfie" data-ka="cam.selfieAria"></button>
+  <button type="button" class="btn" id="btnCamBack" data-k="cam.backcam" data-ka="cam.backcamAria"></button>
+  <button type="button" class="btn" id="btnCamShot" data-k="cam.shot" data-ka="cam.shotAria"></button>
+  <button type="button" class="btn" id="btnCamRec" data-k="cam.recStart" data-ka="cam.recStartAria"></button>
+  <button type="button" class="btn danger" id="btnCamRecStop" data-k="cam.recStop" data-ka="cam.recStopAria" hidden></button>
+  <button type="button" class="btn small" id="btnCamAuto" data-k="cam.autoOn" data-ka="cam.autoOnAria" aria-pressed="true"></button>
+
+  <h3 data-k="cam.lastH"></h3>
+  <p class="note-text" id="camLast" role="status" aria-live="polite"></p>
+  <a class="btn" id="camSave" data-k="cam.save" data-ka="cam.saveAria" download="blind-help-photo.jpg" hidden></a>
+  <a class="btn" id="camSaveVid" data-k="cam.saveVid" data-ka="cam.saveVidAria" download="blind-help-video.webm" hidden></a>
+  <button type="button" class="btn" id="btnCamShare" data-k="cam.share" data-ka="cam.shareAria" hidden></button>
+  <p class="note-text" id="camOut" role="status" aria-live="polite"></p>
+
+  <button type="button" class="btn" id="btnCamStop" data-k="cam.stop" data-ka="cam.stopAria"></button>
+  <button type="button" class="btn small" id="btnCamAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-aboutapp" aria-labelledby="h-aboutapp" hidden>
   <h2 id="h-aboutapp" tabindex="-1" data-k="aa.title"></h2>
   <p class="hint" data-k="aa.intro"></p>
@@ -3220,6 +3252,53 @@
   S("pr.total", "सब मिलाकर पहले {0}, अब {1}.", "All together was {0}, now {1}.");
   S("ab.title", "एक्सप्लोर, ऐप की पूरी जानकारी", "Explore, all about the app");
   S("aa.title", "ऐप के बारे में", "About the app");
+  S("st.cam", "कैमरा", "Camera");
+  S("st.camAria", "कैमरा खोलिए: फ़ोटो, वीडियो और सीधा रखने की सलाह", "Open the camera: photo, video and straight-holding guidance");
+  S("cam.hint", "कैमरा खुलते ही फ़ोन सीधा रखने की सलाह बोली जाती है। सलाह सिर्फ़ तब बोली जाती है जब बात बदलती है, ताकि बार-बार न बोले।", "As soon as the camera opens it starts telling you how to hold the phone. It only speaks when the advice changes, so it does not chatter.");
+  S("cam.note", "कैमरा और माइक के लिए ब्राउज़र अनुमति मांगेगा, हाँ दबाइए। फ़ोटो और वीडियो फ़ोन में ही रहते हैं, कहीं नहीं जाते।", "The browser will ask for camera and microphone permission; press allow. Photos and videos stay on your phone, they are not uploaded anywhere.");
+  S("cam.selfie", "सेल्फी कैमरा", "Selfie camera");
+  S("cam.selfieAria", "सामने वाला कैमरा चालू कीजिए", "Turn on the front camera");
+  S("cam.backcam", "पीछे का कैमरा", "Back camera");
+  S("cam.backcamAria", "पीछे वाला कैमरा चालू कीजिए", "Turn on the back camera");
+  S("cam.shot", "फ़ोटो लो", "Take photo");
+  S("cam.shotAria", "अभी फ़ोटो लीजिए", "Take a photo now");
+  S("cam.recStart", "वीडियो शुरू करो", "Start video");
+  S("cam.recStartAria", "वीडियो रिकॉर्डिंग शुरू कीजिए", "Start recording video");
+  S("cam.recStop", "वीडियो बंद करो", "Stop video");
+  S("cam.recStopAria", "रिकॉर्डिंग बंद कीजिए", "Stop recording");
+  S("cam.autoOn", "खुद फ़ोटो: चालू", "Auto photo: on");
+  S("cam.autoOnAria", "खुद बनने वाला फ़ोटो बंद कीजिए", "Turn automatic photo off");
+  S("cam.autoOff", "खुद फ़ोटो: बंद", "Auto photo: off");
+  S("cam.autoOffAria", "खुद बनने वाला फ़ोटो चालू कीजिए", "Turn automatic photo on");
+  S("cam.lastH", "आखिरी फ़ोटो या वीडियो", "Last photo or video");
+  S("cam.save", "सहेजो", "Save");
+  S("cam.saveAria", "फ़ोटो फ़ोन में सहेजिए", "Save the photo to the phone");
+  S("cam.saveVid", "वीडियो सहेजो", "Save video");
+  S("cam.saveVidAria", "वीडियो फ़ोन में सहेजिए", "Save the video to the phone");
+  S("cam.share", "शेयर करो", "Share");
+  S("cam.shareAria", "फ़ोटो या वीडियो शेयर कीजिए", "Share the photo or video");
+  S("cam.stop", "कैमरा बंद करो", "Stop camera");
+  S("cam.stopAria", "कैमरा बंद कीजिए", "Turn the camera off");
+  S("cam.opening", "कैमरा खुल रहा है, ज़रा रुकिए।", "Opening the camera, please wait.");
+  S("cam.on", "कैमरा चालू है। फ़ोन सीधा रखिए।", "The camera is on. Hold the phone straight.");
+  S("cam.off", "कैमरा बंद हो गया।", "The camera is off.");
+  S("cam.denied", "कैमरा की अनुमति नहीं मिली। ब्राउज़र में कैमरा चालू करके फिर दबाइए।", "Camera permission was not given. Allow the camera in the browser and press again.");
+  S("cam.noCam", "इस फ़ोन पर कैमरा नहीं खुल पाया।", "The camera could not be opened on this phone.");
+  S("cam.noTilt", "फ़ोन का झुकाव पता नहीं चल रहा, इसलिए सीधा रखने की सलाह बंद है। फ़ोटो बटन से ले सकते हैं।", "The phone's tilt cannot be read, so the straight-holding advice is off. You can still take photos with the button.");
+  S("cam.g.tiltR", "फ़ोन थोड़ा दाईं ओर झुका है, सीधा कीजिए।", "The phone is tilted a little to the right, straighten it.");
+  S("cam.g.tiltL", "फ़ोन थोड़ा बायें ओर झुका है, सीधा कीजिए।", "The phone is tilted a little to the left, straighten it.");
+  S("cam.g.tiltF", "फ़ोन थोड़ा आगे झुका है, ऊपर कीजिए।", "The phone is tilted forward, lift the top.");
+  S("cam.g.tiltB", "फ़ोन थोड़ा पीछे झुका है, नीचे कीजिए।", "The phone is tilted back, lower the top.");
+  S("cam.g.dark", "रोशनी कम है, किसी रोशनी वाली जगह जाइये।", "The light is low, move somewhere brighter.");
+  S("cam.g.bright", "रोशनी बहुत तेज़ है, छाया में आइये।", "The light is too strong, move into shade.");
+  S("cam.g.blur", "फ़ोटो साफ़ नहीं है, लेंस पोंछिए या फ़ोन स्थिर रखिए।", "The picture is not sharp, wipe the lens or hold the phone still.");
+  S("cam.g.ok", "ठीक है, फ़ोटो ले रहा हूँ।", "That is good, taking the photo.");
+  S("cam.shotDone", "फ़ोटो हो गयी। सहेजने के लिए सहेजो दबाइए।", "Photo taken. Press Save to keep it.");
+  S("cam.recOn", "रिकॉर्डिंग शुरू हो गी है। बंद करने के लिए वीडियो बंद करो दबाइए।", "Recording has started. Press Stop video when you are done.");
+  S("cam.recDone", "रिकॉर्डिंग बंद हो गई। लंबाई {0} सेकंड।", "Recording stopped. It is {0} seconds long.");
+  S("cam.recFail", "वीडियो रिकॉर्डिंग इस ब्राउज़र में नहीं हो पाई। फ़ोटो ले सकते हैं।", "Video recording is not available in this browser. You can still take photos.");
+  S("cam.shareNo", "शेयर इस ब्राउज़र में नहीं हो सकता। सहेजो दबाइए।", "Sharing is not available in this browser. Use Save.");
+  S("cam.nothing", "अभी कोई फ़ोटो या वीडियो नहीं है।", "There is no photo or video yet.");
   S("aa.intro", "यह पेज ऐप की पूरी जानकारी एक जगह देता है। हर बात नीचे एक-एक पंक्ति में है।", "This page puts everything about the app in one place. Each item is one line below.");
   S("aa.nameH", "ऐप का नाम", "App name");
   S("aa.name", "Blind Help");
@@ -3839,7 +3918,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
-      ["vid", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
+      ["vid", "grp.media"], ["cam", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -5294,6 +5373,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
       { k: ["tv", "टीवी", "television", "चैनल", "channel"], say: function () { show("tv"); } },
       { k: ["about the app", "app ke baare", "ऐप के बारे में", "जानकारी"], say: function () { show("aboutapp"); } },
+      { k: ["camera", "कैमरा", "photo", "फ़ोटो", "selfie", "वीडियो"], say: function () { show("cam"); } },
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
       { k: ["webpage", "read a webpage", "वेबपेज पढ़ो", "link"], say: function () { show("webread"); } },
@@ -6560,7 +6640,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], tv: ["st.tv", "tv.hint"], aboutapp: ["aa.title", "aa.intro"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"], account: ["st.account"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], tv: ["st.tv", "tv.hint"], cam: ["st.cam", "cam.hint"], aboutapp: ["aa.title", "aa.intro"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"], account: ["st.account"]
   };
 
 
@@ -11986,6 +12066,298 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       try { tvStop(true); } catch (e) {}
       return oldRadio ? oldRadio() : null;
     };
+  })();
+
+
+  /* =====================================================================
+     Camera — photo, video, and spoken guidance on how the phone is held.
+     The tilt advice uses the phone's own motion sensors; light and
+     sharpness are measured from the camera picture itself.
+     ===================================================================== */
+  var CAM = {
+    stream: null, mode: "environment", running: false, auto: true,
+    tilt: null, loop: null, lastKey: "", okSince: 0, lastShot: 0,
+    rec: null, chunks: [], recStart: 0, blobUrl: "", blobKind: "", blob: null
+  };
+
+  function camEl(id) { return $(id); }
+  function camOut(txt) { var p = camEl("camOut"); if (p) p.textContent = txt || ""; }
+  function camGuide(txt) { var p = camEl("camGuide"); if (p) p.textContent = txt || ""; }
+  function camSay(key, args) {
+    var p = pair(key, args);
+    camGuide(disp(p));
+    sayMsg(msg([{ key: key, args: args }]));
+  }
+  function camSayOnce(key, args) {
+    if (CAM.lastKey === key) return;
+    CAM.lastKey = key;
+    camSay(key, args);
+  }
+  function camLast(txt) { var p = camEl("camLast"); if (p) p.textContent = txt || ""; }
+
+  function camVideo() { return camEl("camVideo"); }
+
+  function camStart(mode, quiet) {
+    CAM.mode = mode || CAM.mode;
+    camStopStream();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camSay("cam.noCam");
+      return;
+    }
+    if (!quiet) camSay("cam.opening");
+    var constraints = { video: { facingMode: CAM.mode, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false };
+    navigator.mediaDevices.getUserMedia(constraints).then(function (st) {
+      CAM.stream = st;
+      CAM.running = true;
+      var v = camVideo();
+      if (v) {
+        v.srcObject = st;
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      camSay("cam.on");
+      CAM.lastKey = "cam.on";
+      camStartTilt();
+      camStartLoop();
+    }).catch(function () {
+      camSay("cam.denied");
+    });
+  }
+
+  function camStopStream() {
+    if (CAM.stream) {
+      try { CAM.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+      CAM.stream = null;
+    }
+    CAM.running = false;
+    var v = camVideo();
+    if (v) { try { v.srcObject = null; } catch (e) {} }
+    if (CAM.loop) { clearInterval(CAM.loop); CAM.loop = null; }
+    if (CAM.tilt) { window.removeEventListener("deviceorientation", CAM.tilt); CAM.tilt = null; }
+  }
+
+  function camStopAll(quiet) {
+    if (CAM.rec) { try { CAM.rec.stop(); } catch (e) {} }
+    camStopStream();
+    camGuide("");
+    CAM.lastKey = "";
+    if (!quiet) camSay("cam.off");
+  }
+
+  /* ---------- tilt ---------- */
+  function camStartTilt() {
+    if (typeof DeviceOrientationEvent === "undefined") { camNoTilt(); return; }
+    var begin = function () {
+      CAM.tilt = function (e) {
+        if (e.gamma === null && e.beta === null) return;
+        CAM.tiltG = (typeof e.gamma === "number") ? e.gamma : 0;
+        CAM.tiltB = (typeof e.beta === "number") ? e.beta : 0;
+        CAM.haveTilt = true;
+      };
+      window.addEventListener("deviceorientation", CAM.tilt, true);
+    };
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      DeviceOrientationEvent.requestPermission().then(function (r) {
+        if (r === "granted") begin(); else camNoTilt();
+      }).catch(function () { camNoTilt(); });
+    } else {
+      begin();
+    }
+    setTimeout(function () { if (!CAM.haveTilt) camNoTilt(); }, 2500);
+  }
+  function camNoTilt() {
+    if (CAM.haveTilt) return;
+    CAM.tiltOff = true;
+    camSay("cam.noTilt");
+  }
+
+  /* ---------- picture checks ---------- */
+  function camFrameStats() {
+    var v = camVideo();
+    if (!v || !v.videoWidth) return null;
+    var w = 48, h = 36;
+    if (!CAM.canvas) { CAM.canvas = document.createElement("canvas"); CAM.canvas.width = w; CAM.canvas.height = h; }
+    var c = CAM.canvas, g = c.getContext("2d");
+    try { g.drawImage(v, 0, 0, w, h); } catch (e) { return null; }
+    var d;
+    try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+    var sum = 0, n = w * h, lum = new Array(n);
+    for (var i = 0; i < n; i++) {
+      var L = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+      lum[i] = L; sum += L;
+    }
+    var mean = sum / n, edge = 0, m = 0;
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        var k = y * w + x;
+        edge += Math.abs(lum[k] - lum[k - 1]) + Math.abs(lum[k] - lum[k - w]);
+        m++;
+      }
+    }
+    return { bright: mean, sharp: edge / m };
+  }
+
+  function camLoopOnce() {
+    if (!CAM.running) return;
+    var st = camFrameStats();
+    if (!st) return;
+    var key = "";
+    if (!CAM.tiltOff && CAM.haveTilt) {
+      var g = CAM.tiltG || 0, b = CAM.tiltB || 0;
+      if (Math.abs(g) > 7) key = (g > 0) ? "cam.g.tiltR" : "cam.g.tiltL";
+      else if (b > 0 && b < 40) key = "cam.g.tiltB";
+      else if (b > 140) key = "cam.g.tiltF";
+    }
+    if (!key) {
+      if (st.bright < 45) key = "cam.g.dark";
+      else if (st.bright > 225) key = "cam.g.bright";
+      else if (st.sharp < 6) key = "cam.g.blur";
+    }
+    if (key) {
+      CAM.okSince = 0;
+      camSayOnce(key);
+      return;
+    }
+    camSayOnce("cam.g.ok");
+    var now = Date.now();
+    if (!CAM.okSince) CAM.okSince = now;
+    if (CAM.auto && !CAM.rec && now - CAM.okSince > 1500 && now - CAM.lastShot > 4000) {
+      CAM.lastShot = now;
+      CAM.okSince = 0;
+      camCapture();
+    }
+  }
+
+  function camStartLoop() {
+    if (CAM.loop) clearInterval(CAM.loop);
+    CAM.loop = setInterval(camLoopOnce, 500);
+  }
+
+  /* ---------- photo ---------- */
+  function camCapture() {
+    var v = camVideo();
+    if (!v || !v.videoWidth) { camSay("cam.noCam"); return; }
+    var c = document.createElement("canvas");
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    var g = c.getContext("2d");
+    try { g.drawImage(v, 0, 0, c.width, c.height); } catch (e) { camSay("cam.noCam"); return; }
+    c.toBlob(function (b) {
+      if (!b) { camSay("cam.noCam"); return; }
+      if (CAM.blobUrl) { try { URL.revokeObjectURL(CAM.blobUrl); } catch (e) {} }
+      CAM.blob = b;
+      CAM.blobUrl = URL.createObjectURL(b);
+      CAM.blobKind = "photo";
+      var a = camEl("camSave");
+      if (a) { a.href = CAM.blobUrl; a.setAttribute("download", "blind-help-photo.jpg"); a.hidden = false; }
+      var av = camEl("camSaveVid");
+      if (av) av.hidden = true;
+      var sh = camEl("btnCamShare");
+      if (sh) sh.hidden = !(navigator.canShare);
+      camLast(t("cam.shotDone"));
+      camSay("cam.shotDone");
+    }, "image/jpeg", 0.92);
+  }
+
+  /* ---------- video ---------- */
+  function camRecordStart() {
+    if (!CAM.stream) { camStart(CAM.mode, true); return; }
+    if (typeof MediaRecorder === "undefined") { camSay("cam.recFail"); return; }
+    var type = "";
+    try {
+      if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) type = "video/webm;codecs=vp8,opus";
+      else if (MediaRecorder.isTypeSupported("video/webm")) type = "video/webm";
+      else if (MediaRecorder.isTypeSupported("video/mp4")) type = "video/mp4";
+    } catch (e) {}
+    try {
+      CAM.rec = type ? new MediaRecorder(CAM.stream, { mimeType: type }) : new MediaRecorder(CAM.stream);
+    } catch (e) { camSay("cam.recFail"); return; }
+    CAM.chunks = [];
+    CAM.recStart = Date.now();
+    CAM.rec.ondataavailable = function (e) { if (e.data && e.data.size) CAM.chunks.push(e.data); };
+    CAM.rec.onstop = function () {
+      var secs = Math.max(1, Math.round((Date.now() - CAM.recStart) / 1000));
+      var blob = new Blob(CAM.chunks, { type: CAM.rec.mimeType || "video/webm" });
+      CAM.blob = blob;
+      CAM.blobKind = "video";
+      if (CAM.blobUrl) { try { URL.revokeObjectURL(CAM.blobUrl); } catch (e) {} }
+      CAM.blobUrl = URL.createObjectURL(blob);
+      var av = camEl("camSaveVid");
+      if (av) { av.href = CAM.blobUrl; av.setAttribute("download", "blind-help-video.webm"); av.hidden = false; }
+      var a = camEl("camSave");
+      if (a) a.hidden = true;
+      var sh = camEl("btnCamShare");
+      if (sh) sh.hidden = !(navigator.canShare);
+      camLast(t("cam.recDone", [secs]));
+      camSay("cam.recDone", [secs]);
+      CAM.rec = null;
+      var stopBtn = camEl("btnCamRecStop");
+      if (stopBtn) stopBtn.hidden = true;
+      var startBtn = camEl("btnCamRec");
+      if (startBtn) startBtn.hidden = false;
+    };
+    try { CAM.rec.start(); } catch (e) { camSay("cam.recFail"); CAM.rec = null; return; }
+    var startBtn2 = camEl("btnCamRec");
+    if (startBtn2) startBtn2.hidden = true;
+    var stopBtn2 = camEl("btnCamRecStop");
+    if (stopBtn2) stopBtn2.hidden = false;
+    camSay("cam.recOn");
+  }
+
+  function camRecordStop() {
+    if (!CAM.rec) { camSay("cam.nothing"); return; }
+    try { CAM.rec.stop(); } catch (e) {}
+  }
+
+  function camShare() {
+    if (!CAM.blob) { camSay("cam.nothing"); return; }
+    if (!navigator.canShare || !navigator.share) { camSay("cam.shareNo"); return; }
+    var file = new File([CAM.blob], CAM.blobKind === "video" ? "blind-help-video.webm" : "blind-help-photo.jpg",
+      { type: CAM.blob.type || "image/jpeg" });
+    if (navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Blind Help" }).catch(function () {});
+    } else {
+      camSay("cam.shareNo");
+    }
+  }
+
+  function camAutoBtn() {
+    var b = camEl("btnCamAuto");
+    if (!b) return;
+    b.textContent = t(CAM.auto ? "cam.autoOn" : "cam.autoOff");
+    b.setAttribute("aria-label", t(CAM.auto ? "cam.autoOnAria" : "cam.autoOffAria"));
+    b.setAttribute("aria-pressed", CAM.auto ? "true" : "false");
+  }
+
+  $("btnCamSelfie").addEventListener("click", function () { CAM.okSince = 0; camStart("user"); });
+  $("btnCamBack").addEventListener("click", function () { CAM.okSince = 0; camStart("environment"); });
+  $("btnCamShot").addEventListener("click", function () { camCapture(); });
+  $("btnCamRec").addEventListener("click", function () { camRecordStart(); });
+  $("btnCamRecStop").addEventListener("click", function () { camRecordStop(); });
+  $("btnCamStop").addEventListener("click", function () { camStopAll(false); });
+  $("btnCamShare").addEventListener("click", function () { camShare(); });
+  $("btnCamAuto").addEventListener("click", function () {
+    CAM.auto = !CAM.auto;
+    CAM.okSince = 0;
+    camAutoBtn();
+  });
+  $("btnCamAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.cam" }, { key: "cam.hint" }]));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    if (el.closest("#screen-cam [data-back]")) camStopAll(true);
+  });
+  enterHooks.cam = function () {
+    camAutoBtn();
+    CAM.lastKey = "";
+    camStart(CAM.mode, true);
+    return { key: "cam.hint" };
+  };
+  (function () {
+    var oldHook = enterHooks.cam;
+    enterHooks.cam = function () { return oldHook(); };
   })();
 
   function refreshRadio() {
