@@ -913,8 +913,11 @@
   <button type="button" class="btn danger" id="btnCoStop" data-k="co.stop" data-ka="co.stop"></button>
   <p class="note-text" id="coOut" role="status" aria-live="polite"></p>
   <video id="coVideo" playsinline muted style="width:100%;max-height:1px;opacity:0.01"></video>
+
+  <h3 data-k="co.clothH"></h3>
+  <p class="hint" data-k="co.clothNote"></p>
+  <button type="button" class="btn" id="btnCoCloth" data-k="co.cloth" data-ka="co.clothAria"></button>
   <button type="button" class="btn small" id="btnCoAgain" data-k="sb.again" data-ka="sb.againAria"></button>
-  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2631,6 +2634,14 @@
   S("co.cWhite", "सफ़ेद", "white");
   S("co.cGrey", "स्लेटी", "grey");
   S("co.cBlack", "काला", "black");
+  S("co.clothH", "कपड़े का रंग", "Colour of clothes");
+  S("co.clothNote", "यह बटन कपड़े का रंग बताता है, साथ में हल्का या गहरा, और सादा या छापा। कपड़ा कैमरे के सामने सीधा और थोड़ा दूर रखिए।", "This button tells the colour of the cloth, with light or dark, and plain or patterned. Hold the cloth straight in front of the camera, a little away from it.");
+  S("co.cloth", "कपड़े का रंग देखो", "Colour of clothes");
+  S("co.clothAria", "कपड़े का रंग, हल्का या गहरा, सादा या छापा बताइये", "Tell the colour of the clothes, light or dark, plain or patterned");
+  S("co.clothOn", "कपड़ा थोड़ी देर स्थिर रखिए, रंग देख रहा हूँ।", "Hold the cloth still for a moment, I am checking the colour.");
+  S("co.clothLabel", "कपड़े का रंग:", "Colour of clothes:");
+  S("co.plain", "सादा", "plain");
+  S("co.pattern", "छापा या धारीदार", "patterned or striped");
   S("st.magnify", "बड़ा करके देखो (कैमरा)", "Magnifier (camera)");
   S("st.magnifyAria", "कैमरा की तस्वीर बड़ी करके और ज़्यादा साफ़ रंगों में देखने की स्क्रीन खोलिए", "Open the screen that makes the camera picture larger and shows it in stronger colours");
   S("mg.hint", "कैमरा चालू करके तस्वीर बड़ी दिखेगी। ज़ूम बढ़ाइए या घटाइए। रंग और साफ़ दिखाने के लिए कंट्रास्ट चालू कीजिए। तस्वीर रोकनी हो तो फ़्रीज़ दबाइए।", "The camera turns on and the picture shows large. Raise or lower the zoom. Turn contrast on to make colours stronger. Press freeze to hold the picture still.");
@@ -8407,9 +8418,116 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       }, 1500);
     }).catch(function () { say("co.noCam"); });
   });
-  $("btnCoStop").addEventListener("click", function () { coStop(); say("co.stopped"); });
+  $("btnCoStop").addEventListener("click", function () { coStop(); clStop(); say("co.stopped"); });
   $("btnCoAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.colour" }, { key: "co.hint" }])); });
   enterHooks.colour = function () { return { key: "co.hint" }; };
+
+  /* ---------- colour of clothes: colour, light or dark, plain or patterned ---------- */
+  var CL = { stream: null, timer: null, last: "", same: 0, spoken: "" };
+  function clStop() {
+    if (CL.timer) { clearInterval(CL.timer); CL.timer = null; }
+    if (CL.stream) {
+      CL.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      CL.stream = null;
+    }
+    CL.same = 0;
+  }
+  /* Look at the middle of the picture only, so the table or the wall behind
+     the cloth does not change the answer. Average colour gives the name.
+     Blocks that differ a lot from the average mean a print or stripes. */
+  function clAnalyse(v) {
+    if (!v || !v.videoWidth) return null;
+    var bw = Math.round(v.videoWidth * 0.62), bh = Math.round(v.videoHeight * 0.62);
+    var sx = Math.round((v.videoWidth - bw) / 2), sy = Math.round((v.videoHeight - bh) / 2);
+    var W = 360, H = 270;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    try { g.drawImage(v, sx, sy, bw, bh, 0, 0, W, H); } catch (e) { return null; }
+    var d;
+    try { d = g.getImageData(0, 0, W, H).data; } catch (e) { return null; }
+    var B = 12, blocks = [];
+    var nx = Math.floor(W / B), ny = Math.floor(H / B);
+    for (var by = 0; by < ny; by++) {
+      for (var bx = 0; bx < nx; bx++) {
+        var rr = 0, gg = 0, bb = 0, k = 0;
+        for (var y = 0; y < B; y++) {
+          for (var x = 0; x < B; x++) {
+            var px = ((by * B + y) * W + (bx * B + x)) * 4;
+            rr += d[px]; gg += d[px + 1]; bb += d[px + 2]; k++;
+          }
+        }
+        blocks.push([rr / k, gg / k, bb / k]);
+      }
+    }
+    var cs = 0, cg = 0, cb = 0, cn = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      var bxi = i % nx, byi = (i - bxi) / nx;
+      if (bxi >= 2 && bxi <= nx - 3 && byi >= 2 && byi <= ny - 3) {
+        cs += blocks[i][0]; cg += blocks[i][1]; cb += blocks[i][2]; cn++;
+      }
+    }
+    if (!cn) return null;
+    var ar = cs / cn, ag = cg / cn, ab = cb / cn;
+    var far = 0, tot = 0;
+    for (var j = 0; j < blocks.length; j++) {
+      var dr = blocks[j][0] - ar, dg = blocks[j][1] - ag, db = blocks[j][2] - ab;
+      tot++;
+      if (Math.sqrt(dr * dr + dg * dg + db * db) > 70) far++;
+    }
+    return { r: ar, g: ag, b: ab, frac: far / tot };
+  }
+  /* Plain or patterned is only said when the blocks clearly agree. Anything in
+     between, such as a fold or a shadow, says nothing about the pattern. */
+  function clPattern(a) {
+    if (a.frac >= 0.35) return "co.pattern";
+    if (a.frac <= 0.08) return "co.plain";
+    return "";
+  }
+  function clComma(list) {
+    var out = {};
+    langKeys().forEach(function (lg) {
+      var vals = [];
+      for (var i = 0; i < list.length; i++) {
+        var v = list[i] && list[i][lg] ? String(list[i][lg]).replace(/\s+/g, " ").trim() : "";
+        if (v) vals.push(v);
+      }
+      out[lg] = vals.join(", ");
+    });
+    return out;
+  }
+  function clSay(rd, pat) {
+    var parts = [pair(rd.key)];
+    if (rd.shade) parts.push(pair(rd.shade));
+    if (pat) parts.push(pair(pat));
+    var line = joinPair(pair("co.clothLabel"), clComma(parts));
+    coShow(disp(line));
+    sayMsg(msg([{ p: line }]));
+  }
+  function clStart() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say("sb.unsupported"); return; }
+    coStop();
+    clStop();
+    CL.last = ""; CL.spoken = "";
+    say("co.clothOn");
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (stream) {
+      CL.stream = stream;
+      var v = $("coVideo");
+      v.srcObject = stream;
+      v.play().catch(function () {});
+      CL.timer = setInterval(function () {
+        if (currentScreen !== "colour") { clStop(); return; }
+        var a = clAnalyse(v);
+        if (!a) return;
+        var rd = coRead(a.r, a.g, a.b);
+        var pat = clPattern(a);
+        var tag = rd.key + "|" + rd.shade + "|" + pat;
+        if (tag === CL.last) CL.same++; else { CL.last = tag; CL.same = 1; }
+        if (CL.same >= 3 && tag !== CL.spoken) { CL.spoken = tag; clSay(rd, pat); }
+      }, 1000);
+    }).catch(function () { say("co.noCam"); });
+  }
+  if ($("btnCoCloth")) $("btnCoCloth").addEventListener("click", function () { clStart(); });
 
   /* ---------- magnifier: a large camera picture with zoom and strong colours ---------- */
   var MG = { stream: null, zoom: 2, contrast: false, frozen: false, watch: null };
