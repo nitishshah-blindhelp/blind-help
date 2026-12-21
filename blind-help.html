@@ -1215,6 +1215,43 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+
+<style>
+#tvBox{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;background:#000;margin:0 0 12px}
+#tvBox iframe,#tvPlayer{width:100%!important;height:100%!important;border:0;display:block}
+</style>
+<section class="screen" id="screen-tv" aria-labelledby="h-tv" hidden>
+  <h2 id="h-tv" tabindex="-1" data-k="st.tv"></h2>
+  <p class="hint" data-k="tv.hint"></p>
+  <p class="note-text" data-k="tv.note"></p>
+
+  <h3 data-k="tv.what"></h3>
+  <div id="tvBox"><div id="tvPlayer"></div></div>
+  <p class="note-text" id="tvNow" role="status" aria-live="polite"></p>
+  <p class="note-text" id="tvChosen" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnTvPlay" data-k="tv.play" data-ka="tv.playAria"></button>
+  <button type="button" class="btn danger" id="btnTvStop" data-k="tv.stop" data-ka="tv.stopAria"></button>
+  <button type="button" class="btn" id="btnTvNext" data-k="tv.next" data-ka="tv.nextAria"></button>
+  <button type="button" class="btn" id="btnTvYt" data-k="tv.yt" data-ka="tv.ytAria"></button>
+  <p class="note-text" id="tvOut" role="status" aria-live="polite"></p>
+
+  <h3 data-k="tv.ddH"></h3>
+  <div id="tvDd"></div>
+
+  <h3 data-k="tv.newsH"></h3>
+  <div id="tvNews"></div>
+
+  <h3 data-k="tv.bhaktiH"></h3>
+  <div id="tvBhakti"></div>
+
+  <h3 data-k="tv.odH"></h3>
+  <p class="hint" data-k="tv.odNote"></p>
+  <div id="tvOd"></div>
+
+  <button type="button" class="btn small" id="btnTvAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" id="btnTvBack" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-photosize" aria-labelledby="h-photosize" hidden>
   <h2 id="h-photosize" tabindex="-1" data-k="st.photosize"></h2>
   <p class="hint" data-k="pr.hint"></p>
@@ -1531,7 +1568,7 @@
     name: "bh_name", num1: "bh_num1", num2: "bh_num2",
     notes: "bh_notes", rem: "bh_rem", rate: "bh_rate", voice: "bh_voice",
     lang: "bh_lang", profile: "bh_profile", enaccent: "bh_enaccent",
-    rdStation: "bh_rdstation", rdFav: "bh_rdfav"
+    rdStation: "bh_rdstation", rdFav: "bh_rdfav", tvCh: "bh_tvch"
   };
 
   /* =====================================================================
@@ -3059,6 +3096,47 @@
   S("rd.stateAria", "{0}, {1} स्टेशन। दबाकर सूची खोलिए।", "{0}, {1} stations. Press to open the list.");
   S("rd.stationsH", "{0} के स्टेशन", "Stations in {0}");
   S("rd.backStates", "राज्यों पर वापस", "Back to the states");
+  S("st.tv", "टीवी", "TV");
+  S("st.tvAria", "दूरदर्शन, हिंदी समाचार और भक्ति के चैनल देखने की स्क्रीन खोलिए", "Open the screen for Doordarshan, Hindi news and devotional channels");
+  S("tv.hint", "पहले समूह देखिए, फिर चैनल दबाइए। जो चैनल चुनेंगे वह याद रहेगा और यह स्क्रीन खुलते ही बताया जाएगा।", "Look through the groups, then press a channel. The channel you choose is remembered and spoken when this screen opens.");
+  S("tv.note", "ये चैनल यूट्यूब से चलते हैं, इसलिए डेटा लगेगा और शुरू में कभी-कभी एक स्वल्प विज्ञापन आ सकता है। इस सूची में सिर्फ़ वही चैनल हैं जो जाँच के समय सचमुच चल रहे थे।", "These channels play from YouTube, so they use data and a short ad may play first. The list holds only channels that were really running when they were checked.");
+  S("tv.what", "अभी क्या चल रहा है", "What is on now");
+  S("tv.now", "अभी कोई चैनल नहीं चल रहा।", "Nothing is playing now.");
+  S("tv.starting", "{0} चलाया जा रहा है।", "Starting {0}.");
+  S("tv.stopped", "चैनल बंद हो गया।", "Channel stopped.");
+  S("tv.chosen", "चुना हुआ चैनल: {0}", "Chosen channel: {0}");
+  S("tv.noChosen", "अभी कोई चैनल नहीं चुना। नीचे से कोई चैनल दबाइए।", "No channel chosen yet. Press a channel below.");
+  S("tv.play", "चुना हुआ चैनल चलाओ", "Play the chosen channel");
+  S("tv.playAria", "चुना हुआ चैनल चलाइए", "Play the chosen channel");
+  S("tv.stop", "बंद करो", "Stop");
+  S("tv.stopAria", "चैनल बंद कीजिए", "Stop the channel");
+  S("tv.next", "अगला चैनल", "Next channel");
+  S("tv.nextAria", "अगला चैनल चलाइए", "Play the next channel");
+  S("tv.yt", "यूट्यूब पर खोलो", "Open on YouTube");
+  S("tv.ytAria", "यह चैनल यूट्यूब पर खोलिए", "Open this channel on YouTube");
+  S("tv.ytSay", "{0} यूट्यूब पर खुल रहा है।", "Opening {0} on YouTube.");
+  S("tv.ytOnly", "{0} ऐप के अंदर नहीं चलता। यह यूट्यूब पर खुलता है।", "{0} does not play inside the app. It opens on YouTube.");
+  S("tv.fail", "{0} नहीं चल पाया। अगला चैनल लगाता हूँ।", "{0} did not play. Moving to the next channel.");
+  S("tv.failAll", "अभी कोई चैनल नहीं चल पाया। यूट्यूब पर खोलो दबाइए, वहाँ चलेगा।", "No channel played just now. Press Open on YouTube and it will play there.");
+  S("tv.silent", "अगर दस सेकंड में आवाज़ न आए तो यूट्यूब पर खोलो दबाइए।", "If you hear nothing in ten seconds, press Open on YouTube.");
+  S("tv.noApi", "यूट्यूब का प्लेयर नहीं खुल पाया। इंटरनेट जाँचिए।", "The YouTube player could not load. Check the internet.");
+  S("tv.ddH", "दूरदर्शन", "Doordarshan");
+  S("tv.newsH", "हिंदी समाचार चैनल", "Hindi news channels");
+  S("tv.bhaktiH", "भक्ति", "Devotional");
+  S("tv.odH", "यूट्यूब पर खुलने वाले चैनल", "Channels that open on YouTube");
+  S("tv.odNote", "ये चैनल ऐप के अंदर नहीं चलते। इनमें से कोई दबाने पर यूट्यूब खुलेगा और वहाँ ये अपनी साइट पर चलेंगे।", "These do not play inside the app. Pressing one opens YouTube, where it plays on its own site.");
+  S("tv.chAria", "{0}। {1}।", "{0}. {1}.");
+  S("tv.chAriaYt", "{0}। {1}। यूट्यूब पर खुलता है।", "{0}. {1}. Opens on YouTube.");
+  S("tv.k.ddnews", "सरकारी चैनल, चौबीस घंटे हिंदी खबरें", "Government channel, 24-hour Hindi news");
+  S("tv.k.ddindia", "सरकारी चैनल, भारत और दुनिया की खबरें, ज़्यादातर अंग्रेज़ी में", "Government channel, India and world news, mostly in English");
+  S("tv.k.ddbharati", "कला, संस्कृति और संगीत का सरकारी चैनल", "Government channel for art, culture and music");
+  S("tv.k.ddkisan", "खेती और किसानों के लिए सरकारी चैनल", "Government channel for farming and farmers");
+  S("tv.k.ddurdu", "उर्दू में कार्यक्रम, सरकारी चैनल", "Urdu programmes, government channel");
+  S("tv.k.ddjharkhand", "झारखंड का क्षेत्रीय सरकारी चैनल", "Jharkhand's regional government channel");
+  S("tv.k.news", "निजी हिंदी समाचार चैनल, चौबीस घंटे खबरें", "Private Hindi news channel, news round the clock");
+  S("tv.k.bhakti", "भक्ति, भजन और कथा का चैनल", "Devotional, bhajan and katha channel");
+  S("tv.k.bhojpuri", "भोजपुरी फ़िल्मों और गानों का यूट्यूब चैनल", "YouTube channel of Bhojpuri films and songs");
+  S("tv.k.devyt", "भक्ति और कथा का यूट्यूब चैनल", "YouTube channel of devotional and katha programmes");
   S("rd.backStatesAria", "राज्यों की सूची पर वापस जाइए", "Go back to the list of states");
   S("rd.stationAria", "स्टेशन {0}, {1}। दबाकर चलाइए।", "Station {0}, {1}. Press to play.");
   S("rd.failNext", "यह स्टेशन नहीं चल रहा। अगला स्टेशन: {0}", "This station is not playing. Next station: {0}");
@@ -3690,7 +3768,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
-      ["vid", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
+      ["vid", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -5109,6 +5187,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["ebooks", "books", "किताब", "किताबें", "book"], say: function () { show("ebooks"); } },
       { k: ["share", "शेयर", "भेजो"], say: function () { show("share"); } },
       { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
+      { k: ["tv", "टीवी", "television", "चैनल", "channel"], say: function () { show("tv"); } },
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
       { k: ["webpage", "read a webpage", "वेबपेज पढ़ो", "link"], say: function () { show("webread"); } },
@@ -6375,7 +6454,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"], account: ["st.account"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], tv: ["st.tv", "tv.hint"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"], account: ["st.account"]
   };
 
 
@@ -6612,6 +6691,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     refreshEbooks();
     refreshShare();
     refreshRadio();
+    refreshTV();
     refreshPhotosize();
     refreshEditor();
     refreshMeds();
@@ -11568,6 +11648,209 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var st = rdById(rdCurId());
     return st ? { key: "rd.chosen", args: [rdLabelPair(st)] } : { key: "rd.noChosen" };
   };
+
+  /* =====================================================================
+     TV — Doordarshan, Hindi news and devotional channels, plus channels
+     that only open on YouTube. A channel is listed only after it was seen
+     really running on its own official channel.
+     ===================================================================== */
+  var TV_CH = [
+    { i: "ddnews", g: "dd", n: "DD News", hi: "दूरदर्शन समाचार", k: "tv.k.ddnews", v: "qD6GkaU2lD0", u: "https://www.youtube.com/channel/UCKwucPzHZ7zCUIf7If-Wo1g/live" },
+    { i: "ddindia", g: "dd", n: "DD India", hi: "दूरदर्शन इंडिया", k: "tv.k.ddindia", v: "9X37FfIrKio", u: "https://www.youtube.com/channel/UCGDQNvybfDDeGTf4GtigXaw/live" },
+    { i: "ddbharati", g: "dd", n: "DD Bharati", hi: "दूरदर्शन भारती", k: "tv.k.ddbharati", v: "mHn0m9pSWkk", u: "https://www.youtube.com/channel/UCIAnlTV3O9NYWMI-DwYZaWg/live" },
+    { i: "ddkisan", g: "dd", n: "DD Kisan", hi: "दूरदर्शन किसान", k: "tv.k.ddkisan", v: "PqOa3tT5ccI", u: "https://www.youtube.com/channel/UCnDfmcUyhgJp6xC1LmBLfUg/live" },
+    { i: "ddurdu", g: "dd", n: "DD Urdu", hi: "दूरदर्शन उर्दू", k: "tv.k.ddurdu", v: "4BgNLFOohqM", u: "https://www.youtube.com/channel/UCu9Fj9QRAg26ZY9DhF8HSrQ/live" },
+    { i: "ddjharkhand", g: "dd", n: "DD Jharkhand", hi: "दूरदर्शन झारखंड", k: "tv.k.ddjharkhand", v: "7YLb9ijtqwM", u: "https://www.youtube.com/channel/UCIWcrT3URyL9HDyGgSJfnpg/live" },
+    { i: "aajtak", g: "news", n: "Aaj Tak", hi: "आज तक", k: "tv.k.news", v: "HlrX5vhtZyo", u: "https://www.youtube.com/channel/UCt4t-jeY85JegMlZ-E5UWtA/live" },
+    { i: "tv9", g: "news", n: "TV9 Bharatvarsh", hi: "टीवी9 भारतवर्ष", k: "tv.k.news", v: "qE_t9E_Lhm4", u: "https://www.youtube.com/channel/UCOutOIcn_oho8pyVN3Ng-Pg/live" },
+    { i: "indiatv", g: "news", n: "India TV", hi: "इंडिया टीवी", k: "tv.k.news", v: "YIkoXVyVOSI", u: "https://www.youtube.com/channel/UCttspZesZIDEwwpVIgoZtWQ/live" },
+    { i: "ndtv", g: "news", n: "NDTV India", hi: "एनडीटीवी इंडिया", k: "tv.k.news", v: "4G_3_Zh1e1w", u: "https://www.youtube.com/channel/UC9CYT9gSNLevX5ey2_6CK0Q/live" },
+    { i: "abp", g: "news", n: "ABP News", hi: "एबीपी न्यूज़", k: "tv.k.news", v: "KxxMG6hez2c", u: "https://www.youtube.com/channel/UCRWFSbif-RFENbBrSiez1DA/live" },
+    { i: "news18", g: "news", n: "News18 India", hi: "न्यूज़18 इंडिया", k: "tv.k.news", v: "7pH5eRj5ptA", u: "https://www.youtube.com/channel/UCPP3etACgdUWvizcES1dJ8Q/live" },
+    { i: "zeenews", g: "news", n: "Zee News", hi: "ज़ी न्यूज़", k: "tv.k.news", v: "AbPxbNT3SLg", u: "https://www.youtube.com/channel/UCIvaYmXn910QMdemBG3v1pQ/live" },
+    { i: "republic", g: "news", n: "Republic Bharat", hi: "रिपब्लिक भारत", k: "tv.k.news", v: "HJGhA1prrAY", u: "https://www.youtube.com/channel/UC7wXt18f2iA3EDXeqAVuKng/live" },
+    { i: "timesnow", g: "news", n: "Times Now Navbharat", hi: "टाइम्स नाउ नवभारत", k: "tv.k.news", v: "cyIw5ngy6mo", u: "https://www.youtube.com/channel/UCMk9Tdc-d1BIcAFaSppiVkw/live" },
+    { i: "aastha", g: "bhakti", n: "Aastha", hi: "आस्था", k: "tv.k.bhakti", v: "P1chg99gi7E", u: "https://www.youtube.com/@aasthachannel/live" },
+    { i: "aasthabhajan", g: "bhakti", n: "Aastha Bhajan", hi: "आस्था भजन", k: "tv.k.bhakti", v: "EMdeiun9GY0", u: "https://www.youtube.com/@aasthabhajan/live" },
+    { i: "ytbhojpuri", g: "yt", n: "Bhojpuri Cinema", hi: "भोजपुरी सिनेमा", k: "tv.k.bhojpuri", open: 1, u: "https://www.youtube.com/@bhojpuricinema/live" },
+    { i: "ytgoldmines", g: "yt", n: "Goldmines Bhojpuri", hi: "गोल्डमाइंस भोजपुरी", k: "tv.k.bhojpuri", open: 1, u: "https://www.youtube.com/@goldminesbhojpuri/live" },
+    { i: "ytwave", g: "yt", n: "Wave Music Bhojpuri", hi: "वेव म्यूज़िक भोजपुरी", k: "tv.k.bhojpuri", open: 1, u: "https://www.youtube.com/@wavemusicbhojpuri/live" },
+    { i: "ytsadhna", g: "yt", n: "Sadhna TV", hi: "साधना टीवी", k: "tv.k.devyt", open: 1, u: "https://www.youtube.com/@sadhnatv/live" },
+    { i: "ytshubh", g: "yt", n: "Shubh TV", hi: "शुभ टीवी", k: "tv.k.devyt", open: 1, u: "https://www.youtube.com/@shubhtv/live" },
+    { i: "ytdisha", g: "yt", n: "Disha TV", hi: "दिशा टीवी", k: "tv.k.devyt", open: 1, u: "https://www.youtube.com/@dishatv/live" }
+  ];
+  var TV = { player: null, loading: false, cb: null, want: "", tries: 0, timer: null };
+
+  function tvById(id) {
+    for (var i = 0; i < TV_CH.length; i++) { if (TV_CH[i].i === id) return TV_CH[i]; }
+    return null;
+  }
+  function tvPair(ch) { return { hi: ch.hi, en: ch.n }; }
+  function tvKind(ch) { return pair(ch.k); }
+  function tvLabel(ch) { return disp(tvPair(ch)); }
+  function tvOut(txt) { var p = $("tvOut"); if (p) p.textContent = txt || ""; }
+  function tvNow(txt) { var p = $("tvNow"); if (p) p.textContent = txt || ""; }
+  function tvSay(txt) { tvOut(txt); sayMsg(msg([{ text: txt }])); }
+  function tvCurId() { return lsGet(K.tvCh, ""); }
+  function tvChosenLine() {
+    var ch = tvById(tvCurId());
+    var txt = ch ? t("tv.chosen", [tvPair(ch)]) : t("tv.noChosen");
+    var p = $("tvChosen"); if (p) p.textContent = txt;
+    return txt;
+  }
+  function tvSetCur(id) { lsSet(K.tvCh, id); tvChosenLine(); tvRender(); }
+
+  function tvButtons(host, list) {
+    if (!host) return;
+    host.innerHTML = "";
+    list.forEach(function (ch) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn" + (ch.i === tvCurId() ? "" : " small");
+      b.textContent = tvLabel(ch);
+      b.setAttribute("aria-label", t(ch.open ? "tv.chAriaYt" : "tv.chAria", [tvPair(ch), tvKind(ch)]));
+      if (ch.i === tvCurId()) b.setAttribute("aria-pressed", "true");
+      b.setAttribute("data-tvch", ch.i);
+      host.appendChild(b);
+    });
+  }
+  function tvRender() {
+    tvButtons($("tvDd"), TV_CH.filter(function (c) { return c.g === "dd"; }));
+    tvButtons($("tvNews"), TV_CH.filter(function (c) { return c.g === "news"; }));
+    tvButtons($("tvBhakti"), TV_CH.filter(function (c) { return c.g === "bhakti"; }));
+    tvButtons($("tvOd"), TV_CH.filter(function (c) { return c.g === "yt"; }));
+    tvChosenLine();
+  }
+  function refreshTV() { tvRender(); }
+
+  function tvEnsureApi(cb) {
+    if (window.YT && window.YT.Player) { cb(); return; }
+    if (TV.loading) { TV.cb = cb; return; }
+    TV.loading = true;
+    TV.cb = cb;
+    window.onYouTubeIframeAPIReady = function () {
+      TV.loading = false;
+      var f = TV.cb; TV.cb = null;
+      if (typeof f === "function") f();
+    };
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = function () { TV.loading = false; tvSay(t("tv.noApi")); };
+    document.head.appendChild(s);
+  }
+
+  function tvOpenSite(ch) {
+    var txt = t("tv.ytOnly", [tvPair(ch)]);
+    tvOut(txt);
+    sayMsg(msg([{ text: txt }, { key: "tv.ytSay", args: [tvPair(ch)] }]));
+    try { window.open(ch.u, "_blank"); } catch (e) {}
+  }
+
+  function tvPlay(id, quiet) {
+    var ch = tvById(id);
+    if (!ch) return;
+    if (ch.open) { tvSetCur(id); tvOpenSite(ch); return; }
+    tvSetCur(id);
+    TV.want = id; TV.tries = 0;
+    tvNow(t("tv.starting", [tvPair(ch)]));
+    if (!quiet) sayMsg(msg([{ text: t("tv.starting", [tvPair(ch)]) }]));
+    tvEnsureApi(function () {
+      try {
+        if (TV.player && TV.player.loadVideoById) {
+          TV.player.loadVideoById(ch.v);
+        } else {
+          var host = $("tvPlayer");
+          if (!host) return;
+          TV.player = new window.YT.Player("tvPlayer", {
+            width: "100%", height: "100%", videoId: ch.v,
+            playerVars: { autoplay: 1, playsinline: 1, rel: 0, origin: location.origin },
+            events: {
+              onError: function (e) { tvFail(ch, e && e.data); }
+            }
+          });
+        }
+      } catch (err) { tvFail(ch, 0); return; }
+    });
+    clearTimeout(TV.timer);
+    TV.timer = setTimeout(function () {
+      if (TV.want !== id) return;
+      tvOut(t("tv.silent"));
+    }, 12000);
+  }
+
+  function tvFail(ch, code) {
+    TV.tries++;
+    if (TV.tries < 3) {
+      var list = TV_CH.filter(function (c) { return !c.open; });
+      var i = list.indexOf(ch);
+      var nxt = list[(i + 1 + list.length) % list.length];
+      tvSay(t("tv.fail", [tvPair(ch)]));
+      setTimeout(function () { tvPlay(nxt.i, true); }, 1200);
+    } else {
+      tvSay(t("tv.failAll"));
+    }
+  }
+
+  function tvStop(quiet) {
+    TV.want = "";
+    clearTimeout(TV.timer);
+    try { if (TV.player && TV.player.stopVideo) TV.player.stopVideo(); } catch (e) {}
+    tvNow(t("tv.now"));
+    if (!quiet) tvSay(t("tv.stopped"));
+  }
+
+  function tvStep() {
+    var list = TV_CH.filter(function (c) { return !c.open; });
+    var ch = tvById(tvCurId());
+    var i = ch ? list.indexOf(ch) : -1;
+    var nxt = list[(i + 1 + list.length) % list.length];
+    if (nxt) tvPlay(nxt.i);
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-tvch]");
+    if (b) { tvPlay(b.getAttribute("data-tvch")); return; }
+  });
+  $("btnTvPlay").addEventListener("click", function () {
+    var id = tvCurId();
+    if (!id) { tvSay(t("tv.noChosen")); return; }
+    tvPlay(id);
+  });
+  $("btnTvStop").addEventListener("click", function () { tvStop(false); });
+  $("btnTvNext").addEventListener("click", tvStep);
+  $("btnTvYt").addEventListener("click", function () {
+    var ch = tvById(tvCurId());
+    if (!ch) { tvSay(t("tv.noChosen")); return; }
+    tvOut(t("tv.ytSay", [tvPair(ch)]));
+    try { window.open(ch.u, "_blank"); } catch (e) {}
+    sayMsg(msg([{ key: "tv.ytSay", args: [tvPair(ch)] }]));
+  });
+  $("btnTvAgain").addEventListener("click", function () {
+    var ch = tvById(tvCurId());
+    sayMsg(msg([{ key: "st.tv" }, { key: "tv.hint" }, ch ? { key: "tv.chosen", args: [tvPair(ch)] } : { key: "tv.noChosen" }]));
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    if (el.closest("#screen-tv [data-back]")) tvStop(true);
+  });
+  enterHooks.tv = function () {
+    tvRender();
+    try { if (RD.playingId) rdStop(true); } catch (e) {}
+    var ch = tvById(tvCurId());
+    tvNow(t("tv.now"));
+    return ch ? { key: "tv.chosen", args: [tvPair(ch)] } : { key: "tv.noChosen" };
+  };
+  (function () {
+    var oldRadio = enterHooks.radio;
+    enterHooks.radio = function () {
+      try { tvStop(true); } catch (e) {}
+      return oldRadio ? oldRadio() : null;
+    };
+  })();
+
   function refreshRadio() {
     rdRenderFav();
     rdRenderStates();
