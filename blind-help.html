@@ -11222,19 +11222,28 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     for (var i = 0; i < RADIO_ST.length; i++) { if (RADIO_ST[i].i === id) return RADIO_ST[i]; }
     return null;
   }
-  function rdName(st) { return disp({ hi: st.hi || st.n, en: st.n }); }
+  function rdName(st) { return disp(rdPairOf(st)); }
+  function rdPairOf(st) { return { hi: st.hi || st.n, en: st.n }; }
+  function rdStatePair(k) {
+    for (var i = 0; i < RD_STATES.length; i++) { if (RD_STATES[i].k === k) return { hi: RD_STATES[i].hi, en: RD_STATES[i].en }; }
+    return { hi: k, en: k };
+  }
+  function rdLabelPair(st) {
+    var n = rdPairOf(st), s = rdStatePair(st.s);
+    return { hi: n.hi + ", " + s.hi, en: n.en + ", " + s.en };
+  }
   function rdStateName(k) {
     for (var i = 0; i < RD_STATES.length; i++) { if (RD_STATES[i].k === k) return disp({ hi: RD_STATES[i].hi, en: RD_STATES[i].en }); }
     return k;
   }
-  function rdLabel(st) { return rdName(st) + ", " + rdStateName(st.s); }
+  function rdLabel(st) { return disp(rdLabelPair(st)); }
   function rdOut(txt) { var p = $("rdOut"); if (p) p.textContent = txt || ""; }
   function rdNow(txt) { var p = $("rdNow"); if (p) p.textContent = txt || ""; }
   function rdSay(txt) { rdOut(txt); sayMsg(msg([{ text: txt }])); }
   function rdCurId() { return lsGet(K.rdStation, ""); }
   function rdChosenLine() {
     var st = rdById(rdCurId());
-    var txt = st ? t("rd.chosen", [rdLabel(st)]) : t("rd.noChosen");
+    var txt = st ? t("rd.chosen", [rdLabelPair(st)]) : t("rd.noChosen");
     var p = $("rdChosen"); if (p) p.textContent = txt;
     return txt;
   }
@@ -11260,14 +11269,14 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       b.type = "button";
       b.className = "btn";
       b.textContent = rdLabel(st);
-      b.setAttribute("aria-label", t("rd.stationAria", [rdName(st), rdStateName(st.s)]));
+      b.setAttribute("aria-label", t("rd.stationAria", [rdPairOf(st), rdStatePair(st.s)]));
       b.setAttribute("data-rdst", st.i);
       host.appendChild(b);
       var r = document.createElement("button");
       r.type = "button";
       r.className = "btn small";
-      r.textContent = t("rd.favRemove", [rdName(st)]);
-      r.setAttribute("aria-label", t("rd.favRemoveAria", [rdName(st)]));
+      r.textContent = t("rd.favRemove", [rdPairOf(st)]);
+      r.setAttribute("aria-label", t("rd.favRemoveAria", [rdPairOf(st)]));
       r.setAttribute("data-rdfavdel", st.i);
       host.appendChild(r);
     });
@@ -11291,7 +11300,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       b.type = "button";
       b.className = "btn" + (RD.open === s.k ? "" : " small");
       b.textContent = disp({ hi: s.hi, en: s.en }) + " (" + n + ")";
-      b.setAttribute("aria-label", t("rd.stateAria", [disp({ hi: s.hi, en: s.en }), n]));
+      b.setAttribute("aria-label", t("rd.stateAria", [{ hi: s.hi, en: s.en }, n]));
       b.setAttribute("aria-expanded", RD.open === s.k ? "true" : "false");
       b.setAttribute("data-rdstate", s.k);
       host.appendChild(b);
@@ -11305,7 +11314,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (!RD.open) { host.hidden = true; return; }
     host.hidden = false;
     var h = document.createElement("h3");
-    h.textContent = t("rd.stationsH", [rdStateName(RD.open)]);
+    h.textContent = t("rd.stationsH", [rdStatePair(RD.open)]);
     host.appendChild(h);
     var back = document.createElement("button");
     back.type = "button";
@@ -11320,7 +11329,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       b.type = "button";
       b.className = "btn";
       b.textContent = rdName(st) + (rdIsFav(st.i) ? " ★" : "");
-      b.setAttribute("aria-label", t("rd.stationAria", [rdName(st), rdStateName(st.s)]));
+      b.setAttribute("aria-label", t("rd.stationAria", [rdPairOf(st), rdStatePair(st.s)]));
       b.setAttribute("aria-pressed", RD.playingId === st.i ? "true" : "false");
       b.setAttribute("data-rdst", st.i);
       host.appendChild(b);
@@ -11333,15 +11342,15 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var st = rdById(rdCurId());
     if (!st) { b.disabled = true; b.textContent = t("rd.favAdd"); return; }
     b.disabled = false;
-    b.textContent = rdIsFav(st.i) ? t("rd.favRemove", [rdName(st)]) : t("rd.favAddThis", [rdName(st)]);
+    b.textContent = rdIsFav(st.i) ? t("rd.favRemove", [rdPairOf(st)]) : t("rd.favAddThis", [rdPairOf(st)]);
   }
 
   function rdFavToggle(id) {
     var st = rdById(id);
     if (!st) return;
     var a = rdFavIds(), i = a.indexOf(id);
-    if (i === -1) { a.unshift(id); rdFavSet(a); rdSay(t("rd.favAdded", [rdName(st)])); }
-    else { a.splice(i, 1); rdFavSet(a); rdSay(t("rd.favRemoved", [rdName(st)])); }
+    if (i === -1) { a.unshift(id); rdFavSet(a); rdSay(t("rd.favAdded", [rdPairOf(st)])); }
+    else { a.splice(i, 1); rdFavSet(a); rdSay(t("rd.favRemoved", [rdPairOf(st)])); }
     rdRenderFav();
     rdRenderStations();
     rdFavBtn();
@@ -11391,7 +11400,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       if (c && !RD.bad[c.i]) { nxt = c; break; }
     }
     if (!nxt) { rdStop(true); rdSay(t("rd.allFailed")); return; }
-    rdSay(t("rd.failNext", [rdLabel(nxt)]));
+    rdSay(t("rd.failNext", [rdLabelPair(nxt)]));
     setTimeout(function () { rdPlay(nxt.i, true); }, 1200);
   }
 
@@ -11403,7 +11412,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     RD.tries = (RD.tries || 0) + 1;
     if (!quiet) RD.saidAll = false;
     rdSetCur(id);
-    if (!quiet) rdSay(t("rd.loading", [rdLabel(st)]));
+    if (!quiet) rdSay(t("rd.loading", [rdLabelPair(st)]));
     var a = new Audio();
     a.preload = "none";
     a.setAttribute("playsinline", "");
@@ -11416,7 +11425,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       RD.tries = 0;
       if (RD.timer) { clearTimeout(RD.timer); RD.timer = null; }
       RD.playingId = st.i;
-      var m = t("rd.playing", [rdLabel(st)]);
+      var m = t("rd.playing", [rdLabelPair(st)]);
       rdNow(m);
       rdOut("");
       rdRenderStations();
@@ -11480,7 +11489,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       RD.open = sb.getAttribute("data-rdstate") || "";
       rdRenderStates();
       rdRenderStations();
-      if (RD.open) sayMsg(msg([{ text: t("rd.stationsH", [rdStateName(RD.open)]) }]));
+      if (RD.open) sayMsg(msg([{ text: t("rd.stationsH", [rdStatePair(RD.open)]) }]));
       return;
     }
   });
@@ -11509,9 +11518,11 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     rdRenderStates();
     rdRenderStations();
     rdFavBtn();
-    rdNow(RD.playingId ? t("rd.playing", [rdLabel(rdById(RD.playingId) || { n: "", s: "" })]) : t("rd.now"));
+    rdChosenLine();
+    var curSt = RD.playingId ? rdById(RD.playingId) : null;
+    rdNow(curSt ? t("rd.playing", [rdLabelPair(curSt)]) : t("rd.now"));
     var st = rdById(rdCurId());
-    return st ? { key: "rd.chosen", args: [rdLabel(st)] } : { key: "rd.noChosen" };
+    return st ? { key: "rd.chosen", args: [rdLabelPair(st)] } : { key: "rd.noChosen" };
   };
   function refreshRadio() {
     rdRenderFav();
