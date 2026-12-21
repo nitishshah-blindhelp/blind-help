@@ -2488,6 +2488,10 @@
   S("ed.part2", "दूसरा हिस्सा बनाओ", "Make the second part");
   S("ed.need", "पहले कोई ऑडियो फ़ाइल चुनिए।", "Choose an audio file first.");
   S("ed.rendering", "आवाज़ तैयार हो रही है।", "Preparing the audio.");
+  S("time.hint", "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", "Press Tell me the time, Tell me today's date, or Tell me both.");
+  S("battery.hint", "बैटरी बताओ बटन दबाइए। ऐप बताएगा कितने प्रतिशत बैटरी है और चार्ज हो रही है या नहीं।", "Press the Tell me the battery button. The app says what percent is left and whether it is charging.");
+  S("rv.hint", "रिकॉर्ड दबाइए और बोलिए, फिर रोककर सहेजिए। सहेजी हुई आवाज़ नीचे सुन सकते हैं।", "Press record and speak, then stop and save. You can hear the saved recording below.");
+  S("tx.hint", "नीचे लिखा हुआ टेक्स्ट डालिए, फिर बोलो दबाइए। ऐप उसे आवाज़ में पढ़कर सुनाएगा।", "Type or paste your text below, then press speak. The app reads it aloud.");
   S("rc.hint", "विधि चुनिए। फिर हर कदम सुनाया जाएगा; अगला और पिछला दबाकर आगे-पीछे जाइए। सामग्री का बटन अलग से सामग्री सुनाता है।", "Choose a recipe. Each step is read out; use Next and Previous to move. The ingredients button reads the ingredients on their own.");
   S("rc.time", "रिकॉर्डिंग चल रही है, {0} सेकंड।", "Recording, {0} seconds.");
   S("rc.done", "रिकॉर्डिंग तैयार, {0} सेकंड। सुनिए, फ़ाइल बनाइए, या एडिटर में खोलिए।", "The recording is ready, {0} seconds. Listen, make the file, or open it in the editor.");
@@ -4915,6 +4919,15 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       var bits = [{ key: sub[0] }];
       if (sub[1]) bits.push({ key: sub[1] });
       return bits;
+    }
+    /* A screen that exists is never announced as missing. If it has a heading,
+       speak that heading. Only a screen that is truly absent says so. */
+    var el = $("screen-" + id);
+    if (el) {
+      var h = el.querySelector("h2");
+      var txt = h ? String(h.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (txt) return [{ text: txt }];
+      return [];
     }
     return [{ key: "nav.noScreen" }];
   }
@@ -7454,7 +7467,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     }).catch(function () { say("sb.fail"); });
   });
   $("btnRecAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.rec" }, { key: "rc.hint" }])); });
-  enterHooks.rec = function () { return { key: "rc.hint" }; };
+  enterHooks.rec = function () { return { key: "rv.hint" }; };
 
   /* ---------- podcast ---------- */
   function pdLines() {
@@ -8246,7 +8259,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { key: "ts.voices", args: [ST.tsVoices.length] },
       { key: "ts.rate", args: [ST.tsRate.toFixed(2)] }, { key: "ts.pitch", args: [ST.tsPitch.toFixed(2)] }, { key: "ts.note" }]));
   });
-  enterHooks.tts = function () { tsFill(); return { key: "ts.hint" }; };
+  enterHooks.tts = function () { tsFill(); return { key: "tx.hint" }; };
 
 
   /* ---------- calculator ---------- */
@@ -12457,6 +12470,52 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     CAM.loop = setInterval(camLoopOnce, 500);
   }
 
+  /* ---------- short sounds: shutter click, start and stop beeps ----------
+     Made with the browser's own audio, so nothing has to be downloaded and they
+     still work without internet. Kept short and quiet, and clearly different
+     from the speaking voice. */
+  var SFX = { ctx: null };
+  function sfxCtx() {
+    if (!SFX.ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { SFX.ctx = new AC(); } catch (e) { return null; }
+    }
+    if (SFX.ctx.state === "suspended") { try { SFX.ctx.resume(); } catch (e) {} }
+    return SFX.ctx;
+  }
+  function sfxTone(freq, ms, gain, type, delay) {
+    var ctx = sfxCtx();
+    if (!ctx) return;
+    var t0 = ctx.currentTime + (delay || 0);
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.1, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (ms / 1000));
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + (ms / 1000) + 0.03);
+  }
+  function sfxNoise(ms, gain) {
+    var ctx = sfxCtx();
+    if (!ctx) return;
+    var len = Math.max(1, Math.floor(ctx.sampleRate * (ms / 1000)));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) { var k = 1 - i / len; d[i] = (Math.random() * 2 - 1) * k * k; }
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    var bp = ctx.createBiquadFilter();
+    bp.type = "bandpass"; bp.frequency.value = 2600; bp.Q.value = 0.9;
+    var g = ctx.createGain(); g.gain.value = gain || 0.3;
+    src.connect(bp); bp.connect(g); g.connect(ctx.destination);
+    try { src.start(); } catch (e) {}
+  }
+  function sfxShutter() { sfxNoise(55, 0.30); sfxTone(1800, 45, 0.09, "square", 0.02); }
+  function sfxStart() { sfxTone(880, 110, 0.10, "sine"); }
+  function sfxStop() { sfxTone(560, 100, 0.10, "sine"); sfxTone(380, 140, 0.10, "sine", 0.13); }
+
   /* ---------- photo ---------- */
   function camCapture() {
     var v = camVideo();
@@ -12465,6 +12524,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     c.width = v.videoWidth; c.height = v.videoHeight;
     var g = c.getContext("2d");
     try { g.drawImage(v, 0, 0, c.width, c.height); } catch (e) { camSay("cam.noCam"); return; }
+    sfxShutter();
     c.toBlob(function (b) {
       if (!b) { camSay("cam.noCam"); return; }
       if (CAM.blobUrl) { try { URL.revokeObjectURL(CAM.blobUrl); } catch (e) {} }
@@ -12520,6 +12580,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       if (startBtn) startBtn.hidden = false;
     };
     try { CAM.rec.start(); } catch (e) { camSay("cam.recFail"); CAM.rec = null; return; }
+    sfxStart();
     var startBtn2 = camEl("btnCamRec");
     if (startBtn2) startBtn2.hidden = true;
     var stopBtn2 = camEl("btnCamRecStop");
@@ -12529,6 +12590,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
 
   function camRecordStop() {
     if (!CAM.rec) { camSay("cam.nothing"); return; }
+    sfxStop();
     try { CAM.rec.stop(); } catch (e) {}
   }
 
