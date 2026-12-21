@@ -2488,6 +2488,7 @@
   S("ed.part2", "दूसरा हिस्सा बनाओ", "Make the second part");
   S("ed.need", "पहले कोई ऑडियो फ़ाइल चुनिए।", "Choose an audio file first.");
   S("ed.rendering", "आवाज़ तैयार हो रही है।", "Preparing the audio.");
+  S("grp.news", "समाचार", "News");
   S("time.hint", "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", "Press Tell me the time, Tell me today's date, or Tell me both.");
   S("battery.hint", "बैटरी बताओ बटन दबाइए। ऐप बताएगा कितने प्रतिशत बैटरी है और चार्ज हो रही है या नहीं।", "Press the Tell me the battery button. The app says what percent is left and whether it is charging.");
   S("rv.hint", "रिकॉर्ड दबाइए और बोलिए, फिर रोककर सहेजिए। सहेजी हुई आवाज़ नीचे सुन सकते हैं।", "Press record and speak, then stop and save. You can hear the saved recording below.");
@@ -3999,11 +4000,12 @@
   /* ---------- v22: every studio tool is its own row on the main menu ---------- */
   (function () {
     var order = [
+      ["newsread", "grp.news"], ["news", "grp.news"],
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
-      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
+      ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
-      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
+      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
