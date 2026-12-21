@@ -11361,9 +11361,13 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     back.setAttribute("aria-label", t("rd.backStatesAria"));
     back.setAttribute("data-rdstate", "");
     host.appendChild(back);
-    RADIO_ST.forEach(function (st) {
-      if (RD.open === "__OLD") { if (RD_OLD.indexOf(st.i) === -1) return; }
-      else if (st.s !== RD.open) return;
+    var list = [];
+    if (RD.open === "__OLD") {
+      RD_OLD.forEach(function (id) { var x = rdById(id); if (x) list.push(x); });
+    } else {
+      RADIO_ST.forEach(function (x) { if (x.s === RD.open) list.push(x); });
+    }
+    list.forEach(function (st) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "btn";
