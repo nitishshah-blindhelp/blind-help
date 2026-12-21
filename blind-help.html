@@ -176,6 +176,12 @@
   <button type="button" class="btn danger" id="btnCamRecStop" data-k="cam.recStop" data-ka="cam.recStopAria" hidden></button>
   <button type="button" class="btn small" id="btnCamAuto" data-k="cam.autoOn" data-ka="cam.autoOnAria" aria-pressed="true"></button>
 
+  <h3 data-k="cam.readH"></h3>
+  <p class="hint" data-k="cam.readNote"></p>
+  <button type="button" class="btn" id="btnCamRead" data-k="cam.read" data-ka="cam.readAria"></button>
+  <button type="button" class="btn small" id="btnCamLang" data-k="cam.langBoth" data-ka="cam.langBothAria"></button>
+  <p class="note-text" id="camReadOut" role="status" aria-live="polite"></p>
+
   <h3 data-k="cam.lastH"></h3>
   <p class="note-text" id="camLast" role="status" aria-live="polite"></p>
   <a class="btn" id="camSave" data-k="cam.save" data-ka="cam.saveAria" download="blind-help-photo.jpg" hidden></a>
@@ -3254,6 +3260,19 @@
   S("aa.title", "ऐप के बारे में", "About the app");
   S("st.cam", "कैमरा", "Camera");
   S("cam.vidReady", "सीधा है। वीडियो शुरू करने के लिए वीडियो शुरू करो बटन दबाइए।", "It is straight. Press Start video when you want to begin.");
+  S("cam.readH", "लिखा हुआ पढ़िये", "Read written text");
+  S("cam.readNote", "काम की चीज़ कैमरे के सामने रखिए और पढ़ो दबाइए। बिल, फ़ॉर्म, दवा की पट्टी, कूपन — जो लिखा हो, वह पढ़कर सुनाता है। पहली बार थोड़ा समय लगता है।", "Hold the paper in front of the camera and press read. Bills, forms, medicine strips, coupons, whatever is written, it reads it out. The first time takes a little longer.");
+  S("cam.read", "पढ़ो", "Read");
+  S("cam.readAria", "कैमरे के सामने लिखा हुआ पढ़कर सुनाइए", "Read the text in front of the camera out loud");
+  S("cam.langBoth", "भाषा: हिंदी और अंग्रेज़ी", "Language: Hindi and English");
+  S("cam.langBothAria", "पढ़ने की भाषा बदलिए", "Change the reading language");
+  S("cam.langHi", "भाषा: सिर्फ़ हिंदी", "Language: Hindi only");
+  S("cam.langEn", "भाषा: सिर्फ़ अंग्रेज़ी", "Language: English only");
+  S("cam.reading", "पढ़ रहा हूँ, ज़रा रुऐ।", "Reading, please wait.");
+  S("cam.readFirst", "पहली बार पढ़ने की फ़ाइल उतर रही है, इसलिए थोड़ी देर लगेगी।", "The reading file is downloading for the first time, so this will take a little longer.");
+  S("cam.readNone", "कुछ पढ़ा नहीं जा सका। काग़ज़ को रोशनी में सीधा रखिए और फिर दबाइए।", "Nothing could be read. Hold the paper straight in good light and press again.");
+  S("cam.readFail", "पढ़ने का इंजन नहीं खुल पाया। इंटरनेट जाँचिए।", "The reading engine could not load. Check the internet.");
+  S("cam.readOk", "पढ़ा गया: {0}", "It says: {0}");
   S("st.camAria", "कैमरा खोलिए: फ़ोटो, वीडियो और सीधा रखने की सलाह", "Open the camera: photo, video and straight-holding guidance");
   S("cam.hint", "कैमरा खुलते ही फ़ोन सीधा रखने की सलाह बोली जाती है। सलाह सिर्फ़ तब बोली जाती है जब बात बदलती है, ताकि बार-बार न बोले।", "As soon as the camera opens it starts telling you how to hold the phone. It only speaks when the advice changes, so it does not chatter.");
   S("cam.note", "कैमरा और माइक के लिए ब्राउज़र अनुमति मांगेगा, हाँ दबाइए। फ़ोटो और वीडियो फ़ोन में ही रहते हैं, कहीं नहीं जाते।", "The browser will ask for camera and microphone permission; press allow. Photos and videos stay on your phone, they are not uploaded anywhere.");
@@ -12359,6 +12378,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   enterHooks.cam = function () {
     camAutoBtn();
+    ocrLangLabel();
     CAM.lastKey = "";
     camStart(CAM.mode, true);
     return { key: "cam.hint" };
@@ -12367,6 +12387,107 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var oldHook = enterHooks.cam;
     enterHooks.cam = function () { return oldHook(); };
   })();
+
+
+  /* =====================================================================
+     Reading written text — the browser OCR engine, loaded only when the
+     button is first pressed so the app itself stays small.
+     ===================================================================== */
+  var OCR = { loaded: false, loading: false, worker: null, langs: "hin+eng", busy: false };
+
+  function ocrOut(txt) { var p = $("camReadOut"); if (p) p.textContent = txt || ""; }
+  function ocrSay(key, args) {
+    var p = pair(key, args);
+    ocrOut(disp(p));
+    sayMsg(msg([{ key: key, args: args }]));
+  }
+
+  function ocrLangLabel() {
+    var b = $("btnCamLang");
+    if (!b) return;
+    var key = OCR.langs === "hin" ? "cam.langHi" : (OCR.langs === "eng" ? "cam.langEn" : "cam.langBoth");
+    b.textContent = t(key);
+    b.setAttribute("aria-label", t(key) + " " + t("cam.langBothAria"));
+  }
+
+  function ocrLoad(cb) {
+    if (OCR.worker) { cb(); return; }
+    if (OCR.loading) { setTimeout(function () { ocrLoad(cb); }, 400); return; }
+    OCR.loading = true;
+    var start = function () {
+      try {
+        OCR.worker = window.Tesseract.createWorker(OCR.langs, 1, {
+          logger: function () {},
+          workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+          corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0/",
+          langPath: "https://tessdata.projectnaptha.com/4.0.0"
+        });
+        OCR.worker.then(function (w) {
+          OCR.worker = w;
+          OCR.loading = false;
+          cb();
+        }).catch(function () {
+          OCR.worker = null;
+          OCR.loading = false;
+          ocrSay("cam.readFail");
+        });
+      } catch (e) {
+        OCR.worker = null;
+        OCR.loading = false;
+        ocrSay("cam.readFail");
+      }
+    };
+    if (window.Tesseract) { start(); return; }
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    s.onload = start;
+    s.onerror = function () { OCR.loading = false; ocrSay("cam.readFail"); };
+    document.head.appendChild(s);
+  }
+
+  function ocrFrame() {
+    var v = camVideo();
+    if (!v || !v.videoWidth) return null;
+    var c = document.createElement("canvas");
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    var g = c.getContext("2d");
+    try { g.drawImage(v, 0, 0, c.width, c.height); } catch (e) { return null; }
+    return c;
+  }
+
+  function camRead() {
+    if (OCR.busy) return;
+    var c = ocrFrame();
+    if (!c) { ocrSay("cam.noCam"); return; }
+    OCR.busy = true;
+    var first = !OCR.worker;
+    ocrSay(first ? "cam.readFirst" : "cam.reading");
+    ocrLoad(function () {
+      var w = OCR.worker;
+      if (!w || !w.recognize) { OCR.busy = false; ocrSay("cam.readFail"); return; }
+      w.recognize(c.toDataURL("image/jpeg", 0.9)).then(function (res) {
+        OCR.busy = false;
+        var txt = (res && res.data && res.data.text) ? String(res.data.text) : "";
+        txt = txt.replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+        if (!txt || txt.length < 2) { ocrSay("cam.readNone"); return; }
+        var shown = txt.length > 600 ? txt.slice(0, 600) + "…" : txt;
+        ocrOut(shown);
+        sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+      }).catch(function () {
+        OCR.busy = false;
+        ocrSay("cam.readNone");
+      });
+    });
+  }
+
+  if ($("btnCamRead")) $("btnCamRead").addEventListener("click", function () { camRead(); });
+  if ($("btnCamLang")) $("btnCamLang").addEventListener("click", function () {
+    OCR.langs = (OCR.langs === "hin+eng") ? "hin" : (OCR.langs === "hin" ? "eng" : "hin+eng");
+    if (OCR.worker) { try { OCR.worker.terminate(); } catch (e) {} OCR.worker = null; }
+    ocrLangLabel();
+    ocrSay("cam.reading");
+    ocrOut(t(OCR.langs === "hin" ? "cam.langHi" : (OCR.langs === "eng" ? "cam.langEn" : "cam.langBoth")));
+  });
 
   function refreshRadio() {
     rdRenderFav();
