@@ -142,6 +142,7 @@
   <p class="hint" id="menuCount"></p>
   <button type="button" class="btn small" id="btnSpeakTop" aria-pressed="true"></button>
   <button type="button" class="btn small" id="btnHomeShare" data-k="sh.menuBtn" data-ka="sh.menuBtnAria"></button>
+  <button type="button" class="btn small" data-go="aboutapp" data-k="aa.menuBtn" data-ka="aa.menuBtnAria"></button>
   <button type="button" class="btn" id="btnWelcome" data-k="home.welcome" data-ka="home.welcomeAria"></button>
   <button type="button" class="btn danger" id="btnStopTop" data-k="common.stopSpeak" data-ka="common.stopSpeakAria"></button>
   <div id="missedBox" hidden>
@@ -152,6 +153,48 @@
   <button type="button" class="btn small" id="btnGrpNext" data-k="grp.next" data-ka="grp.next"></button>
   <h3 id="h-menu-list" data-k="home.menuHeading"></h3>
   <ul class="menu" id="homeMenu" aria-labelledby="h-menu-list"></ul>
+</section>
+
+
+<section class="screen" id="screen-aboutapp" aria-labelledby="h-aboutapp" hidden>
+  <h2 id="h-aboutapp" tabindex="-1" data-k="aa.title"></h2>
+  <p class="hint" data-k="aa.intro"></p>
+
+  <h3 data-k="aa.nameH"></h3>
+  <p data-k="aa.name"></p>
+
+  <h3 data-k="aa.ownerH"></h3>
+  <p data-k="aa.owner"></p>
+
+  <h3 data-k="aa.mobH"></h3>
+  <p id="aaMob">7260077732</p>
+  <a class="btn" id="aaCall" href="tel:7260077732" data-k="aa.call" data-ka="aa.callAria"></a>
+
+  <h3 data-k="aa.mailH"></h3>
+  <p id="aaMail">nk6424772@gmail.com</p>
+  <a class="btn mail" id="aaMailBtn" href="mailto:nk6424772@gmail.com" data-k="aa.mailBtn" data-ka="aa.mailBtnAria"></a>
+
+  <h3 data-k="aa.siteH"></h3>
+  <p id="aaSite" class="note-text">https://nitishshah-blindhelp.github.io/blind-help/blind-help.html</p>
+  <a class="btn" id="aaSiteBtn" href="https://nitishshah-blindhelp.github.io/blind-help/blind-help.html" target="_blank" rel="noopener" data-k="aa.siteBtn" data-ka="aa.siteBtnAria"></a>
+
+  <h3 data-k="aa.launchH"></h3>
+  <p data-k="aa.launch"></p>
+
+  <h3 data-k="aa.openH"></h3>
+  <p data-k="aa.open"></p>
+
+  <h3 data-k="aa.installH"></h3>
+  <p data-k="aa.install"></p>
+
+  <h3 data-k="aa.updH"></h3>
+  <p data-k="aa.upd"></p>
+
+  <h3 data-k="aa.whyH"></h3>
+  <p data-k="aa.why"></p>
+
+  <button type="button" class="btn small" id="btnAaAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
 <section class="screen" id="screen-time" aria-labelledby="h-time" hidden>
@@ -3176,6 +3219,33 @@
   S("pr.results", "बनी हुई फ़ोटो", "The finished photos");
   S("pr.total", "सब मिलाकर पहले {0}, अब {1}.", "All together was {0}, now {1}.");
   S("ab.title", "एक्सप्लोर, ऐप की पूरी जानकारी", "Explore, all about the app");
+  S("aa.title", "ऐप के बारे में", "About the app");
+  S("aa.intro", "यह पेज ऐप की पूरी जानकारी एक जगह देता है। हर बात नीचे एक-एक पंक्ति में है।", "This page puts everything about the app in one place. Each item is one line below.");
+  S("aa.nameH", "ऐप का नाम", "App name");
+  S("aa.name", "Blind Help");
+  S("aa.ownerH", "मालिक", "Owner");
+  S("aa.owner", "नीतीश शाह", "Nitish Shah");
+  S("aa.mobH", "मोबाइल", "Mobile");
+  S("aa.mailH", "ईमेल", "Email");
+  S("aa.siteH", "वेबसाइट", "Website");
+  S("aa.launchH", "शुरुआत", "Launched");
+  S("aa.launch", "19 दिसंबर 2026, रात 12:24 बजे (यानी 20 दिसंबर 00:24)", "19 December 2026, 12:24 at night (that is 20 December 00:24)");
+  S("aa.openH", "खोलने का तरीका", "How to open");
+  S("aa.open", "ऊपर दिया गया लिंक खोलिए।", "Open the link given above.");
+  S("aa.installH", "फ़ोन में इंस्टॉल करने का तरीका", "How to install on the phone");
+  S("aa.install", "लिंक को क्रोम में खोलिए, फिर क्रोम के मेन्यू से होम स्क्रीन पर जोड़ें या ऐप इंस्टॉल करें दबाइए। फ़ोन की होम स्क्रीन पर ऐप बन जायेगा।", "Open the link in Chrome, then from Chrome's menu press Add to Home screen or Install app. The app will appear on the phone's home screen.");
+  S("aa.updH", "नए संस्करण", "New versions");
+  S("aa.upd", "यह ऐप आगे बढ़ती रहती है। नए संस्करण आते रहेंगे। लिंक से खोलें या इंस्टॉल किया हुआ ऐप खोलें, दोनों में सबसे नया संस्करण ही खुलता है।", "This app keeps growing. New versions keep coming. Whether you open the link or the installed app, you always get the newest version.");
+  S("aa.whyH", "किसके लिए बनी है", "Who it is for");
+  S("aa.why", "यह ऐप नीतीश और दूसरे नेत्रहीन लोगों के लिए बनाई गई है।", "This app is made for Nitish and other blind people.");
+  S("aa.call", "फ़ोन करें", "Call");
+  S("aa.callAria", "मोबाइल पर फ़ोन कीजिए", "Call the mobile number");
+  S("aa.mailBtn", "ईमेल भेजें", "Send email");
+  S("aa.mailBtnAria", "ईमेल ऐप में लिखिए", "Open the email app to write");
+  S("aa.siteBtn", "वेबसाइट खोलो", "Open the website");
+  S("aa.siteBtnAria", "ऐप की वेबसाइट खोलिए", "Open the app's website");
+  S("aa.menuBtn", "ऐप के बारे में", "About the app");
+  S("aa.menuBtnAria", "ऐप की पूरी जानकारी खोलिए", "Open everything about the app");
   S("ab.intro", "इस ऐप के बारे में सब कुछ यहाँ है। हर हिस्से का अपना शीर्षक है, आप एक हिस्से से दूसरे पर कूद सकते हैं।", "Everything about this app is here. Each part has its own heading, so you can jump from one part to another.");
   S("ab.devH", "बनाने वाला", "Developer");
   S("ab.devName", "नीतीश शाह, दिल्ली के एक युवा। वे देख नहीं सकते — और यही उनकी सबसे बड़ी ताक़त बनी। उन्होंने खुद तय किया कि ऐप में क्या-क्या होना चाहिए, क्योंकि जो दिक्कत वे रोज़ झेलते हैं, वही उन्होंने ऐप में हल की। हर सुविधा उन्होंने अपने फ़ोन पर खुद जाँची। यह ऐप किसी कंपनी का नहीं — एक ऐसे इंसान का है जो खुद उन्हीं लोगों में से है जिनके लिए यह बना है।", "Nitish Shah, a young man from Delhi. He cannot see, and that became his greatest strength. He decided himself what the app should contain, because every problem he faces daily is a problem he solved inside it. He tested each tool on his own phone. This app is not a company's product. It belongs to someone who is one of the people it was built for.");
@@ -5223,6 +5293,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       { k: ["share", "शेयर", "भेजो"], say: function () { show("share"); } },
       { k: ["radio", "रेडियो", "station", "स्टेशन"], say: function () { show("radio"); } },
       { k: ["tv", "टीवी", "television", "चैनल", "channel"], say: function () { show("tv"); } },
+      { k: ["about the app", "app ke baare", "ऐप के बारे में", "जानकारी"], say: function () { show("aboutapp"); } },
       { k: ["resize", "photo size", "फ़ोटो छोटी", "compress"], say: function () { show("photosize"); } },
       { k: ["editor", "edit photo", "फ़ोटो एडिटर", "crop"], say: function () { show("editor"); } },
       { k: ["webpage", "read a webpage", "वेबपेज पढ़ो", "link"], say: function () { show("webread"); } },
@@ -6489,7 +6560,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
-    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], tv: ["st.tv", "tv.hint"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"], account: ["st.account"]
+    colour: ["st.colour"], magnify: ["st.magnify"], sos: ["st.sos"], imgpdf: ["st.imgpdf"], ocr: ["st.ocr"], pdftools: ["st.pdftools"], player: ["st.player"], dj: ["st.dj"], newsread: ["st.newsread"], tv: ["st.tv", "tv.hint"], aboutapp: ["aa.title", "aa.intro"], master: ["st.master"], quiz: ["st.quiz"], alarm: ["st.alarm"], profile: ["pf.title"], direction: ["st.direction"], recipes: ["st.recipes"], firstaid: ["st.firstaid"], contacts: ["st.contacts"], bdays: ["st.bdays"], install: ["st.install"], scanner: ["st.scanner"], ebooks: ["st.ebooks"], share: ["st.share"], radio: ["st.radio"], photosize: ["st.photosize"], editor: ["st.editor"], webread: ["st.webread"], meds: ["st.meds"], tt: ["st.tt"], english: ["st.english"], yoga: ["st.yoga"], hisaab: ["st.hisaab"], spell: ["st.spell"], thought: ["st.thought"], conv: ["st.conv"], cashnotes: ["st.cashnotes"], timesense: ["st.timesense"], voicenotes: ["st.voicenotes"], account: ["st.account"]
   };
 
 
