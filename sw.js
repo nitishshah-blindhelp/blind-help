@@ -2,9 +2,9 @@
    One versioned cache. A new version number on every deploy replaces the old cache,
    so an installed app never serves an old copy while it has internet.
    The page itself is fetched from the network first, cache is only the fallback. */
-var VER = "bh-v100";
+var VER = "bh-v101";
 var CACHE = "blind-help-" + VER;
-var SHELL = ["./blind-help.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+var SHELL = ["./blind-help.html", "./privacy.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
   self.skipWaiting();
