@@ -176,6 +176,12 @@
   <button type="button" class="btn danger" id="btnCamRecStop" data-k="cam.recStop" data-ka="cam.recStopAria" hidden></button>
   <button type="button" class="btn small" id="btnCamAuto" data-k="cam.autoOn" data-ka="cam.autoOnAria" aria-pressed="true"></button>
 
+  <h3 data-k="cam.readH"></h3>
+  <p class="hint" data-k="cam.readNote"></p>
+  <button type="button" class="btn" id="btnCamRead" data-k="cam.read" data-ka="cam.readAria"></button>
+  <button type="button" class="btn small" id="btnCamLang" data-k="cam.langBoth" data-ka="cam.langBothAria"></button>
+  <p class="note-text" id="camReadOut" role="status" aria-live="polite"></p>
+
   <h3 data-k="cam.lastH"></h3>
   <p class="note-text" id="camLast" role="status" aria-live="polite"></p>
   <a class="btn" id="camSave" data-k="cam.save" data-ka="cam.saveAria" download="blind-help-photo.jpg" hidden></a>
@@ -209,6 +215,10 @@
   <h3 data-k="aa.siteH"></h3>
   <p id="aaSite" class="note-text">https://nitishshah-blindhelp.github.io/blind-help/blind-help.html</p>
   <a class="btn" id="aaSiteBtn" href="https://nitishshah-blindhelp.github.io/blind-help/blind-help.html" target="_blank" rel="noopener" data-k="aa.siteBtn" data-ka="aa.siteBtnAria"></a>
+
+  <h3 data-k="aa.privH"></h3>
+  <p data-k="aa.priv"></p>
+  <a class="btn" id="aaPrivBtn" href="./privacy.html" data-k="aa.privBtn" data-ka="aa.privBtnAria"></a>
 
   <h3 data-k="aa.launchH"></h3>
   <p data-k="aa.launch"></p>
@@ -903,8 +913,36 @@
   <button type="button" class="btn danger" id="btnCoStop" data-k="co.stop" data-ka="co.stop"></button>
   <p class="note-text" id="coOut" role="status" aria-live="polite"></p>
   <video id="coVideo" playsinline muted style="width:100%;max-height:1px;opacity:0.01"></video>
+
+  <h3 data-k="co.clothH"></h3>
+  <p class="hint" data-k="co.clothNote"></p>
+  <button type="button" class="btn" id="btnCoCloth" data-k="co.cloth" data-ka="co.clothAria"></button>
   <button type="button" class="btn small" id="btnCoAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-bhojpuri" aria-labelledby="h-bhojpuri" hidden>
+  <h2 id="h-bhojpuri" tabindex="-1" data-k="bh.title"></h2>
+  <p class="hint" data-k="bh.intro"></p>
+  <button type="button" class="btn" data-bh="https://archive.org/download/pardeshiya-ke-chithiya-likhave/Pardeshiya%20ke%20chithiya%20likhave.mp3">परदेसिया के चिट्ठिया लिखवे / Pardeshiya Ke Chithiya Likhave</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/ghar-hi-mein-maai-ke-bulaiev/Ghar%20Hi%20Mein%20Maai%20Ke%20Bulaiev.mp3">घर ही में माई के बुलाइए / Ghar Hi Mein Maai Ke Bulaiev</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/aangana-duware-sagare/Aangana%20Duware%20Sagare.mp3">आँगना दुआरे सगरे / Aangana Duware Sagare</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/ghar-se-nikallaiy-amma_202107/Ghar-Se-Nikallaiy-Amma.mp3">घर से निकलइय अम्मा / Ghar Se Nikallaiy Amma</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/aie-ho-dada/Aie%20Ho%20Dada.mp3">आए हो दादा / Aie Ho Dada</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/palkan-ki-chaav-mein/Palkan%20Ki%20Chaav%20Mein.mp3">पलकन की छाँव में / Palkan Ki Chaav Mein</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/ShailbalaShatak-4/ShailbalaShatak-4.mp3">शैलबाला शतक 4 / Shailbala Shatak 4</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-1543-AC/ICCR-1543-AC_SIDE_A.mp3">भोजपुरी लोकगीत — राकेश उपाध्याय (भाग 1) / Bhojpuri folk songs by Rakesh Upadhyay (part 1)</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-1543-AC/ICCR-1543-AC_SIDE_B.mp3">भोजपुरी लोकगीत — राकेश उपाध्याय (भाग 2) / Bhojpuri folk songs by Rakesh Upadhyay (part 2)</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-750-AC/ICCR-750-AC_SIDE_A.mp3">भोजपुरी गीत, भजन, ग़ज़ल — द्वारिका मिश्र (भाग 1) / Bhojpuri geet, bhajan, ghazal by Dwarika Mishra (part 1)</button>
+  <button type="button" class="btn" data-bh="https://archive.org/download/dni.ncaa.ICCR-750-AC/ICCR-750-AC_SIDE_B.mp3">भोजपुरी गीत, भजन, ग़ज़ल — द्वारिका मिश्र (भाग 2) / Bhojpuri geet, bhajan, ghazal by Dwarika Mishra (part 2)</button>
+  <button type="button" class="btn danger" id="btnBhStop" data-k="bh.stop" data-ka="bh.stopAria"></button>
+  <audio id="bhAudio" playsinline></audio>
+  <p class="note-text" id="bhOut" role="status" aria-live="polite"></p>
+  <h3 data-k="bh.kathaH"></h3>
+  <p class="hint" data-k="bh.noKatha"></p>
+  <h3 data-k="bh.radioH"></h3>
+  <p class="hint" data-k="bh.noRadio"></p>
+  <button type="button" class="btn small" id="btnBhAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -2621,6 +2659,25 @@
   S("co.cWhite", "सफ़ेद", "white");
   S("co.cGrey", "स्लेटी", "grey");
   S("co.cBlack", "काला", "black");
+  S("bh.title", "भोजपुरी गीत", "Bhojpuri songs");
+  S("bh.intro", "नीचे दिए गए गीत सीधे ऐप के अंदर चलते हैं। कोई गाना दबाइये। रोकने के लिए गाना रोको दबाइये।", "The songs below play inside the app. Press any song. Press Stop the song to stop it.");
+  S("bh.playing", "{0} चल रहा है।", "Playing {0}.");
+  S("bh.fail", "यह गाना नहीं चल पाया। इंटरनेट जाँचिए या दूसरा गाना दबाइये।", "This song did not play. Check the internet or press another song.");
+  S("bh.stop", "गाना रोको", "Stop the song");
+  S("bh.stopAria", "चल रहा गाना रोकिए", "Stop the song that is playing");
+  S("bh.stopped", "गाना बंद हो गया।", "The song stopped.");
+  S("bh.kathaH", "कथा और कहानी", "Katha and stories");
+  S("bh.noKatha", "भोजपुरी कथा या कहानी का ऐसा ऑडियो नहीं मिला जो ऐप के अंदर चले। इसलिए यहाँ सिर्फ़ गीत हैं।", "No Bhojpuri katha or story audio was found that plays inside the app, so this page has songs only.");
+  S("bh.radioH", "भोजपुरी रेडियो", "Bhojpuri radio");
+  S("bh.noRadio", "भोजपुरी रेडियो का ऐसा स्टेशन अभी नहीं मिला जो ऐप के अंदर पक्का चले। जब मिलेगा, यहीं जोड़ दिया जाएगा।", "No Bhojpuri radio station was found yet that reliably plays inside the app. When one is found it will be added here.");
+  S("co.clothH", "कपड़े का रंग", "Colour of clothes");
+  S("co.clothNote", "यह बटन कपड़े का रंग बताता है, साथ में हल्का या गहरा, और सादा या छापा। कपड़ा कैमरे के सामने सीधा और थोड़ा दूर रखिए।", "This button tells the colour of the cloth, with light or dark, and plain or patterned. Hold the cloth straight in front of the camera, a little away from it.");
+  S("co.cloth", "कपड़े का रंग देखो", "Colour of clothes");
+  S("co.clothAria", "कपड़े का रंग, हल्का या गहरा, सादा या छापा बताइये", "Tell the colour of the clothes, light or dark, plain or patterned");
+  S("co.clothOn", "कपड़ा थोड़ी देर स्थिर रखिए, रंग देख रहा हूँ।", "Hold the cloth still for a moment, I am checking the colour.");
+  S("co.clothLabel", "कपड़े का रंग:", "Colour of clothes:");
+  S("co.plain", "सादा", "plain");
+  S("co.pattern", "छापा या धारीदार", "patterned or striped");
   S("st.magnify", "बड़ा करके देखो (कैमरा)", "Magnifier (camera)");
   S("st.magnifyAria", "कैमरा की तस्वीर बड़ी करके और ज़्यादा साफ़ रंगों में देखने की स्क्रीन खोलिए", "Open the screen that makes the camera picture larger and shows it in stronger colours");
   S("mg.hint", "कैमरा चालू करके तस्वीर बड़ी दिखेगी। ज़ूम बढ़ाइए या घटाइए। रंग और साफ़ दिखाने के लिए कंट्रास्ट चालू कीजिए। तस्वीर रोकनी हो तो फ़्रीज़ दबाइए।", "The camera turns on and the picture shows large. Raise or lower the zoom. Turn contrast on to make colours stronger. Press freeze to hold the picture still.");
@@ -3254,6 +3311,20 @@
   S("aa.title", "ऐप के बारे में", "About the app");
   S("st.cam", "कैमरा", "Camera");
   S("cam.vidReady", "सीधा है। वीडियो शुरू करने के लिए वीडियो शुरू करो बटन दबाइए।", "It is straight. Press Start video when you want to begin.");
+  S("cam.readH", "लिखा हुआ पढ़िये", "Read written text");
+  S("cam.readNote", "काम की चीज़ कैमरे के सामने रखिए और पढ़ो दबाइए। बिल, फ़ॉर्म, दवा की पट्टी, कूपन — जो लिखा हो, वह पढ़कर सुनाता है। पहली बार थोड़ा समय लगता है।", "Hold the paper in front of the camera and press read. Bills, forms, medicine strips, coupons, whatever is written, it reads it out. The first time takes a little longer.");
+  S("cam.read", "पढ़ो", "Read");
+  S("cam.readAria", "कैमरे के सामने लिखा हुआ पढ़कर सुनाइए", "Read the text in front of the camera out loud");
+  S("cam.langBoth", "भाषा: हिंदी और अंग्रेज़ी", "Language: Hindi and English");
+  S("cam.langBothAria", "पढ़ने की भाषा बदलिए", "Change the reading language");
+  S("cam.langHi", "भाषा: सिर्फ़ हिंदी", "Language: Hindi only");
+  S("cam.langEn", "भाषा: सिर्फ़ अंग्रेज़ी", "Language: English only");
+  S("cam.reading", "पढ़ रहा हूँ, ज़रा रुऐ।", "Reading, please wait.");
+  S("cam.readFirst", "पहली बार पढ़ने की फ़ाइल उतर रही है, इसलिए थोड़ी देर लगेगी।", "The reading file is downloading for the first time, so this will take a little longer.");
+  S("cam.readNone", "कुछ पढ़ा नहीं जा सका। काग़ज़ को रोशनी में सीधा रखिए और फिर दबाइए।", "Nothing could be read. Hold the paper straight in good light and press again.");
+  S("cam.readFail", "पढ़ने का इंजन नहीं खुल पाया। इंटरनेट जाँचिए।", "The reading engine could not load. Check the internet.");
+  S("cam.readOk", "पढ़ा गया: {0}", "It says: {0}");
+  S("cam.readDigits", "कुछ नंबर साफ़ नहीं पढ़े गए। जहाँ तीन बिंदु हैं वहाँ नंबर पक्का नहीं है। काग़ज़ को थोड़ा पास और सीधा रखकर फिर दबाइए।", "Some numbers were not read clearly. Where there are three dots, the number is not certain. Hold the paper a little closer and straight, then press again.");
   S("st.camAria", "कैमरा खोलिए: फ़ोटो, वीडियो और सीधा रखने की सलाह", "Open the camera: photo, video and straight-holding guidance");
   S("cam.hint", "कैमरा खुलते ही फ़ोन सीधा रखने की सलाह बोली जाती है। सलाह सिर्फ़ तब बोली जाती है जब बात बदलती है, ताकि बार-बार न बोले।", "As soon as the camera opens it starts telling you how to hold the phone. It only speaks when the advice changes, so it does not chatter.");
   S("cam.note", "कैमरा और माइक के लिए ब्राउज़र अनुमति मांगेगा, हाँ दबाइए। फ़ोटो और वीडियो फ़ोन में ही रहते हैं, कहीं नहीं जाते।", "The browser will ask for camera and microphone permission; press allow. Photos and videos stay on your phone, they are not uploaded anywhere.");
@@ -3324,6 +3395,10 @@
   S("aa.mailBtnAria", "ईमेल ऐप में लिखिए", "Open the email app to write");
   S("aa.siteBtn", "वेबसाइट खोलो", "Open the website");
   S("aa.siteBtnAria", "ऐप की वेबसाइट खोलिए", "Open the app's website");
+  S("aa.privH", "गोपनीयता नीति", "Privacy policy");
+  S("aa.priv", "ऐप आपकी जानकारी का क्या करता है, पूरा हिंदी और अंग्रेज़ी में पढ़िए।", "Read what the app does with your information, in Hindi and English.");
+  S("aa.privBtn", "गोपनीयता नीति खोलें", "Open privacy policy");
+  S("aa.privBtnAria", "गोपनीयता नीति का पेज खोलिए", "Open the privacy policy page");
   S("aa.menuBtn", "ऐप के बारे में", "About the app");
   S("aa.menuBtnAria", "ऐप की पूरी जानकारी खोलिए", "Open everything about the app");
   S("ab.intro", "इस ऐप के बारे में सब कुछ यहाँ है। हर हिस्से का अपना शीर्षक है, आप एक हिस्से से दूसरे पर कूद सकते हैं।", "Everything about this app is here. Each part has its own heading, so you can jump from one part to another.");
@@ -3812,6 +3887,12 @@
       help: { hi: "बटन दबाइए, ऐप बोलकर बताएगा कि अभी कितने बजे हैं और आज कौन सी तारीख और दिन है।", en: "Press a button and the app says the time now, and today's date and day." }
     },
     {
+      id: "bhojpuri",
+      label: { hi: "भोजपुरी गीत", en: "Bhojpuri songs" },
+      hint: { hi: "भोजपुरी के गीत सीधे ऐप में चलते हैं। कोई गाना दबाइये।", en: "Bhojpuri songs play right inside the app. Press any song." },
+      help: { hi: "भोजपुरी के गीतों की सूची। कोई भी गाना दबाने पर वहीं ऐप के अंदर चलता है। कथा या कहानी का ऐसा ऑडियो नहीं मिला जो ऐप में चले, इसलिए यहाँ सिर्फ़ गीत हैं।", en: "A list of Bhojpuri songs. Press any song and it plays inside the app. No katha or story audio was found that plays in the app, so this page has songs only." }
+    },
+    {
       id: "battery",
       label: { hi: "बैटरी", en: "Battery" },
       hint: { hi: "बैटरी बताओ बटन दबाइए।", en: "Press the Tell me the battery button." },
@@ -3917,7 +3998,7 @@
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["newsread", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
-      ["music", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
+      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["news", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
@@ -8259,6 +8340,33 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnClAgain").addEventListener("click", function () {
     sayMsg(msg([{ key: "st.calc" }, { key: "cl.hint" }, { key: "cl.examples" }]));
   });
+  /* ---------- Bhojpuri songs: they play inside the app ---------- */
+  function bhOut(txt) { var p = $("bhOut"); if (p) p.textContent = txt || ""; }
+  function bhStopSong(quiet) {
+    var a = $("bhAudio");
+    if (a) { try { a.pause(); } catch (e) {} try { a.removeAttribute("src"); a.load(); } catch (e) {} }
+    if (!quiet) { bhOut(t("bh.stopped")); say("bh.stopped"); }
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-bh]");
+    if (!b) return;
+    var url = b.getAttribute("data-bh");
+    var name = (b.textContent || "").replace(/\s+/g, " ").trim();
+    var a = $("bhAudio");
+    if (!a || !url) return;
+    try { a.pause(); } catch (er) {}
+    a.src = url;
+    a.onerror = function () { bhOut(t("bh.fail")); say("bh.fail"); };
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { bhOut(t("bh.fail")); say("bh.fail"); });
+    bhOut(t("bh.playing", [name]));
+    sayMsg(msg([{ key: "bh.playing", args: [name] }]));
+  });
+  if ($("btnBhStop")) $("btnBhStop").addEventListener("click", function () { bhStopSong(false); });
+  if ($("btnBhAgain")) $("btnBhAgain").addEventListener("click", function () { sayMsg(msg([{ key: "bh.title" }, { key: "bh.intro" }])); });
+  enterHooks.bhojpuri = function () { return { key: "bh.intro" }; };
   enterHooks.calc = function () { return { key: "cl.hint" }; };
 
 
@@ -8379,9 +8487,116 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       }, 1500);
     }).catch(function () { say("co.noCam"); });
   });
-  $("btnCoStop").addEventListener("click", function () { coStop(); say("co.stopped"); });
+  $("btnCoStop").addEventListener("click", function () { coStop(); clStop(); say("co.stopped"); });
   $("btnCoAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.colour" }, { key: "co.hint" }])); });
   enterHooks.colour = function () { return { key: "co.hint" }; };
+
+  /* ---------- colour of clothes: colour, light or dark, plain or patterned ---------- */
+  var CL = { stream: null, timer: null, last: "", same: 0, spoken: "" };
+  function clStop() {
+    if (CL.timer) { clearInterval(CL.timer); CL.timer = null; }
+    if (CL.stream) {
+      CL.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      CL.stream = null;
+    }
+    CL.same = 0;
+  }
+  /* Look at the middle of the picture only, so the table or the wall behind
+     the cloth does not change the answer. Average colour gives the name.
+     Blocks that differ a lot from the average mean a print or stripes. */
+  function clAnalyse(v) {
+    if (!v || !v.videoWidth) return null;
+    var bw = Math.round(v.videoWidth * 0.62), bh = Math.round(v.videoHeight * 0.62);
+    var sx = Math.round((v.videoWidth - bw) / 2), sy = Math.round((v.videoHeight - bh) / 2);
+    var W = 360, H = 270;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    try { g.drawImage(v, sx, sy, bw, bh, 0, 0, W, H); } catch (e) { return null; }
+    var d;
+    try { d = g.getImageData(0, 0, W, H).data; } catch (e) { return null; }
+    var B = 12, blocks = [];
+    var nx = Math.floor(W / B), ny = Math.floor(H / B);
+    for (var by = 0; by < ny; by++) {
+      for (var bx = 0; bx < nx; bx++) {
+        var rr = 0, gg = 0, bb = 0, k = 0;
+        for (var y = 0; y < B; y++) {
+          for (var x = 0; x < B; x++) {
+            var px = ((by * B + y) * W + (bx * B + x)) * 4;
+            rr += d[px]; gg += d[px + 1]; bb += d[px + 2]; k++;
+          }
+        }
+        blocks.push([rr / k, gg / k, bb / k]);
+      }
+    }
+    var cs = 0, cg = 0, cb = 0, cn = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      var bxi = i % nx, byi = (i - bxi) / nx;
+      if (bxi >= 2 && bxi <= nx - 3 && byi >= 2 && byi <= ny - 3) {
+        cs += blocks[i][0]; cg += blocks[i][1]; cb += blocks[i][2]; cn++;
+      }
+    }
+    if (!cn) return null;
+    var ar = cs / cn, ag = cg / cn, ab = cb / cn;
+    var far = 0, tot = 0;
+    for (var j = 0; j < blocks.length; j++) {
+      var dr = blocks[j][0] - ar, dg = blocks[j][1] - ag, db = blocks[j][2] - ab;
+      tot++;
+      if (Math.sqrt(dr * dr + dg * dg + db * db) > 70) far++;
+    }
+    return { r: ar, g: ag, b: ab, frac: far / tot };
+  }
+  /* Plain or patterned is only said when the blocks clearly agree. Anything in
+     between, such as a fold or a shadow, says nothing about the pattern. */
+  function clPattern(a) {
+    if (a.frac >= 0.35) return "co.pattern";
+    if (a.frac <= 0.08) return "co.plain";
+    return "";
+  }
+  function clComma(list) {
+    var out = {};
+    langKeys().forEach(function (lg) {
+      var vals = [];
+      for (var i = 0; i < list.length; i++) {
+        var v = list[i] && list[i][lg] ? String(list[i][lg]).replace(/\s+/g, " ").trim() : "";
+        if (v) vals.push(v);
+      }
+      out[lg] = vals.join(", ");
+    });
+    return out;
+  }
+  function clSay(rd, pat) {
+    var parts = [pair(rd.key)];
+    if (rd.shade) parts.push(pair(rd.shade));
+    if (pat) parts.push(pair(pat));
+    var line = joinPair(pair("co.clothLabel"), clComma(parts));
+    coShow(disp(line));
+    sayMsg(msg([{ p: line }]));
+  }
+  function clStart() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say("sb.unsupported"); return; }
+    coStop();
+    clStop();
+    CL.last = ""; CL.spoken = "";
+    say("co.clothOn");
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function (stream) {
+      CL.stream = stream;
+      var v = $("coVideo");
+      v.srcObject = stream;
+      v.play().catch(function () {});
+      CL.timer = setInterval(function () {
+        if (currentScreen !== "colour") { clStop(); return; }
+        var a = clAnalyse(v);
+        if (!a) return;
+        var rd = coRead(a.r, a.g, a.b);
+        var pat = clPattern(a);
+        var tag = rd.key + "|" + rd.shade + "|" + pat;
+        if (tag === CL.last) CL.same++; else { CL.last = tag; CL.same = 1; }
+        if (CL.same >= 3 && tag !== CL.spoken) { CL.spoken = tag; clSay(rd, pat); }
+      }, 1000);
+    }).catch(function () { say("co.noCam"); });
+  }
+  if ($("btnCoCloth")) $("btnCoCloth").addEventListener("click", function () { clStart(); });
 
   /* ---------- magnifier: a large camera picture with zoom and strong colours ---------- */
   var MG = { stream: null, zoom: 2, contrast: false, frozen: false, watch: null };
@@ -12359,6 +12574,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   enterHooks.cam = function () {
     camAutoBtn();
+    ocrLangLabel();
     CAM.lastKey = "";
     camStart(CAM.mode, true);
     return { key: "cam.hint" };
@@ -12367,6 +12583,178 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var oldHook = enterHooks.cam;
     enterHooks.cam = function () { return oldHook(); };
   })();
+
+
+  /* =====================================================================
+     Reading written text — the browser OCR engine, loaded only when the
+     button is first pressed so the app itself stays small.
+     ===================================================================== */
+  var OCR = { loaded: false, loading: false, worker: null, workerNum: null, loadingNum: false, scripting: false, langs: "hin+eng", busy: false };
+
+  function ocrOut(txt) { var p = $("camReadOut"); if (p) p.textContent = txt || ""; }
+  function ocrSay(key, args) {
+    var p = pair(key, args);
+    ocrOut(disp(p));
+    sayMsg(msg([{ key: key, args: args }]));
+  }
+
+  function ocrLangLabel() {
+    var b = $("btnCamLang");
+    if (!b) return;
+    var key = OCR.langs === "hin" ? "cam.langHi" : (OCR.langs === "eng" ? "cam.langEn" : "cam.langBoth");
+    b.textContent = t(key);
+    b.setAttribute("aria-label", t(key) + " " + t("cam.langBothAria"));
+  }
+
+  function ocrScript(cb) {
+    if (window.Tesseract) { cb(); return; }
+    if (OCR.scripting) { setTimeout(function () { ocrScript(cb); }, 400); return; }
+    OCR.scripting = true;
+    var s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+    s.onload = function () { OCR.scripting = false; cb(); };
+    s.onerror = function () {
+      OCR.scripting = false; OCR.loading = false; OCR.loadingNum = false;
+      ocrSay("cam.readFail");
+    };
+    document.head.appendChild(s);
+  }
+
+  function ocrMake(lang) {
+    return window.Tesseract.createWorker(lang, 1, {
+      logger: function () {},
+      workerPath: "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",
+      corePath: "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0/",
+      langPath: "https://tessdata.projectnaptha.com/4.0.0"
+    });
+  }
+
+  /* Two reading engines. The Hindi engine reads Hindi words well but it
+     mangles Latin digits — it read a printed 12/2027 as 2/2027. So the words
+     come from the Hindi engine and every number is read again by the English
+     engine, which reads digits correctly. A number is spoken only when both
+     reads back the same digits; otherwise it is replaced with three dots and
+     he is told the number was not clear. */
+  function ocrLoad(cb) {
+    if (OCR.worker && OCR.workerNum) { cb(); return; }
+    if (OCR.loading || OCR.loadingNum) { setTimeout(function () { ocrLoad(cb); }, 400); return; }
+    var ready = function () { if (OCR.worker && OCR.workerNum) cb(); };
+    ocrScript(function () {
+      if (!OCR.worker) {
+        OCR.loading = true;
+        try {
+          ocrMake(OCR.langs).then(function (w) { OCR.worker = w; OCR.loading = false; ready(); })
+            .catch(function () { OCR.worker = null; OCR.loading = false; ocrSay("cam.readFail"); });
+        } catch (e) { OCR.loading = false; ocrSay("cam.readFail"); }
+      }
+      if (!OCR.workerNum) {
+        OCR.loadingNum = true;
+        try {
+          ocrMake("eng").then(function (w) { OCR.workerNum = w; OCR.loadingNum = false; ready(); })
+            .catch(function () { OCR.workerNum = null; OCR.loadingNum = false; ocrSay("cam.readFail"); });
+        } catch (e) { OCR.loadingNum = false; ocrSay("cam.readFail"); }
+      }
+    });
+  }
+
+  function ocrFrame(scale) {
+    var v = camVideo();
+    if (!v || !v.videoWidth) return null;
+    var s = scale || 1;
+    var c = document.createElement("canvas");
+    c.width = Math.round(v.videoWidth * s);
+    c.height = Math.round(v.videoHeight * s);
+    var g = c.getContext("2d");
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = "high";
+    try { g.drawImage(v, 0, 0, c.width, c.height); } catch (e) { return null; }
+    return c;
+  }
+
+  function ocrToks(txt) {
+    var m = String(txt).match(/[0-9][0-9\/\.\-,:]*/g) || [];
+    var out = [];
+    for (var i = 0; i < m.length; i++) out.push(m[i].replace(/\s+/g, ""));
+    return out;
+  }
+  function ocrSuffix(a, b) {
+    return b === a || (b.length > a.length && b.slice(b.length - a.length) === a);
+  }
+  function ocrPick(a, list) {
+    var hit = null, n = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (ocrSuffix(a, list[i])) { if (hit !== list[i]) n++; hit = list[i]; }
+    }
+    return (n === 1) ? hit : null;
+  }
+  /* Put the trusted digits into the text. A number is only kept when the
+     English read backs it; anything else becomes three dots. */
+  function ocrMerge(text, d1, d2) {
+    var tt = ocrToks(text), out = [], bad = false, idx = 0;
+    var positional = (tt.length === d1.length && tt.length === d2.length);
+    for (var i = 0; i < tt.length; i++) {
+      var a = tt[i], rep = null;
+      if (positional && d1[i] === d2[i] && ocrSuffix(a, d1[i])) rep = d1[i];
+      else {
+        var p1 = ocrPick(a, d1), p2 = ocrPick(a, d2);
+        if (p1 && p1 === p2) rep = p1;
+      }
+      if (rep === null) { bad = true; rep = "\u2026"; }
+      out.push(rep);
+    }
+    var txt = String(text).replace(/[0-9][0-9\/\.\-,:]*/g, function () { return out[idx++]; });
+    return { text: txt, uncertain: bad };
+  }
+
+  function ocrClean(txt) {
+    return String(txt || "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+  }
+
+  /* read the paper three times: words with the Hindi engine, numbers twice
+     with the English engine at two sizes. Numbers are only spoken when the
+     two number reads agree with each other and with the words. */
+  function camRead() {
+    if (OCR.busy) return;
+    var small = ocrFrame(1);
+    var big = ocrFrame(1.6);
+    if (!small || !big) { ocrSay("cam.noCam"); return; }
+    OCR.busy = true;
+    var first = !OCR.worker;
+    ocrSay(first ? "cam.readFirst" : "cam.reading");
+    ocrLoad(function () {
+      var wt = OCR.worker, wn = OCR.workerNum;
+      if (!wt || !wt.recognize || !wn || !wn.recognize) { OCR.busy = false; ocrSay("cam.readFail"); return; }
+      var smallUrl = small.toDataURL("image/jpeg", 0.95);
+      var bigUrl = big.toDataURL("image/jpeg", 0.95);
+      wt.recognize(smallUrl).then(function (rt) {
+        var raw = ocrClean(rt && rt.data ? rt.data.text : "");
+        if (!raw || raw.length < 2) { OCR.busy = false; ocrSay("cam.readNone"); return; }
+        wn.setParameters({ tessedit_pageseg_mode: "6", tessedit_char_whitelist: "" }).then(function () {
+          return wn.recognize(smallUrl);
+        }).then(function (r1) {
+          var d1 = ocrToks(r1 && r1.data ? r1.data.text : "");
+          return wn.recognize(bigUrl).then(function (r2) {
+            var d2 = ocrToks(r2 && r2.data ? r2.data.text : "");
+            var m = ocrMerge(raw, d1, d2);
+            OCR.busy = false;
+            var shown = m.text.length > 600 ? m.text.slice(0, 600) + "\u2026" : m.text;
+            ocrOut(shown);
+            if (m.uncertain) sayMsg(msg([{ key: "cam.readDigits" }, { key: "cam.readOk", args: [shown] }]));
+            else sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+          });
+        }).catch(function () { OCR.busy = false; ocrSay("cam.readNone"); });
+      }).catch(function () { OCR.busy = false; ocrSay("cam.readNone"); });
+    });
+  }
+
+  if ($("btnCamRead")) $("btnCamRead").addEventListener("click", function () { camRead(); });
+  if ($("btnCamLang")) $("btnCamLang").addEventListener("click", function () {
+    OCR.langs = (OCR.langs === "hin+eng") ? "hin" : (OCR.langs === "hin" ? "eng" : "hin+eng");
+    if (OCR.worker) { try { OCR.worker.terminate(); } catch (e) {} OCR.worker = null; }
+    ocrLangLabel();
+    ocrSay("cam.reading");
+    ocrOut(t(OCR.langs === "hin" ? "cam.langHi" : (OCR.langs === "eng" ? "cam.langEn" : "cam.langBoth")));
+  });
 
   function refreshRadio() {
     rdRenderFav();
