@@ -516,6 +516,7 @@
   <button type="button" class="btn" data-go="jaws" data-k="cmp.jaws" data-ka="cmp.jawsAria"></button>
   <button type="button" class="btn" data-go="narr" data-k="cmp.narr" data-ka="cmp.narrAria"></button>
   <button type="button" class="btn" data-go="np" data-k="cmp.np" data-ka="cmp.npAria"></button>
+  <button type="button" class="btn" data-go="word" data-k="cmp.word" data-ka="cmp.wordAria"></button>
   <button type="button" class="btn" data-go="xl" data-k="cmp.xl" data-ka="cmp.xlAria"></button>
   <button type="button" class="btn" data-go="pp" data-k="cmp.pp" data-ka="cmp.ppAria"></button>
   <button type="button" class="btn" data-go="cd" data-k="cmp.cd" data-ka="cmp.cdAria"></button>
@@ -529,6 +530,15 @@
   <p class="hint" data-k="np.hint"></p>
   <button type="button" class="btn small" id="btnNpSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
   <div id="npList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-word" aria-labelledby="h-word" hidden>
+  <h2 id="h-word" tabindex="-1" data-k="word.title"></h2>
+  <p class="hint" data-k="word.hint"></p>
+  <button type="button" class="btn small" id="btnWordSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="wordList"></div>
   <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -3878,13 +3888,13 @@
   S("cmp.again", "फिर से सुनाओ", "Say it again");
   S("cmp.againAria", "इस स्क्रीन की बात फिर से सुनाओ", "Say this screen's information again");
   S("np.title", "नोटपैड शॉर्टकट", "Notepad shortcuts");
-  S("np.hint", "नीचे तीन हिस्से हैं: बेसिक, इंटरमीडिएट और एडवांस। हर लाइन पर एक काम और उसका शॉर्टकट है।", "Below are three parts: Basic, Intermediate and Advanced. Each line is one job and its shortcut.");
+  S("np.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
   S("np.hook", "नोटपैड के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} Notepad shortcuts. The first part is Basic.");
   S("xl.title", "एम एस एक्सेल शॉर्टकट", "MS Excel shortcuts");
-  S("xl.hint", "नीचे तीन हिस्से हैं: बेसिक, इंटरमीडिएट और एडवांस। हर लाइन पर एक काम और उसका शॉर्टकट है।", "Below are three parts: Basic, Intermediate and Advanced. Each line is one job and its shortcut.");
+  S("xl.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
   S("xl.hook", "एक्सेल के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} Excel shortcuts. The first part is Basic.");
   S("pp.title", "एम एस पावरपॉइंट शॉर्टकट", "MS PowerPoint shortcuts");
-  S("pp.hint", "नीचे तीन हिस्से हैं: बेसिक, इंटरमीडिएट और एडवांस। हर लाइन पर एक काम और उसका शॉर्टकट है।", "Below are three parts: Basic, Intermediate and Advanced. Each line is one job and its shortcut.");
+  S("pp.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
   S("pp.hook", "पावरपॉइंट के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} PowerPoint shortcuts. The first part is Basic.");
   S("cd.title", "कोडिंग शॉर्टकट", "Coding shortcuts");
   S("cd.hint", "ये शॉर्टकट विज़ुअल स्टूडियो कोड और टर्मिनल के लिए हैं। नीचे तीन हिस्से हैं: बेसिक, इंटरमीडिएट और एडवांस।", "These shortcuts are for Visual Studio Code and the terminal. Below are three parts: Basic, Intermediate and Advanced.");
@@ -3898,7 +3908,7 @@
   S("cmp.narr", "नैरेटर", "Narrator");
   S("cmp.narrAria", "नैरेटर के कमांड खोलिए", "Open the Narrator commands");
   S("win.title", "विंडोज़ शॉर्टकट", "Windows shortcuts");
-  S("win.hint", "विषय के हिसाब से बँटे हैं: डेस्कटॉप और स्टार्ट, ऐप और विंडो, फ़ाइल और फ़ोल्डर, कॉपी-पेस्ट, और बंद करना। हर लाइन पर पहले कुंजियाँ, फिर एक सीधी हिंदी लाइन कि वह क्या करती है।", "Split by topic: desktop and Start, apps and windows, files and folders, copy and paste, and shutting down. Each line gives the keys first, then one plain Hindi line saying what they do.");
+  S("win.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
   S("win.hook", "विंडोज़ के {0} शॉर्टकट, विषय के हिसाब से। पहला विषय डेस्कटॉप, स्टार्ट और टास्कबार है।", "{0} Windows shortcuts, split by topic. The first topic is desktop, Start and taskbar.");
   S("nvda.title", "NVDA कमांड", "NVDA commands");
   S("nvda.hint", "NVDA कुंजी आमतौर पर Insert होती है। लैपटॉप लेआउट में कुछ कुंजियाँ अलग हैं, वह उसी लाइन में लिखा है।", "The NVDA key is usually Insert. A few keys differ on the laptop layout, and that is written on the line itself.");
@@ -3909,6 +3919,14 @@
   S("narr.title", "नैरेटर कमांड", "Narrator commands");
   S("narr.hint", "नैरेटर कुंजी आमतौर पर Caps Lock होती है।", "The Narrator key is usually Caps Lock.");
   S("narr.hook", "नैरेटर के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} Narrator commands. The first part is starting, stopping and reading.");
+  S("cmp.word", "एम एस वर्ड", "MS Word");
+  S("cmp.wordAria", "एम एस वर्ड के कमांड खोलिए", "Open the MS Word commands");
+  S("word.title", "एम एस वर्ड", "MS Word");
+  S("word.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
+  S("word.hook", "वर्ड के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} Word commands, from basic to advanced. The first step is basic.");
+  S("cmpL.l1", "पहला कदम: बेसिक", "Step one: basic");
+  S("cmpL.l2", "दूसरा कदम: उससे आगे", "Step two: going further");
+  S("cmpL.l3", "तीसरा कदम: एडवांस", "Step three: advanced");
   S("cmpG.desk", "डेस्कटॉप, स्टार्ट और टास्कबार", "Desktop, Start and taskbar");
   S("cmpG.app", "ऐप और विंडो", "Apps and windows");
   S("cmpG.file", "फ़ाइल और फ़ोल्डर", "Files and folders");
@@ -6908,7 +6926,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   var SUB_SCREEN_PARTS = {
     explore: ["exp.title"], np: ["np.title", "np.hint"], xl: ["xl.title", "xl.hint"],
     pp: ["pp.title", "pp.hint"], cd: ["cd.title", "cd.hint"], run: ["run.title", "run.hint"],
-    win: ["win.title", "win.hint"], nvda: ["nvda.title", "nvda.hint"], jaws: ["jaws.title", "jaws.hint"], narr: ["narr.title", "narr.hint"],
+    win: ["win.title", "win.hint"], nvda: ["nvda.title", "nvda.hint"], jaws: ["jaws.title", "jaws.hint"], narr: ["narr.title", "narr.hint"], word: ["word.title", "word.hint"],
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
@@ -6933,9 +6951,205 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   /* =====================================================================
      computer commands — Notepad, Excel, PowerPoint, coding, and a runner
      ===================================================================== */
-  var SC_BOX = { np: "npList", xl: "xlList", pp: "ppList", cd: "cdList", win: "winList", nvda: "nvdaList", jaws: "jawsList", narr: "narrList" };
-  var SC_HOOK = { np: "np.hook", xl: "xl.hook", pp: "pp.hook", cd: "cd.hook", win: "win.hook", nvda: "nvda.hook", jaws: "jaws.hook", narr: "narr.hook" };
+  var SC_BOX = { np: "npList", xl: "xlList", pp: "ppList", cd: "cdList", win: "winList", nvda: "nvdaList", jaws: "jawsList", narr: "narrList", word: "wordList" };
+  var SC_HOOK = { np: "np.hook", xl: "xl.hook", pp: "pp.hook", cd: "cd.hook", win: "win.hook", nvda: "nvda.hook", jaws: "jaws.hook", narr: "narr.hook", word: "word.hook" };
   var SC_LEVELS = ["basic", "intermediate", "advanced"];
+
+  /* ---- v116: basic to advanced ladders, every key from Microsoft's own pages ---- */
+  SHORTCUTS.win = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["स्टार्ट मेन्यू खोलिए या बंद कीजिए", "Open or close the Start menu", "Win"],
+     ["डेस्कटॉप दिखाइए, फिर दबाने पर वापस", "Show the desktop, press again to go back", "Win+D"],
+     ["फ़ाइल एक्सप्लोरर खोलिए", "Open File Explorer", "Win+E"],
+     ["सेटिंग ऐप खोलिए", "Open the Settings app", "Win+I"],
+     ["अगले खुले ऐप पर जाइए", "Switch to the next open app", "Alt+Tab"],
+     ["चालू ऐप या विंडो बंद कीजिए", "Close the active app or window", "Alt+F4"],
+     ["कंप्यूटर लॉक कीजिए", "Lock the PC", "Win+L"],
+     ["कॉपी कीजिए", "Copy", "Ctrl+C"],
+     ["काटिए", "Cut", "Ctrl+X"],
+     ["चिपकाइए", "Paste", "Ctrl+V"],
+     ["पिछला काम वापस कीजिए", "Undo the last action", "Ctrl+Z"],
+     ["सब चुनिए", "Select everything", "Ctrl+A"],
+     ["नाम बदलिए", "Rename the selected item", "F2"],
+     ["रीसायकल बिन में भेजिए", "Delete to the Recycle Bin", "Ctrl+D"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["सारी विंडो छोटी कीजिए", "Minimize all windows", "Win+M"],
+     ["नोटिफ़िकेशन एरिया पर जाइए", "Set focus in the notification area", "Win+B"],
+     ["सारे खुले ऐप की सूची, तीर से चुनिए", "Switch between all open apps with the arrow keys", "Ctrl+Alt+Tab"],
+     ["टास्क मैनेजर खोलिए", "Open Task Manager", "Ctrl+Shift+Esc"],
+     ["चुनी हुई चीज़ का मेन्यू खोलिए", "Open the menu for the selected item", "Shift+F10"],
+     ["चुनी हुई चीज़ की जानकारी देखिए", "Show properties for the selected item", "Alt+Enter"],
+     ["पिछले फ़ोल्डर पर लौटिए", "Go back", "Alt+Left arrow"],
+     ["आगे वाले फ़ोल्डर पर जाइए", "Go forward", "Alt+Right arrow"],
+     ["विंडो ताज़ा कीजिए", "Refresh the window", "F5"],
+     ["फ़ाइल या फ़ोल्डर ढूँढ़िए", "Search for a file or folder", "F3"],
+     ["अगले हिस्से पर जाइए", "Move to the next part of the window", "F6"],
+     ["हमेशा के लिए मिटाइए, रीसायकल बिन में नहीं जाता", "Delete for good, it skips the Recycle Bin", "Shift+Delete"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["एक्शन सेंटर खोलिए", "Open the Action center", "Win+A"],
+     ["बोलकर लिखिए", "Start dictation", "Win+H"],
+     ["पिछले ऐप पर जाइए, क्रम से", "Cycle through apps in the order they were opened", "Alt+Esc"],
+     ["विंडो बड़ी या छोटी कीजिए", "Maximize or minimize the active window", "F11"],
+     ["चुनी हुई चीज़ों का मेन्यू, बिना माउस", "Open the context menu for the selection", "Shift+F10"],
+     ["शब्द के हिसाब से आगे चुनिए", "Select a block of text word by word", "Ctrl+Shift+Right"],
+     ["शब्द के हिसाब से पीछे चुनिए", "Select a block of text word by word backwards", "Ctrl+Shift+Left"],
+     ["पूरा पैराग्राफ़ आगे चुनिए", "Select forward by paragraph", "Ctrl+Shift+Down arrow"]
+    ] }
+   ]
+  };
+  SHORTCUTS.word = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["नया दस्तावेज़", "Create a new document", "Ctrl+N"],
+     ["दस्तावेज़ खोलिए", "Open a document", "Ctrl+O"],
+     ["दस्तावेज़ सहेजिए", "Save the document", "Ctrl+S"],
+     ["दस्तावेज़ बंद कीजिए", "Close the document", "Ctrl+W"],
+     ["कॉपी, काटिए, चिपकाइए", "Copy, cut, paste", "Ctrl+C"],
+     ["पिछला काम वापस", "Undo the previous action", "Ctrl+Z"],
+     ["सारा टेक्स्ट चुनिए", "Select all the text", "Ctrl+A"],
+     ["मोटा अक्षर", "Bold", "Ctrl+B"],
+     ["तिरछा अक्षर", "Italic", "Ctrl+I"],
+     ["रेखांकित अक्षर", "Underline", "Ctrl+U"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["टेक्स्ट ढूँढ़िए", "Find text", "Ctrl+F"],
+     ["ढूँढ़कर बदलिए", "Find and replace", "Ctrl+H"],
+     ["बीच में लाइन लाइजिए", "Center the text", "Ctrl+E"],
+     ["बाईं तरफ़ लाइजिए", "Align the text to the left", "Ctrl+L"],
+     ["दाईं तरफ़ लाइजिए", "Align the text to the right", "Ctrl+R"],
+     ["शब्द के हिसाब से आगे बढ़िए", "Move forward one word", "Ctrl+Right arrow"],
+     ["शब्द के हिसाब से पीछे जाइए", "Move back one word", "Ctrl+Left arrow"],
+     ["दस्तावेज़ के शुरू में जाइए", "Go to the beginning of the document", "Ctrl+Home"],
+     ["दस्तावेज़ के आख़िर में जाइए", "Go to the end of the document", "Ctrl+End"],
+     ["सिर्फ़ टेक्स्ट चिपकाइए, फ़ॉर्मैटिंग नहीं", "Paste text only", "Ctrl+Shift+V"],
+     ["स्पेलिंग जाँचिए", "Check spelling", "F7"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["नए पन्ने पर जाइए", "Insert a page break", "Ctrl+Enter"],
+     ["टिप्पणी जोड़िए", "Insert a comment", "Ctrl+Alt+M"],
+     ["ज़ूम बढ़ाइए", "Zoom in", "Ctrl+Plus sign (+)"],
+     ["ज़ूम घटाइए", "Zoom out", "Ctrl+Minus sign (-)"],
+     ["सौ प्रतिशत ज़ूम पर लौटिए", "Go back to 100 percent zoom", "Ctrl+0"],
+     ["लिंक जोड़िए", "Insert a hyperlink", "Ctrl+K"],
+     ["फ़ॉन्ट का आकार एक पॉइंट बढ़ाइए", "Increase the font size by one point", "Ctrl+Right bracket (])"],
+     ["फ़ॉन्ट का आकार एक पॉइंट घटाइए", "Decrease the font size by one point", "Ctrl+Left bracket ([)"]
+    ] }
+   ]
+  };
+  SHORTCUTS.xl = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["एक सेल ऊपर जाइए", "Move one cell up", "Up arrow key"],
+     ["एक सेल नीचे जाइए", "Move one cell down", "Down arrow key"],
+     ["एक सेल बाएँ जाइए", "Move one cell left", "Left arrow key"],
+     ["एक सेल दाएँ जाइए", "Move one cell right", "Right arrow key"],
+     ["वर्कबुक सहेजिए", "Save the workbook", "Ctrl+S"],
+     ["कॉपी, काटिए, चिपकाइए", "Copy, cut, paste", "Ctrl+C"],
+     ["पिछला काम वापस", "Undo the recent action", "Ctrl+Z"],
+     ["मोटा अक्षर", "Bold", "Ctrl+B"],
+     ["तिरछा अक्षर", "Italic", "Ctrl+I"],
+     ["रेखांकित अक्षर", "Underline", "Ctrl+U"],
+     ["शीट के शुरू में जाइए", "Go to the beginning of the worksheet", "Ctrl+Home"],
+     ["शीट के आख़िरी भरे सेल तक जाइए", "Go to the last cell in use", "Ctrl+End"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["सेल का फ़ॉर्मैट बदलिए", "Open Format Cells", "Ctrl+1"],
+     ["रुपये का फ़ॉर्मैट लगाइए", "Apply the currency format", "Ctrl+Shift+Dollar sign ($)"],
+     ["प्रतिशत का फ़ॉर्मैट लगाइए", "Apply the percentage format", "Ctrl+Shift+Percent sign (%)"],
+     ["आज की तारीख़ डालिए", "Enter today's date", "Ctrl+Semicolon (;)"],
+     ["अभी का समय डालिए", "Enter the current time", "Ctrl+Shift+Colon (:)"],
+     ["टेक्स्ट ढूँढ़िए", "Find", "Ctrl+F"],
+     ["ढूँढ़कर बदलिए", "Replace", "Ctrl+H"],
+     ["आगे की शीट पर जाइए", "Move to the next sheet", "Ctrl+Page down"],
+     ["पिछली शीट पर जाइए", "Move to the previous sheet", "Ctrl+Page up"],
+     ["डेटा के किनारे तक जाइए", "Move to the edge of the data region", "Ctrl+Arrow key"],
+     ["आख़िरी भरे सेल तक चुनिए", "Extend the selection to the last used cell", "Ctrl+Shift+End"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["ख़ास तरीक़े से चिपकाइए", "Open Paste Special", "Ctrl+Alt+V"],
+     ["ऊपर वाले सेल का फ़ॉर्मूला उतारिए", "Copy the formula from the cell above", "Ctrl+Apostrophe (')"],
+     ["सेल में लिंक जोड़िए", "Insert a hyperlink", "Ctrl+K"],
+     ["टेबल बनाइए", "Create a table", "Ctrl+T"],
+     ["खाली सेल जोड़िए", "Insert blank cells", "Ctrl+Shift+Plus sign (+)"],
+     ["चुने हुए सेल मिटाइए", "Delete the selected cells", "Ctrl+Minus sign (-)"],
+     ["स्पेलिंग जाँचिए", "Check spelling", "F7"]
+    ] }
+   ]
+  };
+  SHORTCUTS.pp = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["नई प्रस्तुति", "Create a new presentation", "Ctrl+N"],
+     ["नई स्लाइड जोड़िए", "Add a new slide", "Ctrl+M"],
+     ["प्रस्तुति सहेजिए", "Save", "Ctrl+S"],
+     ["कॉपी, काटिए, चिपकाइए", "Copy, cut, paste", "Ctrl+C"],
+     ["पिछला काम वापस", "Undo", "Ctrl+Z"],
+     ["मोटा अक्षर", "Bold", "Ctrl+B"],
+     ["स्लाइड शो चालू कीजिए", "Start the slide show", "F5"],
+     ["शो बंद कीजिए", "Stop the slide show", "Esc"],
+     ["सारी चीज़ें चुनिए", "Select all objects on a slide", "Ctrl+A"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["चुनी हुई चीज़ें एक साथ जोड़िए", "Group the selected objects", "Ctrl+G"],
+     ["जुड़ी चीज़ें अलग कीजिए", "Ungroup the selected group", "Ctrl+Shift+G"],
+     ["लिंक जोड़िए", "Insert a hyperlink", "Ctrl+K"],
+     ["टेक्स्ट ढूँढ़िए", "Find", "Ctrl+F"],
+     ["ढूँढ़कर बदलिए", "Replace", "Ctrl+H"],
+     ["फ़ॉन्ट का आकार बढ़ाइए", "Increase the font size", "Ctrl+Shift+Right angle bracket (>)"],
+     ["फ़ॉन्ट का आकार घटाइए", "Decrease the font size", "Ctrl+Shift+Left angle bracket (<)"],
+     ["अक्षरों का केस बदलिए", "Change the case of the text", "Shift+F3"],
+     ["पैराग्राफ़ को नीचे के स्तर पर ले जाइए", "Demote a paragraph", "Alt+Shift+Right arrow key"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["टिप्पणी जोड़िए", "Insert a comment", "Ctrl+Alt+M"],
+     ["मीडिया चलाइए या रोकिए", "Play or pause media", "Ctrl+Spacebar"],
+     ["चुनी हुई चीज़ घड़ी की दिशा में घुमाइए", "Rotate the selected object clockwise", "Alt+Right arrow key"],
+     ["चुनी हुई चीज़ उलटी दिशा में घुमाइए", "Rotate the selected object counterclockwise", "Alt+Left arrow key"],
+     ["फ़ॉन्ट डायलॉग खोलिए", "Open the Font dialog box", "Ctrl+T"],
+     ["शब्द के आख़िर तक चुनिए", "Select to the end of a word", "Ctrl+Shift+Right arrow key"],
+     ["शब्द के शुरू तक चुनिए", "Select to the beginning of a word", "Ctrl+Shift+Left arrow key"],
+     ["समीकरण डालिए", "Insert an equation", "Alt+Equal sign ( = )"]
+    ] }
+   ]
+  };
+  SHORTCUTS.np = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["सारा टेक्स्ट चुनिए", "Select all the text", "Ctrl+A"],
+     ["कॉपी कीजिए", "Copy", "Ctrl+C"],
+     ["काटिए", "Cut", "Ctrl+X"],
+     ["चिपकाइए", "Paste", "Ctrl+V"],
+     ["पिछला काम वापस", "Undo", "Ctrl+Z"],
+     ["फिर से कीजिए", "Redo", "Ctrl+Y"],
+     ["टेक्स्ट ढूँढ़िए", "Find text", "Ctrl+F"],
+     ["ढूँढ़कर बदलिए", "Find and replace", "Ctrl+H"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["एक शब्द पीछे मिटाइए", "Delete the word to the left", "Ctrl+Backspace"],
+     ["एक शब्द आगे मिटाइए", "Delete the word to the right", "Ctrl+Del"],
+     ["शब्द के हिसाब से आगे बढ़िए", "Move forward one word", "Ctrl+Right arrow"],
+     ["शब्द के हिसाब से पीछे जाइए", "Move back one word", "Ctrl+Left arrow"],
+     ["दस्तावेज़ के शुरू में जाइए", "Go to the beginning of the document", "Ctrl+Home"],
+     ["दस्तावेज़ के आख़िर में जाइए", "Go to the end of the document", "Ctrl+End"],
+     ["एक पन्ना नीचे जाइए", "Move down one page", "Page down"],
+     ["एक पन्ना ऊपर जाइए", "Move up one page", "Page up"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["लाइन के शुरू में जाइए", "Go to the beginning of the line", "Home"],
+     ["लाइन के आख़िर में जाइए", "Go to the end of the line", "End"],
+     ["नीचे की लाइनें चुनिए", "Select the lines below", "Shift+Down arrow"],
+     ["ऊपर की लाइनें चुनिए", "Select the lines above", "Shift+Up arrow"],
+     ["आगे के अक्षर चुनिए", "Select characters forward", "Shift+Right arrow"],
+     ["पीछे के अक्षर चुनिए", "Select characters backward", "Shift+Left arrow"],
+     ["पूरा पैराग्राफ़ आगे चुनिए", "Select forward by paragraph", "Shift+Ctrl+Down arrow"],
+     ["बिना फ़ॉर्मैटिंग चिपकाइए", "Paste as plain text", "Ctrl+Shift+V"]
+    ] }
+   ]
+  };
+
 
   /* "Ctrl+Shift+P" is said as "Ctrl plus Shift plus P" */
   var KEY_WORDS = {
@@ -7031,6 +7245,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnNvdaSpeak").addEventListener("click", function () { scSpeakAll("nvda"); });
   $("btnJawsSpeak").addEventListener("click", function () { scSpeakAll("jaws"); });
   $("btnNarrSpeak").addEventListener("click", function () { scSpeakAll("narr"); });
+  $("btnWordSpeak").addEventListener("click", function () { scSpeakAll("word"); });
 
   enterHooks.np = function () { return renderShortcutList("np"); };
   enterHooks.xl = function () { return renderShortcutList("xl"); };
@@ -7040,6 +7255,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.nvda = function () { return renderShortcutList("nvda"); };
   enterHooks.jaws = function () { return renderShortcutList("jaws"); };
   enterHooks.narr = function () { return renderShortcutList("narr"); };
+  enterHooks.word = function () { return renderShortcutList("word"); };
   enterHooks.computer = function () { return { key: "cmp.hook" }; };
 
   $("btnCmpAgain").addEventListener("click", function () {
