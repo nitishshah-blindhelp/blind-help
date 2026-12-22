@@ -511,6 +511,10 @@
 <section class="screen" id="screen-computer" aria-labelledby="h-computer" hidden>
   <h2 id="h-computer" tabindex="-1" data-k="cmp.title"></h2>
   <p class="hint" data-k="cmp.hint"></p>
+  <button type="button" class="btn" data-go="win" data-k="cmp.win" data-ka="cmp.winAria"></button>
+  <button type="button" class="btn" data-go="nvda" data-k="cmp.nvda" data-ka="cmp.nvdaAria"></button>
+  <button type="button" class="btn" data-go="jaws" data-k="cmp.jaws" data-ka="cmp.jawsAria"></button>
+  <button type="button" class="btn" data-go="narr" data-k="cmp.narr" data-ka="cmp.narrAria"></button>
   <button type="button" class="btn" data-go="np" data-k="cmp.np" data-ka="cmp.npAria"></button>
   <button type="button" class="btn" data-go="xl" data-k="cmp.xl" data-ka="cmp.xlAria"></button>
   <button type="button" class="btn" data-go="pp" data-k="cmp.pp" data-ka="cmp.ppAria"></button>
@@ -567,6 +571,42 @@
   <p class="live" id="runOut" role="status" aria-live="polite" aria-atomic="true" style="white-space:pre-wrap"></p>
   <div id="runHtmlBox" hidden></div>
   <button type="button" class="btn small" id="btnRunSay" data-k="run.sayOut" data-ka="run.sayOutAria"></button>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-win" aria-labelledby="h-win" hidden>
+  <h2 id="h-win" tabindex="-1" data-k="win.title"></h2>
+  <p class="hint" data-k="win.hint"></p>
+  <button type="button" class="btn small" id="btnWinSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="winList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-nvda" aria-labelledby="h-nvda" hidden>
+  <h2 id="h-nvda" tabindex="-1" data-k="nvda.title"></h2>
+  <p class="hint" data-k="nvda.hint"></p>
+  <button type="button" class="btn small" id="btnNvdaSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="nvdaList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-jaws" aria-labelledby="h-jaws" hidden>
+  <h2 id="h-jaws" tabindex="-1" data-k="jaws.title"></h2>
+  <p class="hint" data-k="jaws.hint"></p>
+  <button type="button" class="btn small" id="btnJawsSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="jawsList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-narr" aria-labelledby="h-narr" hidden>
+  <h2 id="h-narr" tabindex="-1" data-k="narr.title"></h2>
+  <p class="hint" data-k="narr.hint"></p>
+  <button type="button" class="btn small" id="btnNarrSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="narrList"></div>
   <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -3823,8 +3863,8 @@
   S("backto.computer", "वापस: कंप्यूटर कमांड", "Back to computer commands");
   S("backto.computerAria", "कंप्यूटर कमांड की स्क्रीन पर वापस जाएँ", "Go back to the computer commands screen");
   S("cmp.title", "कंप्यूटर कमांड", "Computer commands");
-  S("cmp.hint", "नोटपैड, एम एस एक्सेल, एम एस पावरपॉइंट और कोडिंग की अलग-अलग शॉर्टकट सूची। हर सूची अलग है, कभी मिली हुई नहीं। ये कमांड ऐप खुद नहीं चला सकता, यहाँ सिर्फ़ सीखने की सूची है।", "Separate shortcut lists for Notepad, MS Excel, MS PowerPoint and coding. Each list is separate, never mixed. The app cannot run these commands itself; these lists are for learning.");
-  S("cmp.hook", "नीचे चार सूचियाँ और अपना कोड चलाने का बटन है।", "Below are four lists and a button to run your own code.");
+  S("cmp.hint", "विंडोज़ के ज़रूरी शॉर्टकट, तीन स्क्रीन रीडर (NVDA, JAWS, नैरेटर), और नोटपैड, एक्सेल, पावरपॉइंट और कोडिंग की अलग-अलग सूची। हर सूची अलग है, कभी मिली हुई नहीं। ये कमांड ऐप खुद नहीं चला सकता, यहाँ सिर्फ़ सीखने की सूची है।", "The Windows shortcuts a blind user needs, three screen readers (NVDA, JAWS, Narrator), and separate lists for Notepad, Excel, PowerPoint and coding. Each list is separate, never mixed. The app cannot run these commands itself; these lists are for learning.");
+  S("cmp.hook", "नीचे आठ सूचियाँ और अपना कोड चलाने का बटन है। पहली सूची विंडोज़ शॉर्टकट की है।", "Below are eight lists and a button to run your own code. The first list is the Windows shortcuts.");
   S("cmp.np", "नोटपैड", "Notepad");
   S("cmp.npAria", "नोटपैड की शॉर्टकट सूची खोलिए", "Open the Notepad shortcut list");
   S("cmp.xl", "एम एस एक्सेल", "MS Excel");
@@ -3849,6 +3889,34 @@
   S("cd.title", "कोडिंग शॉर्टकट", "Coding shortcuts");
   S("cd.hint", "ये शॉर्टकट विज़ुअल स्टूडियो कोड और टर्मिनल के लिए हैं। नीचे तीन हिस्से हैं: बेसिक, इंटरमीडिएट और एडवांस।", "These shortcuts are for Visual Studio Code and the terminal. Below are three parts: Basic, Intermediate and Advanced.");
   S("cd.hook", "कोडिंग के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} coding shortcuts. The first part is Basic.");
+  S("cmp.win", "विंडोज़ शॉर्टकट", "Windows shortcuts");
+  S("cmp.winAria", "विंडोज़ के ज़रूरी शॉर्टकट की सूची खोलिए", "Open the list of Windows shortcuts a blind user needs");
+  S("cmp.nvda", "NVDA स्क्रीन रीडर", "NVDA screen reader");
+  S("cmp.nvdaAria", "NVDA स्क्रीन रीडर के कमांड खोलिए", "Open the NVDA screen reader commands");
+  S("cmp.jaws", "JAWS स्क्रीन रीडर", "JAWS screen reader");
+  S("cmp.jawsAria", "JAWS स्क्रीन रीडर के कमांड खोलिए", "Open the JAWS screen reader commands");
+  S("cmp.narr", "नैरेटर", "Narrator");
+  S("cmp.narrAria", "नैरेटर के कमांड खोलिए", "Open the Narrator commands");
+  S("win.title", "विंडोज़ शॉर्टकट", "Windows shortcuts");
+  S("win.hint", "विषय के हिसाब से बँटे हैं: डेस्कटॉप और स्टार्ट, ऐप और विंडो, फ़ाइल और फ़ोल्डर, कॉपी-पेस्ट, और बंद करना। हर लाइन पर पहले कुंजियाँ, फिर एक सीधी हिंदी लाइन कि वह क्या करती है।", "Split by topic: desktop and Start, apps and windows, files and folders, copy and paste, and shutting down. Each line gives the keys first, then one plain Hindi line saying what they do.");
+  S("win.hook", "विंडोज़ के {0} शॉर्टकट, विषय के हिसाब से। पहला विषय डेस्कटॉप, स्टार्ट और टास्कबार है।", "{0} Windows shortcuts, split by topic. The first topic is desktop, Start and taskbar.");
+  S("nvda.title", "NVDA कमांड", "NVDA commands");
+  S("nvda.hint", "NVDA कुंजी आमतौर पर Insert होती है। लैपटॉप लेआउट में कुछ कुंजियाँ अलग हैं, वह उसी लाइन में लिखा है।", "The NVDA key is usually Insert. A few keys differ on the laptop layout, and that is written on the line itself.");
+  S("nvda.hook", "NVDA के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} NVDA commands. The first part is starting, quitting and reading.");
+  S("jaws.title", "JAWS कमांड", "JAWS commands");
+  S("jaws.hint", "JAWS कुंजी Insert होती है। JAWS आमतौर पर विंडोज़ चालू होते ही खुद खुल जाता है; न खुले तो डेस्कटॉप के JAWS आइकन से खोलिए।", "The JAWS key is Insert. JAWS usually opens by itself when Windows starts; if it does not, open it from the JAWS icon on the desktop.");
+  S("jaws.hook", "JAWS के {0} कमांड। पहला हिस्सा JAWS खोलना, बंद करना और पढ़ना है।", "{0} JAWS commands. The first part is opening, shutting down and reading.");
+  S("narr.title", "नैरेटर कमांड", "Narrator commands");
+  S("narr.hint", "नैरेटर कुंजी आमतौर पर Caps Lock होती है।", "The Narrator key is usually Caps Lock.");
+  S("narr.hook", "नैरेटर के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} Narrator commands. The first part is starting, stopping and reading.");
+  S("cmpG.desk", "डेस्कटॉप, स्टार्ट और टास्कबार", "Desktop, Start and taskbar");
+  S("cmpG.app", "ऐप और विंडो", "Apps and windows");
+  S("cmpG.file", "फ़ाइल और फ़ोल्डर", "Files and folders");
+  S("cmpG.copy", "कॉपी, कट और पेस्ट", "Copy, cut and paste");
+  S("cmpG.off", "बंद करना और लॉक करना", "Shutting down and locking");
+  S("cmpG.sr1", "चालू करना, बंद करना और पढ़ना", "Starting, quitting and reading");
+  S("cmpG.sr2", "घूमना, लिंक और हेडिंग", "Moving around, links and headings");
+  S("cmpG.sr3", "अपना मेन्यू और रोकना", "Its own menu and stopping speech");
   S("sc.basic", "बेसिक", "Basic");
   S("sc.intermediate", "इंटरमीडिएट", "Intermediate");
   S("sc.advanced", "एडवांस", "Advanced");
@@ -6732,11 +6800,115 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
    ]
   ]
  }
+,
+  win: {
+   groups: [
+    { h: "cmpG.desk", rows: [
+     ["स्टार्ट मेन्यू खोलिए", "Open the Start menu", "Windows key"],
+     ["डेस्कटॉप दिखाइए, फिर दबाने पर पहले वाली जगह पर लौटिए", "Show the desktop, press again to go back", "Win+D"],
+     ["टास्कबार पर एक-एक ऐप पर जाइए, Enter से खोलिए", "Move along the taskbar one app at a time, Enter opens it", "Win+T"],
+     ["ऐप या फ़ाइल ढूँढ़िए", "Search for an app or a file", "Win+S"],
+     ["फ़ाइल एक्सप्लोरर खोलिए", "Open File Explorer", "Win+E"],
+     ["सारी खुली विंडो की सूची देखिए", "See every open window", "Win+Tab"]
+    ] },
+    { h: "cmpG.app", rows: [
+     ["दूसरे खुले ऐप पर जाइए", "Go to the next open app", "Alt+Tab"],
+     ["चालू ऐप बंद कीजिए", "Close the app you are in", "Alt+F4"],
+     ["अटके हुए ऐप को बंद करने के लिए टास्क मैनेजर खोलिए", "Open Task Manager to close an app that is stuck", "Ctrl+Shift+Esc"],
+     ["अगले बटन या खाने पर जाइए", "Go to the next button or box", "Tab"],
+     ["पिछले बटन या खाने पर जाइए", "Go to the previous button or box", "Shift+Tab"],
+     ["चुना हुआ बटन दबाइए", "Press the chosen button", "Enter"]
+    ] },
+    { h: "cmpG.file", rows: [
+     ["चुनी हुई फ़ाइल या फ़ोल्डर खोलिए", "Open the chosen file or folder", "Enter"],
+     ["नया फ़ोल्डर बनाइए", "Make a new folder", "Ctrl+Shift+N"],
+     ["फ़ाइल या फ़ोल्डर का नाम बदलिए", "Rename a file or a folder", "F2"],
+     ["रीसायकल बिन में भेजिए", "Send it to the Recycle Bin", "Delete"],
+     ["हमेशा के लिए मिटाइए, रीसायकल बिन में नहीं जाता, सोच समझकर दबाइए", "Delete for good, it does not go to the Recycle Bin, press it carefully", "Shift+Delete"],
+     ["पिछले फ़ोल्डर पर लौटिए", "Go back to the folder you came from", "Alt+Left Arrow"]
+    ] },
+    { h: "cmpG.copy", rows: [
+     ["कॉपी कीजिए", "Copy", "Ctrl+C"],
+     ["काटिए", "Cut", "Ctrl+X"],
+     ["चिपकाइए", "Paste", "Ctrl+V"],
+     ["पिछला काम वापस कीजिए", "Undo the last thing you did", "Ctrl+Z"],
+     ["सब चुनिए", "Select everything", "Ctrl+A"]
+    ] },
+    { h: "cmpG.off", rows: [
+     ["पहले Win+X, फिर U, फिर U: कंप्यूटर बंद हो जाता है", "Win+X, then U, then U shuts the computer down safely", "Win+X then U then U"],
+     ["कंप्यूटर लॉक कीजिए, आपका काम सुरक्षित रहता है", "Lock the computer, your work stays safe", "Win+L"],
+     ["सुरक्षा स्क्रीन खोलिए, वहाँ से भी लॉक, साइन आउट और बंद करना मिलता है", "Open the security screen, where lock, sign out and shut down are also found", "Ctrl+Alt+Delete"]
+    ] }
+   ]
+  },
+  nvda: {
+   groups: [
+    { h: "cmpG.sr1", rows: [
+     ["NVDA चालू या दोबारा चालू कीजिए", "Start NVDA or restart it", "Ctrl+Alt+N"],
+     ["NVDA बंद कीजिए, फिर Enter दबाइए", "Quit NVDA, then press Enter", "NVDA+Q"],
+     ["चालू लाइन पढ़िए, लैपटॉप लेआउट में NVDA+L", "Read the current line, on the laptop layout it is NVDA+L", "NVDA+Up Arrow"],
+     ["विंडो का टाइटल पढ़िए", "Read the title of the window", "NVDA+T"]
+    ] },
+    { h: "cmpG.sr2", rows: [
+     ["अगली लाइन या अगली चीज़ पर जाइए", "Go to the next line or the next item", "Down Arrow"],
+     ["पिछली लाइन या पिछली चीज़ पर जाइए", "Go to the previous line or the previous item", "Up Arrow"],
+     ["पेज के सारे लिंक और हेडिंग की सूची खोलिए", "Open the list of links and headings on the page", "NVDA+F7"],
+     ["फ़ोकस अभी किस चीज़ पर है, सुनिए", "Hear what the focus is on right now", "NVDA+Tab"]
+    ] },
+    { h: "cmpG.sr3", rows: [
+     ["NVDA का अपना मेन्यू खोलिए, वहाँ सेटिंग और बंद करना मिलता है", "Open NVDA's own menu, where settings and quit are found", "NVDA+N"],
+     ["बोलना रोकिए", "Stop the speech at once", "Shift"]
+    ] }
+   ]
+  },
+  jaws: {
+   groups: [
+    { h: "cmpG.sr1", rows: [
+     ["JAWS की अपनी विंडो और मेन्यू खोलिए", "Open the JAWS window and its menu", "Insert+J"],
+     ["JAWS बंद कीजिए", "Shut JAWS down", "Insert+F4"],
+     ["चालू लाइन पढ़िए", "Read the current line", "Insert+Up Arrow"],
+     ["विंडो का टाइटल पढ़िए", "Read the title of the window", "Insert+T"]
+    ] },
+    { h: "cmpG.sr2", rows: [
+     ["अगली लाइन या अगली चीज़ पर जाइए", "Go to the next line or the next item", "Down Arrow"],
+     ["पिछली लाइन या पिछली चीज़ पर जाइए", "Go to the previous line or the previous item", "Up Arrow"],
+     ["पेज के सारे लिंक की सूची खोलिए", "Open the list of every link on the page", "Insert+F7"],
+     ["पेज की सारी हेडिंग की सूची खोलिए", "Open the list of every heading on the page", "Insert+F6"]
+    ] },
+    { h: "cmpG.sr3", rows: [
+     ["बोलना रोकिए", "Stop the speech at once", "Ctrl"],
+     ["JAWS की सेटिंग बदलिए", "Change a JAWS setting", "Insert+V"]
+    ] }
+   ]
+  },
+  narr: {
+   groups: [
+    { h: "cmpG.sr1", rows: [
+     ["नैरेटर चालू या बंद कीजिए", "Start Narrator or stop it", "Win+Ctrl+Enter"],
+     ["नैरेटर से बाहर आइए", "Leave Narrator", "Narrator+Esc"],
+     ["चालू लाइन पढ़िए", "Read the current line", "Narrator+I"],
+     ["विंडो का टाइटल पढ़िए", "Read the title of the window", "Narrator+T"]
+    ] },
+    { h: "cmpG.sr2", rows: [
+     ["अगली चीज़ पर जाइए", "Go to the next item", "Narrator+Right Arrow"],
+     ["पिछली चीज़ पर जाइए", "Go to the previous item", "Narrator+Left Arrow"],
+     ["पेज के सारे लिंक की सूची खोलिए", "Open the list of every link on the page", "Narrator+F7"],
+     ["पेज की सारी हेडिंग की सूची खोलिए", "Open the list of every heading on the page", "Narrator+F6"]
+    ] },
+    { h: "cmpG.sr3", rows: [
+     ["नैरेटर के सारे कमांड की सूची खोलिए, यही उसका मेन्यू है", "Open the list of all Narrator commands, this is its menu", "Narrator+F1"],
+     ["सिर्फ़ चालू चीज़ के कमांड देखिए", "See the commands for the item you are on", "Narrator+F2"],
+     ["अभी जो बोला गया वह फिर सुनिए", "Hear again what Narrator just said", "Narrator+X"]
+    ] }
+   ]
+  }
+
 };
 
   var SUB_SCREEN_PARTS = {
     explore: ["exp.title"], np: ["np.title", "np.hint"], xl: ["xl.title", "xl.hint"],
     pp: ["pp.title", "pp.hint"], cd: ["cd.title", "cd.hint"], run: ["run.title", "run.hint"],
+    win: ["win.title", "win.hint"], nvda: ["nvda.title", "nvda.hint"], jaws: ["jaws.title", "jaws.hint"], narr: ["narr.title", "narr.hint"],
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
@@ -6761,8 +6933,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   /* =====================================================================
      computer commands — Notepad, Excel, PowerPoint, coding, and a runner
      ===================================================================== */
-  var SC_BOX = { np: "npList", xl: "xlList", pp: "ppList", cd: "cdList" };
-  var SC_HOOK = { np: "np.hook", xl: "xl.hook", pp: "pp.hook", cd: "cd.hook" };
+  var SC_BOX = { np: "npList", xl: "xlList", pp: "ppList", cd: "cdList", win: "winList", nvda: "nvdaList", jaws: "jawsList", narr: "narrList" };
+  var SC_HOOK = { np: "np.hook", xl: "xl.hook", pp: "pp.hook", cd: "cd.hook", win: "win.hook", nvda: "nvda.hook", jaws: "jaws.hook", narr: "narr.hook" };
   var SC_LEVELS = ["basic", "intermediate", "advanced"];
 
   /* "Ctrl+Shift+P" is said as "Ctrl plus Shift plus P" */
@@ -6795,20 +6967,28 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     setLive(segs.map(function (s) { return s.text; }).join(" / "));
     speakSegs(segs);
   }
+  /* a list is either split by topic (groups) or by level (basic/intermediate/advanced) */
+  function scGroups(data) {
+    if (data.groups) return data.groups;
+    var out = [];
+    SC_LEVELS.forEach(function (lv) {
+      var rows = data[lv] || [];
+      if (rows.length) out.push({ h: "sc." + lv, rows: rows });
+    });
+    return out;
+  }
   function renderShortcutList(id) {
     var box = $(SC_BOX[id]);
     var data = SHORTCUTS[id];
     if (!box || !data) return { key: "nav.noScreen" };
     box.innerHTML = "";
     var total = 0;
-    SC_LEVELS.forEach(function (lv) {
-      var rows = data[lv] || [];
-      if (!rows.length) return;
-      total += rows.length;
+    scGroups(data).forEach(function (grp) {
+      total += grp.rows.length;
       var h = document.createElement("h3");
-      h.textContent = t("sc." + lv);
+      h.textContent = t(grp.h);
       box.appendChild(h);
-      rows.forEach(function (r) {
+      grp.rows.forEach(function (r) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "btn small";
@@ -6824,12 +7004,10 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var data = SHORTCUTS[id];
     if (!data) return;
     var hi = [], en = [];
-    SC_LEVELS.forEach(function (lv) {
-      var rows = data[lv] || [];
-      if (!rows.length) return;
-      hi.push(t("sc." + lv) + ":");
-      en.push(t("sc." + lv) + ":");
-      rows.forEach(function (r) {
+    scGroups(data).forEach(function (grp) {
+      hi.push(t(grp.h) + ":");
+      en.push(t(grp.h) + ":");
+      grp.rows.forEach(function (r) {
         hi.push(r[0] + ", " + spokenKeys(r[2]));
         en.push(r[1] + ", " + spokenKeys(r[2]));
       });
@@ -6849,11 +7027,19 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnXlSpeak").addEventListener("click", function () { scSpeakAll("xl"); });
   $("btnPpSpeak").addEventListener("click", function () { scSpeakAll("pp"); });
   $("btnCdSpeak").addEventListener("click", function () { scSpeakAll("cd"); });
+  $("btnWinSpeak").addEventListener("click", function () { scSpeakAll("win"); });
+  $("btnNvdaSpeak").addEventListener("click", function () { scSpeakAll("nvda"); });
+  $("btnJawsSpeak").addEventListener("click", function () { scSpeakAll("jaws"); });
+  $("btnNarrSpeak").addEventListener("click", function () { scSpeakAll("narr"); });
 
   enterHooks.np = function () { return renderShortcutList("np"); };
   enterHooks.xl = function () { return renderShortcutList("xl"); };
   enterHooks.pp = function () { return renderShortcutList("pp"); };
   enterHooks.cd = function () { return renderShortcutList("cd"); };
+  enterHooks.win = function () { return renderShortcutList("win"); };
+  enterHooks.nvda = function () { return renderShortcutList("nvda"); };
+  enterHooks.jaws = function () { return renderShortcutList("jaws"); };
+  enterHooks.narr = function () { return renderShortcutList("narr"); };
   enterHooks.computer = function () { return { key: "cmp.hook" }; };
 
   $("btnCmpAgain").addEventListener("click", function () {
