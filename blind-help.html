@@ -516,6 +516,9 @@
   <button type="button" class="btn" data-go="jaws" data-k="cmp.jaws" data-ka="cmp.jawsAria"></button>
   <button type="button" class="btn" data-go="narr" data-k="cmp.narr" data-ka="cmp.narrAria"></button>
   <button type="button" class="btn" data-go="np" data-k="cmp.np" data-ka="cmp.npAria"></button>
+  <button type="button" class="btn" data-go="net" data-k="cmp.net" data-ka="cmp.netAria"></button>
+  <button type="button" class="btn" data-go="wifi" data-k="cmp.wifi" data-ka="cmp.wifiAria"></button>
+  <button type="button" class="btn" data-go="search" data-k="cmp.search" data-ka="cmp.searchAria"></button>
   <button type="button" class="btn" data-go="word" data-k="cmp.word" data-ka="cmp.wordAria"></button>
   <button type="button" class="btn" data-go="xl" data-k="cmp.xl" data-ka="cmp.xlAria"></button>
   <button type="button" class="btn" data-go="pp" data-k="cmp.pp" data-ka="cmp.ppAria"></button>
@@ -530,6 +533,33 @@
   <p class="hint" data-k="np.hint"></p>
   <button type="button" class="btn small" id="btnNpSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
   <div id="npList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-net" aria-labelledby="h-net" hidden>
+  <h2 id="h-net" tabindex="-1" data-k="net.title"></h2>
+  <p class="hint" data-k="net.hint"></p>
+  <button type="button" class="btn small" id="btnNetSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="netList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-wifi" aria-labelledby="h-wifi" hidden>
+  <h2 id="h-wifi" tabindex="-1" data-k="wifi.title"></h2>
+  <p class="hint" data-k="wifi.hint"></p>
+  <button type="button" class="btn small" id="btnWifiSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="wifiList"></div>
+  <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
+<section class="screen" id="screen-search" aria-labelledby="h-search" hidden>
+  <h2 id="h-search" tabindex="-1" data-k="search.title"></h2>
+  <p class="hint" data-k="search.hint"></p>
+  <button type="button" class="btn small" id="btnSearchSpeak" data-k="sc.speakAll" data-ka="sc.speakAllAria"></button>
+  <div id="searchList"></div>
   <button type="button" class="btn small" data-backto="computer" data-k="backto.computer" data-ka="backto.computerAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
@@ -3889,13 +3919,13 @@
   S("cmp.againAria", "इस स्क्रीन की बात फिर से सुनाओ", "Say this screen's information again");
   S("np.title", "नोटपैड शॉर्टकट", "Notepad shortcuts");
   S("np.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
-  S("np.hook", "नोटपैड के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} Notepad shortcuts. The first part is Basic.");
+  S("np.hook", "नोटपैड के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} Notepad commands, from basic to advanced. The first step is basic.");
   S("xl.title", "एम एस एक्सेल शॉर्टकट", "MS Excel shortcuts");
   S("xl.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
-  S("xl.hook", "एक्सेल के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} Excel shortcuts. The first part is Basic.");
+  S("xl.hook", "एक्सेल के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} Excel commands, from basic to advanced. The first step is basic.");
   S("pp.title", "एम एस पावरपॉइंट शॉर्टकट", "MS PowerPoint shortcuts");
   S("pp.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
-  S("pp.hook", "पावरपॉइंट के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} PowerPoint shortcuts. The first part is Basic.");
+  S("pp.hook", "पावरपॉइंट के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} PowerPoint commands, from basic to advanced. The first step is basic.");
   S("cd.title", "कोडिंग शॉर्टकट", "Coding shortcuts");
   S("cd.hint", "ये शॉर्टकट विज़ुअल स्टूडियो कोड और टर्मिनल के लिए हैं। नीचे तीन हिस्से हैं: बेसिक, इंटरमीडिएट और एडवांस।", "These shortcuts are for Visual Studio Code and the terminal. Below are three parts: Basic, Intermediate and Advanced.");
   S("cd.hook", "कोडिंग के {0} शॉर्टकट। पहला हिस्सा बेसिक है।", "{0} coding shortcuts. The first part is Basic.");
@@ -3909,7 +3939,7 @@
   S("cmp.narrAria", "नैरेटर के कमांड खोलिए", "Open the Narrator commands");
   S("win.title", "विंडोज़ शॉर्टकट", "Windows shortcuts");
   S("win.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
-  S("win.hook", "विंडोज़ के {0} शॉर्टकट, विषय के हिसाब से। पहला विषय डेस्कटॉप, स्टार्ट और टास्कबार है।", "{0} Windows shortcuts, split by topic. The first topic is desktop, Start and taskbar.");
+  S("win.hook", "विंडोज़ के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} Windows commands, from basic to advanced. The first step is basic.");
   S("nvda.title", "NVDA कमांड", "NVDA commands");
   S("nvda.hint", "NVDA कुंजी आमतौर पर Insert होती है। लैपटॉप लेआउट में कुछ कुंजियाँ अलग हैं, वह उसी लाइन में लिखा है।", "The NVDA key is usually Insert. A few keys differ on the laptop layout, and that is written on the line itself.");
   S("nvda.hook", "NVDA के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} NVDA commands. The first part is starting, quitting and reading.");
@@ -3919,6 +3949,21 @@
   S("narr.title", "नैरेटर कमांड", "Narrator commands");
   S("narr.hint", "नैरेटर कुंजी आमतौर पर Caps Lock होती है।", "The Narrator key is usually Caps Lock.");
   S("narr.hook", "नैरेटर के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} Narrator commands. The first part is starting, stopping and reading.");
+  S("cmp.net", "इंटरनेट", "Internet");
+  S("cmp.netAria", "इंटरनेट चलाने के कमांड खोलिए", "Open the Internet commands");
+  S("cmp.wifi", "वाई-फ़ाई", "Wi-Fi");
+  S("cmp.wifiAria", "वाई-फ़ाई जोड़ने के कदम खोलिए", "Open the Wi-Fi steps");
+  S("cmp.search", "सर्च", "Search");
+  S("cmp.searchAria", "सर्च के कमांड खोलिए", "Open the search commands");
+  S("net.title", "इंटरनेट", "Internet");
+  S("net.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
+  S("net.hook", "इंटरनेट के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} Internet commands, from basic to advanced. The first step is basic.");
+  S("wifi.title", "वाई-फ़ाई", "Wi-Fi");
+  S("wifi.hint", "नीचे तीन कदम हैं। जहाँ सीधी कुंजी नहीं है, वहाँ लाइन में 'कदम' लिखा है और छोटे-छोटे कदम दिए हैं। हर लाइन पर पहले कुंजियाँ या कदम, फिर एक छोटी हिंदी लाइन।", "Three steps below. Where there is no single key, the line says Steps and gives the small steps. Each line gives the keys or the steps first, then one short Hindi line.");
+  S("wifi.hook", "वाई-फ़ाई के {0} कदम, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} Wi-Fi steps, from basic to advanced. The first step is basic.");
+  S("search.title", "सर्च", "Search");
+  S("search.hint", "नीचे तीन कदम हैं: बेसिक, उससे आगे, और एडवांस। ऊपर से नीचे की तरफ़ एक-एक लाइन सुनते जाइए। हर लाइन पर पहले कुंजियाँ, फिर एक छोटी हिंदी लाइन।", "Three steps below: basic, going further, and advanced. Walk down one line at a time. Each line gives the keys first, then one short Hindi line.");
+  S("search.hook", "सर्च के {0} कमांड, बेसिक से एडवांस तक। पहला कदम बेसिक है।", "{0} search commands, from basic to advanced. The first step is basic.");
   S("cmp.word", "एम एस वर्ड", "MS Word");
   S("cmp.wordAria", "एम एस वर्ड के कमांड खोलिए", "Open the MS Word commands");
   S("word.title", "एम एस वर्ड", "MS Word");
@@ -6926,7 +6971,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   var SUB_SCREEN_PARTS = {
     explore: ["exp.title"], np: ["np.title", "np.hint"], xl: ["xl.title", "xl.hint"],
     pp: ["pp.title", "pp.hint"], cd: ["cd.title", "cd.hint"], run: ["run.title", "run.hint"],
-    win: ["win.title", "win.hint"], nvda: ["nvda.title", "nvda.hint"], jaws: ["jaws.title", "jaws.hint"], narr: ["narr.title", "narr.hint"], word: ["word.title", "word.hint"],
+    win: ["win.title", "win.hint"], nvda: ["nvda.title", "nvda.hint"], jaws: ["jaws.title", "jaws.hint"], narr: ["narr.title", "narr.hint"], word: ["word.title", "word.hint"], net: ["net.title", "net.hint"], wifi: ["wifi.title", "wifi.hint"], search: ["search.title", "search.hint"],
     music: ["st.music"], edit: ["st.edit"], rec: ["st.rec"],
     pod: ["st.pod"], ad: ["st.ad"], news: ["st.news"], vid: ["st.vid"],
     doc: ["st.doc"], tts: ["st.tts"], calc: ["st.calc"], light: ["st.light"],
@@ -6951,10 +6996,92 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   /* =====================================================================
      computer commands — Notepad, Excel, PowerPoint, coding, and a runner
      ===================================================================== */
-  var SC_BOX = { np: "npList", xl: "xlList", pp: "ppList", cd: "cdList", win: "winList", nvda: "nvdaList", jaws: "jawsList", narr: "narrList", word: "wordList" };
-  var SC_HOOK = { np: "np.hook", xl: "xl.hook", pp: "pp.hook", cd: "cd.hook", win: "win.hook", nvda: "nvda.hook", jaws: "jaws.hook", narr: "narr.hook", word: "word.hook" };
+  var SC_BOX = { np: "npList", xl: "xlList", pp: "ppList", cd: "cdList", win: "winList", nvda: "nvdaList", jaws: "jawsList", narr: "narrList", word: "wordList", net: "netList", wifi: "wifiList", search: "searchList" };
+  var SC_HOOK = { np: "np.hook", xl: "xl.hook", pp: "pp.hook", cd: "cd.hook", win: "win.hook", nvda: "nvda.hook", jaws: "jaws.hook", narr: "narr.hook", word: "word.hook", net: "net.hook", wifi: "wifi.hook", search: "search.hook" };
   var SC_LEVELS = ["basic", "intermediate", "advanced"];
 
+
+  /* ---- v117: Internet, Wi-Fi and search ladders (Microsoft's Edge and Windows pages) ---- */
+  SHORTCUTS.net = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["नई टैब खोलिए", "Open a new tab", "Ctrl+T"],
+     ["चालू टैब बंद कीजिए", "Close the current tab", "Ctrl+W"],
+     ["अगली टैब पर जाइए", "Switch to the next tab", "Ctrl+Tab"],
+     ["पिछली टैब पर जाइए", "Switch to the previous tab", "Ctrl+Shift+Tab"],
+     ["एड्रेस बार चुनिए, वहाँ पता या सवाल लिखिए", "Select the address bar to type an address or a question", "Ctrl+L"],
+     ["पेज पर शब्द ढूँढ़िए", "Find a word on the page", "Ctrl+F"],
+     ["पिछले पेज पर लौटिए", "Go back to the previous page", "Alt+Left arrow"],
+     ["आगे वाले पेज पर जाइए", "Go forward", "Alt+Right arrow"],
+     ["पेज फिर से खोलिए", "Reload the page", "Ctrl+R"],
+     ["यह पेज पसंदीदा में सहेजिए", "Save this page as a favourite", "Ctrl+D"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["बंद की हुई टैब फिर खोलिए", "Reopen the tab you just closed", "Ctrl+Shift+T"],
+     ["एड्रेस बार से सीधे खोजिए", "Search straight from the address bar", "Ctrl+E"],
+     ["अगला खोजा हुआ शब्द", "Jump to the next find result", "Ctrl+G"],
+     ["पिछला खोजा हुआ शब्द", "Jump to the previous find result", "Ctrl+Shift+G"],
+     ["डाउनलोड देखिए", "Open Downloads", "Ctrl+J"],
+     ["हिस्ट्री देखिए", "Open History", "Ctrl+H"],
+     ["पेज बड़ा कीजिए", "Zoom in", "Ctrl+Plus"],
+     ["पेज छोटा कीजिए", "Zoom out", "Ctrl+Minus"],
+     ["ज़ूम सामान्य कीजिए", "Reset the zoom", "Ctrl+0"],
+     ["पेज बोलकर सुनिए", "Start or stop Read Aloud", "Ctrl+Shift+U"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["गुप्त विंडो खोलिए", "Open an InPrivate window", "Ctrl+Shift+N"],
+     ["ब्राउज़िंग डेटा साफ़ कीजिए", "Open clear browsing data", "Ctrl+Shift+Delete"],
+     ["एज का मेन्यू खोलिए", "Open the Settings and more menu", "Alt+E"],
+     ["बिना फ़ॉर्मैटिंग चिपकाइए", "Paste without formatting", "Ctrl+Shift+V"],
+     ["टैब की कॉपी खोलिए", "Duplicate the current tab", "Ctrl+Shift+K"],
+     ["आख़िरी टैब पर जाइए", "Switch to the last tab", "Ctrl+9"],
+     ["पूरी विंडो बंद कीजिए", "Close the whole window", "Ctrl+Shift+W"],
+     ["साइडबार में खोजिए", "Open search in the sidebar", "Ctrl+Shift+E"]
+    ] }
+   ]
+  };
+  SHORTCUTS.wifi = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["क्विक सेटिंग खोलिए, यहीं से वाई-फ़ाई और नेटवर्क मिलता है", "Open quick settings, where Wi-Fi and network live", "Win+A"],
+     ["कदम: पहले Network, Sound, या Battery वाला आइकन चुनिए", "Steps: first select the Network, Sound, or Battery icons", "Steps: select the Network, Sound, or Battery icons"],
+     ["कदम: Manage Wi-Fi connections चुनिए", "Steps: select Manage Wi-Fi connections", "Steps: select Manage Wi-Fi connections"],
+     ["कदम: अपना नेटवर्क चुनिए, फिर Connect चुनिए", "Steps: choose the Wi-Fi network you want, then select Connect", "Steps: choose the Wi-Fi network you want then select Connect"],
+     ["कदम: नेटवर्क का पासवर्ड लिखिए, फिर Next चुनिए", "Steps: type the network password, then select Next", "Steps: type the network password then select Next"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["कदम: Start चुनिए, फिर Settings, फिर Network & internet, फिर Wi-Fi", "Steps: select Start, then Settings, then Network and internet, then Wi-Fi", "Steps: select Start > Settings > Network & internet > Wi-Fi"],
+     ["कदम: अपने नेटवर्क के नाम पर properties खोलिए, पासवर्ड के आगे Show चुनिए", "Steps: open your network name properties, then select Show next to the password", "Steps: select network name properties then select Show"],
+     ["कदम: Wi-Fi पेज पर Manage known networks खोलकर सहेजे नेटवर्क देखिए", "Steps: on the Wi-Fi page open Manage known networks to see saved networks", "Steps: Manage known networks"],
+     ["कदम: Wi-Fi पेज पर Random hardware addresses चालू या बंद कीजिए", "Steps: on the Wi-Fi page turn Random hardware addresses on or off", "Steps: Random hardware addresses"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["कदम: कैमरा ऐप खोलिए, फिर barcode mode वाला आइकन चुनिए", "Steps: open the Camera app, then select the barcode mode icon", "Steps: open the Camera app then select the barcode mode icon"],
+     ["कदम: कैमरे में दिखे लिंक को चुनिए, Settings खुलेगा, वहाँ नेटवर्क जोड़ना मंज़ूर कीजिए", "Steps: select the link that appears in the Camera app, then confirm adding the network in Settings", "Steps: select the link that appears in the Camera app then confirm that you want to add and connect to the Wi-Fi network"]
+    ] }
+   ]
+  };
+  SHORTCUTS.search = {
+   groups: [
+    { h: "cmpL.l1", rows: [
+     ["कंप्यूटर में कुछ भी खोजिए, ऐप या फ़ाइल", "Search the whole computer for an app or a file", "Win+S"],
+     ["फ़ाइल एक्सप्लोरर में फ़ाइल या फ़ोल्डर खोजिए", "Search for a file or folder in File Explorer", "F3"],
+     ["पेज पर लिखा शब्द खोजिए", "Search for a word on the page", "Ctrl+F"],
+     ["एड्रेस बार से सीधे खोजिए", "Search straight from the address bar", "Ctrl+E"]
+    ] },
+    { h: "cmpL.l2", rows: [
+     ["खोज का अगला नतीजा देखिए", "Jump to the next find result", "Ctrl+G"],
+     ["खोज का पिछला नतीजा देखिए", "Jump to the previous find result", "Ctrl+Shift+G"],
+     ["साइडबार में खोजिए", "Search in the sidebar", "Ctrl+Shift+E"],
+     ["एड्रेस बार चुनकर नया पता या सवाल लिखिए", "Select the address bar and type a new address or question", "Ctrl+L"]
+    ] },
+    { h: "cmpL.l3", rows: [
+     ["क्लिपबोर्ड का पता चिपकाकर सीधे खोजिए", "Paste and search or paste and go", "Ctrl+Shift+L"],
+     ["एड्रेस बार में लिखे नाम के आगे-पीछे www. और .com जोड़िए", "Add www. at the front and .com at the end", "Ctrl+Enter"],
+     ["एज में मदद खोलिए", "Open Help", "F1"]
+    ] }
+   ]
+  };
   /* ---- v116: basic to advanced ladders, every key from Microsoft's own pages ---- */
   SHORTCUTS.win = {
    groups: [
@@ -7246,6 +7373,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnJawsSpeak").addEventListener("click", function () { scSpeakAll("jaws"); });
   $("btnNarrSpeak").addEventListener("click", function () { scSpeakAll("narr"); });
   $("btnWordSpeak").addEventListener("click", function () { scSpeakAll("word"); });
+  $("btnNetSpeak").addEventListener("click", function () { scSpeakAll("net"); });
+  $("btnWifiSpeak").addEventListener("click", function () { scSpeakAll("wifi"); });
+  $("btnSearchSpeak").addEventListener("click", function () { scSpeakAll("search"); });
 
   enterHooks.np = function () { return renderShortcutList("np"); };
   enterHooks.xl = function () { return renderShortcutList("xl"); };
@@ -7256,6 +7386,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.jaws = function () { return renderShortcutList("jaws"); };
   enterHooks.narr = function () { return renderShortcutList("narr"); };
   enterHooks.word = function () { return renderShortcutList("word"); };
+  enterHooks.net = function () { return renderShortcutList("net"); };
+  enterHooks.wifi = function () { return renderShortcutList("wifi"); };
+  enterHooks.search = function () { return renderShortcutList("search"); };
   enterHooks.computer = function () { return { key: "cmp.hook" }; };
 
   $("btnCmpAgain").addEventListener("click", function () {
