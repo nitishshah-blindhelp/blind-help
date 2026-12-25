@@ -3316,7 +3316,8 @@
   S("rd.noStreamAria", "{0}। इसका लाइव स्ट्रीम नहीं है।", "{0}. It has no live stream.");
   S("st.tv", "टीवी", "TV");
   S("st.tvAria", "दूरदर्शन, हिंदी समाचार और भक्ति के चैनल देखने की स्क्रीन खोलिए", "Open the screen for Doordarshan, Hindi news and devotional channels");
-  S("tv.hint", "पहले समूह देखिए, फिर चैनल दबाइए। जो चैनल चुनेंगे वह याद रहेगा और यह स्क्रीन खुलते ही बताया जाएगा।", "Look through the groups, then press a channel. The channel you choose is remembered and spoken when this screen opens.");
+  S("tv.rebuild", "टीवी अभी नया बन रहा है। पुराने सारे चैनल हटा दिए गए हैं, क्योंकि वे यूट्यूब पर खुलते थे। जब नई सूची तैयार होगी, यहाँ अपने आप आ जाएगी। अभी यहाँ कुछ नहीं चलता।", "The TV list is being rebuilt. Every old channel has been removed, because they opened on YouTube. When the new list is ready it will appear here by itself. Nothing plays here right now.");
+  S("tv.hint", "पुराने सारे चैनल हटा दिए गए हैं, क्योंकि वे यूट्यूब पर खुलते थे। नई सूची बन रही है। अभी यहाँ कुछ नहीं चलता।", "Every old channel has been removed, because they opened on YouTube. The new list is being built. Nothing plays here right now.");
   S("tv.note", "ये चैनल यूट्यूब से चलते हैं, इसलिए डेटा लगेगा और शुरू में कभी-कभी एक स्वल्प विज्ञापन आ सकता है। इस सूची में सिर्फ़ वही चैनल हैं जो जाँच के समय सचमुच चल रहे थे।", "These channels play from YouTube, so they use data and a short ad may play first. The list holds only channels that were really running when they were checked.");
   S("tv.what", "अभी क्या चल रहा है", "What is on now");
   S("tv.now", "अभी कोई चैनल नहीं चल रहा।", "Nothing is playing now.");
@@ -12647,25 +12648,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      that only open on YouTube. A channel is listed only after it was seen
      really running on its own official channel.
      ===================================================================== */
-  var TV_CH = [
-    { i: "ddnews", g: "dd", n: "DD News", hi: "दूरदर्शन समाचार", k: "tv.k.ddnews", v: "qD6GkaU2lD0", u: "https://www.youtube.com/channel/UCKwucPzHZ7zCUIf7If-Wo1g/live" },
-    { i: "ddindia", g: "dd", n: "DD India", hi: "दूरदर्शन इंडिया", k: "tv.k.ddindia", v: "9X37FfIrKio", u: "https://www.youtube.com/channel/UCGDQNvybfDDeGTf4GtigXaw/live" },
-    { i: "ddbharati", g: "dd", n: "DD Bharati", hi: "दूरदर्शन भारती", k: "tv.k.ddbharati", v: "mHn0m9pSWkk", u: "https://www.youtube.com/channel/UCIAnlTV3O9NYWMI-DwYZaWg/live" },
-    { i: "ddkisan", g: "dd", n: "DD Kisan", hi: "दूरदर्शन किसान", k: "tv.k.ddkisan", v: "PqOa3tT5ccI", u: "https://www.youtube.com/channel/UCnDfmcUyhgJp6xC1LmBLfUg/live" },
-    { i: "ddurdu", g: "dd", n: "DD Urdu", hi: "दूरदर्शन उर्दू", k: "tv.k.ddurdu", v: "4BgNLFOohqM", u: "https://www.youtube.com/channel/UCu9Fj9QRAg26ZY9DhF8HSrQ/live" },
-    { i: "ddjharkhand", g: "dd", n: "DD Jharkhand", hi: "दूरदर्शन झारखंड", k: "tv.k.ddjharkhand", v: "7YLb9ijtqwM", u: "https://www.youtube.com/channel/UCIWcrT3URyL9HDyGgSJfnpg/live" },
-    { i: "aajtak", g: "news", n: "Aaj Tak", hi: "आज तक", k: "tv.k.news", v: "HlrX5vhtZyo", u: "https://www.youtube.com/channel/UCt4t-jeY85JegMlZ-E5UWtA/live" },
-    { i: "tv9", g: "news", n: "TV9 Bharatvarsh", hi: "टीवी9 भारतवर्ष", k: "tv.k.news", v: "qE_t9E_Lhm4", u: "https://www.youtube.com/channel/UCOutOIcn_oho8pyVN3Ng-Pg/live" },
-    { i: "indiatv", g: "news", n: "India TV", hi: "इंडिया टीवी", k: "tv.k.news", v: "YIkoXVyVOSI", u: "https://www.youtube.com/channel/UCttspZesZIDEwwpVIgoZtWQ/live" },
-    { i: "ndtv", g: "news", n: "NDTV India", hi: "एनडीटीवी इंडिया", k: "tv.k.news", v: "4G_3_Zh1e1w", u: "https://www.youtube.com/channel/UC9CYT9gSNLevX5ey2_6CK0Q/live" },
-    { i: "abp", g: "news", n: "ABP News", hi: "एबीपी न्यूज़", k: "tv.k.news", v: "KxxMG6hez2c", u: "https://www.youtube.com/channel/UCRWFSbif-RFENbBrSiez1DA/live" },
-    { i: "news18", g: "news", n: "News18 India", hi: "न्यूज़18 इंडिया", k: "tv.k.news", v: "7pH5eRj5ptA", u: "https://www.youtube.com/channel/UCPP3etACgdUWvizcES1dJ8Q/live" },
-    { i: "zeenews", g: "news", n: "Zee News", hi: "ज़ी न्यूज़", k: "tv.k.news", v: "AbPxbNT3SLg", u: "https://www.youtube.com/channel/UCIvaYmXn910QMdemBG3v1pQ/live" },
-    { i: "republic", g: "news", n: "Republic Bharat", hi: "रिपब्लिक भारत", k: "tv.k.news", v: "HJGhA1prrAY", u: "https://www.youtube.com/channel/UC7wXt18f2iA3EDXeqAVuKng/live" },
-    { i: "timesnow", g: "news", n: "Times Now Navbharat", hi: "टाइम्स नाउ नवभारत", k: "tv.k.news", v: "cyIw5ngy6mo", u: "https://www.youtube.com/channel/UCMk9Tdc-d1BIcAFaSppiVkw/live" },
-    { i: "aastha", g: "bhakti", n: "Aastha", hi: "आस्था", k: "tv.k.bhakti", v: "P1chg99gi7E", u: "https://www.youtube.com/@aasthachannel/live" },
-    { i: "aasthabhajan", g: "bhakti", n: "Aastha Bhajan", hi: "आस्था भजन", k: "tv.k.bhakti", v: "EMdeiun9GY0", u: "https://www.youtube.com/@aasthabhajan/live" },
-  ];
+  var TV_CH = [];
   var TV = { player: null, loading: false, cb: null, want: "", tries: 0, timer: null };
 
   function tvById(id) {
@@ -12710,19 +12693,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function refreshTV() { tvRender(); }
 
   function tvEnsureApi(cb) {
-    if (window.YT && window.YT.Player) { cb(); return; }
-    if (TV.loading) { TV.cb = cb; return; }
-    TV.loading = true;
-    TV.cb = cb;
-    window.onYouTubeIframeAPIReady = function () {
-      TV.loading = false;
-      var f = TV.cb; TV.cb = null;
-      if (typeof f === "function") f();
-    };
-    var s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    s.onerror = function () { TV.loading = false; tvSayKey("tv.noApi"); };
-    document.head.appendChild(s);
+    /* v118: no YouTube player is loaded any more. Nothing here touches youtube.com. */
+    TV.loading = false;
+    tvSayKey("tv.rebuild");
   }
 
   function tvOpenSite(ch) {
@@ -12825,8 +12798,24 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.tv = function () {
     tvRender();
     try { if (RD.playingId) rdStop(true); } catch (e) {}
-    var ch = tvById(tvCurId());
     tvNow(t("tv.now"));
+    if (!TV_CH.length) {
+      /* v118: every channel was YouTube based, so the list is empty until the new one is built.
+         Hide the player, the buttons and the empty group headings, and say it plainly. */
+      ["tvBox", "tvNow", "tvChosen", "tvOut", "tvDd", "tvNews", "tvBhakti"].forEach(function (id) {
+        var el = $(id); if (el) el.hidden = true;
+      });
+      ["btnTvPlay", "btnTvStop", "btnTvNext", "btnTvYt"].forEach(function (id) {
+        var el = $(id); if (el) el.hidden = true;
+      });
+      var scr = $("screen-tv");
+      if (scr) {
+        [].slice.call(scr.querySelectorAll("h3")).forEach(function (h3) { h3.hidden = true; });
+        [].slice.call(scr.querySelectorAll('[data-k="tv.note"]')).forEach(function (n) { n.hidden = true; });
+      }
+      return { key: "tv.rebuild" };
+    }
+    var ch = tvById(tvCurId());
     return ch ? { key: "tv.chosen", args: [tvPair(ch)] } : { key: "tv.noChosen" };
   };
   (function () {
