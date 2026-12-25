@@ -651,6 +651,22 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-raag" aria-labelledby="h-raag" hidden>
+  <h2 id="h-raag" tabindex="-1" data-k="raag.title"></h2>
+  <p class="hint" data-k="raag.hint"></p>
+  <p class="note-text" id="raagNow" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnRaagScale" data-k="raag.scale" data-ka="raag.scaleAria"></button>
+  <button type="button" class="btn" id="btnRaagTaal" data-k="raag.taal" data-ka="raag.taalAria"></button>
+  <button type="button" class="btn" id="btnRaagSpeed" data-k="raag.speed" data-ka="raag.speedAria"></button>
+  <button type="button" class="btn" id="btnRaagCycles" data-k="raag.cycles" data-ka="raag.cyclesAria"></button>
+  <button type="button" class="btn" id="btnRaagPlay" data-k="raag.play" data-ka="raag.playAria"></button>
+  <button type="button" class="btn danger" id="btnRaagStop" data-k="raag.stop" data-ka="raag.stopAria"></button>
+  <button type="button" class="btn" id="btnRaagNew" data-k="raag.new" data-ka="raag.newAria"></button>
+  <p class="note-text" id="raagOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn small" id="btnRaagAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-music" aria-labelledby="h-music" hidden>
   <h2 id="h-music" tabindex="-1" data-k="st.music"></h2>
   <p class="hint" data-k="mu.ready"></p>
@@ -3950,6 +3966,38 @@
   S("narr.title", "नैरेटर कमांड", "Narrator commands");
   S("narr.hint", "नैरेटर कुंजी आमतौर पर Caps Lock होती है।", "The Narrator key is usually Caps Lock.");
   S("narr.hook", "नैरेटर के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} Narrator commands. The first part is starting, stopping and reading.");
+  S("raag.title", "अपनी धुन बनाइए", "Make your own tune");
+  S("raag.hint", "पहले सुर चुनिए, फिर ताल, फिर रफ़्तार और चक्र। फिर चलाओ दबाइए। ऐप हर बार नई धुन बनाता है। इसमें सिर्फ़ सुर बजते हैं, कोई आवाज़ नहीं गाती।", "Choose a scale first, then the beat, then the speed and the cycles. Then press play. The app makes a new tune every time. Only instruments sound; nothing is sung.");
+  S("raag.hook", "सुर {0}, ताल {1}, रफ़्तार {2}, {3} चक्र।", "Scale {0}, beat {1}, speed {2}, {3} cycles.");
+  S("raag.now", "अभी: सुर {0}, ताल {1}, रफ़्तार {2}, {3} चक्र।", "Now: scale {0}, beat {1}, speed {2}, {3} cycles.");
+  S("raag.scale", "सुर चुनिए", "Choose the scale");
+  S("raag.scaleAria", "सुर बदलिए, अगला सुर सुनाइए", "Change the scale and hear the next one");
+  S("raag.scaleNow", "सुर: {0}। अगला सुर सुनने के लिए दबाइए", "Scale: {0}. Press for the next scale");
+  S("raag.scaleSay", "सुर {0}।", "Scale {0}.");
+  S("raag.taal", "ताल चुनिए", "Choose the beat");
+  S("raag.taalAria", "ताल बदलिए, अगली ताल सुनाइए", "Change the beat and hear the next one");
+  S("raag.taalNow", "ताल: {0}। अगली ताल के लिए दबाइए", "Beat: {0}. Press for the next beat");
+  S("raag.taalSay", "ताल {0}।", "Beat {0}.");
+  S("raag.speed", "रफ़्तार बदलिए", "Change the speed");
+  S("raag.speedAria", "रफ़्तार बदलिए", "Change the speed");
+  S("raag.speedNow", "रफ़्तार: {0}। बदलने के लिए दबाइए", "Speed: {0}. Press to change");
+  S("raag.speedSay", "रफ़्तार {0}।", "Speed {0}.");
+  S("raag.cycles", "चक्र बदलिए", "Change the cycles");
+  S("raag.cyclesAria", "कितने चक्र बजेंगे, वह बदलिए", "Change how many cycles it plays");
+  S("raag.cyclesNow", "चक्र: {0}। बदलने के लिए दबाइए", "Cycles: {0}. Press to change");
+  S("raag.cyclesSay", "{0} चक्र।", "{0} cycles.");
+  S("raag.play", "चलाओ", "Play");
+  S("raag.playAria", "धुन बजाइए", "Play the tune");
+  S("raag.stop", "रोको", "Stop");
+  S("raag.stopAria", "धुन रोकिए", "Stop the tune");
+  S("raag.new", "नई धुन बनाओ", "Make a new tune");
+  S("raag.newAria", "नई धुन बनाइए, पुरानी हट जाएगी", "Make a new tune, the old one is replaced");
+  S("raag.playing", "बज रहा है: सुर {0}, ताल {1}, रफ़्तार {2}, {3} चक्र। रोकने के लिए रोको दबाइए।", "Playing: scale {0}, beat {1}, speed {2}, {3} cycles. Press Stop to stop.");
+  S("raag.done", "धुन पूरी हो गई। नई धुन के लिए नई धुन बनाओ दबाइए।", "The tune has finished. Press Make a new tune for another one.");
+  S("raag.stopped", "धुन रुक गई।", "The tune has stopped.");
+  S("raag.made", "नई धुन बन गई। चलाने के लिए चलाओ दबाइए।", "A new tune is made. Press Play to hear it.");
+  S("raag.newStopped", "धुन रुक गई और नई धुन बन गई। चलाने के लिए चलाओ दबाइए।", "The tune stopped and a new one is made. Press Play to hear it.");
+  S("raag.noAudio", "इस ब्राउज़र में आवाज़ नहीं बज सकती।", "This browser cannot play sound.");
   S("cmp.net", "इंटरनेट", "Internet");
   S("cmp.netAria", "इंटरनेट चलाने के कमांड खोलिए", "Open the Internet commands");
   S("cmp.wifi", "वाई-फ़ाई", "Wi-Fi");
@@ -4022,6 +4070,12 @@
       label: { hi: "समय और तारीख", en: "Time and date" },
       hint: { hi: "अभी समय सुनाओ, आज की तारीख सुनाओ, या दोनों सुनाओ।", en: "Press Tell me the time, Tell me today's date, or Tell me both." },
       help: { hi: "बटन दबाइए, ऐप बोलकर बताएगा कि अभी कितने बजे हैं और आज कौन सी तारीख और दिन है।", en: "Press a button and the app says the time now, and today's date and day." }
+    },
+    {
+      id: "raag",
+      label: { hi: "अपनी धुन बनाइए", en: "Make your own tune" },
+      hint: { hi: "सुर, ताल और रफ़्तार चुनिए, ऐप नई धुन बनाकर बजाता है। बिना इंटरनेट।", en: "Choose a scale, a beat and a speed, and the app makes and plays a new tune. No internet needed." },
+      help: { hi: "यह ऐप के अंदर ही धुन बनाता है। सुर, ताल और रफ़्तार चुनिए, फिर चलाओ दबाइए। हर बार नई धुन बनती है। इसमें सिर्फ़ सुर बजते हैं, कोई आवाज़ या गाना नहीं गाया जाता।", en: "This makes a tune inside the app. Choose a scale, a beat and a speed, then press play. Every tune is new. It plays instruments only; nothing is sung and no song is copied." }
     },
     {
       id: "bhojpuri",
@@ -4136,7 +4190,7 @@
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
-      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
+      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
@@ -7386,6 +7440,216 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.nvda = function () { return renderShortcutList("nvda"); };
   enterHooks.jaws = function () { return renderShortcutList("jaws"); };
   enterHooks.narr = function () { return renderShortcutList("narr"); };
+
+  /* =====================================================================
+     v119: music maker - sur (scale), taal (beat), speed, cycles.
+     Makes a new instrumental tune each time, with the Web Audio API only.
+     Nothing is sung, nothing is copied from a song, nothing leaves the app.
+     ===================================================================== */
+  var RAAG = {
+    scales: [
+      { id: "bhairav", hi: "भैरव", en: "Bhairav", steps: [0, 1, 4, 5, 7, 8, 11] },
+      { id: "yaman", hi: "यमन", en: "Yaman", steps: [0, 2, 4, 6, 7, 9, 11] },
+      { id: "kafi", hi: "काफ़ी", en: "Kafi", steps: [0, 2, 3, 5, 7, 9, 10] },
+      { id: "bhairavi", hi: "भैरवी", en: "Bhairavi", steps: [0, 1, 3, 5, 7, 8, 10] },
+      { id: "malkauns", hi: "मलकौंस", en: "Malkauns", steps: [0, 3, 5, 8, 10] },
+      { id: "bhoopali", hi: "भूपाली", en: "Bhoopali", steps: [0, 2, 4, 7, 9] }
+    ],
+    taals: [
+      { id: "keherwa", hi: "कहरवा", en: "Keherwa", beats: 8 },
+      { id: "dadra", hi: "दादरा", en: "Dadra", beats: 6 },
+      { id: "jhaptal", hi: "झपताल", en: "Jhaptal", beats: 10 },
+      { id: "teental", hi: "तीनताल", en: "Teental", beats: 16 }
+    ],
+    speeds: [
+      { id: "slow", hi: "धीमी", en: "Slow", bpm: 56 },
+      { id: "mid", hi: "मध्यम", en: "Medium", bpm: 84 },
+      { id: "fast", hi: "तेज़", en: "Fast", bpm: 120 }
+    ],
+    cycleOpts: [4, 8, 16],
+    sel: { scale: 0, taal: 0, speed: 1, cycles: 1, seed: 7 },
+    ac: null, endTimer: null, playing: false
+  };
+
+  function raagSave() { try { lsSet("bh.raag", JSON.stringify(RAAG.sel)); } catch (e) {} }
+  function raagLoad() {
+    try {
+      var raw = lsGet("bh.raag", "");
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === "object") {
+          if (o.scale >= 0 && o.scale < RAAG.scales.length) RAAG.sel.scale = o.scale;
+          if (o.taal >= 0 && o.taal < RAAG.taals.length) RAAG.sel.taal = o.taal;
+          if (o.speed >= 0 && o.speed < RAAG.speeds.length) RAAG.sel.speed = o.speed;
+          if (RAAG.cycleOpts.indexOf(o.cycles) >= 0) RAAG.sel.cycles = RAAG.cycleOpts.indexOf(o.cycles);
+          if (typeof o.seed === "number") RAAG.sel.seed = o.seed;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function raagScale() { return RAAG.scales[RAAG.sel.scale]; }
+  function raagTaal() { return RAAG.taals[RAAG.sel.taal]; }
+  function raagSpeed() { return RAAG.speeds[RAAG.sel.speed]; }
+  function raagCycles() { return RAAG.cycleOpts[RAAG.sel.cycles]; }
+  function raagName(o) { return { hi: o.hi, en: o.en }; }
+
+  function raagLine() {
+    var txt = t("raag.now", [raagName(raagScale()), raagName(raagTaal()), raagName(raagSpeed()), raagCycles()]);
+    var el = $("raagNow"); if (el) el.textContent = txt;
+    var b1 = $("btnRaagScale"), b2 = $("btnRaagTaal"), b3 = $("btnRaagSpeed"), b4 = $("btnRaagCycles");
+    if (b1) b1.textContent = t("raag.scaleNow", [raagName(raagScale())]);
+    if (b2) b2.textContent = t("raag.taalNow", [raagName(raagTaal())]);
+    if (b3) b3.textContent = t("raag.speedNow", [raagName(raagSpeed())]);
+    if (b4) b4.textContent = t("raag.cyclesNow", [raagCycles()]);
+    return txt;
+  }
+
+  function raagCtx() {
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!RAAG.ac) { try { RAAG.ac = new C(); } catch (e) { return null; } }
+    if (RAAG.ac.state === "suspended") { try { RAAG.ac.resume(); } catch (e) {} }
+    return RAAG.ac;
+  }
+
+  function raagRng(seed) {
+    var s = seed % 2147483647; if (s <= 0) s += 2147483646;
+    return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+  }
+
+  function raagFreq(deg) {
+    var st = raagScale().steps, n = st.length;
+    var oct = Math.floor(deg / n), i = deg % n;
+    if (i < 0) { i += n; oct -= 1; }
+    var semi = st[i] + 12 * oct;
+    return 261.63 * Math.pow(2, semi / 12);
+  }
+
+  function raagTone(ac, freq, at, dur, vol) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(freq, at);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(0.08, dur));
+    o.connect(g); g.connect(ac.destination);
+    o.start(at); o.stop(at + Math.max(0.1, dur) + 0.05);
+  }
+
+  function raagTap(ac, at, strong) {
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(strong ? 180 : 130, at);
+    g.gain.setValueAtTime(strong ? 0.45 : 0.22, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.11);
+    o.connect(g); g.connect(ac.destination);
+    o.start(at); o.stop(at + 0.13);
+  }
+
+  /* one cycle of the tune: a walk up and back down through the scale,
+     placed on the beats of the taal, with a few rests */
+  function raagPattern() {
+    var beats = raagTaal().beats;
+    var rnd = raagRng(RAAG.sel.seed);
+    var peak = 3 + Math.floor(rnd() * 3);
+    var notes = [], up = true, deg = 0, b = 0;
+    while (b < beats) {
+      var dur = rnd() < 0.28 ? 2 : 1;
+      if (b + dur > beats) dur = beats - b;
+      if (rnd() > 0.16) notes.push({ beat: b, dur: dur, deg: deg });
+      if (up) { deg += 1; if (deg >= peak) up = false; }
+      else { deg -= 1; if (deg <= 0) up = true; }
+      b += dur;
+    }
+    return notes;
+  }
+
+  function raagStop(quiet) {
+    if (RAAG.endTimer) { clearTimeout(RAAG.endTimer); RAAG.endTimer = null; }
+    if (RAAG.ac) {
+      try { RAAG.ac.close(); } catch (e) {}
+      RAAG.ac = null;
+    }
+    var was = RAAG.playing;
+    RAAG.playing = false;
+    if (was && !quiet) sayMsg(msg([{ key: "raag.stopped" }]));
+    return was;
+  }
+
+  function raagPlay() {
+    raagStop(true);
+    var ac = raagCtx();
+    if (!ac) { sayMsg(msg([{ key: "raag.noAudio" }])); return; }
+    var beat = 60 / raagSpeed().bpm;
+    var beats = raagTaal().beats;
+    var cycles = raagCycles();
+    var notes = raagPattern();
+    var t0 = ac.currentTime + 0.15;
+    for (var c = 0; c < cycles; c++) {
+      var base = t0 + c * beats * beat;
+      for (var k = 0; k < beats; k++) {
+        raagTap(ac, base + k * beat, k === 0);
+      }
+      for (var i = 0; i < notes.length; i++) {
+        var n = notes[i];
+        raagTone(ac, raagFreq(n.deg), base + n.beat * beat, n.dur * beat * 0.92, 0.28);
+      }
+    }
+    RAAG.playing = true;
+    var total = cycles * beats * beat + 0.4;
+    RAAG.endTimer = setTimeout(function () {
+      RAAG.playing = false;
+      RAAG.endTimer = null;
+      if (RAAG.ac) { try { RAAG.ac.close(); } catch (e) {} RAAG.ac = null; }
+      sayMsg(msg([{ key: "raag.done" }]));
+    }, Math.round(total * 1000));
+    var line = t("raag.playing", [raagName(raagScale()), raagName(raagTaal()), raagName(raagSpeed()), cycles]);
+    var out = $("raagOut"); if (out) out.textContent = line;
+    sayMsg(msg([{ key: "raag.playing", args: [raagName(raagScale()), raagName(raagTaal()), raagName(raagSpeed()), cycles] }]));
+  }
+
+  function raagNewTune() {
+    RAAG.sel.seed = Math.floor(Math.random() * 999983) + 1;
+    raagSave();
+    var was = raagStop(true);
+    sayMsg(msg([{ key: was ? "raag.newStopped" : "raag.made" }]));
+  }
+
+  $("btnRaagScale").addEventListener("click", function () {
+    RAAG.sel.scale = (RAAG.sel.scale + 1) % RAAG.scales.length;
+    raagSave(); raagLine();
+    sayMsg(msg([{ key: "raag.scaleSay", args: [raagName(raagScale())] }]));
+  });
+  $("btnRaagTaal").addEventListener("click", function () {
+    RAAG.sel.taal = (RAAG.sel.taal + 1) % RAAG.taals.length;
+    raagSave(); raagLine();
+    sayMsg(msg([{ key: "raag.taalSay", args: [raagName(raagTaal())] }]));
+  });
+  $("btnRaagSpeed").addEventListener("click", function () {
+    RAAG.sel.speed = (RAAG.sel.speed + 1) % RAAG.speeds.length;
+    raagSave(); raagLine();
+    sayMsg(msg([{ key: "raag.speedSay", args: [raagName(raagSpeed())] }]));
+  });
+  $("btnRaagCycles").addEventListener("click", function () {
+    RAAG.sel.cycles = (RAAG.sel.cycles + 1) % RAAG.cycleOpts.length;
+    raagSave(); raagLine();
+    sayMsg(msg([{ key: "raag.cyclesSay", args: [raagCycles()] }]));
+  });
+  $("btnRaagPlay").addEventListener("click", function () { raagPlay(); });
+  $("btnRaagStop").addEventListener("click", function () { raagStop(false); });
+  $("btnRaagNew").addEventListener("click", function () { raagNewTune(); });
+  $("btnRaagAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "raag.title" }, { key: "raag.hint" }]));
+  });
+
+  raagLoad();
+  enterHooks.raag = function () {
+    try { tvStop(true); } catch (e) {}
+    raagLine();
+    return { key: "raag.hook", args: [raagName(raagScale()), raagName(raagTaal()), raagName(raagSpeed()), raagCycles()] };
+  };
+
   enterHooks.word = function () { return renderShortcutList("word"); };
   enterHooks.net = function () { return renderShortcutList("net"); };
   enterHooks.wifi = function () { return renderShortcutList("wifi"); };
