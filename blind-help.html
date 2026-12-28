@@ -3332,9 +3332,10 @@
   S("rd.noStreamAria", "{0}। इसका लाइव स्ट्रीम नहीं है।", "{0}. It has no live stream.");
   S("st.tv", "टीवी", "TV");
   S("st.tvAria", "दूरदर्शन, हिंदी समाचार और भक्ति के चैनल देखने की स्क्रीन खोलिए", "Open the screen for Doordarshan, Hindi news and devotional channels");
+  S("tv.playing", "{0} चल रहा है।", "{0} is playing.");
   S("tv.rebuild", "टीवी अभी नया बन रहा है। पुराने सारे चैनल हटा दिए गए हैं, क्योंकि वे यूट्यूब पर खुलते थे। जब नई सूची तैयार होगी, यहाँ अपने आप आ जाएगी। अभी यहाँ कुछ नहीं चलता।", "The TV list is being rebuilt. Every old channel has been removed, because they opened on YouTube. When the new list is ready it will appear here by itself. Nothing plays here right now.");
-  S("tv.hint", "पुराने सारे चैनल हटा दिए गए हैं, क्योंकि वे यूट्यूब पर खुलते थे। नई सूची बन रही है। अभी यहाँ कुछ नहीं चलता।", "Every old channel has been removed, because they opened on YouTube. The new list is being built. Nothing plays here right now.");
-  S("tv.note", "ये चैनल यूट्यूब से चलते हैं, इसलिए डेटा लगेगा और शुरू में कभी-कभी एक स्वल्प विज्ञापन आ सकता है। इस सूची में सिर्फ़ वही चैनल हैं जो जाँच के समय सचमुच चल रहे थे।", "These channels play from YouTube, so they use data and a short ad may play first. The list holds only channels that were really running when they were checked.");
+  S("tv.hint", "ये चैनल ऐप के अंदर सीधे चलते हैं, यूट्यूब पर नहीं। कोई चैनल दबाइए, वह अपने आप चलने लगेगा। दूसरा चैनल दबाने पर पहला रुक जाएगा।", "These channels play straight inside the app, not on YouTube. Press a channel and it starts by itself. Pressing another channel stops the first one.");
+  S("tv.note", "सारे चैनल जाँचकर रखे गए हैं। इंटरनेट धीमा हो तो चलने में कुछ सेकंड लग सकते हैं।", "Every channel here was tested before it went in. On a slow connection it may take a few seconds to start.");
   S("tv.what", "अभी क्या चल रहा है", "What is on now");
   S("tv.now", "अभी कोई चैनल नहीं चल रहा।", "Nothing is playing now.");
   S("tv.starting", "{0} चलाया जा रहा है।", "Starting {0}.");
@@ -12912,8 +12913,24 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      that only open on YouTube. A channel is listed only after it was seen
      really running on its own official channel.
      ===================================================================== */
-  var TV_CH = [];
-  var TV = { player: null, loading: false, cb: null, want: "", tries: 0, timer: null };
+  var TV_CH = [
+    { i: "ddnews", g: "dd", n: "DD News", hi: "दूरदर्शन समाचार", k: "tv.k.ddnews", u: "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8" },
+    { i: "ddindia", g: "dd", n: "DD India", hi: "दूरदर्शन इंडिया", k: "tv.k.ddnews", u: "https://cdn.pishow.tv/ott/live/39/master.m3u8" },
+    { i: "ddbharati", g: "dd", n: "DD Bharati", hi: "दूरदर्शन भारती", k: "tv.k.ddnews", u: "https://cdn.pishow.tv/ott/live/10/master.m3u8" },
+    { i: "aajtak", g: "news", n: "Aaj Tak", hi: "आज तक", k: "tv.k.news", u: "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8" },
+    { i: "abp", g: "news", n: "ABP News", hi: "एबीपी न्यूज़", k: "tv.k.news", u: "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8" },
+    { i: "ndtv", g: "news", n: "NDTV India", hi: "एनडीटीवी इंडिया", k: "tv.k.news", u: "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8" },
+    { i: "ndtv24", g: "news", n: "NDTV 24x7", hi: "एनडीटीवी चौबीस घंटे", k: "tv.k.news", u: "https://web-ndtv24x7-uk.akamaized.net/hls/live/2109290/ndtv24x7uk/master.m3u8" },
+    { i: "indiatv", g: "news", n: "India TV", hi: "इंडिया टीवी", k: "tv.k.news", u: "https://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8" },
+    { i: "news18", g: "news", n: "News18 India", hi: "न्यूज़18 इंडिया", k: "tv.k.news", u: "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8" },
+    { i: "news18bh", g: "news", n: "News18 Bihar Jharkhand", hi: "न्यूज़18 बिहार झारखंड", k: "tv.k.news", u: "https://n18syndication.akamaized.net/bpk-tv/News18_Bihar_Jharkhand_NW18_MOB/output01/master.m3u8" },
+    { i: "republic", g: "news", n: "Republic Bharat", hi: "रिपब्लिक भारत", k: "tv.k.news", u: "https://cdn.pishow.tv/ott/live/1053/master.m3u8" },
+    { i: "timesnow", g: "news", n: "Times Now Navbharat", hi: "टाइम्स नाउ नवभारत", k: "tv.k.news", u: "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8" },
+    { i: "tv9", g: "news", n: "TV9 Bharatvarsh", hi: "टीवी9 भारतवर्ष", k: "tv.k.news", u: "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8" },
+    { i: "newsnation", g: "news", n: "News Nation", hi: "न्यूज़ नेशन", k: "tv.k.news", u: "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8" },
+    { i: "sansad", g: "news", n: "Sansad TV", hi: "संसद टीवी", k: "tv.k.news", u: "https://d2lk5u59tns74c.cloudfront.net/out/v1/fff8f20221d5456e8922e689d71dedc3/index.m3u8" }
+  ];
+  var TV = { player: null, video: null, hls: null, loading: false, cb: null, want: "", tries: 0, timer: null };
 
   function tvById(id) {
     for (var i = 0; i < TV_CH.length; i++) { if (TV_CH[i].i === id) return TV_CH[i]; }
@@ -12957,9 +12974,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function refreshTV() { tvRender(); }
 
   function tvEnsureApi(cb) {
-    /* v118: no YouTube player is loaded any more. Nothing here touches youtube.com. */
-    TV.loading = false;
-    tvSayKey("tv.rebuild");
+    /* v120: the app plays the channels itself with hls.js. Nothing here touches youtube.com. */
+    if (typeof cb === "function") cb();
   }
 
   function tvOpenSite(ch) {
@@ -12972,33 +12988,63 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function tvPlay(id, quiet) {
     var ch = tvById(id);
     if (!ch) return;
-    if (ch.open) { tvSetCur(id); tvOpenSite(ch); return; }
+    tvStop(true);
     tvSetCur(id);
-    TV.want = id; TV.tries = 0;
+    TV.want = id;
     tvNow(t("tv.starting", [tvPair(ch)]));
     if (!quiet) sayMsg(msg([{ key: "tv.starting", args: [tvPair(ch)] }]));
-    tvEnsureApi(function () {
-      try {
-        if (TV.player && TV.player.loadVideoById) {
-          TV.player.loadVideoById(ch.v);
-        } else {
-          var host = $("tvPlayer");
-          if (!host) return;
-          TV.player = new window.YT.Player("tvPlayer", {
-            width: "100%", height: "100%", videoId: ch.v,
-            playerVars: { autoplay: 1, playsinline: 1, rel: 0, origin: location.origin },
-            events: {
-              onError: function (e) { tvFail(ch, e && e.data); }
-            }
-          });
-        }
-      } catch (err) { tvFail(ch, 0); return; }
+    var host = $("tvPlayer");
+    if (!host) return;
+    host.innerHTML = "";
+    var v = document.createElement("video");
+    v.setAttribute("playsinline", "");
+    v.setAttribute("controls", "controls");
+    v.style.width = "100%";
+    v.style.height = "100%";
+    v.style.background = "#000";
+    v.muted = false;
+    host.appendChild(v);
+    TV.video = v;
+    var started = false;
+    v.addEventListener("playing", function () {
+      if (TV.video !== v || started) return;
+      started = true;
+      clearTimeout(TV.timer);
+      tvNow(t("tv.playing", [tvPair(ch)]));
+      tvOut("");
+      tvRender();
+      sayMsg(msg([{ key: "tv.playing", args: [tvPair(ch)] }]));
     });
+    v.addEventListener("error", function () {
+      if (TV.video !== v) return;
+      tvFail(ch, 0);
+    });
+    var isHls = /\.m3u8(\?|$)/i.test(ch.u);
+    if (!isHls || v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = ch.u;
+    } else if (window.Hls && window.Hls.isSupported()) {
+      try {
+        var hl = new window.Hls({ enableWorker: true, backBufferLength: 30 });
+        TV.hls = hl;
+        hl.on(window.Hls.Events.ERROR, function (ev, data) {
+          if (!data || !data.fatal) return;
+          if (TV.video !== v) return;
+          tvFail(ch, 0);
+        });
+        hl.loadSource(ch.u);
+        hl.attachMedia(v);
+      } catch (e) { tvFail(ch, 0); return; }
+    } else {
+      tvFail(ch, 0);
+      return;
+    }
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {});
     clearTimeout(TV.timer);
     TV.timer = setTimeout(function () {
-      if (TV.want !== id) return;
+      if (TV.video !== v || started) return;
       tvOut(t("tv.silent"));
-    }, 12000);
+    }, 15000);
   }
 
   function tvFail(ch, code) {
@@ -13017,7 +13063,14 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   function tvStop(quiet) {
     TV.want = "";
     clearTimeout(TV.timer);
-    try { if (TV.player && TV.player.stopVideo) TV.player.stopVideo(); } catch (e) {}
+    if (TV.hls) { try { TV.hls.destroy(); } catch (e) {} TV.hls = null; }
+    if (TV.video) {
+      try { TV.video.pause(); } catch (e) {}
+      try { TV.video.removeAttribute("src"); TV.video.load(); } catch (e) {}
+      TV.video = null;
+    }
+    var host = $("tvPlayer");
+    if (host) host.innerHTML = "";
     tvNow(t("tv.now"));
     if (!quiet) tvSayKey("tv.stopped");
   }
