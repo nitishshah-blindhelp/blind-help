@@ -1441,7 +1441,6 @@
   <button type="button" class="btn" id="btnTvPlay" data-k="tv.play" data-ka="tv.playAria"></button>
   <button type="button" class="btn danger" id="btnTvStop" data-k="tv.stop" data-ka="tv.stopAria"></button>
   <button type="button" class="btn" id="btnTvNext" data-k="tv.next" data-ka="tv.nextAria"></button>
-  <button type="button" class="btn" id="btnTvYt" data-k="tv.yt" data-ka="tv.ytAria"></button>
   <p class="note-text" id="tvOut" role="status" aria-live="polite"></p>
 
   <h3 data-k="tv.ddH"></h3>
@@ -3334,7 +3333,7 @@
   S("st.tvAria", "दूरदर्शन, हिंदी समाचार और भक्ति के चैनल देखने की स्क्रीन खोलिए", "Open the screen for Doordarshan, Hindi news and devotional channels");
   S("tv.playing", "{0} चल रहा है।", "{0} is playing.");
   S("tv.rebuild", "टीवी अभी नया बन रहा है। पुराने सारे चैनल हटा दिए गए हैं, क्योंकि वे यूट्यूब पर खुलते थे। जब नई सूची तैयार होगी, यहाँ अपने आप आ जाएगी। अभी यहाँ कुछ नहीं चलता।", "The TV list is being rebuilt. Every old channel has been removed, because they opened on YouTube. When the new list is ready it will appear here by itself. Nothing plays here right now.");
-  S("tv.hint", "ये चैनल ऐप के अंदर सीधे चलते हैं, यूट्यूब पर नहीं। कोई चैनल दबाइए, वह अपने आप चलने लगेगा। दूसरा चैनल दबाने पर पहला रुक जाएगा।", "These channels play straight inside the app, not on YouTube. Press a channel and it starts by itself. Pressing another channel stops the first one.");
+  S("tv.hint", "टीवी अभी नया बन रहा है। पुराने चैनल हटा दिए गए थे क्योंकि वे यूट्यूब पर खुलते थे। नई सूची की जाँच चल रही है। अभी यहाँ कुछ नहीं चलता।", "The TV list is still being rebuilt. The old channels were removed because they opened on YouTube. The new list is still being tested. Nothing plays here right now.");
   S("tv.note", "सारे चैनल जाँचकर रखे गए हैं। इंटरनेट धीमा हो तो चलने में कुछ सेकंड लग सकते हैं।", "Every channel here was tested before it went in. On a slow connection it may take a few seconds to start.");
   S("tv.what", "अभी क्या चल रहा है", "What is on now");
   S("tv.now", "अभी कोई चैनल नहीं चल रहा।", "Nothing is playing now.");
@@ -12913,23 +12912,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      that only open on YouTube. A channel is listed only after it was seen
      really running on its own official channel.
      ===================================================================== */
-  var TV_CH = [
-    { i: "ddnews", g: "dd", n: "DD News", hi: "दूरदर्शन समाचार", k: "tv.k.ddnews", u: "https://mumbai-edge.smartplaytv.in/DDNews/index.m3u8" },
-    { i: "ddindia", g: "dd", n: "DD India", hi: "दूरदर्शन इंडिया", k: "tv.k.ddnews", u: "https://cdn.pishow.tv/ott/live/39/master.m3u8" },
-    { i: "ddbharati", g: "dd", n: "DD Bharati", hi: "दूरदर्शन भारती", k: "tv.k.ddnews", u: "https://cdn.pishow.tv/ott/live/10/master.m3u8" },
-    { i: "aajtak", g: "news", n: "Aaj Tak", hi: "आज तक", k: "tv.k.news", u: "https://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8" },
-    { i: "abp", g: "news", n: "ABP News", hi: "एबीपी न्यूज़", k: "tv.k.news", u: "https://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8" },
-    { i: "ndtv", g: "news", n: "NDTV India", hi: "एनडीटीवी इंडिया", k: "tv.k.news", u: "https://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8" },
-    { i: "ndtv24", g: "news", n: "NDTV 24x7", hi: "एनडीटीवी चौबीस घंटे", k: "tv.k.news", u: "https://web-ndtv24x7-uk.akamaized.net/hls/live/2109290/ndtv24x7uk/master.m3u8" },
-    { i: "indiatv", g: "news", n: "India TV", hi: "इंडिया टीवी", k: "tv.k.news", u: "https://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8" },
-    { i: "news18", g: "news", n: "News18 India", hi: "न्यूज़18 इंडिया", k: "tv.k.news", u: "https://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8" },
-    { i: "news18bh", g: "news", n: "News18 Bihar Jharkhand", hi: "न्यूज़18 बिहार झारखंड", k: "tv.k.news", u: "https://n18syndication.akamaized.net/bpk-tv/News18_Bihar_Jharkhand_NW18_MOB/output01/master.m3u8" },
-    { i: "republic", g: "news", n: "Republic Bharat", hi: "रिपब्लिक भारत", k: "tv.k.news", u: "https://cdn.pishow.tv/ott/live/1053/master.m3u8" },
-    { i: "timesnow", g: "news", n: "Times Now Navbharat", hi: "टाइम्स नाउ नवभारत", k: "tv.k.news", u: "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8" },
-    { i: "tv9", g: "news", n: "TV9 Bharatvarsh", hi: "टीवी9 भारतवर्ष", k: "tv.k.news", u: "https://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8" },
-    { i: "newsnation", g: "news", n: "News Nation", hi: "न्यूज़ नेशन", k: "tv.k.news", u: "https://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8" },
-    { i: "sansad", g: "news", n: "Sansad TV", hi: "संसद टीवी", k: "tv.k.news", u: "https://d2lk5u59tns74c.cloudfront.net/out/v1/fff8f20221d5456e8922e689d71dedc3/index.m3u8" }
-  ];
+  var TV_CH = [];
   var TV = { player: null, video: null, hls: null, loading: false, cb: null, want: "", tries: 0, timer: null };
 
   function tvById(id) {
@@ -13096,7 +13079,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   $("btnTvStop").addEventListener("click", function () { tvStop(false); });
   $("btnTvNext").addEventListener("click", tvStep);
-  $("btnTvYt").addEventListener("click", function () {
+  if ($("btnTvYt")) $("btnTvYt").addEventListener("click", function () {
     var ch = tvById(tvCurId());
     if (!ch) { tvSayKey("tv.noChosen"); return; }
     tvOut(t("tv.ytSay", [tvPair(ch)]));
