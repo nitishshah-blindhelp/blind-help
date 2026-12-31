@@ -7780,7 +7780,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     var el = e.target;
     if (!el || !el.closest) return;
     var b = el.closest("[data-kand]");
-    if (b) sayMsg(msg([ramOpen(b.getAttribute("data-kand"))]));
+    if (b) { var rk = ramOpen(b.getAttribute("data-kand")); show("kand"); sayMsg(msg([rk])); }
   });
   enterHooks.ram = function () { ramStop(true); try { tvStop(true); } catch (e) {} return { key: "ram.hook" }; };
   enterHooks.kand = function () {
