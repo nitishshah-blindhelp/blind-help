@@ -959,10 +959,10 @@
   <h2 id="h-ocr" tabindex="-1" data-k="st.ocr"></h2>
   <p class="hint" data-k="op.hint"></p>
   <p class="note-text" data-k="op.note"></p>
-  <button type="button" class="btn" id="btnOpCheck" data-k="op.check" data-ka="op.check"></button>
-  <p class="note-text" id="opOut" role="status" aria-live="polite"></p>
   <label for="opFile" data-k="op.read"></label>
-  <input type="file" id="opFile" accept="image/*" data-ka="op.read">
+  <input type="file" id="opFile" accept="image/*" data-ka="op.readAria">
+  <button type="button" class="btn" id="btnOpRead" data-k="op.readBtn" data-ka="op.readBtnAria"></button>
+  <p class="note-text" id="opOut" role="status" aria-live="polite"></p>
   <button type="button" class="btn small" id="btnOpAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
@@ -2881,9 +2881,9 @@
   S("ip.bad", "{0} फ़ोटो नहीं पढ़ी जा सकीं और छोड़ दी गईं।", "{0} photos could not be read and were left out.");
   S("ip.fail", "पीडीएफ नहीं बन सकी। फ़ोटो फिर से चुनिए।", "The PDF could not be made. Choose the photos again.");
   S("st.ocr", "फ़ोटो से लिखा पढ़ो", "Read text from a photo");
-  S("st.ocrAria", "यह जाँचने की स्क्रीन कि ब्राउज़र फ़ोटो से लिखा पढ़ सकता है या नहीं", "Open the screen that checks whether this browser can read text out of a photo");
-  S("op.hint", "यह स्क्रीन बताती है कि यह ब्राउज़र फ़ोटो से लिखा पढ़ सकता है या नहीं। जाँचो दबाइए।", "This screen says whether this browser can read text out of a photo. Press Check.");
-  S("op.note", "लिखा पढ़ने की सुविधा हर ब्राउज़र में नहीं होती। जहाँ नहीं है, वहाँ ऐप झूठ नहीं बोलेगा और साफ़ बता देगा।", "Not every browser can read text. Where it cannot, the app will not pretend; it says so plainly.");
+  S("st.ocrAria", "फ़ोटो चुनकर उसमें लिखा हुआ पढ़कर सुनाने की स्क्रीन खोलिए। इसके लिए इंटरनेट चाहिए।", "Open the screen that reads the text in a photo out loud. It needs internet.");
+  S("op.hint", "फ़ोन से फ़ोटो चुनिए। ऐप उसमें लिखा हुआ पढ़कर बोलकर सुनाएगा। बिल, फ़ॉर्म, दवा की पट्टी, कूपन — जो लिखा हो, वह पढ़कर सुनाता है। पहली बार थोड़ा समय लगता है।", "Choose a photo from the phone. The app reads the writing in it out loud. Bills, forms, medicine strips, coupons, whatever is written. The first time takes a little longer.")
+  S("op.note", "पढ़ने का इंजन इंटरनेट से आता है, इसलिए इंटरनेट ज़रूरी है। नंबर तभी बोले जाते हैं जब दो पढ़ाई में एक ही नंबर निकले; वरना तीन बिंदु आते हैं और ऐप बताता है कि नंबर पक्का नहीं।", "The reading engine comes from the internet, so internet is needed. A number is spoken only when two reads agree; otherwise three dots appear and the app says the number is not certain.")
   S("op.check", "जाँचो", "Check");
   S("op.yes", "हाँ, यह ब्राउज़र फ़ोटो से लिखा पढ़ सकता है।", "Yes, this browser can read text from a photo.");
   S("op.no", "नहीं, यह ब्राउज़र फ़ोटो से लिखा नहीं पढ़ सकता। यह सुविधा इस ब्राउज़र में मौजूद नहीं है। फ़ोन में Google Lookout ऐप या फ़ोन की अपनी पढ़ने की सुविधा से लिखा पढ़ा जा सकता है।", "No, this browser cannot read text from a photo. The feature is not present in this browser. On the phone, the Google Lookout app or the phone's own reading tools can read it out.");
@@ -2892,6 +2892,10 @@
   S("op.got", "फ़ोटो में लिखा मिला: {0}", "The photo says: {0}");
   S("op.none", "फ़ोटो में कोई लिखा नहीं मिला।", "No text was found in the photo.");
   S("op.fail", "फ़ोटो पढ़ी नहीं जा सकी।", "The photo could not be read.");
+  S("op.readAria", "फ़ोटो चुनिए, ऐप उसे पढ़कर सुनाएगा", "Choose a photo; the app reads it out loud");
+  S("op.readBtn", "पढ़कर सुनाओ", "Read it out loud");
+  S("op.readBtnAria", "चुनी हुई फ़ोटो पढ़कर सुनाओ, या पढ़ा हुआ फिर से सुनाओ", "Read the chosen photo out loud, or read it again");
+  S("op.pickFirst", "पहले फ़ोन से कोई फ़ोटो चुनिए।", "Choose a photo from the phone first.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -3481,7 +3485,7 @@
   S("cam.langBothAria", "पढ़ने की भाषा बदलिए", "Change the reading language");
   S("cam.langHi", "भाषा: सिर्फ़ हिंदी", "Language: Hindi only");
   S("cam.langEn", "भाषा: सिर्फ़ अंग्रेज़ी", "Language: English only");
-  S("cam.reading", "पढ़ रहा हूँ, ज़रा रुऐ।", "Reading, please wait.");
+  S("cam.reading", "\u092a\u0922\u093c \u0930\u0939\u093e \u0939\u0942\u0901, \u091c\u093c\u0930\u093e \u0930\u0941\u0915\u093f\u090f\u0964", "Reading, please wait.");
   S("cam.readFirst", "पहली बार पढ़ने की फ़ाइल उतर रही है, इसलिए थोड़ी देर लगेगी।", "The reading file is downloading for the first time, so this will take a little longer.");
   S("cam.readNone", "कुछ पढ़ा नहीं जा सका। काग़ज़ को रोशनी में सीधा रखिए और फिर दबाइए।", "Nothing could be read. Hold the paper straight in good light and press again.");
   S("cam.readFail", "पढ़ने का इंजन नहीं खुल पाया। इंटरनेट जाँचिए।", "The reading engine could not load. Check the internet.");
@@ -9904,37 +9908,93 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   enterHooks.imgpdf = function () { return { key: "ip.hint" }; };
 
   /* ---------- read text from a photo: an honest capability check ---------- */
-  function opShow(txt) { var p = $("opOut"); if (p) p.textContent = txt; }
-  function opHas() { return (typeof window.TextDetector === "function"); }
-  $("btnOpCheck").addEventListener("click", function () {
-    var txt = t(opHas() ? "op.yes" : "op.no");
-    opShow(txt);
-    sayMsg(msg([{ key: opHas() ? "op.yes" : "op.no" }]));
-  });
+  /* ---------- v129: a photo from the phone, read with the same engine as the camera ---------- */
+  var OP = { file: null, txt: "", busy: false };
+  function opShow(txt) { var p = $("opOut"); if (p) p.textContent = txt || ""; }
+  function opRun(smallUrl, bigUrl, ok, fail) {
+    ocrLoad(function () {
+      var wt = OCR.worker, wn = OCR.workerNum;
+      if (!wt || !wt.recognize || !wn || !wn.recognize) { fail(); return; }
+      wt.recognize(smallUrl).then(function (rt) {
+        var raw = ocrClean(rt && rt.data ? rt.data.text : "");
+        if (!raw || raw.length < 2) { fail("none"); return; }
+        wn.setParameters({ tessedit_pageseg_mode: "6", tessedit_char_whitelist: "" }).then(function () {
+          return wn.recognize(smallUrl);
+        }).then(function (r1) {
+          var d1 = ocrToks(r1 && r1.data ? r1.data.text : "");
+          return wn.recognize(bigUrl).then(function (r2) {
+            var d2 = ocrToks(r2 && r2.data ? r2.data.text : "");
+            ok(ocrMerge(raw, d1, d2));
+          });
+        }).catch(function () { fail(); });
+      }).catch(function () { fail(); });
+    }, function () { fail(); });
+  }
+  function opSayResult(m) {
+    var shown = m.text.length > 600 ? m.text.slice(0, 600) + "\u2026" : m.text;
+    opShow(shown);
+    if (m.uncertain) sayMsg(msg([{ key: "cam.readDigits" }, { key: "cam.readOk", args: [shown] }]));
+    else sayMsg(msg([{ key: "cam.readOk", args: [shown] }]));
+  }
+  function opRead() {
+    if (OP.busy) return;
+    if (!OP.file) { opShow(t("op.pickFirst")); say("op.pickFirst"); return; }
+    OP.busy = true;
+    opShow(t("op.reading"));
+    say("op.reading");
+    var guard = setTimeout(function () {
+      if (!OP.busy) return;
+      OP.busy = false;
+      opShow(t("op.fail"));
+      say("op.fail");
+    }, 90000);
+    var done = function () { clearTimeout(guard); OP.busy = false; };
+    var u = URL.createObjectURL(OP.file);
+    var im = new Image();
+    im.onload = function () {
+      try { URL.revokeObjectURL(u); } catch (e) {}
+      var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      function shot(scale, maxW) {
+        var W = Math.min(Math.round(w * scale), maxW);
+        var H = Math.max(1, Math.round(h * (W / w)));
+        var c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        var g = c.getContext("2d");
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = "high";
+        g.drawImage(im, 0, 0, W, H);
+        return c.toDataURL("image/jpeg", 0.95);
+      }
+      opRun(shot(1, 1600), shot(1.6, 2200), function (m) {
+        done();
+        OP.txt = m.text;
+        opSayResult(m);
+      }, function (why) {
+        done();
+        var key = (why === "none") ? "op.none" : "op.fail";
+        opShow(t(key));
+        say(key);
+      });
+    };
+    im.onerror = function () {
+      try { URL.revokeObjectURL(u); } catch (e) {}
+      done();
+      opShow(t("op.fail"));
+      say("op.fail");
+    };
+    im.src = u;
+  }
   $("opFile").addEventListener("change", function () {
     var f = this.files && this.files[0];
     if (!f) return;
-    if (!opHas()) { opShow(t("op.no")); say("op.no"); return; }
-    say("op.reading");
-    var u = URL.createObjectURL(f);
-    var im = new Image();
-    im.onload = function () {
-      var det = new window.TextDetector();
-      var cv = document.createElement("canvas");
-      var w = Math.min(im.naturalWidth || im.width, 1600);
-      var h = Math.round((im.naturalHeight || im.height) * (w / (im.naturalWidth || im.width)));
-      cv.width = w; cv.height = h;
-      cv.getContext("2d").drawImage(im, 0, 0, w, h);
-      URL.revokeObjectURL(u);
-      det.detect(cv).then(function (list) {
-        var said = (list || []).map(function (b) { return b.rawValue || ""; }).join(" ").trim();
-        if (!said) { opShow(t("op.none")); say("op.none"); return; }
-        opShow(t("op.got", [said]));
-        say("op.got", [said]);
-      }).catch(function () { opShow(t("op.fail")); say("op.fail"); });
-    };
-    im.onerror = function () { URL.revokeObjectURL(u); opShow(t("op.fail")); say("op.fail"); };
-    im.src = u;
+    OP.file = f;
+    OP.txt = "";
+    opRead();
+  });
+  if ($("btnOpRead")) $("btnOpRead").addEventListener("click", function () {
+    if (!OP.file) { opShow(t("op.pickFirst")); say("op.pickFirst"); return; }
+    if (OP.txt) { sayMsg(msg([{ key: "op.got", args: [OP.txt] }])); return; }
+    opRead();
   });
   $("btnOpAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.ocr" }, { key: "op.hint" }, { key: "op.note" }])); });
   enterHooks.ocr = function () { return { key: "op.hint" }; };
@@ -13843,16 +13903,20 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     b.setAttribute("aria-label", t(key) + " " + t("cam.langBothAria"));
   }
 
-  function ocrScript(cb) {
+  function ocrFail(onErr) {
+    if (onErr) { try { onErr(); } catch (e) {} return; }
+    ocrSay("cam.readFail");
+  }
+  function ocrScript(cb, onErr) {
     if (window.Tesseract) { cb(); return; }
-    if (OCR.scripting) { setTimeout(function () { ocrScript(cb); }, 400); return; }
+    if (OCR.scripting) { setTimeout(function () { ocrScript(cb, onErr); }, 400); return; }
     OCR.scripting = true;
     var s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
     s.onload = function () { OCR.scripting = false; cb(); };
     s.onerror = function () {
       OCR.scripting = false; OCR.loading = false; OCR.loadingNum = false;
-      ocrSay("cam.readFail");
+      ocrFail(onErr);
     };
     document.head.appendChild(s);
   }
@@ -13872,26 +13936,26 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
      engine, which reads digits correctly. A number is spoken only when both
      reads back the same digits; otherwise it is replaced with three dots and
      he is told the number was not clear. */
-  function ocrLoad(cb) {
+  function ocrLoad(cb, onErr) {
     if (OCR.worker && OCR.workerNum) { cb(); return; }
-    if (OCR.loading || OCR.loadingNum) { setTimeout(function () { ocrLoad(cb); }, 400); return; }
+    if (OCR.loading || OCR.loadingNum) { setTimeout(function () { ocrLoad(cb, onErr); }, 400); return; }
     var ready = function () { if (OCR.worker && OCR.workerNum) cb(); };
     ocrScript(function () {
       if (!OCR.worker) {
         OCR.loading = true;
         try {
           ocrMake(OCR.langs).then(function (w) { OCR.worker = w; OCR.loading = false; ready(); })
-            .catch(function () { OCR.worker = null; OCR.loading = false; ocrSay("cam.readFail"); });
-        } catch (e) { OCR.loading = false; ocrSay("cam.readFail"); }
+            .catch(function () { OCR.worker = null; OCR.loading = false; ocrFail(onErr); });
+        } catch (e) { OCR.loading = false; ocrFail(onErr); }
       }
       if (!OCR.workerNum) {
         OCR.loadingNum = true;
         try {
           ocrMake("eng").then(function (w) { OCR.workerNum = w; OCR.loadingNum = false; ready(); })
-            .catch(function () { OCR.workerNum = null; OCR.loadingNum = false; ocrSay("cam.readFail"); });
-        } catch (e) { OCR.loadingNum = false; ocrSay("cam.readFail"); }
+            .catch(function () { OCR.workerNum = null; OCR.loadingNum = false; ocrFail(onErr); });
+        } catch (e) { OCR.loadingNum = false; ocrFail(onErr); }
       }
-    });
+    }, onErr);
   }
 
   function ocrFrame(scale) {
