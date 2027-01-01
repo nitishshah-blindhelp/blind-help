@@ -731,6 +731,17 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-clock" aria-labelledby="h-clock" hidden>
+  <h2 id="h-clock" tabindex="-1" data-k="clk.title"></h2>
+  <p class="hint" data-k="clk.hint"></p>
+  <p class="note-text" id="clkState" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnClkNow" data-k="clk.now" data-ka="clk.nowAria"></button>
+  <button type="button" class="btn" id="btnClkEvery" data-k="clk.every" data-ka="clk.everyAria"></button>
+  <button type="button" class="btn danger" id="btnClkOff" data-k="clk.off" data-ka="clk.offAria"></button>
+  <button type="button" class="btn small" id="btnClkAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-rec" aria-labelledby="h-rec" hidden>
   <h2 id="h-rec" tabindex="-1" data-k="st.rec"></h2>
   <p class="hint" data-k="rc.hint"></p>
@@ -745,7 +756,6 @@
   <button type="button" class="btn small" id="btnRecEdit" data-k="st.edit" data-ka="st.editAria"></button>
   <button type="button" class="btn small" id="btnRecAgain" data-k="sb.again" data-ka="sb.againAria"></button>
   <button type="button" class="btn small shareBtn" data-k="sb.share" data-ka="sb.shareAria"></button>
-  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
@@ -3992,6 +4002,19 @@
   S("narr.title", "नैरेटर कमांड", "Narrator commands");
   S("narr.hint", "नैरेटर कुंजी आमतौर पर Caps Lock होती है।", "The Narrator key is usually Caps Lock.");
   S("narr.hook", "नैरेटर के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} Narrator commands. The first part is starting, stopping and reading.");
+  S("clk.title", "बोलती घड़ी", "Talking clock");
+  S("clk.hint", "अभी समय बताइए दबाने पर समय सुनाया जाता है। हर कुछ मिनट में अपने आप सुनाने के लिए हर कुछ मिनट चुनिए: पाँच मिनट, पंद्रह मिनट, तीस मिनट या एक घंटा। यह तभी बोलती है जब ऐप खुला हो।", "Press hear the time to be told the time now. To hear it by itself, choose every few minutes: five, fifteen, thirty minutes or one hour. It speaks only while the app is open.");
+  S("clk.now", "अभी समय बताइए", "Hear the time now");
+  S("clk.nowAria", "अभी का समय सुनाइए", "Speak the time right now");
+  S("clk.every", "हर कुछ मिनट: बंद", "Every few minutes: off");
+  S("clk.everyOn", "हर कुछ मिनट: हर {0} मिनट", "Every few minutes: every {0} minutes");
+  S("clk.everyAria", "अगला समय चुनिए: पाँच, पंद्रह, तीस मिनट या एक घंटा", "Choose the next interval: five, fifteen, thirty minutes or one hour");
+  S("clk.off", "अपने आप बोलना बंद कीजिए", "Stop the automatic time");
+  S("clk.offAria", "अपने आप समय बोलना बंद कीजिए", "Stop the clock speaking by itself");
+  S("clk.on", "घड़ी हर {0} मिनट में समय बताएगी, जब तक ऐप खुला है।", "The clock will tell the time every {0} minutes while the app is open.");
+  S("clk.offNow", "अभी अपने आप समय नहीं बोलता।", "It does not speak by itself right now.");
+  S("clk.setOn", "अब हर {0} मिनट में समय सुनाया जाएगा।", "From now on the time will be spoken every {0} minutes.");
+  S("clk.setOff", "अपने आप समय बोलना बंद कर दिया।", "The automatic time has been turned off.");
   S("rc.listen", "सुनकर जाँचिए", "Listen and check");
   S("rc.listenAria", "अभी की रिकॉर्डिंग शुरू से सुनाइए", "Play the recording you just made from the start");
   S("rc.listenSay", "आपकी रिकॉर्डिंग चल रही है। सुन लीजिए, ठीक लगे तो नाम लिखकर सहेजिए।", "Your recording is playing. Listen, and if it is right, type a name and save it.");
@@ -4142,6 +4165,12 @@
       help: { hi: "रामायण कांड के हिसाब से। पहले कांड चुनिए, फिर उसका भाग। सारे भाग ऐप के अंदर चलते हैं। सुंदरकांड अभी नहीं है क्योंकि उसका भरोसेमंद स्रोत नहीं मिला।", en: "Ramayan by kand. Choose a kand first, then a part. Every part plays inside the app. Sundarkand is not here yet because no reliable source was found." }
     },
     {
+      id: "clock",
+      label: { hi: "बोलती घड़ी", en: "Talking clock" },
+      hint: { hi: "समय सुनिए, और चाहें तो हर कुछ मिनट में अपने आप सुनते रहिए।", en: "Hear the time, and if you like, hear it by itself every few minutes." },
+      help: { hi: "अभी समय बताइए दबाने पर समय सुनाया जाता है। हर कुछ मिनट में अपने आप सुनाने के लिए समय चुनिए: पाँच, पंद्रह, तीस मिनट या एक घंटा। यह तभी बोलती है जब ऐप खुला हो।", en: "Press hear the time to be told the time now. To hear it by itself, choose five, fifteen, thirty minutes or one hour. It speaks only while the app is open." }
+    },
+    {
       id: "raag",
       label: { hi: "अपनी धुन बनाइए", en: "Make your own tune" },
       hint: { hi: "सुर, ताल और रफ़्तार चुनिए, ऐप नई धुन बनाकर बजाता है। बिना इंटरनेट।", en: "Choose a scale, a beat and a speed, and the app makes and plays a new tune. No internet needed." },
@@ -4257,7 +4286,7 @@
   (function () {
     var order = [
       ["newsread", "grp.news"], ["news", "grp.news"],
-      ["install", "grp.everyday"], ["time", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
+      ["install", "grp.everyday"], ["time", "grp.everyday"], ["clock", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
@@ -7798,6 +7827,45 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (!RAMK.kand) return { key: "ram.hint" };
     ramRender();
     return { key: "ram.kandHook", args: [ramName(RAMK.kand), ramList(RAMK.kand).length] };
+  };
+
+
+  var CLK = { mins: 0, timer: null, opts: [0, 5, 15, 30, 60] };
+  function clkSave() { try { lsSet("bh.clk", String(CLK.mins)); } catch (e) {} }
+  function clkLoad() {
+    try {
+      var v = parseInt(lsGet("bh.clk", "0"), 10);
+      if (CLK.opts.indexOf(v) >= 0) CLK.mins = v;
+    } catch (e) {}
+  }
+  function clkLine() {
+    var el = $("clkState");
+    var txt = CLK.mins ? t("clk.on", [CLK.mins]) : t("clk.offNow");
+    if (el) el.textContent = txt;
+    var b = $("btnClkEvery");
+    if (b) b.textContent = CLK.mins ? t("clk.everyOn", [CLK.mins]) : t("clk.every");
+    return txt;
+  }
+  function clkArm() {
+    if (CLK.timer) { clearInterval(CLK.timer); CLK.timer = null; }
+    if (!CLK.mins) return;
+    CLK.timer = setInterval(function () { try { sayTime(); } catch (e) {} }, CLK.mins * 60 * 1000);
+  }
+  $("btnClkNow").addEventListener("click", function () { sayTime(); });
+  $("btnClkEvery").addEventListener("click", function () {
+    var i = CLK.opts.indexOf(CLK.mins);
+    CLK.mins = CLK.opts[(i + 1) % CLK.opts.length];
+    clkSave(); clkArm(); clkLine();
+    if (CLK.mins) say("clk.setOn", [CLK.mins]); else say("clk.setOff");
+  });
+  $("btnClkOff").addEventListener("click", function () {
+    CLK.mins = 0; clkSave(); clkArm(); clkLine(); say("clk.setOff");
+  });
+  $("btnClkAgain").addEventListener("click", function () { sayMsg(msg([{ key: "clk.title" }, { key: "clk.hint" }])); });
+  clkLoad();
+  enterHooks.clock = function () {
+    clkArm(); clkLine();
+    return { key: CLK.mins ? "clk.on" : "clk.offNow", args: [CLK.mins] };
   };
 
   enterHooks.word = function () { return renderShortcutList("word"); };
