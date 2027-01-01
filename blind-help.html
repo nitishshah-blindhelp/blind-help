@@ -738,6 +738,9 @@
   <button type="button" class="btn danger" id="btnRecStop" data-k="sb.recStop" data-ka="sb.recStopAria"></button>
   <p class="note-text" id="rcState"></p>
   <audio id="rcAudio" controls style="width:100%"></audio>
+  <button type="button" class="btn" id="btnRcListen" data-k="rc.listen" data-ka="rc.listenAria"></button>
+  <label for="rcName" data-k="rc.nameLabel"></label>
+  <input type="text" id="rcName" autocomplete="off" data-kp="rc.namePlace" data-ka="rc.nameLabel">
   <button type="button" class="btn" id="btnRecSave" data-k="sb.export" data-ka="sb.exportAria"></button>
   <button type="button" class="btn small" id="btnRecEdit" data-k="st.edit" data-ka="st.editAria"></button>
   <button type="button" class="btn small" id="btnRecAgain" data-k="sb.again" data-ka="sb.againAria"></button>
@@ -2611,7 +2614,7 @@
   S("battery.hint", "बैटरी बताओ बटन दबाइए। ऐप बताएगा कितने प्रतिशत बैटरी है और चार्ज हो रही है या नहीं।", "Press the Tell me the battery button. The app says what percent is left and whether it is charging.");
   S("rv.hint", "रिकॉर्ड दबाइए और बोलिए, फिर रोककर सहेजिए। सहेजी हुई आवाज़ नीचे सुन सकते हैं।", "Press record and speak, then stop and save. You can hear the saved recording below.");
   S("tx.hint", "नीचे लिखा हुआ टेक्स्ट डालिए, फिर बोलो दबाइए। ऐप उसे आवाज़ में पढ़कर सुनाएगा।", "Type or paste your text below, then press speak. The app reads it aloud.");
-  S("rc.hint", "विधि चुनिए। फिर हर कदम सुनाया जाएगा; अगला और पिछला दबाकर आगे-पीछे जाइए। सामग्री का बटन अलग से सामग्री सुनाता है।", "Choose a recipe. Each step is read out; use Next and Previous to move. The ingredients button reads the ingredients on their own.");
+  S("rc.hint", "तीन कदम: रिकॉर्ड कीजिए, सुनकर जाँचिए, फिर नाम लिखकर सहेजिए। शोर कम करने की सुविधा ब्राउज़र में नहीं है, इसलिए शांत जगह पर रिकॉर्ड कीजिए।", "Three steps: record, listen and check, then type a name and save. A browser cannot reduce background noise, so record somewhere quiet.");
   S("rc.time", "रिकॉर्डिंग चल रही है, {0} सेकंड।", "Recording, {0} seconds.");
   S("rc.done", "रिकॉर्डिंग तैयार, {0} सेकंड। सुनिए, फ़ाइल बनाइए, या एडिटर में खोलिए।", "The recording is ready, {0} seconds. Listen, make the file, or open it in the editor.");
   S("pd.musicH", "पॉडकास्ट का संगीत", "Music for the podcast");
@@ -3989,6 +3992,14 @@
   S("narr.title", "नैरेटर कमांड", "Narrator commands");
   S("narr.hint", "नैरेटर कुंजी आमतौर पर Caps Lock होती है।", "The Narrator key is usually Caps Lock.");
   S("narr.hook", "नैरेटर के {0} कमांड। पहला हिस्सा चालू करना, बंद करना और पढ़ना है।", "{0} Narrator commands. The first part is starting, stopping and reading.");
+  S("rc.listen", "सुनकर जाँचिए", "Listen and check");
+  S("rc.listenAria", "अभी की रिकॉर्डिंग शुरू से सुनाइए", "Play the recording you just made from the start");
+  S("rc.listenSay", "आपकी रिकॉर्डिंग चल रही है। सुन लीजिए, ठीक लगे तो नाम लिखकर सहेजिए।", "Your recording is playing. Listen, and if it is right, type a name and save it.");
+  S("rc.nameLabel", "रिकॉर्डिंग का नाम", "Name of the recording");
+  S("rc.namePlace", "जैसे: मेरा नोट", "For example: my note");
+  S("rc.saved", "सहेज दिया: {0}। फ़ाइल डाउनलोड में मिलेगी।", "Saved: {0}. The file is in your downloads.");
+  S("rc.nextStep", "अब सुनकर जाँचिए दबाइए। ठीक लगे तो नाम लिखकर सहेजिए।", "Now press Listen and check. If it sounds right, type a name and save.");
+  S("rc.hint2", "तीन कदम: रिकॉर्ड कीजिए, सुनकर जाँचिए, नाम लिखकर सहेजिए। शोर कम करने की सुविधा ब्राउज़र में नहीं है, इसलिए शांत जगह पर रिकॉर्ड कीजिए।", "Three steps: record, listen and check, then type a name and save. A browser cannot reduce background noise, so record somewhere quiet.");
   S("ram.title", "रामायण", "Ramayan");
   S("ram.hint", "छह कांड हैं: बालकांड, अयोध्याकांड, अरण्यकांड, किष्किंधाकांड, लंकाकांड और उत्तरकांड। जिस कांड को सुनना है उसे दबाइए, फिर उसका भाग चुनिए। सुंदरकांड अभी नहीं है क्योंकि उसका भरोसेमंद स्रोत नहीं मिला।", "Six kands: Bal, Ayodhya, Aranya, Kishkindha, Lanka and Uttar. Press the kand you want, then choose a part. Sundarkand is not here yet because no reliable source was found.");
   S("ram.hook", "रामायण। छह कांड, हर कांड में भाग। पहले कांड चुनिए।", "Ramayan. Six kands, each with parts. Choose a kand first.");
@@ -8389,16 +8400,33 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
         ST.recDur = Math.round(b.duration);
         rcState(t("rc.done", [ST.recDur]));
         say("rc.done", [ST.recDur]);
+        say("rc.nextStep");
       }).catch(function () { say("rc.done", [0]); });
     });
   });
   $("btnRecStop").addEventListener("click", function () {
     if (!micStop()) say("sb.none");
   });
+  function rcFileName() {
+    var el = $("rcName");
+    var raw = el ? String(el.value || "").trim() : "";
+    raw = raw.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+    if (!raw) raw = "meri-recording";
+    return raw.slice(0, 60);
+  }
+  $("btnRcListen").addEventListener("click", function () {
+    var a = $("rcAudio");
+    if (!ST.recBlob || !a || !a.src) { say("sb.none"); return; }
+    try { a.pause(); a.currentTime = 0; } catch (e) {}
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () {});
+    say("rc.listenSay");
+  });
   $("btnRecSave").addEventListener("click", function () {
     if (!ST.recBlob) { say("sb.none"); return; }
-    decodeBlob(ST.recBlob).then(function (b) { download(wavBlob(b), "blind-help-recording.wav"); })
-      .catch(function () { download(ST.recBlob, "blind-help-recording.webm"); });
+    var name = rcFileName();
+    decodeBlob(ST.recBlob).then(function (b) { download(wavBlob(b), name + ".wav"); say("rc.saved", [name]); })
+      .catch(function () { download(ST.recBlob, name + ".webm"); say("rc.saved", [name]); });
   });
   $("btnRecEdit").addEventListener("click", function () {
     if (!ST.recBlob) { say("sb.none"); return; }
@@ -8409,7 +8437,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     }).catch(function () { say("sb.fail"); });
   });
   $("btnRecAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.rec" }, { key: "rc.hint" }])); });
-  enterHooks.rec = function () { return { key: "rv.hint" }; };
+  enterHooks.rec = function () { return { key: "rc.hint2" }; };
 
   /* ---------- podcast ---------- */
   function pdLines() {
