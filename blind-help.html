@@ -2896,6 +2896,10 @@
   S("op.readBtn", "पढ़कर सुनाओ", "Read it out loud");
   S("op.readBtnAria", "चुनी हुई फ़ोटो पढ़कर सुनाओ, या पढ़ा हुआ फिर से सुनाओ", "Read the chosen photo out loud, or read it again");
   S("op.pickFirst", "पहले फ़ोन से कोई फ़ोटो चुनिए।", "Choose a photo from the phone first.");
+  S("st.pdfstudio", "पीडीएफ़ स्टूडियो", "PDF studio");
+  S("st.pdfstudioAria", "पीडीएफ़ के सारे काम एक जगह खोलिए: फ़ोटो से पीडीएफ़, पेज जोड़ना-हटाना, और फ़ोटो पढ़कर सुनाना", "Open every PDF job in one place: photos to PDF, joining and removing pages, and reading a photo out loud");
+  S("ps.hint", "पीडीएफ़ के तीन काम यहाँ हैं। फ़ोटो से पीडीएफ़ बनाइए, पेज जोड़िए-हटाइए, या फ़ोटो में लिखा हुआ पढ़कर सुनिए। जो काम चुनेंगे, वही स्क्रीन खुलेगी।", "The three PDF jobs are here. Make a PDF from photos, join or remove pages, or read the writing in a photo out loud. Whichever you choose, that screen opens.");
+  S("ps.rowAria", "काम {0} / {1}: {2}। दबाने पर वह स्क्रीन खुलेगी।", "Job {0} of {1}: {2}. Tap to open that screen.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -3491,7 +3495,7 @@
   S("cam.readFail", "पढ़ने का इंजन नहीं खुल पाया। इंटरनेट जाँचिए।", "The reading engine could not load. Check the internet.");
   S("cam.readOk", "पढ़ा गया: {0}", "It says: {0}");
   S("cam.readDigits", "कुछ नंबर साफ़ नहीं पढ़े गए। जहाँ तीन बिंदु हैं वहाँ नंबर पक्का नहीं है। काग़ज़ को थोड़ा पास और सीधा रखकर फिर दबाइए।", "Some numbers were not read clearly. Where there are three dots, the number is not certain. Hold the paper a little closer and straight, then press again.");
-  S("st.camAria", "कैमरा खोलिए: फ़ोटो, वीडियो और सीधा रखने की सलाह", "Open the camera: photo, video and straight-holding guidance");
+  S("st.camAria", "\u0915ैमरा खोलिए। सामने लिखा हुआ पढ़कर सुनाता है, फ़ोटो लेता है और वीडियो बनाता है", "Open the camera: it reads writing in front of you aloud, takes photos and records video");
   S("cam.hint", "कैमरा खुलते ही फ़ोन सीधा रखने की सलाह बोली जाती है। सलाह सिर्फ़ तब बोली जाती है जब बात बदलती है, ताकि बार-बार न बोले।", "As soon as the camera opens it starts telling you how to hold the phone. It only speaks when the advice changes, so it does not chatter.");
   S("cam.note", "कैमरा और माइक के लिए ब्राउज़र अनुमति मांगेगा, हाँ दबाइए। फ़ोटो और वीडियो फ़ोन में ही रहते हैं, कहीं नहीं जाते।", "The browser will ask for camera and microphone permission; press allow. Photos and videos stay on your phone, they are not uploaded anywhere.");
   S("cam.selfie", "सेल्फी कैमरा", "Selfie camera");
@@ -4322,7 +4326,7 @@
       ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
-      ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
+      ["pdfstudio", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["account", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
       ["speech", "grp.app"], ["voice", "grp.app"], ["settings", "grp.app"],
       ["care", "grp.app"], ["share", "grp.app"], ["about", "grp.app"]
@@ -9999,6 +10003,64 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnOpAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.ocr" }, { key: "op.hint" }, { key: "op.note" }])); });
   enterHooks.ocr = function () { return { key: "op.hint" }; };
 
+  /* ---------- v130: PDF studio, one screen for the paper jobs ---------- */
+  (function () {
+    var main = document.querySelector("main");
+    if (!main || document.getElementById("screen-pdfstudio")) return;
+    var sec = document.createElement("section");
+    sec.className = "screen";
+    sec.id = "screen-pdfstudio";
+    sec.hidden = true;
+    sec.setAttribute("aria-labelledby", "h-screen-pdfstudio");
+    var h = document.createElement("h2");
+    h.id = "h-screen-pdfstudio";
+    h.tabIndex = -1;
+    h.textContent = t("st.pdfstudio");
+    sec.appendChild(h);
+    var hint = document.createElement("p");
+    hint.className = "hint";
+    hint.textContent = t("ps.hint");
+    sec.appendChild(hint);
+    var ul = document.createElement("ul");
+    ul.className = "menu";
+    var items = [["imgpdf", "st.imgpdf"], ["pdftools", "st.pdftools"], ["ocr", "st.ocr"]];
+    items.forEach(function (it, k) {
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.setAttribute("data-pdfgo", it[0]);
+      b.textContent = t(it[1]);
+      b.setAttribute("aria-label", t("ps.rowAria", [k + 1, items.length, t(it[1])]));
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    var ag = document.createElement("button");
+    ag.type = "button";
+    ag.className = "btn small";
+    ag.textContent = t("sb.again");
+    ag.setAttribute("aria-label", t("sb.againAria"));
+    ag.addEventListener("click", function () { sayMsg(msg([{ key: "st.pdfstudio" }, { key: "ps.hint" }])); });
+    sec.appendChild(ag);
+    var bk = document.createElement("button");
+    bk.type = "button";
+    bk.className = "btn small";
+    bk.setAttribute("data-back", "");
+    bk.textContent = t("common.back");
+    bk.setAttribute("aria-label", t("common.backAria"));
+    sec.appendChild(bk);
+    main.appendChild(sec);
+    document.addEventListener("click", function (e) {
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var b = el.closest("[data-pdfgo]");
+      if (!b) return;
+      show(b.getAttribute("data-pdfgo"));
+    });
+    enterHooks.pdfstudio = function () { return { key: "ps.hint" }; };
+  })();
+
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
     if (currentScreen === "music") renderGrid();
@@ -14004,6 +14066,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       out.push(rep);
     }
     var txt = String(text).replace(/[0-9][0-9\/\.\-,:]*/g, function () { return out[idx++]; });
+    txt = txt.replace(/[\u0966-\u096F]+\.(?=[0-9])/g, "");
+    txt = txt.replace(/[\u0966-\u096F]+/g, "");
     return { text: txt, uncertain: bad };
   }
 
