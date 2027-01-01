@@ -1121,6 +1121,12 @@
   <h2 id="h-player" tabindex="-1" data-k="st.player"></h2>
   <p class="hint" data-k="mp.hint"></p>
   <p class="note-text" data-k="mp.note"></p>
+  <h3 id="h-mpSongs" data-k="mp.songsHead"></h3>
+  <p class="note-text" data-k="mp.songsNote"></p>
+  <ul class="menu" id="mpSongs"></ul>
+  <button type="button" class="btn small" id="btnMpPrev" data-k="mp.prev" data-ka="mp.prevAria"></button>
+  <button type="button" class="btn small" id="btnMpNext" data-k="mp.next" data-ka="mp.nextAria"></button>
+  <button type="button" class="btn small" id="btnMpWhich" data-k="mp.which" data-ka="mp.whichAria"></button>
   <label for="mpFile" data-k="sb.choose"></label>
   <input type="file" id="mpFile" accept="audio/*,video/*" data-ka="sb.chooseAria">
   <p class="note-text" id="mpInfo" role="status" aria-live="polite"></p>
@@ -2906,10 +2912,10 @@
   S("pt.fail", "पीडीएफ नहीं बन सकी। फ़ाइल फिर से चुनिए।", "The PDF could not be made. Choose the file again.");
   S("pt.splitting", "{0} पीडीएफ बन रही हैं, ज़रा रुकिए।", "Making {0} PDFs, please wait.");
   S("pt.splitshare", "एक साथ भेजना है तो जोड़ो से एक फ़ाइल बनाइए।", "To send them together, use Join to make one file.");
-  S("st.player", "मीडिया प्लेयर", "Media player");
-  S("st.playerAria", "फ़ोन से गाना या वीडियो चलाने, रोकने और आगे-पीछे करने की स्क्रीन खोलिए", "Open the screen for playing, pausing and moving through a song or video from the phone");
-  S("mp.hint", "फ़ोन से गाना या वीडियो चुनिए। फिर चलाओ, रोको, दस सेकंड या एक मिनट आगे-पीछे जाइए, और गति बदलिए। हर बटन दबाने पर ऐप बोलकर बताएगा।", "Choose a song or video from the phone. Then play, pause, jump ten seconds or one minute either way, and change the speed. The app says what happened after every button.");
-  S("mp.note", "जो फ़ाइल फ़ोन का ब्राउज़र चला सकता है वही चलेगी, जैसे MP3, M4A, WAV और MP4। कोई अन्य फ़ाइल हो तो ऐप साफ़ बता देगा।", "It plays what the phone's browser can play, such as MP3, M4A, WAV and MP4. For anything else the app says so plainly.");
+  S("st.player", "संगीत चलाइए", "Music player");
+  S("st.playerAria", "गानों की सूची से गाना चलाने, अगला-पिछला गाना करने और फ़ोन से कोई फ़ाइल चलाने की स्क्रीन खोलिए", "Open the screen that plays songs from the song list, goes to the next or previous song, and plays a file from the phone");
+  S("mp.hint", "पहले गानों की सूची से कोई गाना दबाइए। फिर चलाओ, रोको, अगला या पिछला गाना, दस सेकंड या एक मिनट आगे-पीछे जाइए, और गति बदलिए। गाना ख़त्म होने पर अगला गाना अपने आप चल जाता है। फ़ोन से अपनी फ़ाइल भी चुन सकते हैं। हर बटन दबाने पर ऐप बोलकर बताएगा।", "Tap a song in the song list first. Then play, pause, go to the next or previous song, jump ten seconds or one minute either way, and change the speed. When a song ends the next one starts on its own. You can also choose your own file from the phone. The app says what happened after every button.")
+  S("mp.note", "सूची के गाने इंटरनेट से चलते हैं, इसलिए उनके लिए इंटरनेट चाहिए। फ़ोन से चुनी फ़ाइल में वही चलेगी जो फ़ोन का ब्राउज़र चला सकता है, जैसे MP3, M4A, WAV और MP4। कोई अन्य फ़ाइल हो तो ऐप साफ़ बता देगा।", "The songs in the list play from the internet, so they need internet. A file you choose from the phone plays if the phone’s browser can play it, such as MP3, M4A, WAV and MP4. For anything else the app says so plainly.")
   S("mp.play", "चलाओ", "Play");
   S("mp.pause", "रोको", "Pause");
   S("mp.back10", "दस सेकंड पीछे", "Back ten seconds");
@@ -2931,6 +2937,20 @@
   S("mp.nothing", "पहले कोई फ़ाइल चुनिए।", "Choose a file first.");
   S("mp.end", "फ़ाइल खत्म हो गई।", "The file has ended.");
   S("mp.fail", "यह फ़ाइल नहीं चल सकती। दूसरी फ़ाइल चुनिए।", "This file cannot be played. Choose another file.");
+  S("mp.songsHead", "गानों की सूची", "Song list");
+  S("mp.songsNote", "सूची से कोई गाना दबाइए, वही चलने लगेगा। ये गाने इंटरनेट से चलते हैं।", "Tap a song in the list and it starts playing. These songs play from the internet.");
+  S("mp.songAria", "गाना {0} / {1}: {2}। दबाने पर चलेगा।", "Song {0} of {1}: {2}. Tap to play.");
+  S("mp.next", "अगला गाना", "Next song");
+  S("mp.nextAria", "सूची का अगला गाना चलाओ", "Play the next song in the list");
+  S("mp.prev", "पिछला गाना", "Previous song");
+  S("mp.prevAria", "सूची का पिछला गाना चलाओ", "Play the previous song in the list");
+  S("mp.which", "कौन सा गाना", "Which song");
+  S("mp.whichAria", "बताओ सूची का कौन सा गाना चल रहा है", "Say which song in the list is playing");
+  S("mp.nowSong", "गाना {0} / {1} चल रहा है: {2}।", "Song {0} of {1} is playing: {2}.");
+  S("mp.noSongs", "गानों की सूची ख़ाली है।", "The song list is empty.");
+  S("mp.autoNext", "गाना ख़त्म हुआ, अगला गाना चला रहे हैं।", "The song ended, playing the next one.");
+  S("mp.listEnd", "सूची का आख़िरी गाना ख़त्म हो गया।", "The last song in the list has ended.");
+  S("mp.notInList", "अभी सूची का कोई गाना नहीं चल रहा। सूची से गाना चुनिए या फ़ोन से फ़ाइल चुनिए।", "No song from the list is playing right now. Pick a song from the list or choose a file from the phone.");
   S("mp.maxSpeed", "सबसे तेज़ गति है।", "That is the fastest speed.");
   S("mp.minSpeed", "सबसे धीमी गति है।", "That is the slowest speed.");
   S("st.dj", "डीजे मिक्सर (दो ट्रैक)", "DJ mixer (two tracks)");
@@ -9409,6 +9429,9 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (!b) return;
     var url = b.getAttribute("data-bh");
     var name = (b.textContent || "").replace(/\s+/g, " ").trim();
+    var pv = $("mpMedia");
+    if (pv) { try { pv.pause(); } catch (e2) {} }
+    if (typeof MPS !== "undefined") MPS.idx = -1;
     var a = $("bhAudio");
     if (!a || !url) return;
     try { a.pause(); } catch (er) {}
@@ -10455,6 +10478,8 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     MP.url = URL.createObjectURL(f);
     MP.name = f.name || "";
     MP.speed = 2;
+    MPS.idx = -1;
+    mpsStopBh();
     v.playbackRate = 1;
     v.src = MP.url;
     v.load();
@@ -10466,7 +10491,17 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     sayMsg(m);
     mpInfoShow(disp(m));
   });
-  mpEl().addEventListener("ended", function () { say("mp.end"); mpShow(t("mp.end")); });
+  mpEl().addEventListener("ended", function () {
+    if (MPS.idx >= 0 && MPS.list.length) {
+      if (MPS.idx + 1 < MPS.list.length) { say("mp.autoNext"); mpsPlay(MPS.idx + 1, true); return; }
+      MPS.idx = -1;
+      say("mp.listEnd");
+      mpShow(t("mp.listEnd"));
+      return;
+    }
+    say("mp.end");
+    mpShow(t("mp.end"));
+  });
   mpEl().addEventListener("error", function () { say("mp.fail"); mpShow(t("mp.fail")); });
   $("btnMpPlay").addEventListener("click", function () {
     var v = mpEl();
@@ -10505,6 +10540,69 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   $("btnMpWhere").addEventListener("click", function () { mpSayPos(); });
   $("btnMpAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.player" }, { key: "mp.hint" }, { key: "mp.note" }])); });
   enterHooks.player = function () { return { key: "mp.hint" }; };
+
+  /* ---------- v128: the player also plays the song list, with next and previous ---------- */
+  var MPS = { list: [], idx: -1 };
+  function mpsBuild() {
+    var ul = $("mpSongs");
+    if (!ul || MPS.list.length) return;
+    var src = document.querySelectorAll("#screen-bhojpuri [data-bh]");
+    for (var i = 0; i < src.length; i++) {
+      var b = src[i];
+      var url = b.getAttribute("data-bh");
+      var name = (b.textContent || "").replace(/\s+/g, " ").trim();
+      if (!url || !name) continue;
+      MPS.list.push({ url: url, name: name });
+      var li = document.createElement("li");
+      var bt = document.createElement("button");
+      bt.type = "button";
+      bt.className = "btn";
+      bt.setAttribute("data-mpsong", String(MPS.list.length - 1));
+      bt.textContent = name;
+      bt.setAttribute("aria-label", t("mp.songAria", [MPS.list.length, MPS.list.length, name]));
+      li.appendChild(bt);
+      ul.appendChild(li);
+    }
+  }
+  function mpsStopBh() { var a = $("bhAudio"); if (a) { try { a.pause(); } catch (e) {} } }
+  function mpsPlay(i, quiet) {
+    mpsBuild();
+    if (!MPS.list.length) { say("mp.noSongs"); return; }
+    if (i < 0) i = MPS.list.length - 1;
+    if (i >= MPS.list.length) i = 0;
+    var v = mpEl();
+    if (!v) return;
+    MPS.idx = i;
+    mpsStopBh();
+    MP.url = null;
+    MP.name = MPS.list[i].name;
+    MP.speed = 2;
+    v.playbackRate = 1;
+    try { v.pause(); } catch (e) {}
+    v.src = MPS.list[i].url;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () { say("mp.fail"); mpShow(t("mp.fail")); });
+    var m = msg([{ key: "mp.nowSong", args: [i + 1, MPS.list.length, MPS.list[i].name] }]);
+    if (!quiet) sayMsg(m);
+    mpShow(disp(m));
+  }
+  document.addEventListener("click", function (e) {
+    var el = e.target;
+    if (!el || !el.closest) return;
+    var b = el.closest("[data-mpsong]");
+    if (!b) return;
+    var n = parseInt(b.getAttribute("data-mpsong"), 10);
+    mpsPlay(isNaN(n) ? 0 : n, false);
+  });
+  if ($("btnMpNext")) $("btnMpNext").addEventListener("click", function () { mpsPlay(MPS.idx + 1, false); });
+  if ($("btnMpPrev")) $("btnMpPrev").addEventListener("click", function () { mpsPlay(MPS.idx < 0 ? -1 : MPS.idx - 1, false); });
+  if ($("btnMpWhich")) $("btnMpWhich").addEventListener("click", function () {
+    if (MPS.idx < 0 || !MPS.list.length) { say("mp.notInList"); mpShow(t("mp.notInList")); return; }
+    var m = msg([{ key: "mp.nowSong", args: [MPS.idx + 1, MPS.list.length, MPS.list[MPS.idx].name] }]);
+    sayMsg(m);
+    mpShow(disp(m));
+  });
+  mpsBuild();
 
   /* ---------- two-track DJ mixer: manual crossfade, recorded to a WAV ---------- */
   var DJ_SPEEDS = [0.75, 1, 1.25, 1.5, 2];
@@ -15965,6 +16063,19 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       ul.className = "menu";
       ul.id = "menu-" + msId(g);
       sec.appendChild(ul);
+      var ag = document.createElement("button");
+      ag.type = "button";
+      ag.className = "btn small";
+      ag.setAttribute("data-saygrp", "");
+      ag.textContent = t("sb.again");
+      ag.setAttribute("aria-label", t("sb.againAria"));
+      sec.appendChild(ag);
+      ag.addEventListener("click", (function (grp) {
+        return function () {
+          var n = MENU.filter(function (m) { return m.group === grp; }).length;
+          sayMsg(msg([{ text: t(grp) }, { key: "ms.count", args: [n] }]));
+        };
+      })(g));
       var back = document.createElement("button");
       back.type = "button";
       back.className = "btn small";
