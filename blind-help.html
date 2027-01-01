@@ -2497,7 +2497,11 @@
   /* ---------- menu groups (v22) ---------- */
   S("grp.everyday", "रोज़ के काम", "Everyday");
   S("grp.read", "पढ़ना और पहचानना", "Reading and recognising");
-  S("grp.audio", "संगीत और आवाज़", "Music and audio");
+  S("grp.fm", "एफ़ एम रेडियो", "FM Radio");
+  S("grp.audio", "ऑडियो", "Audio");
+  S("grp.tv", "टीवी", "TV");
+  S("grp.studio", "स्टूडियो", "Studio");
+  S("grp.edit", "ऑडियो एडिटर", "Audio Editor");
   S("grp.media", "वीडियो, दस्तावेज़ और बोली", "Video, documents and speech");
   S("grp.tools", "औज़ार: कैमरा, सुरक्षा और पीडीएफ", "Tools: camera, safety and PDF");
   S("grp.app", "कंप्यूटर, दुकान और ऐप", "Computer, shop and app");
@@ -4286,12 +4290,12 @@
   (function () {
     var order = [
       ["newsread", "grp.news"], ["news", "grp.news"],
-      ["install", "grp.everyday"], ["time", "grp.everyday"], ["clock", "grp.everyday"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
+      ["install", "grp.everyday"], ["time", "grp.everyday"], ["clock", "grp.audio"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
-      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.audio"], ["edit", "grp.audio"], ["rec", "grp.audio"],
-      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.audio"], ["ad", "grp.audio"], ["player", "grp.audio"], ["dj", "grp.audio"], ["master", "grp.audio"],
-      ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.media"], ["tv", "grp.media"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.media"],
+      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["rec", "grp.audio"],
+      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["master", "grp.studio"],
+      ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -15940,7 +15944,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   };
 
   /* ---------- v52: a short front page, then one page per group ---------- */
-  var MS_GROUPS = ["grp.news", "grp.everyday", "grp.read", "grp.audio", "grp.media", "grp.tools", "grp.app"];
+  var MS_GROUPS = ["grp.fm", "grp.audio", "grp.tv", "grp.studio", "grp.edit", "grp.news", "grp.everyday", "grp.read", "grp.media", "grp.tools", "grp.app"];
   function msId(g) { return "grp-" + g.replace("grp.", ""); }
   function msEnsure() {
     var main = document.querySelector("main");
