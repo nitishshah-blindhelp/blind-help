@@ -976,6 +976,19 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-v2a" aria-labelledby="h-v2a" hidden>
+  <h2 id="h-v2a" tabindex="-1" data-k="st.v2a"></h2>
+  <p class="hint" data-k="v2a.hint"></p>
+  <p class="note-text" data-k="v2a.note"></p>
+  <label for="v2File" data-k="v2a.choose"></label>
+  <input type="file" id="v2File" accept="video/*" data-ka="v2a.chooseAria">
+  <p class="note-text" id="v2Out" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnV2Wav" data-k="v2a.wav" data-ka="v2a.wavAria"></button>
+  <button type="button" class="btn" id="btnV2Mp3" data-k="v2a.mp3" data-ka="v2a.mp3Aria"></button>
+  <button type="button" class="btn small" id="btnV2Again" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-comp" aria-labelledby="h-comp" hidden>
   <h2 id="h-comp" tabindex="-1" data-k="st.comp"></h2>
   <p class="hint" data-k="cp.hint"></p>
@@ -3162,6 +3175,18 @@
   S("sm.goAria", "\u091a\u0941\u0928\u0940 \u092b\u093c\u093e\u0907\u0932 \u0915\u094b MP3 \u092e\u0947\u0902 \u091b\u094b\u091f\u093e \u0915\u0930\u094b", "Make the chosen file smaller as an MP3");
   S("sm.done", "\u0924\u0948\u092f\u093e\u0930\u0964 \u092a\u0939\u0932\u0947 {0} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0925\u0940, \u0905\u092c {1} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0939\u0948\u0964 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u092f\u093e \u0939\u0948\u0964", "Ready. It was {0} kilobytes and is now {1} kilobytes. The download has started.");
   S("sm.noNet", "\u091b\u094b\u091f\u093e \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091c\u0928 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u092a\u093e\u092f\u093e\u0964 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0901\u091a\u093f\u090f\u0964", "The MP3 encoder could not load. Check the internet.");
+  S("st.v2a", "\u0935\u0940\u0921\u093f\u092f\u094b \u0938\u0947 \u0906\u0935\u093e\u091c\u093c", "Sound from a video");
+  S("st.v2aAria", "\u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902 \u0938\u0947 \u0906\u0935\u093e\u091c\u093c \u0928\u093f\u0915\u093e\u0932\u0915\u0930 WAV \u092f\u093e MP3 \u092c\u0928\u093e\u0928\u0947 \u0915\u0940 \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0916\u094b\u0932\u093f\u090f\u0964", "Open the screen that takes the sound out of a video and saves it as WAV or MP3.");
+  S("v2a.hint", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u0935\u0940\u0921\u093f\u092f\u094b \u091a\u0941\u0928\u093f\u090f, \u092b\u093f\u0930 WAV \u092f\u093e MP3 \u0926\u092c\u093e\u0907\u090f\u0964 \u0910\u092a \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902 \u0938\u0947 \u0938\u093f\u0930\u094d\u092b\u093c \u0906\u0935\u093e\u091c\u093c \u0928\u093f\u0915\u093e\u0932\u0915\u0930 \u0926\u0947\u0924\u093e \u0939\u0948\u0964", "Choose a video from the phone, then press WAV or MP3. The app takes only the sound out of the video.");
+  S("v2a.note", "\u092f\u0939 \u0935\u0940\u0921\u093f\u092f\u094b \u0915\u094b \u0928\u0939\u0940\u0902 \u0915\u093e\u091f\u0924\u093e, \u0938\u093f\u0930\u094d\u092b\u093c \u0906\u0935\u093e\u091c\u093c \u0928\u093f\u0915\u093e\u0932\u0924\u093e \u0939\u0948\u0964 \u091c\u093f\u0938 \u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0940 \u0906\u0935\u093e\u091c\u093c \u092b\u093c\u094b\u0928 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c \u0938\u0915\u0924\u093e, \u0909\u0938\u092a\u0930 \u092f\u0939 \u0938\u093e\u092b\u093c \u092c\u0924\u093e \u0926\u0947\u0924\u093e \u0939\u0948\u0964 \u092c\u0921\u093c\u0940 \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902 \u0938\u092e\u092f \u0932\u0917\u0924\u093e \u0939\u0948\u0964 MP3 \u0915\u0947 \u0932\u093f\u090f \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091a\u093e\u0939\u093f\u090f\u0964", "This does not trim the video; it only takes the sound out. If the phone cannot read the sound in a video, the app says so plainly. Big videos take time. MP3 needs internet.");
+  S("v2a.choose", "\u0935\u0940\u0921\u093f\u092f\u094b \u091a\u0941\u0928\u093f\u090f", "Choose a video");
+  S("v2a.chooseAria", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u0935\u0940\u0921\u093f\u092f\u094b \u091a\u0941\u0928\u093f\u090f", "Choose a video from the phone");
+  S("v2a.loaded", "{0} \u0916\u0941\u0932 \u0917\u092f\u093e, \u0906\u0935\u093e\u091c\u093c {1} \u0938\u0947\u0915\u0902\u0921 \u0915\u0940 \u0939\u0948\u0964 \u0905\u092c WAV \u092f\u093e MP3 \u0926\u092c\u093e\u0907\u090f\u0964", "{0} is open and its sound is {1} seconds long. Now press WAV or MP3.");
+  S("v2a.noSound", "\u0907\u0938 \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902 \u0906\u0935\u093e\u091c\u093c \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u0940, \u092f\u093e \u092b\u093c\u094b\u0928 \u0909\u0938\u0947 \u092a\u0922\u093c \u0928\u0939\u0940\u0902 \u0938\u0915\u093e\u0964 \u0926\u0942\u0938\u0930\u093e \u0935\u0940\u0921\u093f\u092f\u094b \u091a\u0941\u0928\u093f\u090f\u0964", "No sound could be found in this video, or the phone could not read it. Choose another video.");
+  S("v2a.wav", "WAV \u092c\u0928\u093e\u0913", "Make a WAV");
+  S("v2a.wavAria", "\u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0940 \u0906\u0935\u093e\u091c\u093c \u0915\u093e WAV \u092c\u0928\u093e\u0913", "Make a WAV of the video's sound");
+  S("v2a.mp3", "MP3 \u092c\u0928\u093e\u0913", "Make an MP3");
+  S("v2a.mp3Aria", "\u0935\u0940\u0921\u093f\u092f\u094b \u0915\u0940 \u0906\u0935\u093e\u091c\u093c \u0915\u093e MP3 \u092c\u0928\u093e\u0913\u0964 \u0907\u0938\u0915\u0947 \u0932\u093f\u090f \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091a\u093e\u0939\u093f\u090f\u0964", "Make an MP3 of the video's sound. It needs internet.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -4587,7 +4612,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["convert", "grp.edit"], ["comp", "grp.edit"], ["small", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
-      ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
+      ["v2a", "grp.media"], ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdfstudio", "grp.tools"], ["pdfread", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -11063,6 +11088,66 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   if ($("btnSmGo")) $("btnSmGo").addEventListener("click", function () { smRun(); });
   if ($("btnSmAgain")) $("btnSmAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.small" }, { key: "sm.hint" }, { key: "sm.note" }])); });
   enterHooks.small = function () { return { key: "sm.hint" }; };
+
+  /* ---------- v140: take the sound out of a video ---------- */
+  var V2 = { buf: null, name: "", busy: false };
+  function v2Show(txt) { var p = $("v2Out"); if (p) p.textContent = txt || ""; }
+  function v2Base() { return String(V2.name || "video").replace(/\.[a-z0-9]+$/i, ""); }
+  if ($("v2File")) $("v2File").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    V2.name = f.name || "";
+    V2.buf = null;
+    v2Show(t("convert.working"));
+    say("convert.working");
+    decodeBlob(f).then(function (buf) {
+      if (!buf || !buf.length) { v2Show(t("v2a.noSound")); say("v2a.noSound"); return; }
+      V2.buf = buf;
+      var m = msg([{ key: "v2a.loaded", args: [V2.name, Math.round(buf.duration)] }]);
+      v2Show(disp(m));
+      sayMsg(m);
+    }).catch(function () {
+      V2.buf = null;
+      v2Show(t("v2a.noSound"));
+      say("v2a.noSound");
+    });
+  });
+  if ($("btnV2Wav")) $("btnV2Wav").addEventListener("click", function () {
+    if (!V2.buf) { v2Show(t("convert.needFile")); say("convert.needFile"); return; }
+    try {
+      download(wavBlob(V2.buf), v2Base() + "-sound.wav");
+      v2Show(t("convert.wavDone"));
+    } catch (e) { v2Show(t("convert.fail")); say("convert.fail"); }
+  });
+  if ($("btnV2Mp3")) $("btnV2Mp3").addEventListener("click", function () {
+    if (!V2.buf) { v2Show(t("convert.needFile")); say("convert.needFile"); return; }
+    if (V2.busy) return;
+    V2.busy = true;
+    v2Show(t("convert.working"));
+    say("convert.working");
+    cvScript(function () {
+      setTimeout(function () {
+        try {
+          var blob = cvToMp3(V2.buf, 128);
+          V2.busy = false;
+          download(blob, v2Base() + "-sound.mp3");
+          var m = msg([{ key: "convert.mp3Done", args: [Math.round(blob.size / 1024)] }]);
+          v2Show(disp(m));
+          sayMsg(m);
+        } catch (e) {
+          V2.busy = false;
+          v2Show(t("convert.fail"));
+          say("convert.fail");
+        }
+      }, 60);
+    }, function () {
+      V2.busy = false;
+      v2Show(t("convert.noNet"));
+      say("convert.noNet");
+    });
+  });
+  if ($("btnV2Again")) $("btnV2Again").addEventListener("click", function () { sayMsg(msg([{ key: "st.v2a" }, { key: "v2a.hint" }, { key: "v2a.note" }])); });
+  enterHooks.v2a = function () { return { key: "v2a.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
