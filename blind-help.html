@@ -976,6 +976,21 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-ajoin" aria-labelledby="h-ajoin" hidden>
+  <h2 id="h-ajoin" tabindex="-1" data-k="st.ajoin"></h2>
+  <p class="hint" data-k="ajoin.hint"></p>
+  <p class="note-text" data-k="ajoin.note"></p>
+  <label for="ajFiles" data-k="ajoin.choose"></label>
+  <input type="file" id="ajFiles" accept="audio/*" multiple data-ka="ajoin.chooseAria">
+  <p class="note-text" id="ajOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnAjGo" data-k="ajoin.go" data-ka="ajoin.goAria"></button>
+  <button type="button" class="btn small" id="btnAjPlay" data-k="ajoin.play" data-ka="ajoin.playAria"></button>
+  <button type="button" class="btn small" id="btnAjStop" data-k="ajoin.stop" data-ka="ajoin.stopAria"></button>
+  <button type="button" class="btn small" id="btnAjSave" data-k="ajoin.save" data-ka="ajoin.saveAria"></button>
+  <button type="button" class="btn small" id="btnAjAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-mashup" aria-labelledby="h-mashup" hidden>
   <h2 id="h-mashup" tabindex="-1" data-k="st.mashup"></h2>
   <p class="hint" data-k="mashup.hint"></p>
@@ -3006,6 +3021,28 @@
   S("mashup.saveAria", "\u092e\u0948\u0936\u0905\u092a \u092b\u093c\u093e\u0907\u0932 \u0938\u0947\u0935 \u0915\u0930\u094b", "Save the mashup file");
   S("mashup.noOut", "\u092a\u0939\u0932\u0947 \u092e\u0948\u0936\u0905\u092a \u092c\u0928\u093e\u0913 \u0926\u092c\u093e\u0907\u090f\u0964", "Press make the mashup first.");
   S("mashup.playing", "\u092e\u0948\u0936\u0905\u092a \u091a\u0932 \u0930\u0939\u093e \u0939\u0948\u0964", "The mashup is playing.");
+  S("st.ajoin", "\u0911\u0921\u093f\u092f\u094b \u091c\u094b\u0921\u093c\u094b", "Join audio files");
+  S("st.ajoinAria", "\u0915\u0908 \u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091a\u0941\u0928\u0915\u0930 \u090f\u0915 \u0915\u0947 \u092c\u093e\u0926 \u090f\u0915 \u091c\u094b\u0921\u093c\u0928\u0947 \u0915\u0940 \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0916\u094b\u0932\u093f\u090f\u0964", "Open the screen that picks several audio files and joins them one after another.");
+  S("ajoin.hint", "\u091c\u093f\u0924\u0928\u0940 \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091c\u094b\u0921\u093c\u0928\u0940 \u0939\u0948\u0902, \u0938\u092c \u091a\u0941\u0928\u093f\u090f\u0964 \u091c\u094b\u0921\u093c\u094b \u0926\u092c\u093e\u0907\u090f, \u092b\u093f\u0930 \u0938\u0941\u0928\u094b \u092f\u093e \u0938\u0947\u0935 \u0915\u0930\u094b\u0964", "Choose every file you want to join. Press join, then listen or save.");
+  S("ajoin.note", "\u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u0909\u0938\u0940 \u0915\u094d\u0930\u092e \u092e\u0947\u0902 \u091c\u0941\u0921\u093c\u0924\u0940 \u0939\u0948\u0902 \u091c\u093f\u0938 \u0915\u094d\u0930\u092e \u092e\u0947\u0902 \u0906\u092a\u0928\u0947 \u091a\u0941\u0928\u0940 \u0925\u0940\u0902\u0964 \u091c\u094b \u092b\u093c\u094b\u0928 \u092a\u0922\u093c \u0938\u0915\u0924\u093e \u0939\u0948 \u0935\u0939\u0940 \u091a\u0932\u0947\u0917\u0940\u0964 \u092c\u0939\u0941\u0924 \u0932\u0902\u092c\u0940 \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u092e\u0947\u0902 \u0938\u092e\u092f \u0932\u0917\u0924\u093e \u0939\u0948\u0964 \u0938\u0947\u0935 \u092b\u093c\u093e\u0907\u0932 WAV \u092c\u0928\u0924\u0940 \u0939\u0948\u0964", "The files join in the order you picked them. Only what the phone can read will work. Very long files take time. The saved file is a WAV.");
+  S("ajoin.choose", "\u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091a\u0941\u0928\u093f\u090f", "Choose audio files");
+  S("ajoin.chooseAria", "\u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091a\u0941\u0928\u093f\u090f, \u090f\u0915 \u0938\u0947 \u091c\u093c\u094d\u092f\u093e\u0926\u093e \u091a\u0941\u0928 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902", "Choose audio files; you can pick more than one");
+  S("ajoin.list", "{0} \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0902\u0964 \u091c\u094b\u0921\u093c\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "{0} files are ready. Press join.");
+  S("ajoin.loading", "{0} \u092e\u0947\u0902 \u0938\u0947 {1} \u0916\u0941\u0932 \u0930\u0939\u0940 \u0939\u0948\u0964", "Opening file {1} of {0}.");
+  S("ajoin.go", "\u091c\u094b\u0921\u093c\u094b", "Join them");
+  S("ajoin.goAria", "\u0938\u092c \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u0915\u094b \u091c\u094b\u0921\u093c\u0915\u0930 \u0928\u0908 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u093e\u0913", "Join all the files into one new file");
+  S("ajoin.working", "\u091c\u094b\u0921\u093c \u0930\u0939\u0947 \u0939\u0948\u0902, \u091c\u093c\u0930\u093e \u0930\u0941\u0915\u093f\u090f\u0964", "Joining them, please wait.");
+  S("ajoin.done", "\u0924\u0948\u092f\u093e\u0930\u0964 {0} \u0938\u0947\u0915\u0902\u0921 \u0915\u0940 \u0928\u0908 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u0940 \u0939\u0948\u0964 \u0938\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0938\u0941\u0928\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Ready. A new file of {0} seconds is made. Press listen to hear it.");
+  S("ajoin.needTwo", "\u0915\u092e \u0938\u0947 \u0915\u092e \u0926\u094b \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091a\u0941\u0928\u093f\u090f\u0964", "Choose at least two files.");
+  S("ajoin.fail", "\u0907\u0928 \u092e\u0947\u0902 \u0938\u0947 \u0915\u094b\u0908 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u0940 \u091c\u093e \u0938\u0915\u0940\u0964 \u0926\u0942\u0938\u0930\u0940 \u092b\u093c\u093e\u0907\u0932\u0947\u0902 \u091a\u0941\u0928\u093f\u090f\u0964", "Some of these files could not be read. Choose other files.");
+  S("ajoin.play", "\u0938\u0941\u0928\u094b", "Listen");
+  S("ajoin.playAria", "\u0928\u0908 \u092c\u0928\u0940 \u091c\u094b\u0921\u093c\u0940 \u092b\u093c\u093e\u0907\u0932 \u0938\u0941\u0928\u093e\u0913", "Play the joined file");
+  S("ajoin.stop", "\u0930\u094b\u0915\u094b", "Stop");
+  S("ajoin.stopAria", "\u092c\u091c\u0928\u093e \u0930\u094b\u0915\u094b", "Stop playing");
+  S("ajoin.save", "\u0938\u0947\u0935 \u0915\u0930\u094b", "Save it");
+  S("ajoin.saveAria", "\u091c\u094b\u0921\u093c\u0940 \u092b\u093c\u093e\u0907\u0932 \u0938\u0947\u0935 \u0915\u0930\u094b", "Save the joined file");
+  S("ajoin.noOut", "\u092a\u0939\u0932\u0947 \u091c\u094b\u0921\u093c\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Press join first.");
+  S("ajoin.playing", "\u091c\u094b\u0921\u093c\u0940 \u092b\u093c\u093e\u0907\u0932 \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948\u0964", "The joined file is playing.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -4429,7 +4466,7 @@
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["clock", "grp.audio"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
-      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["rec", "grp.audio"],
+      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
@@ -10438,6 +10475,114 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   if ($("btnMuAgain")) $("btnMuAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.mashup" }, { key: "mashup.hint" }, { key: "mashup.note" }])); });
   enterHooks.mashup = function () { muStop(true); return { key: "mashup.hint" }; };
+
+  /* ---------- v136: join several audio files, one after another ---------- */
+  var AJ = { bufs: [], out: null, audio: null, busy: false };
+  function ajShow(txt) { var p = $("ajOut"); if (p) p.textContent = txt || ""; }
+  function ajStop(quiet) {
+    if (AJ.audio) { try { AJ.audio.pause(); } catch (e) {} AJ.audio = null; }
+    if (!quiet) say("ajoin.stop");
+  }
+  function ajRun() {
+    if (AJ.busy) return;
+    if (!AJ.bufs || AJ.bufs.length < 2) { ajShow(t("ajoin.needTwo")); say("ajoin.needTwo"); return; }
+    AJ.busy = true;
+    ajShow(t("ajoin.working"));
+    say("ajoin.working");
+    setTimeout(function () {
+      try {
+        var bufs = AJ.bufs;
+        var sr = bufs[0].sampleRate;
+        var total = 0, i, j, ch;
+        for (i = 0; i < bufs.length; i++) total += Math.ceil(bufs[i].duration * sr);
+        var c = audioCtx();
+        if (!c) { AJ.busy = false; ajShow(t("ajoin.fail")); say("ajoin.fail"); return; }
+        var out = c.createBuffer(2, total, sr);
+        var at = 0, peak = 0;
+        for (ch = 0; ch < 2; ch++) {
+          var o = out.getChannelData(ch);
+          at = 0;
+          for (i = 0; i < bufs.length; i++) {
+            var src = bufs[i].getChannelData(Math.min(ch, bufs[i].numberOfChannels - 1));
+            var n = Math.ceil(bufs[i].duration * sr);
+            for (j = 0; j < n && at + j < total; j++) {
+              var v = (j < src.length) ? src[j] : 0;
+              o[at + j] = v;
+              if (ch === 0) { var av = v < 0 ? -v : v; if (av > peak) peak = av; }
+            }
+            at += n;
+          }
+        }
+        if (peak > 0.98) {
+          var k = 0.98 / peak;
+          for (ch = 0; ch < 2; ch++) {
+            var d = out.getChannelData(ch);
+            for (i = 0; i < d.length; i++) d[i] *= k;
+          }
+        }
+        AJ.out = out;
+        AJ.busy = false;
+        var m = msg([{ key: "ajoin.done", args: [Math.round(out.duration)] }]);
+        ajShow(disp(m));
+        sayMsg(m);
+      } catch (e) {
+        AJ.busy = false;
+        ajShow(t("ajoin.fail"));
+        say("ajoin.fail");
+      }
+    }, 60);
+  }
+  if ($("ajFiles")) $("ajFiles").addEventListener("change", function () {
+    var files = this.files ? Array.prototype.slice.call(this.files) : [];
+    if (!files.length) return;
+    AJ.bufs = [];
+    AJ.out = null;
+    ajStop(true);
+    var done = 0;
+    var next = function () {
+      if (done >= files.length) {
+        var m = msg([{ key: "ajoin.list", args: [AJ.bufs.length] }]);
+        ajShow(disp(m));
+        sayMsg(m);
+        return;
+      }
+      var idx = done + 1;
+      ajShow(t("ajoin.loading", [files.length, idx]));
+      say("ajoin.loading", [files.length, idx]);
+      decodeBlob(files[done]).then(function (buf) {
+        AJ.bufs.push(buf);
+        done++;
+        next();
+      }).catch(function () {
+        done++;
+        if (!AJ.bufs.length) { ajShow(t("ajoin.fail")); say("ajoin.fail"); return; }
+        next();
+      });
+    };
+    next();
+  });
+  if ($("btnAjGo")) $("btnAjGo").addEventListener("click", function () { ajRun(); });
+  if ($("btnAjPlay")) $("btnAjPlay").addEventListener("click", function () {
+    if (!AJ.out) { ajShow(t("ajoin.noOut")); say("ajoin.noOut"); return; }
+    ajStop(true);
+    try {
+      var u = URL.createObjectURL(wavBlob(AJ.out));
+      var au = new Audio();
+      au.src = u;
+      AJ.audio = au;
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { say("ajoin.fail"); });
+      say("ajoin.playing");
+      au.addEventListener("ended", function () { if (AJ.audio === au) AJ.audio = null; try { URL.revokeObjectURL(u); } catch (e) {} });
+    } catch (e) { say("ajoin.fail"); }
+  });
+  if ($("btnAjStop")) $("btnAjStop").addEventListener("click", function () { ajStop(false); });
+  if ($("btnAjSave")) $("btnAjSave").addEventListener("click", function () {
+    if (!AJ.out) { ajShow(t("ajoin.noOut")); say("ajoin.noOut"); return; }
+    download(wavBlob(AJ.out), "joined-audio.wav");
+  });
+  if ($("btnAjAgain")) $("btnAjAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.ajoin" }, { key: "ajoin.hint" }, { key: "ajoin.note" }])); });
+  enterHooks.ajoin = function () { ajStop(true); return { key: "ajoin.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
