@@ -976,6 +976,19 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-convert" aria-labelledby="h-convert" hidden>
+  <h2 id="h-convert" tabindex="-1" data-k="st.convert"></h2>
+  <p class="hint" data-k="convert.hint"></p>
+  <p class="note-text" data-k="convert.note"></p>
+  <label for="cvFile" data-k="convert.choose"></label>
+  <input type="file" id="cvFile" accept="audio/*" data-ka="convert.chooseAria">
+  <p class="note-text" id="cvOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnCvWav" data-k="convert.wav" data-ka="convert.wavAria"></button>
+  <button type="button" class="btn" id="btnCvMp3" data-k="convert.mp3" data-ka="convert.mp3Aria"></button>
+  <button type="button" class="btn small" id="btnCvAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-noiserm" aria-labelledby="h-noiserm" hidden>
   <h2 id="h-noiserm" tabindex="-1" data-k="st.noiserm"></h2>
   <p class="hint" data-k="noiserm.hint"></p>
@@ -3079,6 +3092,23 @@
   S("noiserm.saveAria", "\u0938\u093e\u092b\u093c \u0915\u0940 \u0939\u0941\u0908 \u092b\u093c\u093e\u0907\u0932 \u0938\u0947\u0935 \u0915\u0930\u094b", "Save the cleaned file");
   S("noiserm.noOut", "\u092a\u0939\u0932\u0947 \u0938\u093e\u092b\u093c \u0915\u0930\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Press clean it first.");
   S("noiserm.playing", "\u0938\u093e\u092b\u093c \u0915\u0940 \u0939\u0941\u0908 \u092b\u093c\u093e\u0907\u0932 \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948\u0964", "The cleaned file is playing.");
+  S("st.convert", "\u0911\u0921\u093f\u092f\u094b \u092c\u0926\u0932\u094b", "Convert audio");
+  S("st.convertAria", "\u0915\u093f\u0938\u0940 \u092d\u0940 \u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932 \u0915\u094b WAV \u092f\u093e MP3 \u092e\u0947\u0902 \u092c\u0926\u0932\u0928\u0947 \u0915\u0940 \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0916\u094b\u0932\u093f\u090f\u0964 MP3 \u0915\u0947 \u0932\u093f\u090f \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091a\u093e\u0939\u093f\u090f\u0964", "Open the screen that turns any audio file into WAV or MP3. MP3 needs internet.");
+  S("convert.hint", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u0915\u094b\u0908 \u092d\u0940 \u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f, \u092b\u093f\u0930 \u092c\u0924\u093e\u0907\u090f \u0915\u093f WAV \u091a\u093e\u0939\u093f\u090f \u092f\u093e MP3\u0964", "Choose any audio file from the phone, then say whether you want WAV or MP3.");
+  S("convert.note", "WAV \u092c\u093f\u0928\u093e \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u092c\u0928\u0924\u093e \u0939\u0948 \u0914\u0930 \u0938\u093e\u0907\u091c\u093c \u092c\u0921\u093c\u0940 \u0939\u094b\u0924\u0940 \u0939\u0948\u0964 MP3 \u091b\u094b\u091f\u0940 \u0939\u094b\u0924\u0940 \u0939\u0948 \u0932\u0947\u0915\u093f\u0928 \u0925\u094b\u0921\u093c\u0940 \u0917\u0941\u0923\u0935\u0924\u094d\u0924\u093e \u091c\u093e\u0924\u0940 \u0939\u0948, \u0914\u0930 MP3 \u092c\u0928\u093e\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091c\u0928 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u0938\u0947 \u0906\u0924\u093e \u0939\u0948\u0964 \u092c\u0939\u0941\u0924 \u0932\u0902\u092c\u0940 \u092b\u093c\u093e\u0907\u0932 \u092e\u0947\u0902 \u0938\u092e\u092f \u0932\u0917\u0924\u093e \u0939\u0948\u0964", "WAV needs no internet and is a big file. MP3 is small but loses a little quality, and its encoder comes from the internet. Very long files take time.");
+  S("convert.choose", "\u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f", "Choose an audio file");
+  S("convert.chooseAria", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f", "Choose an audio file from the phone");
+  S("convert.wav", "WAV \u092c\u0928\u093e\u0913", "Make a WAV");
+  S("convert.wavAria", "\u091a\u0941\u0928\u0940 \u092b\u093c\u093e\u0907\u0932 \u0915\u093e WAV \u092c\u0928\u093e\u0913", "Make a WAV of the chosen file");
+  S("convert.mp3", "MP3 \u092c\u0928\u093e\u0913", "Make an MP3");
+  S("convert.mp3Aria", "\u091a\u0941\u0928\u0940 \u092b\u093c\u093e\u0907\u0932 \u0915\u093e MP3 \u092c\u0928\u093e\u0913\u0964 \u0907\u0938\u0915\u0947 \u0932\u093f\u090f \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091a\u093e\u0939\u093f\u090f\u0964", "Make an MP3 of the chosen file. It needs internet.");
+  S("convert.loaded", "{0} \u0916\u0941\u0932 \u0917\u092f\u093e, {1} \u0938\u0947\u0915\u0902\u0921\u0964 \u0905\u092c WAV \u092f\u093e MP3 \u0926\u092c\u093e\u0907\u090f\u0964", "{0} is open, {1} seconds. Now press WAV or MP3.");
+  S("convert.needFile", "\u092a\u0939\u0932\u0947 \u0915\u094b\u0908 \u0911\u0921\u093f\u092f\u094b \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f\u0964", "Choose an audio file first.");
+  S("convert.working", "\u092c\u0926\u0932 \u0930\u0939\u0947 \u0939\u0948\u0902, \u091c\u093c\u0930\u093e \u0930\u0941\u0915\u093f\u090f\u0964", "Converting, please wait.");
+  S("convert.wavDone", "WAV \u0924\u0948\u092f\u093e\u0930 \u0939\u0948, \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u092f\u093e \u0939\u0948\u0964", "The WAV is ready and the download has started.");
+  S("convert.mp3Done", "MP3 \u0924\u0948\u092f\u093e\u0930 \u0939\u0948, {0} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0915\u0940 \u092b\u093c\u093e\u0907\u0932 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u0908 \u0939\u0948\u0964", "The MP3 is ready, {0} kilobytes, and the download has started.");
+  S("convert.noNet", "MP3 \u092c\u0928\u093e\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091c\u0928 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u092a\u093e\u092f\u093e\u0964 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0901\u091a\u093f\u090f, \u092f\u093e WAV \u092c\u0928\u093e\u0907\u090f\u0964", "The MP3 encoder could not load. Check the internet, or make a WAV instead.");
+  S("convert.fail", "\u092f\u0939 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u0940 \u091c\u093e \u0938\u0915\u0940\u0964 \u0926\u0942\u0938\u0930\u0940 \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f\u0964", "This file could not be read. Choose another file.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -4502,7 +4532,7 @@
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["clock", "grp.audio"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
-      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["rec", "grp.audio"],
+      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["convert", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
@@ -10735,6 +10765,97 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   if ($("btnNrAgain")) $("btnNrAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.noiserm" }, { key: "noiserm.hint" }, { key: "noiserm.note" }])); });
   enterHooks.noiserm = function () { nrStop(true); return { key: "noiserm.hint" }; };
+
+  /* ---------- v138: turn any audio into WAV or MP3 ---------- */
+  var CV = { buf: null, name: "", busy: false, scripting: false };
+  function cvShow(txt) { var p = $("cvOut"); if (p) p.textContent = txt || ""; }
+  function cvBase() { return String(CV.name || "audio").replace(/\.[a-z0-9]+$/i, ""); }
+  function cvScript(cb, onErr) {
+    if (window.lamejs) { cb(); return; }
+    if (CV.scripting) { setTimeout(function () { cvScript(cb, onErr); }, 400); return; }
+    CV.scripting = true;
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js";
+    sc.onload = function () { CV.scripting = false; cb(); };
+    sc.onerror = function () { CV.scripting = false; onErr(); };
+    document.head.appendChild(sc);
+  }
+  function cvToMp3(buf, kbps) {
+    var ch = Math.min(2, buf.numberOfChannels);
+    var enc = new window.lamejs.Mp3Encoder(ch, buf.sampleRate, kbps);
+    var L = buf.getChannelData(0);
+    var R = ch > 1 ? buf.getChannelData(1) : null;
+    var n = buf.length, block = 1152, parts = [], i, j;
+    var lb = new Int16Array(block), rb = new Int16Array(block);
+    for (i = 0; i < n; i += block) {
+      var m = Math.min(block, n - i);
+      for (j = 0; j < m; j++) {
+        var a = L[i + j];
+        lb[j] = a < -1 ? -32768 : (a > 1 ? 32767 : Math.round(a * 32767));
+        if (R) { var b = R[i + j]; rb[j] = b < -1 ? -32768 : (b > 1 ? 32767 : Math.round(b * 32767)); }
+      }
+      var out = (ch > 1) ? enc.encodeBuffer(m === block ? lb : lb.subarray(0, m), m === block ? rb : rb.subarray(0, m))
+                         : enc.encodeBuffer(m === block ? lb : lb.subarray(0, m));
+      if (out.length) parts.push(new Int8Array(out));
+    }
+    var tail = enc.flush();
+    if (tail.length) parts.push(new Int8Array(tail));
+    return new Blob(parts, { type: "audio/mpeg" });
+  }
+  if ($("cvFile")) $("cvFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    CV.name = f.name || "";
+    CV.buf = null;
+    cvShow(t("convert.working"));
+    say("convert.working");
+    decodeBlob(f).then(function (buf) {
+      CV.buf = buf;
+      var m = msg([{ key: "convert.loaded", args: [CV.name, Math.round(buf.duration)] }]);
+      cvShow(disp(m));
+      sayMsg(m);
+    }).catch(function () {
+      CV.buf = null;
+      cvShow(t("convert.fail"));
+      say("convert.fail");
+    });
+  });
+  if ($("btnCvWav")) $("btnCvWav").addEventListener("click", function () {
+    if (!CV.buf) { cvShow(t("convert.needFile")); say("convert.needFile"); return; }
+    try {
+      download(wavBlob(CV.buf), cvBase() + ".wav");
+      cvShow(t("convert.wavDone"));
+    } catch (e) { cvShow(t("convert.fail")); say("convert.fail"); }
+  });
+  if ($("btnCvMp3")) $("btnCvMp3").addEventListener("click", function () {
+    if (!CV.buf) { cvShow(t("convert.needFile")); say("convert.needFile"); return; }
+    if (CV.busy) return;
+    CV.busy = true;
+    cvShow(t("convert.working"));
+    say("convert.working");
+    cvScript(function () {
+      setTimeout(function () {
+        try {
+          var blob = cvToMp3(CV.buf, 128);
+          CV.busy = false;
+          download(blob, cvBase() + ".mp3");
+          var m = msg([{ key: "convert.mp3Done", args: [Math.round(blob.size / 1024)] }]);
+          cvShow(disp(m));
+          sayMsg(m);
+        } catch (e) {
+          CV.busy = false;
+          cvShow(t("convert.fail"));
+          say("convert.fail");
+        }
+      }, 60);
+    }, function () {
+      CV.busy = false;
+      cvShow(t("convert.noNet"));
+      say("convert.noNet");
+    });
+  });
+  if ($("btnCvAgain")) $("btnCvAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.convert" }, { key: "convert.hint" }, { key: "convert.note" }])); });
+  enterHooks.convert = function () { return { key: "convert.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
