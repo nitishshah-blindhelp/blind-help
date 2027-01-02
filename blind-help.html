@@ -976,7 +976,25 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
-  <section class="screen" id="screen-vtrim" aria-labelledby="h-vtrim" hidden>
+    <section class="screen" id="screen-av" aria-labelledby="h-av" hidden>
+    <h2 id="h-av" tabindex="-1" data-k="st.av"></h2>
+    <p class="hint" data-k="av.hint"></p>
+    <p class="note-text" data-k="av.note"></p>
+    <label for="avImg" data-k="av.chooseImg"></label>
+    <input type="file" id="avImg" accept="image/*" data-ka="av.chooseImgAria">
+    <label for="avAud" data-k="av.chooseAud"></label>
+    <input type="file" id="avAud" accept="audio/*" data-ka="av.chooseAudAria">
+    <div id="avWrap"></div>
+    <p class="note-text" id="avOut" role="status" aria-live="polite"></p>
+    <button type="button" class="btn" id="btnAvMake" data-k="av.make" data-ka="av.makeAria"></button>
+    <button type="button" class="btn" id="btnAvPlay" data-k="av.play" data-ka="av.playAria"></button>
+    <button type="button" class="btn" id="btnAvSave" data-k="av.save" data-ka="av.saveAria"></button>
+    <div id="avPlayWrap"></div>
+    <button type="button" class="btn small" id="btnAvAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+    <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+  </section>
+
+<section class="screen" id="screen-vtrim" aria-labelledby="h-vtrim" hidden>
     <h2 id="h-vtrim" tabindex="-1" data-k="st.vtrim"></h2>
     <p class="hint" data-k="vtrim.hint"></p>
     <p class="note-text" data-k="vtrim.note"></p>
@@ -3193,6 +3211,25 @@
   S("sm.goAria", "\u091a\u0941\u0928\u0940 \u092b\u093c\u093e\u0907\u0932 \u0915\u094b MP3 \u092e\u0947\u0902 \u091b\u094b\u091f\u093e \u0915\u0930\u094b", "Make the chosen file smaller as an MP3");
   S("sm.done", "\u0924\u0948\u092f\u093e\u0930\u0964 \u092a\u0939\u0932\u0947 {0} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0925\u0940, \u0905\u092c {1} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0939\u0948\u0964 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u092f\u093e \u0939\u0948\u0964", "Ready. It was {0} kilobytes and is now {1} kilobytes. The download has started.");
   S("sm.noNet", "\u091b\u094b\u091f\u093e \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091c\u0928 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u092a\u093e\u092f\u093e\u0964 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0901\u091a\u093f\u090f\u0964", "The MP3 encoder could not load. Check the internet.");
+  S("st.av", "आवाज़ से वीडियो", "Audio to video");
+  S("st.avAria", "एक फ़ोटो और एक आवाज़ मिलाकर वीडियो बनाने की स्क्रीन खोलिए।", "Open the screen that puts a photo and a sound together into a video.");
+  S("av.hint", "पहले फ़ोटो चुनिए, फिर आवाज़ वाली फ़ाइल चुनिए, फिर वीडियो बनाओ दबाइए।", "First choose a photo, then choose the sound file, then press Make the video.");
+  S("av.note", "सच में जो होता है: फ़ोटो वीडियो में स्थिर रहती है, हिलती नहीं। वीडियो असली समय में बनता है, यानी 3 मिनट की आवाज़ में लगभग 3 मिनट लगेंगे। फ़ाइल WebM बनती है, MP4 यहाँ नहीं बन सकता।", "What really happens: the photo stays still in the video, it does not move. The video is made in real time, so 3 minutes of sound takes about 3 minutes. The file is WebM; MP4 cannot be made here.");
+  S("av.chooseImg", "फ़ोटो चुनिए", "Choose a photo");
+  S("av.chooseImgAria", "फ़ोन से फ़ोटो चुनने का बटन", "Button to choose a photo from the phone");
+  S("av.chooseAud", "आवाज़ की फ़ाइल चुनिए", "Choose the sound file");
+  S("av.chooseAudAria", "फ़ोन से आवाज़ वाली फ़ाइल चुनने का बटन", "Button to choose a sound file from the phone");
+  S("av.make", "वीडियो बनाओ", "Make the video");
+  S("av.makeAria", "चुनी हुई फ़ोटो और आवाज़ से वीडियो बनाइए। इसमें आवाज़ जितनी लंबी है उतना समय लगेगा", "Make the video from the chosen photo and sound. It takes as long as the sound is long");
+  S("av.play", "वीडियो चलाओ", "Play the video");
+  S("av.playAria", "बना हुआ वीडियो ऐप के अंदर चलाइए", "Play the finished video inside the app");
+  S("av.save", "वीडियो सेव करो", "Save the video");
+  S("av.saveAria", "बना हुआ वीडियो फ़ोन में सेव कीजिए", "Save the finished video to the phone");
+  S("av.needBoth", "पहले फ़ोटो और आवाज़ दोनों चुनिए।", "Choose both a photo and a sound first.");
+  S("av.recording", "वीडियो बन रहा है। कृपया रुकिए, यह आवाज़ जितना लंबा है उतना समय लेगा।", "The video is being made. Please wait; it takes as long as the sound.");
+  S("av.done", "वीडियो तैयार है। अब वीडियो चलाओ दबाइए।", "The video is ready. Now press Play the video.");
+  S("av.noRec", "यह फ़ोन का ब्राउज़र वीडियो नहीं बना सकता।", "This phone browser cannot make a video.");
+  S("av.fail", "वीडियो नहीं बन सका। कृपया फिर कोशिश कीजिए।", "The video could not be made. Please try again.");
   S("st.vtrim", "वीडियो काटो", "Trim a video");
   S("st.vtrimAria", "वीडियो में से पसंद का हिस्सा काटकर अलग क्लिप बनाने की स्क्रीन खोलिए।", "Open the screen that cuts the part you want out of a video and makes a separate clip.");
   S("vtrim.hint", "फ़ोन से वीडियो चुनिए। वीडियो चलते समय यहाँ से शुरू और यहाँ तक दबाइए, फिर क्लिप बनाओ दबाइए।", "Choose a video from the phone. While it plays, press Start here and End here, then press Make the clip.");
@@ -4665,7 +4702,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["convert", "grp.edit"], ["comp", "grp.edit"], ["small", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
-      ["v2a", "grp.media"], ["vid", "grp.media"], ["vtrim", "grp.media"], ["vjoin", "grp.media"], ["vmix", "grp.media"], ["pip", "grp.media"], ["vface", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
+      ["v2a", "grp.media"], ["vid", "grp.media"], ["vtrim", "grp.media"], ["av", "grp.media"], ["vjoin", "grp.media"], ["vmix", "grp.media"], ["pip", "grp.media"], ["vface", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdfstudio", "grp.tools"], ["pdfread", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -11200,6 +11237,130 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     });
   });
   if ($("btnV2Again")) $("btnV2Again").addEventListener("click", function () { sayMsg(msg([{ key: "st.v2a" }, { key: "v2a.hint" }, { key: "v2a.note" }])); });
+  /* ---------- v144: a photo plus a sound makes a video ---------- */
+  var AV = { img: null, imgUrl: null, aud: null, audUrl: null, blob: null, playUrl: null, busy: false, chunks: null, raf: 0, ac: null, srcNode: null, destNode: null };
+  function avShow(txt) { var p = $("avOut"); if (p) p.textContent = txt || ""; }
+  function avStopDraw() { if (AV.raf) { try { cancelAnimationFrame(AV.raf); } catch (e) {} AV.raf = 0; } }
+  if ($("avImg")) $("avImg").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var wrap = $("avWrap");
+    if (!wrap) return;
+    if (AV.imgUrl) { try { URL.revokeObjectURL(AV.imgUrl); } catch (e) {} }
+    AV.imgUrl = URL.createObjectURL(f);
+    var old = document.getElementById("avImgEl"); if (old) old.parentNode.removeChild(old);
+    var im = document.createElement("img");
+    im.id = "avImgEl"; im.alt = t("av.chooseImg"); im.src = AV.imgUrl;
+    im.style.maxWidth = "100%";
+    wrap.appendChild(im);
+    AV.img = im;
+    avShow(t("av.hint"));
+    say("av.chooseImg");
+  });
+  if ($("avAud")) $("avAud").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var wrap = $("avWrap");
+    if (!wrap) return;
+    if (AV.audUrl) { try { URL.revokeObjectURL(AV.audUrl); } catch (e) {} }
+    AV.audUrl = URL.createObjectURL(f);
+    var old = document.getElementById("avAudEl"); if (old) old.parentNode.removeChild(old);
+    var au = document.createElement("audio");
+    au.id = "avAudEl"; au.controls = true; au.preload = "metadata";
+    au.setAttribute("aria-label", t("av.chooseAud"));
+    au.src = AV.audUrl;
+    wrap.appendChild(au);
+    AV.aud = au; AV.srcNode = null; AV.ac = null;
+    avShow(t("av.hint"));
+    say("av.chooseAud");
+  });
+  if ($("btnAvMake")) $("btnAvMake").addEventListener("click", function () {
+    if (!AV.img || !AV.aud) { avShow(t("av.needBoth")); say("av.needBoth"); return; }
+    if (AV.busy) return;
+    if (!window.MediaRecorder || !document.createElement("canvas").captureStream) { avShow(t("av.noRec")); say("av.noRec"); return; }
+    var img = AV.img, aud = AV.aud;
+    var W = 1280, H = 720;
+    if (img.naturalWidth && img.naturalHeight) {
+      var ar = img.naturalWidth / img.naturalHeight;
+      if (ar > (W / H)) { H = Math.round(W / ar); } else { W = Math.round(H * ar); }
+    }
+    W = W - (W % 2); H = H - (H % 2);
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var cx = cv.getContext("2d");
+    function draw() {
+      try { cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H); cx.drawImage(img, 0, 0, W, H); } catch (e) {}
+      if (AV.busy) AV.raf = requestAnimationFrame(draw);
+    }
+    draw();
+    var stream = cv.captureStream(25);
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      AV.ac = new AC();
+      if (!AV.srcNode) AV.srcNode = AV.ac.createMediaElementSource(aud);
+      AV.destNode = AV.ac.createMediaStreamDestination();
+      AV.srcNode.connect(AV.destNode);
+      AV.srcNode.connect(AV.ac.destination);
+      var at = AV.destNode.stream.getAudioTracks();
+      if (at && at.length) stream.addTrack(at[0]);
+    } catch (e2) {}
+    var rec;
+    var mime = "video/webm";
+    try {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) mime = "video/webm;codecs=vp8,opus";
+      else if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")) mime = "video/webm;codecs=vp9,opus";
+    } catch (e3) {}
+    try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2000000 }); }
+    catch (e4) { try { rec = new MediaRecorder(stream); } catch (e5) { avShow(t("av.noRec")); say("av.noRec"); avStopDraw(); return; } }
+    AV.busy = true; AV.chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) AV.chunks.push(e.data); };
+    function finish() {
+      if (!AV.busy) return;
+      AV.busy = false; avStopDraw();
+      try { aud.pause(); } catch (e6) {}
+      try { if (rec.state !== "inactive") rec.stop(); } catch (e7) {}
+    }
+    rec.onstop = function () {
+      try {
+        AV.blob = new Blob(AV.chunks, { type: "video/webm" });
+        var kb = Math.max(1, Math.round(AV.blob.size / 1024));
+        avShow(t("av.done") + " " + kb + " KB");
+        say("av.done");
+      } catch (e8) { avShow(t("av.fail")); say("av.fail"); }
+    };
+    aud.addEventListener("ended", finish);
+    avShow(t("av.recording")); say("av.recording");
+    try {
+      aud.currentTime = 0;
+      var pr = aud.play();
+      if (pr && pr.catch) pr.catch(function () { finish(); avShow(t("av.fail")); say("av.fail"); });
+      rec.start();
+    } catch (e9) { finish(); avShow(t("av.fail")); say("av.fail"); }
+  });
+  if ($("btnAvPlay")) $("btnAvPlay").addEventListener("click", function () {
+    if (!AV.blob) { avShow(t("av.needBoth")); say("av.needBoth"); return; }
+    var pw = $("avPlayWrap");
+    if (!pw) return;
+    if (AV.playUrl) { try { URL.revokeObjectURL(AV.playUrl); } catch (e) {} }
+    AV.playUrl = URL.createObjectURL(AV.blob);
+    pw.innerHTML = "";
+    var vv = document.createElement("video");
+    vv.controls = true; vv.playsInline = true; vv.src = AV.playUrl;
+    vv.setAttribute("aria-label", t("av.playAria"));
+    pw.appendChild(vv);
+    var pp = vv.play();
+    if (pp && pp.catch) pp.catch(function () {});
+    avShow(t("av.done"));
+  });
+  if ($("btnAvSave")) $("btnAvSave").addEventListener("click", function () {
+    if (!AV.blob) { avShow(t("av.needBoth")); say("av.needBoth"); return; }
+    try { download(AV.blob, "photo-video.webm"); avShow(t("av.done")); }
+    catch (e) { avShow(t("av.fail")); say("av.fail"); }
+  });
+  if ($("btnAvAgain")) $("btnAvAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.av" }, { key: "av.hint" }, { key: "av.note" }]));
+  });
+  enterHooks.av = function () { return { key: "av.hint" }; };
+
   /* ---------- v143: cut the part you want out of a video ---------- */
   var VT = { url: null, vid: null, blob: null, playUrl: null, start: 0, end: 0, busy: false, chunks: null };
   function vtShow(txt) { var p = $("vtOut"); if (p) p.textContent = txt || ""; }
