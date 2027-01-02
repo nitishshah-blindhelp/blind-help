@@ -968,6 +968,22 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-pdfread" aria-labelledby="h-pdfread" hidden>
+  <h2 id="h-pdfread" tabindex="-1" data-k="st.pdfread"></h2>
+  <p class="hint" data-k="pr.hint"></p>
+  <p class="note-text" data-k="pr.note"></p>
+  <label for="prFile" data-k="pr.choose"></label>
+  <input type="file" id="prFile" accept="application/pdf,.pdf" data-ka="pr.chooseAria">
+  <p class="note-text" id="pdfrOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnPrRead" data-k="pr.read" data-ka="pr.readAria"></button>
+  <button type="button" class="btn small" id="btnPrPrev" data-k="pr.prev" data-ka="pr.prevAria"></button>
+  <button type="button" class="btn small" id="btnPrNext" data-k="pr.next" data-ka="pr.nextAria"></button>
+  <button type="button" class="btn small" id="btnPrWhere" data-k="pr.where" data-ka="pr.whereAria"></button>
+  <button type="button" class="btn small" id="btnPrStop" data-k="pr.stop" data-ka="pr.stopAria"></button>
+  <button type="button" class="btn small" id="btnPrAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-imgpdf" aria-labelledby="h-imgpdf" hidden>
   <h2 id="h-imgpdf" tabindex="-1" data-k="st.imgpdf"></h2>
   <p class="hint" data-k="ip.hint"></p>
@@ -2900,6 +2916,30 @@
   S("st.pdfstudioAria", "पीडीएफ़ के सारे काम एक जगह खोलिए: फ़ोटो से पीडीएफ़, पेज जोड़ना-हटाना, और फ़ोटो पढ़कर सुनाना", "Open every PDF job in one place: photos to PDF, joining and removing pages, and reading a photo out loud");
   S("ps.hint", "पीडीएफ़ के तीन काम यहाँ हैं। फ़ोटो से पीडीएफ़ बनाइए, पेज जोड़िए-हटाइए, या फ़ोटो में लिखा हुआ पढ़कर सुनिए। जो काम चुनेंगे, वही स्क्रीन खुलेगी।", "The three PDF jobs are here. Make a PDF from photos, join or remove pages, or read the writing in a photo out loud. Whichever you choose, that screen opens.");
   S("ps.rowAria", "काम {0} / {1}: {2}। दबाने पर वह स्क्रीन खुलेगी।", "Job {0} of {1}: {2}. Tap to open that screen.");
+  S("st.pdfread", "\u092aीडीएफ़ पढ़कर सुनाओ", "Read a PDF out loud");
+  S("st.pdfreadAria", "\u092aीडीएफ़ \u091aुनकर \u092aन्ना-\u092aन्ना \u092cोलकर \u0938ुनाने \u0915ी \u0938्क्रीन \u0916ोलिए\u0964 \u0907सके \u0932िए \u0907ंटरनेट \u091aाहिए\u0964", "Open the screen that reads a PDF out loud, page by page. It needs internet.");
+  S("pr.hint", "\u092b़ोन \u0938े \u092aीडीएफ़ \u091aु\u0928\u093f\u090f\u0964 \u0910\u092a \u092a\u0939\u0932\u093e \u092a\u0928\u094d\u0928\u093e \u092a\u0922\u093c\u0915\u0930 \u0938\u0941\u0928\u093e\u0924\u093e \u0939\u0948, \u092b\u093f\u0930 \u0905\u0917\u0932\u093e \u092f\u093e \u092a\u093f\u091b\u0932\u093e \u092a\u0928\u094d\u0928\u093e \u0926\u092c\u093e\u0907\u090f\u0964", "Choose a PDF from the phone. The app reads the first page out loud; then press next page or previous page.");
+  S("pr.note", "\u092a\u0922\u093c\u0928\u0947 \u0915\u093e \u0907\u0902\u091c\u0928 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u0938\u0947 \u0906\u0924\u093e \u0939\u0948\u0964 \u091c\u093f\u0928 \u092a\u0940\u0921\u0940\u090f\u092b\u093c \u092e\u0947\u0902 \u0932\u093f\u0916\u093e \u0939\u0941\u0906 \u091f\u0947\u0915\u094d\u0938\u094d\u091f \u0928\u0939\u0940\u0902 \u0939\u0948, \u0938\u093f\u0930\u094d\u092b\u093c \u0938\u094d\u0915\u0948\u0928 \u0915\u093f\u092f\u0947 \u092a\u0928\u094d\u0928\u0947 \u0939\u0948\u0902, \u0909\u0928\u094d\u0939\u0947\u0902 \u092f\u0939 \u092a\u0922\u093c \u0928\u0939\u0940\u0902 \u0938\u0915\u0924\u093e \u0914\u0930 \u0938\u093e\u092b\u093c \u092c\u0924\u093e \u0926\u0947\u0924\u093e \u0939\u0948\u0964", "The reading engine comes from the internet. A PDF that holds only scanned pictures, with no text inside, cannot be read here; the app says so plainly instead of pretending.");
+  S("pr.choose", "\u092a\u0940\u0921\u0940\u090f\u092b\u093c \u091a\u0941\u0928\u093f\u090f", "Choose a PDF");
+  S("pr.chooseAria", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u092a\u0940\u0921\u0940\u090f\u092b\u093c \u091a\u0941\u0928\u093f\u090f, \u0910\u092a \u092a\u0922\u093c\u0915\u0930 \u0938\u0941\u0928\u093e\u090f\u0917\u093e", "Choose a PDF from the phone; the app will read it out loud");
+  S("pr.loading", "\u092a\u0940\u0921\u0940\u090f\u092b\u093c \u0916\u0941\u0932 \u0930\u0939\u0940 \u0939\u0948, \u091c\u093c\u0930\u093e \u0930\u0941\u0915\u093f\u090f\u0964", "Opening the PDF, please wait.");
+  S("pr.opened", "\u092a\u0940\u0921\u0940\u090f\u092b\u093c \u0916\u0941\u0932 \u0917\u0908\u0964 \u0907\u0938\u092e\u0947\u0902 {0} \u092a\u0928\u094d\u0928\u0947 \u0939\u0948\u0902\u0964", "The PDF is open. It has {0} pages.");
+  S("pr.pageHead", "\u092a\u0928\u094d\u0928\u093e {0} / {1}\u0964", "Page {0} of {1}.");
+  S("pr.pageEmpty", "\u092a\u0928\u094d\u0928\u093e {0} / {1} \u0916\u093c\u093e\u0932\u0940 \u0939\u0948 \u092f\u093e \u0909\u0938\u092e\u0947\u0902 \u0932\u093f\u0916\u093e \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0905\u0917\u0932\u093e \u092a\u0928\u094d\u0928\u093e \u0926\u092c\u093e\u0907\u090f\u0964", "Page {0} of {1} is empty or has no writing in it. Press next page.");
+  S("pr.read", "\u092f\u0939 \u092a\u0928\u094d\u0928\u093e \u092a\u0922\u093c\u094b", "Read this page");
+  S("pr.readAria", "\u092f\u0939 \u092a\u0928\u094d\u0928\u093e \u092b\u093f\u0930 \u0938\u0947 \u092a\u0922\u093c\u0915\u0930 \u0938\u0941\u0928\u093e\u0913", "Read this page out loud again");
+  S("pr.prev", "\u092a\u093f\u091b\u0932\u093e \u092a\u0928\u094d\u0928\u093e", "Previous page");
+  S("pr.prevAria", "\u092a\u093f\u091b\u0932\u093e \u092a\u0928\u094d\u0928\u093e \u092a\u0922\u093c\u0915\u0930 \u0938\u0941\u0928\u093e\u0913", "Go back one page and read it");
+  S("pr.next", "\u0905\u0917\u0932\u093e \u092a\u0928\u094d\u0928\u093e", "Next page");
+  S("pr.nextAria", "\u0905\u0917\u0932\u093e \u092a\u0928\u094d\u0928\u093e \u092a\u0922\u093c\u0915\u0930 \u0938\u0941\u0928\u093e\u0913", "Go on one page and read it");
+  S("pr.where", "\u0915\u094c\u0928 \u0938\u093e \u092a\u0928\u094d\u0928\u093e", "Which page");
+  S("pr.whereAria", "\u092c\u0924\u093e\u0933\u094b \u0905\u092d\u0940 \u0915\u094c\u0928 \u0938\u093e \u092a\u0928\u094d\u0928\u093e \u0939\u0948", "Say which page you are on");
+  S("pr.stop", "\u092a\u0922\u093c\u0928\u093e \u0930\u094b\u0915\u094b", "Stop reading");
+  S("pr.stopAria", "\u092a\u0922\u093c\u0928\u093e \u0930\u094b\u0915\u094b \u0914\u0930 \u091a\u0941\u092a \u0939\u094b \u091c\u093e\u0913", "Stop reading and go quiet");
+  S("pr.noDoc", "\u092a\u0939\u0932\u0947 \u0915\u094b\u0908 \u092a\u0940\u0921\u0940\u090f\u092b\u093c \u091a\u0941\u0928\u093f\u090f\u0964", "Choose a PDF first.");
+  S("pr.edge", "\u092f\u0939 \u0906\u0916\u093c\u093f\u0930\u0940 \u092a\u0928\u094d\u0928\u093e \u0939\u0948\u0964 \u0907\u0938 \u092a\u0940\u0921\u0940\u090f\u092b\u093c \u092e\u0947\u0902 {0} \u092a\u0928\u094d\u0928\u0947 \u0939\u0948\u0902\u0964", "That is the end. This PDF has {0} pages.");
+  S("pr.fail", "\u092f\u0939 \u092a\u0940\u0921\u0940\u090f\u092b\u093c \u092a\u0922\u093c\u0940 \u0928\u0939\u0940\u0902 \u091c\u093e \u0938\u0915\u0940\u0964 \u0926\u0942\u0938\u0930\u0940 \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f\u0964", "This PDF could not be read. Choose another file.");
+  S("pr.noNet", "\u092a\u0922\u093c\u0928\u0947 \u0915\u093e \u0907\u0902\u091c\u0928 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u092a\u093e\u092f\u093e\u0964 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0901\u091a\u093f\u090f\u0964", "The reading engine could not load. Check the internet.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -4326,7 +4366,7 @@
       ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
-      ["pdfstudio", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
+      ["pdfstudio", "grp.tools"], ["pdfread", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
       ["computer", "grp.app"], ["account", "grp.app"], ["shop", "grp.app"], ["help", "grp.app"],
       ["speech", "grp.app"], ["voice", "grp.app"], ["settings", "grp.app"],
       ["care", "grp.app"], ["share", "grp.app"], ["about", "grp.app"]
@@ -10023,7 +10063,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     sec.appendChild(hint);
     var ul = document.createElement("ul");
     ul.className = "menu";
-    var items = [["imgpdf", "st.imgpdf"], ["pdftools", "st.pdftools"], ["ocr", "st.ocr"]];
+    var items = [["pdfread", "st.pdfread"], ["imgpdf", "st.imgpdf"], ["pdftools", "st.pdftools"], ["ocr", "st.ocr"]];
     items.forEach(function (it, k) {
       var li = document.createElement("li");
       var b = document.createElement("button");
@@ -10060,6 +10100,94 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     });
     enterHooks.pdfstudio = function () { return { key: "ps.hint" }; };
   })();
+
+  /* ---------- v131: read a PDF out loud, one page at a time ---------- */
+  var PDFR = { doc: null, page: 1, pages: 0, txt: "", busy: false, scripting: false };
+  function pdfrShow(txt) { var p = $("pdfrOut"); if (p) p.textContent = txt || ""; }
+  function pdfrScript(cb, onErr) {
+    if (window.pdfjsLib) { cb(); return; }
+    if (PDFR.scripting) { setTimeout(function () { pdfrScript(cb, onErr); }, 400); return; }
+    PDFR.scripting = true;
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+    sc.onload = function () {
+      PDFR.scripting = false;
+      try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"; } catch (e) {}
+      cb();
+    };
+    sc.onerror = function () { PDFR.scripting = false; onErr(); };
+    document.head.appendChild(sc);
+  }
+  function pdfrSpeak(txt) {
+    var hi = /[\u0900-\u097F]/.test(txt);
+    speakSegs([{ text: txt, lang: hi ? "hi-IN" : "en-IN" }]);
+  }
+  function pdfrReadPage(n) {
+    if (!PDFR.doc) { pdfrShow(t("pr.noDoc")); say("pr.noDoc"); return; }
+    if (n < 1 || n > PDFR.pages) { var me = msg([{ key: "pr.edge", args: [PDFR.pages] }]); sayMsg(me); pdfrShow(disp(me)); return; }
+    PDFR.page = n;
+    PDFR.doc.getPage(n).then(function (pg) {
+      return pg.getTextContent().then(function (tc) {
+        var parts = [];
+        (tc && tc.items ? tc.items : []).forEach(function (it) { if (it && it.str) parts.push(it.str); });
+        var txt = parts.join(" ").replace(/\s+/g, " ").trim();
+        if (!txt) { var m0 = msg([{ key: "pr.pageEmpty", args: [n, PDFR.pages] }]); sayMsg(m0); pdfrShow(disp(m0)); return; }
+        PDFR.txt = txt;
+        var head = t("pr.pageHead", [n, PDFR.pages]);
+        var shown = txt.length > 400 ? txt.slice(0, 400) + "\u2026" : txt;
+        setLive(head + " " + shown);
+        pdfrShow(head + " " + shown);
+        sayMsg(msg([{ key: "pr.pageHead", args: [n, PDFR.pages] }]), true);
+        pdfrSpeak(txt);
+      });
+    }).catch(function () { pdfrShow(t("pr.fail")); say("pr.fail"); });
+  }
+  function pdfrOpen(file) {
+    if (!file || PDFR.busy) return;
+    PDFR.busy = true;
+    PDFR.doc = null;
+    PDFR.pages = 0;
+    PDFR.txt = "";
+    pdfrShow(t("pr.loading"));
+    say("pr.loading");
+    pdfrScript(function () {
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          window.pdfjsLib.getDocument({ data: new Uint8Array(fr.result) }).promise.then(function (doc) {
+            PDFR.doc = doc;
+            PDFR.pages = doc.numPages;
+            PDFR.busy = false;
+            var m = msg([{ key: "pr.opened", args: [doc.numPages] }]);
+            pdfrShow(disp(m));
+            sayMsg(m);
+            pdfrReadPage(1);
+          }).catch(function () { PDFR.busy = false; pdfrShow(t("pr.fail")); say("pr.fail"); });
+        } catch (e) { PDFR.busy = false; pdfrShow(t("pr.fail")); say("pr.fail"); }
+      };
+      fr.onerror = function () { PDFR.busy = false; pdfrShow(t("pr.fail")); say("pr.fail"); };
+      fr.readAsArrayBuffer(file);
+    }, function () { PDFR.busy = false; pdfrShow(t("pr.noNet")); say("pr.noNet"); });
+  }
+  if ($("prFile")) $("prFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (f) pdfrOpen(f);
+  });
+  if ($("btnPrRead")) $("btnPrRead").addEventListener("click", function () {
+    if (!PDFR.doc) { pdfrShow(t("pr.noDoc")); say("pr.noDoc"); return; }
+    pdfrReadPage(PDFR.page);
+  });
+  if ($("btnPrPrev")) $("btnPrPrev").addEventListener("click", function () { pdfrReadPage(PDFR.page - 1); });
+  if ($("btnPrNext")) $("btnPrNext").addEventListener("click", function () { pdfrReadPage(PDFR.page + 1); });
+  if ($("btnPrWhere")) $("btnPrWhere").addEventListener("click", function () {
+    if (!PDFR.doc) { pdfrShow(t("pr.noDoc")); say("pr.noDoc"); return; }
+    var m = msg([{ key: "pr.pageHead", args: [PDFR.page, PDFR.pages] }]);
+    sayMsg(m);
+    pdfrShow(disp(m));
+  });
+  if ($("btnPrStop")) $("btnPrStop").addEventListener("click", function () { stopSpeaking(); });
+  if ($("btnPrAgain")) $("btnPrAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.pdfread" }, { key: "pr.hint" }])); });
+  enterHooks.pdfread = function () { return { key: "pr.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
