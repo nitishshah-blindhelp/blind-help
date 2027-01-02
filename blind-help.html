@@ -976,6 +976,23 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-mashup" aria-labelledby="h-mashup" hidden>
+  <h2 id="h-mashup" tabindex="-1" data-k="st.mashup"></h2>
+  <p class="hint" data-k="mashup.hint"></p>
+  <p class="note-text" data-k="mashup.note"></p>
+  <label for="muA" data-k="mashup.first"></label>
+  <input type="file" id="muA" accept="audio/*" data-ka="mashup.firstAria">
+  <label for="muB" data-k="mashup.second"></label>
+  <input type="file" id="muB" accept="audio/*" data-ka="mashup.secondAria">
+  <p class="note-text" id="muOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnMuGo" data-k="mashup.go" data-ka="mashup.goAria"></button>
+  <button type="button" class="btn small" id="btnMuPlay" data-k="mashup.play" data-ka="mashup.playAria"></button>
+  <button type="button" class="btn small" id="btnMuStop" data-k="mashup.stop" data-ka="mashup.stopAria"></button>
+  <button type="button" class="btn small" id="btnMuSave" data-k="mashup.save" data-ka="mashup.saveAria"></button>
+  <button type="button" class="btn small" id="btnMuAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-vocal" aria-labelledby="h-vocal" hidden>
   <h2 id="h-vocal" tabindex="-1" data-k="st.vocal"></h2>
   <p class="hint" data-k="vocal.hint"></p>
@@ -2965,6 +2982,30 @@
   S("vocal.playing", "\u0928\u0908 \u092b\u093c\u093e\u0907\u0932 \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948\u0964", "The new file is playing.");
   S("vocal.noOut", "\u092a\u0939\u0932\u0947 \u0935\u094b\u0915\u0932 \u0939\u091f\u093e\u0913 \u0926\u092c\u093e\u0907\u090f\u0964", "Press remove the vocals first.");
   S("vocal.stopped", "\u092c\u091c\u0928\u093e \u0930\u0941\u0915\u093e\u0964", "Stopped.");
+  S("st.mashup", "\u092e\u0948\u0936\u0905\u092a \u092c\u0928\u093e\u0913", "Make a mashup");
+  S("st.mashupAria", "\u0926\u094b \u0917\u093e\u0928\u0947 \u091a\u0941\u0928\u0915\u0930 \u0909\u0928\u094d\u0939\u0947\u0902 \u0915\u094d\u0930\u0949\u0938\u092b\u093c\u0947\u0921 \u0938\u0947 \u091c\u094b\u0921\u093c\u0915\u0930 \u090f\u0915 \u0928\u0908 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u093e\u0928\u0947 \u0915\u0940 \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0916\u094b\u0932\u093f\u090f\u0964 \u0932\u092f \u092e\u093f\u0932\u093e\u0928\u093e \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u093e\u0964", "Open the screen that picks two songs and joins them with a crossfade into one new file. It does not match their rhythms.");
+  S("mashup.hint", "\u092a\u0939\u0932\u093e \u0917\u093e\u0928\u093e \u091a\u0941\u0928\u093f\u090f, \u092b\u093f\u0930 \u0926\u0942\u0938\u0930\u093e\u0964 \u092e\u0948\u0936\u0905\u092a \u092c\u0928\u093e\u0913 \u0926\u092c\u093e\u0907\u090f \u0914\u0930 \u0910\u092a \u0926\u094b\u0928\u094b\u0902 \u0915\u094b \u091a\u093e\u0930 \u0938\u0947\u0915\u0902\u0921 \u0915\u0947 \u0915\u094d\u0930\u0949\u0938\u092b\u093c\u0947\u0921 \u0938\u0947 \u091c\u094b\u0921\u093c\u0915\u0930 \u090f\u0915 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u093e\u0924\u093e \u0939\u0948\u0964", "Choose the first song, then the second. Press make a mashup and the app joins both with a four second crossfade into one file.");
+  S("mashup.note", "\u092f\u0939 \u092a\u0939\u0932\u093e \u0917\u093e\u0928\u093e \u0927\u0940\u0930\u0947-\u0927\u0940\u0930\u0947 \u0926\u0942\u0938\u0930\u0947 \u092e\u0947\u0902 \u092e\u093f\u0932\u093e\u0924\u093e \u0939\u0948\u0964 \u0905\u0938\u0932\u0940 \u0921\u0940\u091c\u0947 \u0915\u0940 \u0924\u0930\u0939 \u0926\u094b\u0928\u094b\u0902 \u0917\u093e\u0928\u094b\u0902 \u0915\u0940 \u0932\u092f \u092e\u093f\u0932\u093e\u0928\u093e \u092b\u093c\u094b\u0928 \u0915\u0947 \u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930 \u092e\u0947\u0902 \u0928\u0939\u0940\u0902 \u0939\u094b\u0924\u093e, \u0907\u0938\u0932\u093f\u090f \u092f\u0939 \u0917\u093e\u0928\u0947 \u091c\u094b\u0921\u093c\u0924\u093e \u0939\u0948, \u0909\u0928\u0915\u0940 \u0932\u092f \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0924\u093e\u0964 \u092e\u094b\u0928\u094b \u092b\u093c\u093e\u0907\u0932 \u092d\u0940 \u091a\u0932\u0947\u0917\u0940\u0964 \u0938\u0947\u0935 \u092b\u093c\u093e\u0907\u0932 WAV \u092c\u0928\u0924\u0940 \u0939\u0948\u0964", "It blends the first song into the second. Matching two songs\u2019 rhythms the way a real DJ does is not possible in a phone browser, so this joins the songs but does not match their beat. Mono files work too. The saved file is a WAV.");
+  S("mashup.first", "\u092a\u0939\u0932\u093e \u0917\u093e\u0928\u093e \u091a\u0941\u0928\u093f\u090f", "Choose the first song");
+  S("mashup.firstAria", "\u092a\u0939\u0932\u093e \u0917\u093e\u0928\u093e \u091a\u0941\u0928\u093f\u090f", "Choose the first song");
+  S("mashup.second", "\u0926\u0942\u0938\u0930\u093e \u0917\u093e\u0928\u093e \u091a\u0941\u0928\u093f\u090f", "Choose the second song");
+  S("mashup.secondAria", "\u0926\u0942\u0938\u0930\u093e \u0917\u093e\u0928\u093e \u091a\u0941\u0928\u093f\u090f", "Choose the second song");
+  S("mashup.go", "\u092e\u0948\u0936\u0905\u092a \u092c\u0928\u093e\u0913", "Make the mashup");
+  S("mashup.goAria", "\u0926\u094b\u0928\u094b\u0902 \u0917\u093e\u0928\u094b\u0902 \u0915\u094b \u091c\u094b\u0921\u093c\u0915\u0930 \u0928\u0908 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u093e\u0913", "Join the two songs into one new file");
+  S("mashup.working", "\u091c\u094b\u0921\u093c \u0930\u0939\u0947 \u0939\u0948\u0902, \u091c\u093c\u0930\u093e \u0930\u0941\u0915\u093f\u090f\u0964", "Joining them, please wait.");
+  S("mashup.done", "\u0924\u0948\u092f\u093e\u0930\u0964 {0} \u0938\u0947\u0915\u0902\u0921 \u0915\u0940 \u0928\u0908 \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u0940 \u0939\u0948\u0964 \u0938\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0938\u0941\u0928\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Ready. A new file of {0} seconds is made. Press listen to hear it.");
+  S("mashup.needBoth", "\u0926\u094b\u0928\u094b\u0902 \u0917\u093e\u0928\u0947 \u091a\u0941\u0928\u093f\u090f \u092a\u0939\u0932\u0947\u0964", "Choose both songs first.");
+  S("mashup.loadedA", "\u092a\u0939\u0932\u093e \u0917\u093e\u0928\u093e {0} \u0916\u0941\u0932 \u0917\u092f\u093e\u0964", "The first song {0} is open.");
+  S("mashup.loadedB", "\u0926\u0942\u0938\u0930\u093e \u0917\u093e\u0928\u093e {0} \u0916\u0941\u0932 \u0917\u092f\u093e\u0964 \u0905\u092c \u092e\u0948\u0936\u0905\u092a \u092c\u0928\u093e\u0913 \u0926\u092c\u093e\u0907\u090f\u0964", "The second song {0} is open. Now press make the mashup.");
+  S("mashup.fail", "\u092f\u0939 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u0940 \u091c\u093e \u0938\u0915\u0940\u0964 \u0926\u0942\u0938\u0930\u0940 \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f\u0964", "This file could not be read. Choose another file.");
+  S("mashup.play", "\u0938\u0941\u0928\u094b", "Listen");
+  S("mashup.playAria", "\u0928\u0908 \u092c\u0928\u0940 \u092e\u0948\u0936\u0905\u092a \u092b\u093c\u093e\u0907\u0932 \u0938\u0941\u0928\u093e\u0913", "Play the new mashup file");
+  S("mashup.stop", "\u0930\u094b\u0915\u094b", "Stop");
+  S("mashup.stopAria", "\u092c\u091c\u0928\u093e \u0930\u094b\u0915\u094b", "Stop playing");
+  S("mashup.save", "\u0938\u0947\u0935 \u0915\u0930\u094b", "Save it");
+  S("mashup.saveAria", "\u092e\u0948\u0936\u0905\u092a \u092b\u093c\u093e\u0907\u0932 \u0938\u0947\u0935 \u0915\u0930\u094b", "Save the mashup file");
+  S("mashup.noOut", "\u092a\u0939\u0932\u0947 \u092e\u0948\u0936\u0905\u092a \u092c\u0928\u093e\u0913 \u0926\u092c\u093e\u0907\u090f\u0964", "Press make the mashup first.");
+  S("mashup.playing", "\u092e\u0948\u0936\u0905\u092a \u091a\u0932 \u0930\u0939\u093e \u0939\u0948\u0964", "The mashup is playing.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -4389,7 +4430,7 @@
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["rec", "grp.audio"],
-      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["master", "grp.studio"],
+      ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
@@ -10306,6 +10347,97 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   if ($("btnVoAgain")) $("btnVoAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.vocal" }, { key: "vocal.hint" }, { key: "vocal.note" }])); });
   enterHooks.vocal = function () { voStop(true); return { key: "vocal.hint" }; };
+
+  /* ---------- v135: mashup - two songs joined with a four second crossfade ---------- */
+  var MU = { a: null, b: null, out: null, audio: null, busy: false, nameA: "", nameB: "" };
+  function muShow(txt) { var p = $("muOut"); if (p) p.textContent = txt || ""; }
+  function muStop(quiet) {
+    if (MU.audio) { try { MU.audio.pause(); } catch (e) {} MU.audio = null; }
+    if (!quiet) say("mashup.stop");
+  }
+  function muRun() {
+    if (MU.busy) return;
+    if (!MU.a || !MU.b) { muShow(t("mashup.needBoth")); say("mashup.needBoth"); return; }
+    MU.busy = true;
+    muShow(t("mashup.working"));
+    say("mashup.working");
+    setTimeout(function () {
+      try {
+        var A = MU.a, B = MU.b;
+        var sr = A.sampleRate;
+        var c = audioCtx();
+        if (!c) { MU.busy = false; muShow(t("mashup.fail")); say("mashup.fail"); return; }
+        var fadeS = Math.min(Math.floor(sr * 4), Math.floor(A.length / 2), Math.floor(B.length / 2));
+        if (fadeS < 1) fadeS = Math.min(A.length, B.length);
+        var total = A.length + B.length - fadeS;
+        var out = c.createBuffer(2, total, sr);
+        for (var ch = 0; ch < 2; ch++) {
+          var a = A.getChannelData(Math.min(ch, A.numberOfChannels - 1));
+          var b = B.getChannelData(Math.min(ch, B.numberOfChannels - 1));
+          var o = out.getChannelData(ch);
+          var i, w, src;
+          for (i = 0; i < A.length - fadeS; i++) o[i] = a[i];
+          for (i = 0; i < fadeS; i++) {
+            w = i / fadeS;
+            o[A.length - fadeS + i] = a[A.length - fadeS + i] * (1 - w) + b[i] * w;
+          }
+          for (i = fadeS; i < B.length; i++) o[A.length - fadeS + i] = b[i];
+        }
+        MU.out = out;
+        MU.busy = false;
+        var m = msg([{ key: "mashup.done", args: [Math.round(out.duration)] }]);
+        muShow(disp(m));
+        sayMsg(m);
+      } catch (e) {
+        MU.busy = false;
+        muShow(t("mashup.fail"));
+        say("mashup.fail");
+      }
+    }, 60);
+  }
+  function muLoad(input, which) {
+    var f = input.files && input.files[0];
+    if (!f) return;
+    if (which === "a") { MU.nameA = f.name || ""; MU.a = null; } else { MU.nameB = f.name || ""; MU.b = null; }
+    MU.out = null;
+    muShow(t("mashup.working"));
+    say("mashup.working");
+    decodeBlob(f).then(function (buf) {
+      if (which === "a") MU.a = buf; else MU.b = buf;
+      var key = (which === "a") ? "mashup.loadedA" : "mashup.loadedB";
+      var name = (which === "a") ? MU.nameA : MU.nameB;
+      var m = msg([{ key: key, args: [name] }]);
+      muShow(disp(m));
+      sayMsg(m);
+    }).catch(function () {
+      muShow(t("mashup.fail"));
+      say("mashup.fail");
+    });
+  }
+  if ($("muA")) $("muA").addEventListener("change", function () { muLoad(this, "a"); });
+  if ($("muB")) $("muB").addEventListener("change", function () { muLoad(this, "b"); });
+  if ($("btnMuGo")) $("btnMuGo").addEventListener("click", function () { muRun(); });
+  if ($("btnMuPlay")) $("btnMuPlay").addEventListener("click", function () {
+    if (!MU.out) { muShow(t("mashup.noOut")); say("mashup.noOut"); return; }
+    muStop(true);
+    try {
+      var u = URL.createObjectURL(wavBlob(MU.out));
+      var au = new Audio();
+      au.src = u;
+      MU.audio = au;
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { say("mashup.fail"); });
+      say("mashup.playing");
+      au.addEventListener("ended", function () { if (MU.audio === au) MU.audio = null; try { URL.revokeObjectURL(u); } catch (e) {} });
+    } catch (e) { say("mashup.fail"); }
+  });
+  if ($("btnMuStop")) $("btnMuStop").addEventListener("click", function () { muStop(false); });
+  if ($("btnMuSave")) $("btnMuSave").addEventListener("click", function () {
+    if (!MU.out) { muShow(t("mashup.noOut")); say("mashup.noOut"); return; }
+    download(wavBlob(MU.out), "mashup.wav");
+  });
+  if ($("btnMuAgain")) $("btnMuAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.mashup" }, { key: "mashup.hint" }, { key: "mashup.note" }])); });
+  enterHooks.mashup = function () { muStop(true); return { key: "mashup.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
