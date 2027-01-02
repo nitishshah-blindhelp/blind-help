@@ -976,6 +976,24 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+  <section class="screen" id="screen-vtrim" aria-labelledby="h-vtrim" hidden>
+    <h2 id="h-vtrim" tabindex="-1" data-k="st.vtrim"></h2>
+    <p class="hint" data-k="vtrim.hint"></p>
+    <p class="note-text" data-k="vtrim.note"></p>
+    <label for="vtFile" data-k="vtrim.choose"></label>
+    <input type="file" id="vtFile" accept="video/*" data-ka="vtrim.chooseAria">
+    <div id="vtWrap"></div>
+    <p class="note-text" id="vtOut" role="status" aria-live="polite"></p>
+    <button type="button" class="btn" id="btnVtStart" data-k="vtrim.startHere" data-ka="vtrim.startHereAria"></button>
+    <button type="button" class="btn" id="btnVtEnd" data-k="vtrim.endHere" data-ka="vtrim.endHereAria"></button>
+    <button type="button" class="btn" id="btnVtMake" data-k="vtrim.make" data-ka="vtrim.makeAria"></button>
+    <button type="button" class="btn" id="btnVtPlay" data-k="vtrim.play" data-ka="vtrim.playAria"></button>
+    <button type="button" class="btn" id="btnVtSave" data-k="vtrim.save" data-ka="vtrim.saveAria"></button>
+    <div id="vtPlayWrap"></div>
+    <button type="button" class="btn small" id="btnVtAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+    <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+  </section>
+
 <section class="screen" id="screen-v2a" aria-labelledby="h-v2a" hidden>
   <h2 id="h-v2a" tabindex="-1" data-k="st.v2a"></h2>
   <p class="hint" data-k="v2a.hint"></p>
@@ -3175,6 +3193,29 @@
   S("sm.goAria", "\u091a\u0941\u0928\u0940 \u092b\u093c\u093e\u0907\u0932 \u0915\u094b MP3 \u092e\u0947\u0902 \u091b\u094b\u091f\u093e \u0915\u0930\u094b", "Make the chosen file smaller as an MP3");
   S("sm.done", "\u0924\u0948\u092f\u093e\u0930\u0964 \u092a\u0939\u0932\u0947 {0} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0925\u0940, \u0905\u092c {1} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0939\u0948\u0964 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u092f\u093e \u0939\u0948\u0964", "Ready. It was {0} kilobytes and is now {1} kilobytes. The download has started.");
   S("sm.noNet", "\u091b\u094b\u091f\u093e \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091c\u0928 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u092a\u093e\u092f\u093e\u0964 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0901\u091a\u093f\u090f\u0964", "The MP3 encoder could not load. Check the internet.");
+  S("st.vtrim", "वीडियो काटो", "Trim a video");
+  S("st.vtrimAria", "वीडियो में से पसंद का हिस्सा काटकर अलग क्लिप बनाने की स्क्रीन खोलिए।", "Open the screen that cuts the part you want out of a video and makes a separate clip.");
+  S("vtrim.hint", "फ़ोन से वीडियो चुनिए। वीडियो चलते समय यहाँ से शुरू और यहाँ तक दबाइए, फिर क्लिप बनाओ दबाइए।", "Choose a video from the phone. While it plays, press Start here and End here, then press Make the clip.");
+  S("vtrim.note", "सच में जो होता है: क्लिप असली समय में रिकॉर्ड होती है, यानी 30 सेकंड की क्लिप में लगभग 30 सेकंड लगते हैं। क्लिप WebM फ़ाइल बनती है, जो इस ऐप में और ज़्यादातर फ़ोन पर चलती है। MP4 यहाँ नहीं बन सकता।", "What really happens: the clip is recorded in real time, so a 30 second clip takes about 30 seconds. The clip is a WebM file, which plays in this app and on most phones. MP4 cannot be made here.");
+  S("vtrim.choose", "वीडियो चुनिए", "Choose a video");
+  S("vtrim.chooseAria", "फ़ोन से वीडियो चुनने का बटन", "Button to choose a video from the phone");
+  S("vtrim.startHere", "यहाँ से शुरू", "Start here");
+  S("vtrim.startHereAria", "जहाँ वीडियो अभी रुका है, वहीं से काटना शुरू कीजिए", "Start the cut from where the video is now");
+  S("vtrim.endHere", "यहाँ तक", "End here");
+  S("vtrim.endHereAria", "जहाँ वीडियो अभी रुका है, वहीं तक काटिए", "End the cut where the video is now");
+  S("vtrim.make", "क्लिप बनाओ", "Make the clip");
+  S("vtrim.makeAria", "चुने हुए हिस्से की क्लिप बनाइए। इसमें उतना ही समय लगेगा जितनी क्लिप लंबी है", "Make the clip of the chosen part. It takes as long as the clip is long");
+  S("vtrim.play", "क्लिप चलाओ", "Play the clip");
+  S("vtrim.playAria", "बनी हुई क्लिप ऐप के अंदर चलाइए", "Play the finished clip inside the app");
+  S("vtrim.save", "क्लिप सेव करो", "Save the clip");
+  S("vtrim.saveAria", "बनी हुई क्लिप फ़ोन में सेव कीजिए", "Save the finished clip to the phone");
+  S("vtrim.needFile", "पहले वीडियो चुनिए।", "Choose a video first.");
+  S("vtrim.marks", "शुरू और अंत दोनों तय कीजिए। अंत शुरू के बाद होना चाहिए।", "Set both the start and the end. The end must be after the start.");
+  S("vtrim.recording", "क्लिप बन रही है। कृपया रुकिए।", "The clip is being made. Please wait.");
+  S("vtrim.done", "क्लिप तैयार है। अब क्लिप चलाओ दबाइए।", "The clip is ready. Now press Play the clip.");
+  S("vtrim.noRec", "यह फ़ोन का ब्राउज़र वीडियो रिकॉर्ड नहीं कर सकता, इसलिए क्लिप नहीं बन सकती।", "This phone browser cannot record video, so the clip cannot be made.");
+  S("vtrim.fail", "क्लिप नहीं बन सकी। कृपया दूसरा वीडियो चुनकर फिर कोशिश कीजिए।", "The clip could not be made. Please try again with another video.");
+  S("vtrim.doneSize", "क्लिप तैयार है।", "The clip is ready.");
   S("st.v2a", "\u0935\u0940\u0921\u093f\u092f\u094b \u0938\u0947 \u0906\u0935\u093e\u091c\u093c", "Sound from a video");
   S("st.v2aAria", "\u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902 \u0938\u0947 \u0906\u0935\u093e\u091c\u093c \u0928\u093f\u0915\u093e\u0932\u0915\u0930 WAV \u092f\u093e MP3 \u092c\u0928\u093e\u0928\u0947 \u0915\u0940 \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0916\u094b\u0932\u093f\u090f\u0964", "Open the screen that takes the sound out of a video and saves it as WAV or MP3.");
   S("v2a.hint", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u0935\u0940\u0921\u093f\u092f\u094b \u091a\u0941\u0928\u093f\u090f, \u092b\u093f\u0930 WAV \u092f\u093e MP3 \u0926\u092c\u093e\u0907\u090f\u0964 \u0910\u092a \u0935\u0940\u0921\u093f\u092f\u094b \u092e\u0947\u0902 \u0938\u0947 \u0938\u093f\u0930\u094d\u092b\u093c \u0906\u0935\u093e\u091c\u093c \u0928\u093f\u0915\u093e\u0932\u0915\u0930 \u0926\u0947\u0924\u093e \u0939\u0948\u0964", "Choose a video from the phone, then press WAV or MP3. The app takes only the sound out of the video.");
@@ -4624,7 +4665,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["convert", "grp.edit"], ["comp", "grp.edit"], ["small", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
-      ["v2a", "grp.media"], ["vid", "grp.media"], ["vjoin", "grp.media"], ["vmix", "grp.media"], ["pip", "grp.media"], ["vface", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
+      ["v2a", "grp.media"], ["vid", "grp.media"], ["vtrim", "grp.media"], ["vjoin", "grp.media"], ["vmix", "grp.media"], ["pip", "grp.media"], ["vface", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdfstudio", "grp.tools"], ["pdfread", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -11159,6 +11200,116 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     });
   });
   if ($("btnV2Again")) $("btnV2Again").addEventListener("click", function () { sayMsg(msg([{ key: "st.v2a" }, { key: "v2a.hint" }, { key: "v2a.note" }])); });
+  /* ---------- v143: cut the part you want out of a video ---------- */
+  var VT = { url: null, vid: null, blob: null, playUrl: null, start: 0, end: 0, busy: false, chunks: null };
+  function vtShow(txt) { var p = $("vtOut"); if (p) p.textContent = txt || ""; }
+  if ($("vtFile")) $("vtFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var wrap = $("vtWrap");
+    if (!wrap) return;
+    if (VT.url) { try { URL.revokeObjectURL(VT.url); } catch (e) {} }
+    if (VT.playUrl) { try { URL.revokeObjectURL(VT.playUrl); } catch (e) {} VT.playUrl = null; }
+    VT.blob = null; VT.start = 0; VT.end = 0; VT.busy = false;
+    VT.url = URL.createObjectURL(f);
+    wrap.innerHTML = "";
+    var v = document.createElement("video");
+    v.id = "vtVid"; v.controls = true; v.playsInline = true; v.preload = "metadata";
+    v.setAttribute("aria-label", t("st.vtrim"));
+    v.src = VT.url;
+    wrap.appendChild(v);
+    VT.vid = v;
+    var pw = $("vtPlayWrap"); if (pw) pw.innerHTML = "";
+    vtShow(t("vtrim.hint"));
+    say("vtrim.hint");
+  });
+  if ($("btnVtStart")) $("btnVtStart").addEventListener("click", function () {
+    if (!VT.vid) { vtShow(t("vtrim.needFile")); say("vtrim.needFile"); return; }
+    VT.start = VT.vid.currentTime || 0;
+    var m = msg([{ key: "vtrim.startHere" }, { text: String(Math.round(VT.start)) + " s" }]);
+    vtShow(disp(m)); sayMsg(m);
+  });
+  if ($("btnVtEnd")) $("btnVtEnd").addEventListener("click", function () {
+    if (!VT.vid) { vtShow(t("vtrim.needFile")); say("vtrim.needFile"); return; }
+    VT.end = VT.vid.currentTime || 0;
+    if (!(VT.end > VT.start)) { vtShow(t("vtrim.marks")); say("vtrim.marks"); return; }
+    var m = msg([{ key: "vtrim.endHere" }, { text: String(Math.round(VT.end)) + " s" }]);
+    vtShow(disp(m)); sayMsg(m);
+  });
+  if ($("btnVtMake")) $("btnVtMake").addEventListener("click", function () {
+    var v = VT.vid;
+    if (!v) { vtShow(t("vtrim.needFile")); say("vtrim.needFile"); return; }
+    if (VT.busy) return;
+    if (!(VT.end > VT.start)) { vtShow(t("vtrim.marks")); say("vtrim.marks"); return; }
+    if (!v.captureStream || !window.MediaRecorder) { vtShow(t("vtrim.noRec")); say("vtrim.noRec"); return; }
+    var stream;
+    try { stream = v.captureStream(); } catch (e) { vtShow(t("vtrim.noRec")); say("vtrim.noRec"); return; }
+    var mime = "video/webm";
+    try {
+      if (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) mime = "video/webm;codecs=vp9";
+      else if (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("video/webm;codecs=vp8")) mime = "video/webm;codecs=vp8";
+    } catch (e) {}
+    var rec;
+    try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 }); }
+    catch (e2) { try { rec = new MediaRecorder(stream); } catch (e3) { vtShow(t("vtrim.noRec")); say("vtrim.noRec"); return; } }
+    VT.busy = true; VT.chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) VT.chunks.push(e.data); };
+    rec.onstop = function () {
+      try {
+        VT.blob = new Blob(VT.chunks, { type: "video/webm" });
+        VT.busy = false;
+        var kb = Math.max(1, Math.round(VT.blob.size / 1024));
+        vtShow(t("vtrim.doneSize") + " " + kb + " KB");
+        say("vtrim.done");
+      } catch (e4) { VT.busy = false; vtShow(t("vtrim.fail")); say("vtrim.fail"); }
+    };
+    var stopped = false;
+    function stopNow() {
+      if (stopped) return;
+      stopped = true;
+      try { v.pause(); } catch (e5) {}
+      try { if (rec.state !== "inactive") rec.stop(); } catch (e6) {}
+      v.removeEventListener("timeupdate", onTime);
+      v.removeEventListener("ended", stopNow);
+    }
+    function onTime() { if (v.currentTime >= VT.end || v.ended) stopNow(); }
+    v.addEventListener("timeupdate", onTime);
+    v.addEventListener("ended", stopNow);
+    var go = function () {
+      v.removeEventListener("seeked", go);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { stopNow(); vtShow(t("vtrim.fail")); say("vtrim.fail"); });
+      try { rec.start(); } catch (e7) { stopNow(); vtShow(t("vtrim.fail")); say("vtrim.fail"); }
+    };
+    vtShow(t("vtrim.recording")); say("vtrim.recording");
+    if (Math.abs((v.currentTime || 0) - VT.start) < 0.25) go();
+    else { v.addEventListener("seeked", go); v.currentTime = VT.start; }
+  });
+  if ($("btnVtPlay")) $("btnVtPlay").addEventListener("click", function () {
+    if (!VT.blob) { vtShow(t("vtrim.needFile")); say("vtrim.needFile"); return; }
+    var pw = $("vtPlayWrap");
+    if (!pw) return;
+    if (VT.playUrl) { try { URL.revokeObjectURL(VT.playUrl); } catch (e) {} }
+    VT.playUrl = URL.createObjectURL(VT.blob);
+    pw.innerHTML = "";
+    var pv = document.createElement("video");
+    pv.controls = true; pv.playsInline = true; pv.src = VT.playUrl;
+    pv.setAttribute("aria-label", t("vtrim.playAria"));
+    pw.appendChild(pv);
+    var pp = pv.play();
+    if (pp && pp.catch) pp.catch(function () {});
+    vtShow(t("vtrim.done"));
+  });
+  if ($("btnVtSave")) $("btnVtSave").addEventListener("click", function () {
+    if (!VT.blob) { vtShow(t("vtrim.needFile")); say("vtrim.needFile"); return; }
+    try { download(VT.blob, "trimmed-video.webm"); vtShow(t("vtrim.done")); }
+    catch (e) { vtShow(t("vtrim.fail")); say("vtrim.fail"); }
+  });
+  if ($("btnVtAgain")) $("btnVtAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.vtrim" }, { key: "vtrim.hint" }, { key: "vtrim.note" }]));
+  });
+  enterHooks.vtrim = function () { return { key: "vtrim.hint" }; };
+
   enterHooks.v2a = function () { return { key: "v2a.hint" }; };
 
   /* ---------- v141: the video jobs a phone browser cannot do, said plainly ---------- */
