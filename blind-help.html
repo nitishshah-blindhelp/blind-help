@@ -3232,7 +3232,7 @@
   S("st.vsmall", "वीडियो छोटा करो", "Make a video smaller");
   S("st.vsmallAria", "वीडियो को दोबारा छोटा रिकॉर्ड करके फ़ाइल का आकार घटाने की स्क्रीन खोलिए।", "Open the screen that records a video again smaller to cut its file size.");
   S("vsmall.hint", "वीडियो चुनिए, नाप चुनिए, फिर छोटा बनाओ दबाइए।", "Choose a video, choose the size, then press Make it smaller.");
-  S("vsmall.note", "सच में जो होता है: यह वीडियो को नया रिकॉर्ड करता है, इसलिए जितना वीडियो लंबा है उतना समय लगेगा और वीडियो चलता रहेगा। नतीजा WebM फ़ाइल है और फ़ाइल छोटी होती है क्योंकि नाप और बिटरेट कम होते हैं। MP4 नहीं बन सकता।", "What really happens: this records the video again, so it takes as long as the video and the video plays while it works. The result is a WebM file, smaller because the size and bitrate are lower. MP4 cannot be made here.");
+  S("vsmall.note", "सच में जो होता है: यह वीडियो को नया रिकॉर्ड करता है, इसलिए जितना वीडियो लंबा है उतना समय लगेगा और वीडियो चलता रहेगा। नाप और बिटरेट कम होने से बड़ा वीडियो काफ़ी छोटा हो जाता है। पर अगर मूल वीडियो पहले से छोटा है, तो नतीजा उससे बड़ा भी हो सकता है, इसलिए बनने के बाद दोनों का आकार सुनाया जाता है। नतीजा WebM फ़ाइल है, MP4 नहीं बन सकता।", "What really happens: this records the video again, so it takes as long as the video and the video plays while it works. A big video gets much smaller because the size and bitrate are lower. But if the original is already small, the result can be bigger, so both sizes are read out after it is made. The result is a WebM file; MP4 cannot be made here.");
   S("vsmall.choose", "वीडियो चुनिए", "Choose a video");
   S("vsmall.chooseAria", "फ़ोन से वीडियो चुनने का बटन", "Button to choose a video from the phone");
   S("vsmall.size480", "छोटा नाप (480 चौड़ाई)", "Small size (480 wide)");
@@ -3250,6 +3250,9 @@
   S("vsmall.working", "वीडियो छोटा हो रहा है। कृपया रुकिए, यह वीडियो जितना लंबा है उतना समय लेगा।", "The video is being made smaller. Please wait; it takes as long as the video.");
   S("vsmall.done", "छोटा वीडियो तैयार है।", "The smaller video is ready.");
   S("vsmall.noRec", "यह फ़ोन का ब्राउज़र वीडियो रिकॉर्ड नहीं कर सकता।", "This phone browser cannot record video.");
+  S("vsmall.wasBigger", "पुराना वीडियो %1 KB का था, नया उससे छोटा है।", "The old video was %1 KB, the new one is smaller.");
+  S("vsmall.wasSmaller", "पुराना वीडियो %1 KB का था, नया उससे बड़ा है, इसलिए पुराना ही रखिए।", "The old video was %1 KB and the new one is bigger, so keep the old one.");
+  S("vsmall.keepOld", "नया वीडियो पुराने से बड़ा है। पुराना ही रखिए।", "The new video is bigger than the old one. Keep the old one.");
   S("vsmall.fail", "वीडियो छोटा नहीं हो सका। कृपया फिर कोशिश कीजिए।", "The video could not be made smaller. Please try again.");
   S("st.av", "आवाज़ से वीडियो", "Audio to video");
   S("st.avAria", "एक फ़ोटो और एक आवाज़ मिलाकर वीडियो बनाने की स्क्रीन खोलिए।", "Open the screen that puts a photo and a sound together into a video.");
@@ -11278,7 +11281,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   if ($("btnV2Again")) $("btnV2Again").addEventListener("click", function () { sayMsg(msg([{ key: "st.v2a" }, { key: "v2a.hint" }, { key: "v2a.note" }])); });
   /* ---------- v145: record a video again smaller ---------- */
-  var VS = { vid: null, url: null, blob: null, playUrl: null, busy: false, chunks: null, raf: 0, ac: null, srcNode: null, width: 480 };
+  var VS = { vid: null, url: null, blob: null, playUrl: null, busy: false, chunks: null, raf: 0, ac: null, srcNode: null, width: 480, inSize: 0 };
   function vsShow(txt) { var p = $("vsOut"); if (p) p.textContent = txt || ""; }
   function vsStop() { if (VS.raf) { try { cancelAnimationFrame(VS.raf); } catch (e) {} VS.raf = 0; } }
   if ($("vsFile")) $("vsFile").addEventListener("change", function () {
@@ -11289,6 +11292,7 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     if (VS.url) { try { URL.revokeObjectURL(VS.url); } catch (e) {} }
     if (VS.playUrl) { try { URL.revokeObjectURL(VS.playUrl); } catch (e) {} VS.playUrl = null; }
     VS.blob = null; VS.busy = false; VS.srcNode = null; VS.ac = null;
+    VS.inSize = f.size || 0;
     VS.url = URL.createObjectURL(f);
     wrap.innerHTML = "";
     var v = document.createElement("video");
@@ -11347,8 +11351,15 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
       try {
         VS.blob = new Blob(VS.chunks, { type: "video/webm" });
         var kb = Math.max(1, Math.round(VS.blob.size / 1024));
-        vsShow(t("vsmall.done") + " " + kb + " KB");
+        var inKb = Math.max(1, Math.round((VS.inSize || 0) / 1024));
+        var line = t("vsmall.done") + " " + kb + " KB";
+        if (VS.inSize) {
+          if (VS.blob.size < VS.inSize) line += " " + t("vsmall.wasBigger").replace("%1", String(inKb));
+          else line += " " + t("vsmall.wasSmaller").replace("%1", String(inKb));
+        }
+        vsShow(line);
         say("vsmall.done");
+        if (VS.inSize && VS.blob.size >= VS.inSize) say("vsmall.keepOld");
       } catch (e8) { vsShow(t("vsmall.fail")); say("vsmall.fail"); }
     };
     v.addEventListener("ended", finish);
