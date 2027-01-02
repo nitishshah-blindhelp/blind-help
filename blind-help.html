@@ -976,6 +976,21 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
+<section class="screen" id="screen-noiserm" aria-labelledby="h-noiserm" hidden>
+  <h2 id="h-noiserm" tabindex="-1" data-k="st.noiserm"></h2>
+  <p class="hint" data-k="noiserm.hint"></p>
+  <p class="note-text" data-k="noiserm.note"></p>
+  <label for="nrFile" data-k="noiserm.choose"></label>
+  <input type="file" id="nrFile" accept="audio/*" data-ka="noiserm.chooseAria">
+  <p class="note-text" id="nrOut" role="status" aria-live="polite"></p>
+  <button type="button" class="btn" id="btnNrGo" data-k="noiserm.go" data-ka="noiserm.goAria"></button>
+  <button type="button" class="btn small" id="btnNrPlay" data-k="noiserm.play" data-ka="noiserm.playAria"></button>
+  <button type="button" class="btn small" id="btnNrStop" data-k="noiserm.stop" data-ka="noiserm.stopAria"></button>
+  <button type="button" class="btn small" id="btnNrSave" data-k="noiserm.save" data-ka="noiserm.saveAria"></button>
+  <button type="button" class="btn small" id="btnNrAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+  <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+</section>
+
 <section class="screen" id="screen-ajoin" aria-labelledby="h-ajoin" hidden>
   <h2 id="h-ajoin" tabindex="-1" data-k="st.ajoin"></h2>
   <p class="hint" data-k="ajoin.hint"></p>
@@ -3043,6 +3058,27 @@
   S("ajoin.saveAria", "\u091c\u094b\u0921\u093c\u0940 \u092b\u093c\u093e\u0907\u0932 \u0938\u0947\u0935 \u0915\u0930\u094b", "Save the joined file");
   S("ajoin.noOut", "\u092a\u0939\u0932\u0947 \u091c\u094b\u0921\u093c\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Press join first.");
   S("ajoin.playing", "\u091c\u094b\u0921\u093c\u0940 \u092b\u093c\u093e\u0907\u0932 \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948\u0964", "The joined file is playing.");
+  S("st.noiserm", "\u0936\u094b\u0930 \u0939\u091f\u093e\u0913", "Reduce the noise");
+  S("st.noisermAria", "\u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u0938\u0947 \u0932\u0917\u093e\u0924\u093e\u0930 \u092d\u0928\u092d\u0928\u093e\u0939\u091f \u0914\u0930 \u0917\u0941\u0928\u0917\u0941\u0928 \u0915\u092e \u0915\u0930\u0928\u0947 \u0915\u0940 \u0938\u094d\u0915\u094d\u0930\u0940\u0928 \u0916\u094b\u0932\u093f\u090f\u0964", "Open the screen that reduces steady background hiss and hum in a recording.");
+  S("noiserm.hint", "\u0930\u093f\u0915\u0949\u0930\u094d\u0921 \u0915\u0940 \u0939\u0941\u0908 \u0906\u0935\u093e\u091c\u093c \u091a\u0941\u0928\u093f\u090f, \u092b\u093f\u0930 \u0938\u093e\u092b\u093c \u0915\u0930\u094b \u0926\u092c\u093e\u0907\u090f\u0964 \u0910\u092a \u0932\u0917\u093e\u0924\u093e\u0930 \u092d\u0928\u092d\u0928\u093e\u0939\u091f \u0914\u0930 \u0917\u0941\u0928\u0917\u0941\u0928 \u0915\u092e \u0915\u0930\u0924\u093e \u0939\u0948\u0964", "Choose a recording, then press clean it. The app reduces steady hiss and hum.");
+  S("noiserm.note", "\u092f\u0939 \u0932\u0917\u093e\u0924\u093e\u0930 \u092e\u093e\u0939\u094c\u0932 \u0915\u0940 \u092d\u0928\u092d\u0928\u093e\u0939\u091f \u0914\u0930 \u0915\u0930\u0902\u091f \u0915\u0940 \u0917\u0941\u0928\u0917\u0941\u0928 \u0915\u092e \u0915\u0930\u0924\u093e \u0939\u0948, \u0914\u0930 \u091c\u0939\u093e\u0901 \u0915\u094b\u0908 \u0928\u0939\u0940\u0902 \u092c\u094b\u0932 \u0930\u0939\u093e \u0935\u0939\u093e\u0901 \u0906\u0935\u093e\u091c\u093c \u0926\u092c\u093e \u0926\u0947\u0924\u093e \u0939\u0948\u0964 \u092f\u0939 \u092a\u0940\u091b\u0947 \u091a\u0932 \u0930\u0939\u0940 \u0926\u0942\u0938\u0930\u0940 \u0906\u0935\u093e\u091c\u093c, \u0938\u0902\u0917\u0940\u0924 \u092f\u093e \u0938\u0921\u093c\u0915 \u0915\u093e \u0936\u094b\u0930 \u0928\u0939\u0940\u0902 \u0939\u091f\u093e \u0938\u0915\u0924\u093e; \u0909\u0928\u094d\u0939\u0947\u0902 \u0939\u091f\u093e\u0928\u0947 \u092e\u0947\u0902 \u0906\u0935\u093e\u091c\u093c \u092d\u0940 \u0916\u0930\u093e\u092c \u0939\u094b\u0917\u0940\u0964 \u0938\u0947\u0935 \u092b\u093c\u093e\u0907\u0932 WAV \u092c\u0928\u0924\u0940 \u0939\u0948\u0964", "This lowers steady background hiss and mains hum, and quietens the gaps where nobody is speaking. It cannot remove a second voice, music, or street noise behind the speech; trying to would spoil the voice too. The saved file is a WAV.");
+  S("noiserm.choose", "\u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u091a\u0941\u0928\u093f\u090f", "Choose a recording");
+  S("noiserm.chooseAria", "\u092b\u093c\u094b\u0928 \u0938\u0947 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u091a\u0941\u0928\u093f\u090f", "Choose a recording from the phone");
+  S("noiserm.go", "\u0938\u093e\u092b\u093c \u0915\u0930\u094b", "Clean it");
+  S("noiserm.goAria", "\u091a\u0941\u0928\u0940 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u0938\u0947 \u0936\u094b\u0930 \u0915\u092e \u0915\u0930\u094b", "Reduce the noise in the chosen recording");
+  S("noiserm.working", "\u0938\u093e\u092b\u093c \u0915\u0930 \u0930\u0939\u0947 \u0939\u0948\u0902, \u091c\u093c\u0930\u093e \u0930\u0941\u0915\u093f\u090f\u0964", "Cleaning it, please wait.");
+  S("noiserm.done", "\u0924\u0948\u092f\u093e\u0930\u0964 {0} \u0938\u0947\u0915\u0902\u0921 \u0915\u0940 \u0938\u093e\u092b\u093c \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u0940 \u0939\u0948\u0964 \u0938\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0938\u0941\u0928\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Ready. A cleaned file of {0} seconds is made. Press listen to hear it.");
+  S("noiserm.needFile", "\u092a\u0939\u0932\u0947 \u0915\u094b\u0908 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u091a\u0941\u0928\u093f\u090f\u0964", "Choose a recording first.");
+  S("noiserm.fail", "\u092f\u0939 \u092b\u093c\u093e\u0907\u0932 \u0928\u0939\u0940\u0902 \u092a\u0922\u093c\u0940 \u091c\u093e \u0938\u0915\u0940\u0964 \u0926\u0942\u0938\u0930\u0940 \u092b\u093c\u093e\u0907\u0932 \u091a\u0941\u0928\u093f\u090f\u0964", "This file could not be read. Choose another file.");
+  S("noiserm.loaded", "{0} \u0916\u0941\u0932 \u0917\u092f\u093e, {1} \u0938\u0947\u0915\u0902\u0921\u0964 \u0905\u092c \u0938\u093e\u092b\u093c \u0915\u0930\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "{0} is open, {1} seconds. Now press clean it.");
+  S("noiserm.play", "\u0938\u0941\u0928\u094b", "Listen");
+  S("noiserm.playAria", "\u0938\u093e\u092b\u093c \u0915\u0940 \u0939\u0941\u0908 \u092b\u093c\u093e\u0907\u0932 \u0938\u0941\u0928\u093e\u0913", "Play the cleaned file");
+  S("noiserm.stop", "\u0930\u094b\u0915\u094b", "Stop");
+  S("noiserm.stopAria", "\u092c\u091c\u0928\u093e \u0930\u094b\u0915\u094b", "Stop playing");
+  S("noiserm.save", "\u0938\u0947\u0935 \u0915\u0930\u094b", "Save it");
+  S("noiserm.saveAria", "\u0938\u093e\u092b\u093c \u0915\u0940 \u0939\u0941\u0908 \u092b\u093c\u093e\u0907\u0932 \u0938\u0947\u0935 \u0915\u0930\u094b", "Save the cleaned file");
+  S("noiserm.noOut", "\u092a\u0939\u0932\u0947 \u0938\u093e\u092b\u093c \u0915\u0930\u094b \u0926\u092c\u093e\u0907\u090f\u0964", "Press clean it first.");
+  S("noiserm.playing", "\u0938\u093e\u092b\u093c \u0915\u0940 \u0939\u0941\u0908 \u092b\u093c\u093e\u0907\u0932 \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948\u0964", "The cleaned file is playing.");
   S("st.pdftools", "पीडीएफ पेज औज़ार", "PDF page tools");
   S("st.pdftoolsAria", "पीडीएफ के पेज जोड़ने, हटाने, क्रम बदलने और घुमाने की स्क्रीन खोलिए", "Open the screen for joining, removing, reordering and turning the pages of a PDF");
   S("pt.hint", "पीडीएफ फ़ाइलें चुनिए। दो या ज़्यादा चुनकर जोड़ सकते हैं। पेज की जगह में नंबर लिखिए, जैसे 1,3,5-7।", "Choose PDF files. Pick two or more to join them. In the pages box write numbers, for example 1,3,5-7.");
@@ -4466,7 +4502,7 @@
       ["install", "grp.everyday"], ["time", "grp.everyday"], ["clock", "grp.audio"], ["battery", "grp.everyday"], ["notes", "grp.everyday"],
       ["reminders", "grp.everyday"], ["meds", "grp.everyday"], ["tt", "grp.everyday"], ["alarm", "grp.everyday"], ["emergency", "grp.everyday"], ["contacts", "grp.everyday"], ["bdays", "grp.everyday"], ["location", "grp.everyday"], ["direction", "grp.everyday"], ["recipes", "grp.everyday"], ["firstaid", "grp.everyday"], ["yoga", "grp.everyday"], ["hisaab", "grp.everyday"], ["thought", "grp.everyday"], ["spell", "grp.read"], ["profile", "grp.everyday"],
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
-      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["rec", "grp.audio"],
+      ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
       ["vid", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
@@ -10583,6 +10619,122 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
   });
   if ($("btnAjAgain")) $("btnAjAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.ajoin" }, { key: "ajoin.hint" }, { key: "ajoin.note" }])); });
   enterHooks.ajoin = function () { ajStop(true); return { key: "ajoin.hint" }; };
+
+  /* ---------- v137: reduce steady hiss and hum, and quiet the gaps ---------- */
+  var NR = { buf: null, out: null, audio: null, busy: false, name: "" };
+  function nrShow(txt) { var p = $("nrOut"); if (p) p.textContent = txt || ""; }
+  function nrStop(quiet) {
+    if (NR.audio) { try { NR.audio.pause(); } catch (e) {} NR.audio = null; }
+    if (!quiet) say("noiserm.stop");
+  }
+  function nrRun() {
+    if (NR.busy) return;
+    if (!NR.buf) { nrShow(t("noiserm.needFile")); say("noiserm.needFile"); return; }
+    NR.busy = true;
+    nrShow(t("noiserm.working"));
+    say("noiserm.working");
+    setTimeout(function () {
+      try {
+        var b = NR.buf, sr = b.sampleRate, len = b.length;
+        var c = audioCtx();
+        if (!c) { NR.busy = false; nrShow(t("noiserm.fail")); say("noiserm.fail"); return; }
+        var out = c.createBuffer(2, len, sr);
+        var fc = 90, dt = 1 / sr, RC = 1 / (2 * Math.PI * fc), a = RC / (RC + dt);
+        var ch, i, x, o, y, px, py;
+        /* high pass at 90 Hz on both channels: takes out rumble and mains hum */
+        for (ch = 0; ch < 2; ch++) {
+          x = b.getChannelData(Math.min(ch, b.numberOfChannels - 1));
+          o = out.getChannelData(ch);
+          px = 0; py = 0;
+          for (i = 0; i < len; i++) {
+            y = a * (py + x[i] - px);
+            px = x[i];
+            py = y;
+            o[i] = y;
+          }
+        }
+        /* a gate: work out the room noise from the quietest fifth of the file,
+           then pull down any 20 ms window that sits near that floor */
+        var win = Math.max(1, Math.floor(sr * 0.02));
+        var nw = Math.floor(len / win);
+        if (nw < 4) { NR.out = out; NR.busy = false; nrShow(t("noiserm.done", [Math.round(b.duration)])); say("noiserm.done", [Math.round(b.duration)]); return; }
+        var rms = new Float32Array(nw), w, j, sum;
+        var ref = out.getChannelData(0);
+        for (w = 0; w < nw; w++) {
+          sum = 0;
+          for (j = 0; j < win; j++) { var v = ref[w * win + j]; sum += v * v; }
+          rms[w] = Math.sqrt(sum / win);
+        }
+        var sorted = Array.prototype.slice.call(rms).sort(function (p1, p2) { return p1 - p2; });
+        var floorv = sorted[Math.floor(nw * 0.2)] || 0;
+        var thr = Math.max(floorv * 2.2, 0.0015);
+        var gain = 1, target, LOW = 0.12;
+        for (ch = 0; ch < 2; ch++) {
+          o = out.getChannelData(ch);
+          gain = 1;
+          for (w = 0; w < nw; w++) {
+            target = (rms[w] < thr) ? LOW : 1;
+            gain = (target < gain) ? (gain * 0.5 + target * 0.5) : (gain * 0.9 + target * 0.1);
+            for (j = 0; j < win; j++) {
+              var k = w * win + j;
+              if (k < len) o[k] = o[k] * gain;
+            }
+          }
+        }
+        NR.out = out;
+        NR.busy = false;
+        var m = msg([{ key: "noiserm.done", args: [Math.round(b.duration)] }]);
+        nrShow(disp(m));
+        sayMsg(m);
+      } catch (e) {
+        NR.busy = false;
+        nrShow(t("noiserm.fail"));
+        say("noiserm.fail");
+      }
+    }, 60);
+  }
+  if ($("nrFile")) $("nrFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    NR.name = f.name || "";
+    NR.out = null;
+    nrStop(true);
+    nrShow(t("noiserm.working"));
+    say("noiserm.working");
+    decodeBlob(f).then(function (buf) {
+      NR.buf = buf;
+      var m = msg([{ key: "noiserm.loaded", args: [NR.name, Math.round(buf.duration)] }]);
+      nrShow(disp(m));
+      sayMsg(m);
+    }).catch(function () {
+      NR.buf = null;
+      nrShow(t("noiserm.fail"));
+      say("noiserm.fail");
+    });
+  });
+  if ($("btnNrGo")) $("btnNrGo").addEventListener("click", function () { nrRun(); });
+  if ($("btnNrPlay")) $("btnNrPlay").addEventListener("click", function () {
+    if (!NR.out) { nrShow(t("noiserm.noOut")); say("noiserm.noOut"); return; }
+    nrStop(true);
+    try {
+      var u = URL.createObjectURL(wavBlob(NR.out));
+      var au = new Audio();
+      au.src = u;
+      NR.audio = au;
+      var pr = au.play();
+      if (pr && pr.catch) pr.catch(function () { say("noiserm.fail"); });
+      say("noiserm.playing");
+      au.addEventListener("ended", function () { if (NR.audio === au) NR.audio = null; try { URL.revokeObjectURL(u); } catch (e) {} });
+    } catch (e) { say("noiserm.fail"); }
+  });
+  if ($("btnNrStop")) $("btnNrStop").addEventListener("click", function () { nrStop(false); });
+  if ($("btnNrSave")) $("btnNrSave").addEventListener("click", function () {
+    if (!NR.out) { nrShow(t("noiserm.noOut")); say("noiserm.noOut"); return; }
+    var base = String(NR.name || "recording").replace(/\.[a-z0-9]+$/i, "");
+    download(wavBlob(NR.out), base + "-clean.wav");
+  });
+  if ($("btnNrAgain")) $("btnNrAgain").addEventListener("click", function () { sayMsg(msg([{ key: "st.noiserm" }, { key: "noiserm.hint" }, { key: "noiserm.note" }])); });
+  enterHooks.noiserm = function () { nrStop(true); return { key: "noiserm.hint" }; };
 
   function refreshStudio() {
     muTempoLine(); edVolLine(); edKeyLine(); edSpeedLine(); edEqLine(); pdLines(); vdSecs();
