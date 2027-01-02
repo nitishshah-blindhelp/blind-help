@@ -976,7 +976,25 @@
   <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
 </section>
 
-    <section class="screen" id="screen-av" aria-labelledby="h-av" hidden>
+      <section class="screen" id="screen-vsmall" aria-labelledby="h-vsmall" hidden>
+    <h2 id="h-vsmall" tabindex="-1" data-k="st.vsmall"></h2>
+    <p class="hint" data-k="vsmall.hint"></p>
+    <p class="note-text" data-k="vsmall.note"></p>
+    <label for="vsFile" data-k="vsmall.choose"></label>
+    <input type="file" id="vsFile" accept="video/*" data-ka="vsmall.chooseAria">
+    <div id="vsWrap"></div>
+    <p class="note-text" id="vsOut" role="status" aria-live="polite"></p>
+    <button type="button" class="btn" id="btnVs480" data-k="vsmall.size480" data-ka="vsmall.size480Aria"></button>
+    <button type="button" class="btn" id="btnVs720" data-k="vsmall.size720" data-ka="vsmall.size720Aria"></button>
+    <button type="button" class="btn" id="btnVsMake" data-k="vsmall.make" data-ka="vsmall.makeAria"></button>
+    <button type="button" class="btn" id="btnVsPlay" data-k="vsmall.play" data-ka="vsmall.playAria"></button>
+    <button type="button" class="btn" id="btnVsSave" data-k="vsmall.save" data-ka="vsmall.saveAria"></button>
+    <div id="vsPlayWrap"></div>
+    <button type="button" class="btn small" id="btnVsAgain" data-k="sb.again" data-ka="sb.againAria"></button>
+    <button type="button" class="btn small" data-back data-k="common.back" data-ka="common.backAria"></button>
+  </section>
+
+<section class="screen" id="screen-av" aria-labelledby="h-av" hidden>
     <h2 id="h-av" tabindex="-1" data-k="st.av"></h2>
     <p class="hint" data-k="av.hint"></p>
     <p class="note-text" data-k="av.note"></p>
@@ -3211,6 +3229,28 @@
   S("sm.goAria", "\u091a\u0941\u0928\u0940 \u092b\u093c\u093e\u0907\u0932 \u0915\u094b MP3 \u092e\u0947\u0902 \u091b\u094b\u091f\u093e \u0915\u0930\u094b", "Make the chosen file smaller as an MP3");
   S("sm.done", "\u0924\u0948\u092f\u093e\u0930\u0964 \u092a\u0939\u0932\u0947 {0} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0925\u0940, \u0905\u092c {1} \u0915\u093f\u0932\u094b\u092c\u093e\u0907\u091f \u0939\u0948\u0964 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0936\u0941\u0930\u0942 \u0939\u094b \u0917\u092f\u093e \u0939\u0948\u0964", "Ready. It was {0} kilobytes and is now {1} kilobytes. The download has started.");
   S("sm.noNet", "\u091b\u094b\u091f\u093e \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u093e \u0907\u0902\u091c\u0928 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u092a\u093e\u092f\u093e\u0964 \u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0901\u091a\u093f\u090f\u0964", "The MP3 encoder could not load. Check the internet.");
+  S("st.vsmall", "वीडियो छोटा करो", "Make a video smaller");
+  S("st.vsmallAria", "वीडियो को दोबारा छोटा रिकॉर्ड करके फ़ाइल का आकार घटाने की स्क्रीन खोलिए।", "Open the screen that records a video again smaller to cut its file size.");
+  S("vsmall.hint", "वीडियो चुनिए, नाप चुनिए, फिर छोटा बनाओ दबाइए।", "Choose a video, choose the size, then press Make it smaller.");
+  S("vsmall.note", "सच में जो होता है: यह वीडियो को नया रिकॉर्ड करता है, इसलिए जितना वीडियो लंबा है उतना समय लगेगा और वीडियो चलता रहेगा। नतीजा WebM फ़ाइल है और फ़ाइल छोटी होती है क्योंकि नाप और बिटरेट कम होते हैं। MP4 नहीं बन सकता।", "What really happens: this records the video again, so it takes as long as the video and the video plays while it works. The result is a WebM file, smaller because the size and bitrate are lower. MP4 cannot be made here.");
+  S("vsmall.choose", "वीडियो चुनिए", "Choose a video");
+  S("vsmall.chooseAria", "फ़ोन से वीडियो चुनने का बटन", "Button to choose a video from the phone");
+  S("vsmall.size480", "छोटा नाप (480 चौड़ाई)", "Small size (480 wide)");
+  S("vsmall.size480Aria", "फ़ाइल छोटी रखने के लिए 480 चौड़ाई चुनिए", "Choose 480 wide to keep the file small");
+  S("vsmall.size720", "मध्यम नाप (720 चौड़ाई)", "Medium size (720 wide)");
+  S("vsmall.size720Aria", "बेहतर तस्वीर के लिए 720 चौड़ाई चुनिए", "Choose 720 wide for a better picture");
+  S("vsmall.make", "छोटा बनाओ", "Make it smaller");
+  S("vsmall.makeAria", "वीडियो को दोबारा छोटा रिकॉर्ड कीजिए। इसमें वीडियो जितना लंबा है उतना समय लगेगा", "Record the video again smaller. It takes as long as the video is long");
+  S("vsmall.play", "नतीजा चलाओ", "Play the result");
+  S("vsmall.playAria", "छोटा किया हुआ वीडियो ऐप के अंदर चलाइए", "Play the smaller video inside the app");
+  S("vsmall.save", "नतीजा सेव करो", "Save the result");
+  S("vsmall.saveAria", "छोटा किया हुआ वीडियो फ़ोन में सेव कीजिए", "Save the smaller video to the phone");
+  S("vsmall.needFile", "पहले वीडियो चुनिए।", "Choose a video first.");
+  S("vsmall.sizeSet", "नाप चुन लिया गया।", "Size chosen.");
+  S("vsmall.working", "वीडियो छोटा हो रहा है। कृपया रुकिए, यह वीडियो जितना लंबा है उतना समय लेगा।", "The video is being made smaller. Please wait; it takes as long as the video.");
+  S("vsmall.done", "छोटा वीडियो तैयार है।", "The smaller video is ready.");
+  S("vsmall.noRec", "यह फ़ोन का ब्राउज़र वीडियो रिकॉर्ड नहीं कर सकता।", "This phone browser cannot record video.");
+  S("vsmall.fail", "वीडियो छोटा नहीं हो सका। कृपया फिर कोशिश कीजिए।", "The video could not be made smaller. Please try again.");
   S("st.av", "आवाज़ से वीडियो", "Audio to video");
   S("st.avAria", "एक फ़ोटो और एक आवाज़ मिलाकर वीडियो बनाने की स्क्रीन खोलिए।", "Open the screen that puts a photo and a sound together into a video.");
   S("av.hint", "पहले फ़ोटो चुनिए, फिर आवाज़ वाली फ़ाइल चुनिए, फिर वीडियो बनाओ दबाइए।", "First choose a photo, then choose the sound file, then press Make the video.");
@@ -4702,7 +4742,7 @@
       ["read", "grp.read"], ["file", "grp.read"], ["ebooks", "grp.read"], ["webread", "grp.read"], ["currency", "grp.read"], ["quiz", "grp.read"], ["english", "grp.read"],
       ["music", "grp.audio"], ["bhojpuri", "grp.audio"], ["raag", "grp.studio"], ["edit", "grp.edit"], ["vocal", "grp.edit"], ["ajoin", "grp.edit"], ["noiserm", "grp.edit"], ["convert", "grp.edit"], ["comp", "grp.edit"], ["small", "grp.edit"], ["rec", "grp.audio"],
       ["pod", "grp.audio"], ["voicenotes", "grp.audio"], ["radio", "grp.fm"], ["ad", "grp.studio"], ["player", "grp.audio"], ["dj", "grp.studio"], ["mashup", "grp.studio"], ["master", "grp.studio"],
-      ["v2a", "grp.media"], ["vid", "grp.media"], ["vtrim", "grp.media"], ["av", "grp.media"], ["vjoin", "grp.media"], ["vmix", "grp.media"], ["pip", "grp.media"], ["vface", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
+      ["v2a", "grp.media"], ["vid", "grp.media"], ["vtrim", "grp.media"], ["av", "grp.media"], ["vsmall", "grp.media"], ["vjoin", "grp.media"], ["vmix", "grp.media"], ["pip", "grp.media"], ["vface", "grp.media"], ["cam", "grp.media"], ["ram", "grp.tv"], ["tv", "grp.tv"], ["photosize", "grp.media"], ["editor", "grp.media"], ["doc", "grp.media"], ["tts", "grp.audio"],
       ["calc", "grp.tools"], ["conv", "grp.tools"], ["cashnotes", "grp.tools"], ["timesense", "grp.tools"], ["light", "grp.tools"], ["colour", "grp.tools"],
       ["magnify", "grp.tools"], ["sos", "grp.tools"], ["imgpdf", "grp.tools"],
       ["pdfstudio", "grp.tools"], ["pdfread", "grp.tools"], ["pdftools", "grp.tools"], ["ocr", "grp.tools"], ["scanner", "grp.tools"],
@@ -11237,6 +11277,113 @@ var PACKS = {"bho":{"str":{"app.liveLabel":"ऐप के संदेश:","app
     });
   });
   if ($("btnV2Again")) $("btnV2Again").addEventListener("click", function () { sayMsg(msg([{ key: "st.v2a" }, { key: "v2a.hint" }, { key: "v2a.note" }])); });
+  /* ---------- v145: record a video again smaller ---------- */
+  var VS = { vid: null, url: null, blob: null, playUrl: null, busy: false, chunks: null, raf: 0, ac: null, srcNode: null, width: 480 };
+  function vsShow(txt) { var p = $("vsOut"); if (p) p.textContent = txt || ""; }
+  function vsStop() { if (VS.raf) { try { cancelAnimationFrame(VS.raf); } catch (e) {} VS.raf = 0; } }
+  if ($("vsFile")) $("vsFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var wrap = $("vsWrap");
+    if (!wrap) return;
+    if (VS.url) { try { URL.revokeObjectURL(VS.url); } catch (e) {} }
+    if (VS.playUrl) { try { URL.revokeObjectURL(VS.playUrl); } catch (e) {} VS.playUrl = null; }
+    VS.blob = null; VS.busy = false; VS.srcNode = null; VS.ac = null;
+    VS.url = URL.createObjectURL(f);
+    wrap.innerHTML = "";
+    var v = document.createElement("video");
+    v.id = "vsVid"; v.controls = true; v.playsInline = true; v.preload = "metadata";
+    v.setAttribute("aria-label", t("st.vsmall"));
+    v.src = VS.url;
+    wrap.appendChild(v);
+    VS.vid = v;
+    var pw = $("vsPlayWrap"); if (pw) pw.innerHTML = "";
+    vsShow(t("vsmall.hint"));
+    say("vsmall.choose");
+  });
+  if ($("btnVs480")) $("btnVs480").addEventListener("click", function () { VS.width = 480; vsShow(t("vsmall.sizeSet") + " 480"); say("vsmall.size480"); });
+  if ($("btnVs720")) $("btnVs720").addEventListener("click", function () { VS.width = 720; vsShow(t("vsmall.sizeSet") + " 720"); say("vsmall.size720"); });
+  if ($("btnVsMake")) $("btnVsMake").addEventListener("click", function () {
+    var v = VS.vid;
+    if (!v) { vsShow(t("vsmall.needFile")); say("vsmall.needFile"); return; }
+    if (VS.busy) return;
+    if (!window.MediaRecorder || !document.createElement("canvas").captureStream) { vsShow(t("vsmall.noRec")); say("vsmall.noRec"); return; }
+    var vw = v.videoWidth || 640, vh = v.videoHeight || 480;
+    var W = Math.min(VS.width, vw); W = W - (W % 2);
+    var H = Math.round(W * vh / vw); H = H - (H % 2);
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var cx = cv.getContext("2d");
+    function draw() { try { cx.drawImage(v, 0, 0, W, H); } catch (e) {} if (VS.busy) VS.raf = requestAnimationFrame(draw); }
+    draw();
+    var stream = cv.captureStream(25);
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      VS.ac = new AC();
+      if (!VS.srcNode) VS.srcNode = VS.ac.createMediaElementSource(v);
+      var dest = VS.ac.createMediaStreamDestination();
+      VS.srcNode.connect(dest);
+      VS.srcNode.connect(VS.ac.destination);
+      var at = dest.stream.getAudioTracks();
+      if (at && at.length) stream.addTrack(at[0]);
+    } catch (e2) {}
+    var bitrate = VS.width >= 720 ? 1600000 : 900000;
+    var rec;
+    var mime = "video/webm";
+    try {
+      if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")) mime = "video/webm;codecs=vp8,opus";
+      else if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")) mime = "video/webm;codecs=vp9,opus";
+    } catch (e3) {}
+    try { rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: bitrate }); }
+    catch (e4) { try { rec = new MediaRecorder(stream); } catch (e5) { vsShow(t("vsmall.noRec")); say("vsmall.noRec"); vsStop(); return; } }
+    VS.busy = true; VS.chunks = [];
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) VS.chunks.push(e.data); };
+    function finish() {
+      if (!VS.busy) return;
+      VS.busy = false; vsStop();
+      try { v.pause(); } catch (e6) {}
+      try { if (rec.state !== "inactive") rec.stop(); } catch (e7) {}
+    }
+    rec.onstop = function () {
+      try {
+        VS.blob = new Blob(VS.chunks, { type: "video/webm" });
+        var kb = Math.max(1, Math.round(VS.blob.size / 1024));
+        vsShow(t("vsmall.done") + " " + kb + " KB");
+        say("vsmall.done");
+      } catch (e8) { vsShow(t("vsmall.fail")); say("vsmall.fail"); }
+    };
+    v.addEventListener("ended", finish);
+    vsShow(t("vsmall.working")); say("vsmall.working");
+    try {
+      v.currentTime = 0;
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { finish(); vsShow(t("vsmall.fail")); say("vsmall.fail"); });
+      rec.start();
+    } catch (e9) { finish(); vsShow(t("vsmall.fail")); say("vsmall.fail"); }
+  });
+  if ($("btnVsPlay")) $("btnVsPlay").addEventListener("click", function () {
+    if (!VS.blob) { vsShow(t("vsmall.needFile")); say("vsmall.needFile"); return; }
+    var pw = $("vsPlayWrap");
+    if (!pw) return;
+    if (VS.playUrl) { try { URL.revokeObjectURL(VS.playUrl); } catch (e) {} }
+    VS.playUrl = URL.createObjectURL(VS.blob);
+    pw.innerHTML = "";
+    var vv = document.createElement("video");
+    vv.controls = true; vv.playsInline = true; vv.src = VS.playUrl;
+    vv.setAttribute("aria-label", t("vsmall.playAria"));
+    pw.appendChild(vv);
+    var pp = vv.play(); if (pp && pp.catch) pp.catch(function () {});
+    vsShow(t("vsmall.done"));
+  });
+  if ($("btnVsSave")) $("btnVsSave").addEventListener("click", function () {
+    if (!VS.blob) { vsShow(t("vsmall.needFile")); say("vsmall.needFile"); return; }
+    try { download(VS.blob, "smaller-video.webm"); vsShow(t("vsmall.done")); }
+    catch (e) { vsShow(t("vsmall.fail")); say("vsmall.fail"); }
+  });
+  if ($("btnVsAgain")) $("btnVsAgain").addEventListener("click", function () {
+    sayMsg(msg([{ key: "st.vsmall" }, { key: "vsmall.hint" }, { key: "vsmall.note" }]));
+  });
+  enterHooks.vsmall = function () { return { key: "vsmall.hint" }; };
+
   /* ---------- v144: a photo plus a sound makes a video ---------- */
   var AV = { img: null, imgUrl: null, aud: null, audUrl: null, blob: null, playUrl: null, busy: false, chunks: null, raf: 0, ac: null, srcNode: null, destNode: null };
   function avShow(txt) { var p = $("avOut"); if (p) p.textContent = txt || ""; }
